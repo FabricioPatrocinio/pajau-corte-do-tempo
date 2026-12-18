@@ -6,7 +6,7 @@ const ult={fase:'nada',max:1,t:0,cd:0,ang:0,nivel:0,i:0,n:0,ini:[0,0],fim:[0,0],
 const ULT_CORRE=.3;                                                // uma travessia só; o resto é a estrela (estrela.js)
 const ultAtiva=()=>ult.fase!=='nada',nivelCarga=t=>Math.min(estagio(),t>=FOME.carga[3]?4:t>=1.3?3:t>=.68?2:1),centro=()=>[pj.x,chao(pj.x)-pj.z-24];
 function carregaUlt(){if(ult.cd>0||ultAtiva()||!hist.espada||hist.trava||selo||!['livre','golpe','iaido'].includes(pj.est)||pj.hp<=0||laminas.length)return;Object.assign(ult,{fase:'carga',t:0,nivel:1,cortes:[],ini:[pj.x,pj.z]});pj.est='livre';pj.vx=0;fx.arcos.length=0;sfx.parar();toca('saque',.25,.6);}
-function soltaUlt(){if(ult.fase!=='carga')return;ult.nivel=nivelCarga(ult.t);ult.n=ESTRELA.pontas[ult.nivel-1];ult.some=false;ult.vit=new Set();ult.i=0;mira();const[sx,sy]=centro(),c=Math.cos(ult.ang),s=Math.sin(ult.ang);let alvo=null;
+function soltaUlt(){if(ult.fase!=='carga')return;ult.nivel=nivelCarga(ult.t);ult.n=VIDRO.cortes[ult.nivel-1];ult.some=false;ult.vit=new Set();ult.i=0;mira();const[sx,sy]=centro(),c=Math.cos(ult.ang),s=Math.sin(ult.ang);let alvo=null;
   for(const e of inimigos){if(!vivo(e))continue;const ex=e.x-sx,ey=meioY(e)-sy,ao=ex*c+ey*s,lado=Math.abs(-ex*s+ey*c);if(ao>0&&ao<252&&lado<57&&(!alvo||ao<alvo))alvo=ao;}
   const d=alvo?alvo+52:168;ult.fim=[clamp(sx+c*d,margem.a+30,margem.b-70),clamp(ult.ini[1]-s*d,0,Math.max(78,ult.ini[1]+30))];ult.fase='saque';ult.t=0;toca('saque',.8);fala(ult.nivel===3?sorte(['NEM A LUA SE MEXE.','O MUNDO ESPERA POR MIM.']):sorte(['PARE.','SILÊNCIO.']));}
 function mira(){const[x,y]=centro();ult.ang=Math.atan2(rato.y+cam.y-y,rato.x+cam.x-x);ult.dir=Math.cos(ult.ang)>=0?1:-1;pj.f=ult.dir;}
@@ -23,8 +23,8 @@ function passoUlt(dt){ult.cd=Math.max(0,ult.cd-dt);ult.racha=Math.max(0,ult.rach
     pj.tEco-=dt;if(pj.tEco<=0){pj.tEco=.028;eco(.3);}
     const c=ult.cortes[ult.cortes.length-1];for(const en of inimigos){if(!vivo(en)||ult.atingiu.has(en))continue;const ex=en.x-c.x,ey=meioY(en)-c.y,lado=Math.abs(-ex*Math.sin(c.a)+ey*Math.cos(c.a));if(lado<46&&Math.abs(en.x-pj.x)<24){ult.atingiu.add(en);ult.vit.add(en);const d=pj.f;fere(en,{dir:d,ang:d>0?c.a:Math.PI-c.a,kb:0,forca:1.6,para:0});}}
     if(k>=1){pj.x=ult.para[0];pj.z=ult.para[1];ult.fase='pausa';ult.t=0;fx.treme=3;}}
-  else if(ult.fase==='pausa'){if(ult.t>=.12)abreEstrela();}
-  else if(ult.fase==='estrela'){if(passoEstrela()){voltaAoInicio();ult.nivel>1?abreCoroa():fechaUlt();}}
+  else if(ult.fase==='pausa'){if(ult.t>=.12)abreVidro();}
+  else if(ult.fase==='vidro'){if(passoVidro()){voltaAoInicio();ult.nivel>1?abreCoroa():fechaUlt();}}
   else if(ult.fase==='chuva'){pj.anim='Attack1';pj.q=1;if(passoCoroa(dt))fechaUlt();}
   else if(ult.fase==='fim'){pj.anim='Idle';pj.q=0;if(ult.t>=.24){ult.fase='nada';ult.cd=3.2;talvezConvida();pj.est='livre';pj.combo=-1;pj.imune=Math.max(pj.imune,.4);for(const k in fila)fila[k]=0;}}}
 function desenhaVeu(){const E=Math.max(ult.escuro,corr.veu*.85,gua.veu*.7);if(E<=0)return;g.globalCompositeOperation='multiply';g.globalAlpha=E;R(g,0,0,W,H,'#4a3f96');g.globalCompositeOperation='source-over';g.globalAlpha=E*.42;R(g,0,0,W,H,'#05030f');g.globalAlpha=1;}
@@ -35,7 +35,7 @@ function desenhaUlt(cx){if(!ultAtiva())return;desenhaCoroa(cx);const[mx,my]=anco
     for(let i=0;i<n;i++){const a=ult.t*3.4+i*TAU/n,r=24;const px=pj.x-cx+Math.cos(a)*r,py=my-8+Math.sin(a)*r*.45;R(g,px-1,py,3,1,'#dfe8ff');R(g,px,py-1,1,3,'#dfe8ff');}
     luz(x,my,16+k*26,'#5a5cff',.5+.15*Math.sin(ult.t*22));lamina(x,my,pj.f>0?-.12:Math.PI+.12,5+k*9);}
   else if(ult.fase==='saque'){const k=outCubic(ult.t/.32);lamina(x,my,lerp(pj.f>0?-.12:Math.PI+.12,ult.ang,k),14+k*(LAMINA-14));luz(x+Math.cos(ult.ang)*k*50,my+Math.sin(ult.ang)*k*50,18,'#9fc0ff',.9);}
-  for(const c of ult.cortes){if(ult.fase==='fim')continue;const t=c.t*c.k;if(ult.fase==='chuva')g.globalAlpha=Math.max(0,.9-coroa.t*3);riscoFino(c.x-cx,c.y,c.a,t,c.nova?2+(ult.fase==='estrela'?2.5*Math.max(0,1-(ult.t-c.de)*4):0):3,'#f4f7ff','#6a5ce0');g.globalAlpha=1;}
+  for(const c of ult.cortes){if(ult.fase==='fim')continue;const t=c.t*c.k;if(ult.fase==='chuva')g.globalAlpha=Math.max(0,.9-coroa.t*3);riscoFino(c.x-cx,c.y,c.a,t,c.nova?2+(ult.fase==='vidro'?2.5*Math.max(0,1-(ult.t-c.de)*4):0):3,'#f4f7ff','#6a5ce0');g.globalAlpha=1;}
   if((ult.fase==='corte'||ult.fase==='pausa')&&ult.cortes.length){const c=ult.cortes[ult.cortes.length-1],o=ancora('o'),h=desenhaBraco(o[0]-cx,o[1],o[0]-cx+Math.cos(c.a)*17,o[1]+Math.sin(c.a)*17);lamina(h[0],h[1],c.a,LAMINA);}}
 // Fecha a ult: a tela inteira se parte ao longo da mira e volta.
 const[cvR,qR]=novo(LB*2,AB*2);

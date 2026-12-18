@@ -26,7 +26,7 @@ function passoInimigos(dt){
     if(e.est==='morto'){e.x+=e.vx*dt;e.vx*=Math.pow(.05,dt);if(e.t<.9&&Math.random()<dt*70)solta(e.x+rand(-T.corpo,T.corpo),chao(e.x)-rand(T.alt*2),rand(-14,14),rand(-50,-12),rand(.5,1.1),['#6a4fa6','#33254f','#100b1c'],{g:-20,s:rand()<.5?3:2,onda:14});
       continue;}
     if(e.tipo==='carpideira'){passoCarpideira(e,dt);continue;}if(passoMedo(e,dt))continue;bateNaPorta(e,dt);
-    const dx=pj.x-e.x,ad=Math.abs(dx),visto=ad<(e.vigia?140:230)&&pj.hp>0&&pj.z-e.z<92&&hist.cena!=='besta';
+    const dx=pj.x-e.x,ad=Math.abs(dx),visto=ad<(e.vigia?140:230)&&pj.hp>0&&pj.z-e.z<92&&!emConversa();
     if(e.z>0||e.vz>0){e.z+=e.vz*dt;e.vz-=760*dt;if(e.z<=0){e.z=0;e.vz=0;poeira(e.x,chao(e.x),4);}}
     if(e.est==='livre'){const alvo=visto?dx-Math.sign(dx)*(vez?T.perto*.8:104):e.x0-e.x;e.esp-=dt;if(visto){const f=dx<0?-1:1;if(e.tipo!=='penitente'||f===e.f)e.vira=0;else e.vira=(e.vira||0)+dt;if(e.tipo!=='penitente'||e.vira>.75)e.f=f;}
       const anda=Math.abs(alvo)>8;if(anda){const s=Math.sign(alvo);e.vx=lerp(e.vx,s*T.vel*(visto?1:e.vigia?1.1:.5),dt*7);if(!visto)e.f=s;}else e.vx*=Math.pow(.001,dt);

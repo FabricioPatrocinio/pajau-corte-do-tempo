@@ -30,6 +30,11 @@ Regra: anotar aqui o que ele disser, com a data, separando o que é dele do que 
 
 - **Os três dias são mistério (decidido):** o velho diz que o enterrou há três dias, mas os relatos na estrada chegam ao dia 9. É de propósito. Não corrigir, não explicar; no máximo alguém estranha a conta.
 
+- **Eles eram noivos (2026-12-18).** Ela já conhecia Pajau, e **o fim veio antes do casamento**. É daí que a história começa. *Proposta do Claude:* o jogador descobre no capítulo 3, junto com o pano branco, e o terno preto do enterro pode ser o terno do casamento. Continuam valendo: ela não tem nome, e ninguém confirma de quem é o sangue.
+- **Ninguém confia nele de cara (2026-12-18).** O velho e o padre não sabem se ele é do bem ou do mal. Falam de trás da porta, com medo. Confiança se ganha depois, e nunca inteira.
+- **Conversa nunca durante a luta (2026-12-18).** A história tem que fluir.
+- **Pajau não acredita nos falsos mestres (2026-12-18).** Nada de pentagrama, estrela de Davi ou outro símbolo religioso ou esotérico no poder dele.
+
 **Perguntas em aberto (propostas do Claude, decidir com o usuário)**
 
 - A morte dele foi a causa ou só coincidiu? "Tudo indica" é mais forte que uma resposta: cada pessoa pode contar uma data que bate com o enterro, sem ninguém ligar os pontos.
@@ -41,7 +46,7 @@ Regra: anotar aqui o que ele disser, com a data, separando o que é dele do que 
 1. **Cova sem dono (`abertura.js`, `poente.js`):** tela preta, coração, "O sol parou na beira do mundo. Ninguém ficou para ver." Pôr do sol no cemitério, corvos na lápide, a pá de quem o enterrou. Uma mão sai da lama, depois a outra; ele se puxa para fora e cai: "...Ar." **O jogador segura a direção e o arrasta** até uma poça, onde ele vê o próprio reflexo: "Esse rosto... De quem é?" Um cheiro passa: "Esse cheiro..." O pano dela se solta da lápide, voa por cima dele e se enrola no cabo da espada: "Você." Ele levanta, manca até lá e se apoia nela: "Você ficou." Ao arrancá-la, três raios descem, o sol termina de cair e a chuva começa a lavar a lama. "O que estou fazendo aqui?"
 2. **Carnaubal:** treino com espantalhos, árvores para escalar, dicas que somem ao serem cumpridas.
 3. **Casa de taipa:** uma voz atrás da porta avisa que as bestas seguem a luz e que todos correram para a igreja.
-4. **Igreja do Último Sino:** primeira luta, com barreira de sombras. Depois, um senhor velho (decisão do usuário) reconhece o rosto: "Eu mesmo te enterrei, três dias atrás." Ele viu uma moça desconhecida no enterro, levando um pano: "Mas não era assim." Ele não explica. Ninguém a viu depois.
+4. **Igreja do Último Sino:** primeira luta, com barreira de sombras. Depois, um senhor velho (decisão do usuário) fala sem abrir a porta, com medo: "Eu enterrei um homem com esse rosto. Três dias atrás." Ele viu uma moça desconhecida no enterro, levando um pano: "Mas não era assim." "Quem chora daquele jeito não é parente."
 5. **Estrada da Fuga:** pertences largados, mais bestas. Ele reconhece o corte na lua.
 6. **A névoa** (antes, Boca do Tempo): desce até a estrada quando o Luzeiro morre. O pano puxa para lá; Pajau entra andando e some. Alguém chama o nome dele.
 
@@ -54,9 +59,9 @@ Quatro relatos de fugitivos ficam em lugares altos. O último diz: "Vi um homem 
 **Definido pelo usuário:** uma estrada até uma igreja de bairro, onde todos se escondem achando que a fé vai salvá-los. **Proposta do Claude:** nomes, falas, vigília e final.
 
 1. **Estrada:** postes sem luz, um pau de arara largado, a ponte, a rua com cruzes de giz nas portas. A cada trecho, sinais de quem fugiu.
-2. **Capela de Santa Luzia:** dentro, cantam. Padre Inácio não abre a porta. Uma criança é a única que percebe quem está lutando do lado de fora.
+2. **Capela de Santa Luzia:** dentro, cantam. Padre Inácio não abre a porta: "Besta também aprendeu a pedir pra entrar." Uma criança é a única que percebe quem está lutando do lado de fora.
 3. **A vigília:** três noites segurando a porta. As velas são a fé deles; a cada batida, uma se apaga.
-4. **A porta abre:** a criança e o padre discordam sobre quem os salvou. Uma moça passou por ali, com sangue na manga, e disse o próprio nome, mas a criança, o padre e Pajau não conseguem lembrar. Ela é chamada de **a Menina Esquecida**.
+4. **A porta abre:** o padre ainda desconfia ("Quem luta com besta pode ser besta também." "Pode."); a criança viu tudo pelo buraco da porta. Uma moça passou por ali, com sangue na manga, e disse o próprio nome, mas a criança, o padre e Pajau não conseguem lembrar. Ela é chamada de **a Menina Esquecida**.
 5. **Final:** as estrelas começam a cair. "Não era uma. Eram todas." O Luzeiro foi só o primeiro.
 
 **Decisões do usuário (2026-12-18):** a amada não tem nome revelado. Nem Pajau nem o povo da igreja lembram; use "a Menina Esquecida". O começo do jogo fica lento de propósito, para a pessoa ler e se prender à história: não acelerar nem adiantar a primeira luta. *Proposta do Claude:* o nome some da cabeça de quem o ouve; o motivo fica para o capítulo 3.

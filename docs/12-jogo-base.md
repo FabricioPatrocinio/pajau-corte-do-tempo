@@ -33,7 +33,8 @@ Pedido do usuário: chamas intensas e coisas que caem **sobre ele ou sobre os in
 | `inimigos.js` | lobo e cangaceiro sombra | tabela `TIPOS`, posições em `ORIGEM` |
 | `pajau.js` | movimento, combo, teleporte, lâmina, cabelo | tabelas `GOLPES`, `AEREO` e `TELE` |
 | `ult.js` | ultimate | `nivelCarga()`, fases em `passoUlt()` |
-| `estrela.js` | R: estrela de cortes e coroa de espadas negras | `ESTRELA`, `COROA` |
+| `vidro.js` | R: o ar trinca como vidro e espadas negras em relógio. Nunca formar estrela ou símbolo | `VIDRO`, `COROA` |
+| `musica.js` | Música por situação: lugar desconhecido (`tensao`), monstro em cima (`luta`), todos mortos (`venceu`, `alivio`) | `PERTO`, `LUGAR_CALMO` |
 | `duelo.js` | defesa, contra-corte, Corte do Instante | janelas de tempo em `DUELO` |
 | `iaido.js` | botão direito: combo de saques, ondas, bainha | `IAI` (tempos) e `SAQUES` (cortes) |
 | `violeta.js` | selo que a onda abre ao acertar | dano, raio e duração em `VIOLETA` |
