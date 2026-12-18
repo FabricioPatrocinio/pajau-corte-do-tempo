@@ -17,7 +17,7 @@ function desenhaHud(cx){if(!jogo.comecou){desenhaTitulo();return;}if(hist.cena==
   if(estilo.r>=0&&estilo.mostra>0){const[b,n,c]=PATENTES[estilo.r],px=PATENTES[estilo.r+1]?.[0]||330,s=estilo.pop>0?3:2,w=larg(n,2);g.globalAlpha=Math.min(1,estilo.mostra);textoS(g,n,W-12,14,c,s,1);R(g,W-12-w,28,w,1,'#2c2440');R(g,W-12-w*clamp((estilo.v-b)/(px-b),0,1),28,w*clamp((estilo.v-b)/(px-b),0,1),1,c);g.globalAlpha=1;}
   if(hud.t<3.6&&!naArena()&&!naVigia()&&hist.entra<=0&&hud.lugar>=0&&!gritos.length){const a=Math.min(1,hud.t*1.6,(3.6-hud.t)*1.4),n=LUGARES[hud.lugar][1],w=larg(n,2)/2+14;g.globalAlpha=clamp(a,0,1);textoS(g,n,172,58,'#efe8ff',2,.5);R(g,172-w*smooth(hud.t),74,w*2*smooth(hud.t),1,'#8f7dff');g.globalAlpha=1;}
   if(hud.ajuda>0){g.globalAlpha=Math.min(1,hud.ajuda)*.92;const t=pad.ativo?ajudaPad():[['A D','MOVER'],['ESPAÇO','PULAR'],['J','COMBO'],['K','SAQUES'],['L','TELEPORTE'],['Q','DEFENDER'],['R','SEGURAR'],['ESC','PAUSA']];let x=14;for(const[a,b]of t){textoS(g,a,x,H-13,'#ffffff');x+=larg(a)+5;textoS(g,b,x,H-13,'#a79cc4');x+=larg(b)+13;}g.globalAlpha=1;}
-  desenhaBarraChefe();if(hist.cap===2)desenhaHud2();else if(hist.cap===3)desenhaHud3();
+  desenhaBarraChefe();if(hist.cap===2)desenhaHud2();else if(hist.cap===3)desenhaHud3();else if(hist.cap===4)desenhaHud4();
   desenhaHistoriaTela(cx,Math.round(cam.y));
   if(pj.est==='morto'){g.globalAlpha=smooth(pj.t/1.1)*.8;R(g,0,0,W,H,'#05030a');g.globalAlpha=smooth(pj.t-.5);textoS(g,'VOCÊ CAIU',W/2,120,'#e0283f',3,.5);g.globalAlpha=1;}
   else desenhaMira();}

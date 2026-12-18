@@ -1,7 +1,7 @@
 // Base: tela, utilitários, entrada e fonte em pixel. Tudo em script clássico para abrir com duplo clique.
 'use strict';
 const LB=480,AB=270;let W=LB,H=AB;                         // tela base e vista atual do mundo (ver visao.js)
-const CAP3=8840,capDe=x=>x<=CAP1?1:x<CAP3?2:3;                 // CAP3 = onde começa o mundo de dia (brejo.js), separado do noturno
+const CAP3=8840,CAP4=12440,capDe=x=>x<=CAP1?1:x<CAP3?2:x<CAP4?3:4;                 // CAP3 = onde começa o mundo de dia (brejo.js), separado do noturno
 const CHAO=218,CAP1=4150,MUNDO=8700,TOPO=270,TX=CAP1-82;   // TOPO = céu extra para escalar; TX = túnel
 // 1080p = escala 4 exata
 const tela=document.getElementById('jogo'),saida=tela.getContext('2d',{alpha:false});
@@ -16,7 +16,8 @@ const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 function semente(s){return()=>(s=(s*16807)%2147483647)/2147483647;}
 // Altura do chão: ondulação leve mais colinas [centro, meia largura, altura]. Construções ficam fora das colinas.
 const COLINAS=[[440,130,16],[1340,170,34],[1890,130,22],[2500,140,26],[2740,150,20],[3150,120,24],[4830,140,20],[5420,150,-6],[5960,150,24],[6450,170,-24]];
-function chao(x){const borda=Math.min(1,Math.max(0,(x-60)/160),Math.max(0,(Math.abs(x-4230)-270)/160));let y=CHAO-borda*(3+Math.sin(x*.0105)*3+Math.sin(x*.0237+1)*2);for(const[c,l,h]of COLINAS){const d=Math.abs(x-c);if(d<l)y-=h*(.5+.5*Math.cos(d/l*Math.PI));}return y;}
+const PLANOS=[];                                           // trechos sem relevo [x0, x1, altura]: asfalto e pontes
+function chao(x){const borda=Math.min(1,Math.max(0,(x-60)/160),Math.max(0,(Math.abs(x-4230)-270)/160));let y=CHAO-borda*(3+Math.sin(x*.0105)*3+Math.sin(x*.0237+1)*2);for(const[c,l,h]of COLINAS){const d=Math.abs(x-c);if(d<l)y-=h*(.5+.5*Math.cos(d/l*Math.PI));}if(x>CAP4)for(const[a,b,h]of PLANOS)if(x>a&&x<b)y=lerp(y,h,smooth(Math.min(x-a,b-x)/70));return y;}
 
 function novo(w,h){const c=document.createElement('canvas');c.width=Math.ceil(w);c.height=Math.ceil(h);const q=c.getContext('2d');q.imageSmoothingEnabled=false;return[c,q];}
 function R(q,x,y,w,h,c){q.fillStyle=c;q.fillRect(Math.round(x),Math.round(y),w,h);}

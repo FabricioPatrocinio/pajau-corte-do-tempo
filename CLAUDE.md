@@ -11,6 +11,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - **Capítulo 2 pronto** (`cap2.js`, `penitentes.js`, `progresso.js`): estrada, capela e vigília. Leia "Capítulo 2 e mundo único" em `docs/12-jogo-base.md` antes de mexer em limites ou salvamento.
 - **Chefe do capítulo 2 pronto** (`cabriola.js`): Cabriola, chupa-cabra misturado com a Cabra Cabriola. Vem depois da terceira onda. Leia "Chefe do capítulo 2" em `docs/12-jogo-base.md`. Aguarda retorno. Chefe novo se registra em `CHEFOES`.
 - **Capítulo 3 pronto** (`brejo.js`, `cap3.js`, `arqueiro.js`): brejo, cachoeira, Serafim e cidade. Leia "Capítulo 3" em `docs/12-jogo-base.md`. Aguarda retorno do usuário.
+- **Capítulo 4 pronto** (`estrada.js`, `cap4.js`, `fardo.js`): atalho, cães e Bento com fome, estrada parada, ponte e o Fardo, gigante escalável. Leia "Capítulo 4" em `docs/12-jogo-base.md`. Aguarda retorno; o nome Bento e a ligação dele com o casamento são proposta.
 - **Som inspirado em Shadow of the Colossus** (usuário, 2026-12-18): caminho quase em silêncio, orquestra só no chefe, música que vira quando o jogador abre a guarda, morte triste. Regras e código em "Trilha dos gigantes" (`colosso.js`). Só o clima, nunca citar melodia.
 - **Escala real:** 1 m = 29 px (`METRO` em `jogo/js/construcoes.js`). Toda construção, árvore ou objeto novo segue essa régua.
 - Um commit por implementação, documentado, para poder regredir.
@@ -61,7 +62,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 1. Pedir ao usuário para jogar `jogo/index.html` e colher feedback de ritmo, peso, dificuldade e ult.
 2. Ajustar pelas tabelas `GOLPES` e `TIPOS`, sem mudar controles ou níveis da ult sem registrar a decisão.
    Novidades que aguardam retorno (2026-12-18): abertura ao pôr do sol, R de um corte só, menus e pausa, mata em chamas (`mata.js`).
-3. O primeiro boss (Luzeiro, `jogo/js/chefe.js`) está pronto; falta retorno sobre dificuldade. O capítulo 2 também aguarda retorno, principalmente a vigília. O capítulo 3 e o Serafim também aguardam retorno. Fatia seguinte sugerida: capítulo 4, na cidade acesa.
+3. O primeiro boss (Luzeiro, `jogo/js/chefe.js`) está pronto; falta retorno sobre dificuldade. O capítulo 2 também aguarda retorno, principalmente a vigília. O capítulo 3 e o Serafim também aguardam retorno. Fatia seguinte: capítulo 5, o destino da estrada (perguntar ao usuário qual é) e as primeiras máquinas.
 4. Seguir a lista de próximos passos de `docs/12-jogo-base.md`, uma fatia por vez.
 
 ## Direção do projeto e colaboração

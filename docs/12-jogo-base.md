@@ -46,6 +46,9 @@ Pedido do usuário: chamas intensas e coisas que caem **sobre ele ou sobre os in
 | `brejo.js` | cenário do capítulo 3: brejo, buritis, cachoeira, reflexo, som de água | `C3` (posições), `AGUAS`, `DEGRAUS` |
 | `cap3.js` | capítulo 3: povo, banho, pano branco, estrada, cidade | `POVO`, `passoCenas3()`, `MARCOS3` |
 | `cabriola.js` | Cabriola, chefe do capítulo 2: cena da voz, luta, vultos, música | `CB` (língua, vozes, abertura), `EC` (tempos da cena), `CHAMA` |
+| `estrada.js` | cenário do capítulo 4: torre, pinguela, ponto de ônibus, carros, ponte, céu de enxofre | `C4` (posições), `FILA` (carros), `carro()` |
+| `cap4.js` | capítulo 4: comida, cães, Bento, feixe de luz, fim | `ACHADOS`, `BICHOS`, `BOCAS`, `divide()`, `MARCOS4` |
+| `fardo.js` | Fardo, chefe do capítulo 4: entrada, luta, subida pelo braço, música | `FD` (tempos e alcance), `DF` (entrada), `GL.soco/varre/carro` |
 | `arqueiro.js` | Serafim, o arqueiro vendado: descida, flechas, luta | `SF` (ritmo, abertura, fuga), `DS` (tempos da cena) |
 | `colosso.js` | trilha dos gigantes: caçada, virada, lamento, vazio | `COLOSSO` (tempos), `VIRADA`, `LAMENTO` |
 | `progresso.js` | salvamento, nota do capítulo, menu do título | `resultado()`, `CHAVE` |
@@ -271,6 +274,20 @@ Código em `juizo.js`; todo chefe novo reutiliza.
 - **Cerco (R no chefe, estágio 2 em diante):** as espadas negras (5, 8 ou 12) erguem o chefe, circulam cada vez mais rápido e entram uma a uma, com explosão no fim. Tempos em `CERCO`.
 - **Execução:** ao zerar a vida, quatro espadas prendem mãos e pés e o levantam. Pajau pergunta, ele mente (`INTERROGA`, por tipo de chefe; a resposta "MENTIRA." torce as lâminas). Dez espadas passam a circular, ele treme e implora (`SUPLICA`), Pajau vira as costas e anda. O encaixe da bainha é a sentença. Cerca de 35 s; qualquer botão de ação adianta cada fala.
 - Para testar: rode com o controle desligado no teste (`navigator.getGamepads=()=>[]`), senão o Chrome headless lê o controle do usuário.
+
+## Capítulo 4: CORTANDO CAMINHO (2026-12-18)
+
+Pedido do usuário: ele vai a pé até a estrada, longe, cortando caminho; acha um conhecido faminto que não o reconhece; cães famintos para alimentar; desejar boa sorte e seguir; pontes; um chefe diferente; o destino fica para o próximo capítulo.
+
+- **Ordem:** mato com torre de alta tensão (dá para subir), cão caramelo, riacho seco com pinguela, cadela com filhote, ponto de ônibus com o Bento, estrada parada, ponte, Fardo, feixe de luz, névoa. Nenhum carro anda.
+- **Comida:** quatro porções (`ACHADOS`) e três bocas (`BOCAS`). Sobra uma. S ou para baixo divide. Ninguém é obrigado a dividir, e nada trava. Alimentar a cadela rende um amuleto; o caramelo passa a seguir Pajau e para antes da ponte, com medo; o Bento conta da noiva e, depois do chefe, toca violão de longe (tema dela).
+- **Perto do Bento ele não saca** (`hist.paz`), como no capítulo 3.
+- **Fardo só se fere em dois momentos:** com a mão presa na ponte (`crava`) ou caído (`tonto`). Fora disso `e.oco` e `e.z=-500` o deixam fora de alcance; o R alcança sempre.
+  - *soco:* a mão prende. Bater nela enche o esforço; subir pelo braço (`ESCADA`, pisos que só existem nessa hora) leva à nuca, que fere mais. Enquanto Pajau está no braço, o tempo corre mais devagar. Depois de `FD.sacode` golpes ele sacode e derruba Pajau.
+  - *varre:* pular. *carro:* cortar no ar parte o carro ao meio e enche muito o esforço.
+  - Esforço cheio: ele desaba e a cabeça fica no chão por `FD.tonto`.
+- O corpo é pintado atrás da ponte (`desenhaPlano4`); mãos, cabeça e carros no ar, na frente.
+- **Verificado no Chrome, sem erros de JS:** luta inteira com robô (cerca de 100 s batendo só na mão), subida até a nuca, carro cortado, fase 2, R, execução, morte e volta, as três bocas, fim, passagem do 3 para o 4 e salvamento; desenho e lógica em cerca de 3 ms por quadro. **Falta:** uma pessoa jogar, com teclado e controle. O som não foi ouvido.
 
 ## Próximos passos sugeridos, em ordem
 

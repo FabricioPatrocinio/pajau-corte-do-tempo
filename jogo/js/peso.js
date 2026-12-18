@@ -43,7 +43,7 @@ function paraRonco(){const r=peso.ronco;if(!r)return;peso.ronco=null;const a=som
 const ficaSurdo=()=>hist.cena==='queda'&&hist.t>QUEDA.bate-PESO.surdo&&hist.t<QUEDA.bate+.12;
 // estilhaços que se soltam antes do corpo principal: [sai, dura, para onde (px da vista, 0 a 1)]
 const LASCAS=[[5.1,1.5,.12],[5.9,1.3,.94],[6.8,1.2,.3],[7.9,1.1,.86],[8.7,.9,.06]];
-function passoPeso(dt){const cena=['queda','apaga','cabra'].includes(hist.cena)||(hist.cena==='desce'&&desc.t>=DS.tiro)||(hist.cena==='lava'&&b3.fase>0)?1:chefe.e?.est==='vira'?.5:0;cine.k=lerp(cine.k,cena,1-Math.pow(cena?.06:.02,dt));if(cine.k<.004)cine.k=0;vibraSempre(0,0);
+function passoPeso(dt){const cena=['queda','apaga','cabra','ergue'].includes(hist.cena)||(hist.cena==='desce'&&desc.t>=DS.tiro)||(hist.cena==='lava'&&b3.fase>0)?1:chefe.e?.est==='vira'?.5:0;cine.k=lerp(cine.k,cena,1-Math.pow(cena?.06:.02,dt));if(cine.k<.004)cine.k=0;vibraSempre(0,0);
   const mudo0=ficaSurdo();if(som.ctx&&mudo0!==peso.mudo){peso.mudo=mudo0;som.mestre.gain.setTargetAtTime(mudo0?.012:.5,som.ctx.currentTime,mudo0?.05:.015);}      // silêncio de verdade: abaixa tudo
   if(hist.cena!=='queda'){paraRonco();return;}const t=hist.t,Q=QUEDA;
   if(t>Q.mexe&&t<Q.bate){const k=(t-Q.mexe)/(Q.bate-Q.mexe),mudo=ficaSurdo();ligaRonco();afinaRonco(k,mudo?0:.05+k*k*.8);if(!mudo)vibraSempre(k*k*.75,.06+k*.45);
