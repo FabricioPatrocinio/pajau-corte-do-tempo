@@ -20,7 +20,7 @@ const GATILHOS=[
 const DICAS=[
   [0,200,'anda','A  D   ANDAR'],[200,330,'espada','CHEGUE PERTO DA ESPADA'],
   [330,540,'pulo','ESPAÇO   PULAR'],[600,700,'combo','BOTÃO ESQUERDO   COMBO DE 4 CORTES'],[600,760,'violeta','BOTÃO DIREITO   CORTE VIOLETA. QUANDO BRILHAR, APERTE DE NOVO'],
-  [820,960,'sobe','PULE DE GALHO EM GALHO.  S   DESCE'],[1200,1440,'esquiva','SHIFT   ESQUIVAR'],[1620,1760,'ult','SEGURE  R  E SOLTE   CORTE DO TEMPO'],
+  [820,960,'sobe','PULE DE GALHO EM GALHO.  S   DESCE'],[1200,1440,'esquiva','SHIFT   SUMIR E SURGIR ADIANTE'],[1620,1760,'ult','SEGURE  R  E SOLTE   CORTE DO TEMPO'],
   [1990,2200,'defesa','Q   DEFENDER NA HORA CERTA ABRE O CONTRA-ATAQUE'],[2120,2420,'instante','ATAQUE NO MESMO INSTANTE QUE ELES: CORTE DO INSTANTE']];
 const feito=id=>hist.feitos.add(id);
 function comecaHistoria(){Object.assign(hist,{cena:'cova',t:0,trava:true,espada:false,preto:1,luta:false,igreja:false,fim:0,aviso:0});hist.visto.clear();hist.lidos.clear();hist.feitos.clear();legendas.length=0;balao=null;pj.x=TUMULO;pj.est='cova';pj.f=1;hud.lugar=0;hud.t=9;}

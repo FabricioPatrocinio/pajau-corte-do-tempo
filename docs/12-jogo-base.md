@@ -6,7 +6,7 @@ Versão jogável atual. Nasceu da V12, com a atmosfera da V10. V10, V11 e V12 co
 
 ## Controles
 
-A/D mover · Espaço pular · S descer de plataforma · Shift esquivar · Q defender · clique esquerdo combo · clique direito Corte Violeta · R segurar e soltar (ult) · F tela cheia · M música · H ajuda · T reiniciar.
+A/D mover · Espaço pular · S descer de plataforma · Shift teleporte · Q defender · clique esquerdo combo · clique direito Corte Violeta · R segurar e soltar (ult) · F tela cheia · M música · H ajuda · T reiniciar.
 
 Shift voltou da V10; Q (defesa) e S (descer) são novos. Os tempos e níveis da ult não mudaram.
 
@@ -18,7 +18,7 @@ Shift voltou da V10; Q (defesa) e S (descer) são novos. Os tempos e níveis da 
 | `ambiente.js` | céu, lua, nuvens, camadas, mundo, luzes, capim | paleta `COR`, posições em `fazMundo()` |
 | `efeitos.js` | partículas, arco de corte, lâmina, tremor, hit-stop | cores em `TOM`, `impacto()` |
 | `inimigos.js` | lobo e cangaceiro sombra | tabela `TIPOS`, posições em `ORIGEM` |
-| `pajau.js` | movimento, combo, esquiva, lâmina, cabelo | tabela `GOLPES` e `AEREO` |
+| `pajau.js` | movimento, combo, teleporte, lâmina, cabelo | tabelas `GOLPES`, `AEREO` e `TELE` |
 | `ult.js` | ultimate | `nivelCarga()`, fases em `passoUlt()` |
 | `duelo.js` | defesa, contra-corte, Corte do Instante | janelas de tempo em `DUELO` |
 | `violeta.js` | Corte Violeta e suas extensões | dano, raio e brilho em `VIOLETA` |
@@ -41,6 +41,10 @@ São scripts clássicos que compartilham o escopo global, na ordem do `index.htm
 - **Cangaceiro sombra:** mesma base do Martial Hero, em silhueta com chapéu de couro.
 - **Ataque inimigo:** sempre tem aviso (olhos vermelhos), e só um inimigo ataca por vez.
 - **Ult:** os cortes ficam suspensos no tempo parado; corpos e tela só se partem quando a espada volta à bainha. Ela acerta todos os inimigos atravessados. Isso é **proposta**: a pergunta em `04-ult.md` ainda depende do usuário.
+
+## Teleporte (Shift)
+
+Pedido do usuário: dash como o do Vergil. Pajau some, cruza 104 px em 0,12 s sem ser atingido, atravessa inimigos e surge adiante. Recarga de 0,45 s; um uso no ar por salto; também cancela o fim de um golpe. Só existe depois de pegar a espada. Distância e tempos em `TELE`; sons `some` e `surge` em `som.js`; a silhueta que se desfaz em fatias está em `efeitos.js` (`desenhaSumico`).
 
 ## Golpes de habilidade
 

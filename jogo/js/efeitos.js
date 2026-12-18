@@ -1,6 +1,6 @@
 // Efeitos: partículas, arco de corte por pixel, lâmina, marcas de impacto, tremor e hit-stop.
 'use strict';
-const fx={lento:0,para:0,treme:0,dir:0,p:[],arcos:[],marcas:[],ecos:[],ondas:[]};
+const fx={lento:0,para:0,treme:0,dir:0,p:[],arcos:[],marcas:[],ecos:[],ondas:[],sumicos:[],rastros:[]};
 const TOM={pajau:['#ffffff','#cfe2ff','#7f9fe0','#3c3f8f'],sombra:['#f3dcff','#b98af0','#6a3fa6','#2c1850']};
 function solta(x,y,vx,vy,vida,cores,o={}){if(fx.p.length<700)fx.p.push({x,y,vx,vy,l:vida,L:vida,c:cores,g:o.g||0,a:o.a??.98,s:o.s||1,risco:o.risco||0,onda:o.onda||0,f:rand(TAU)});}
 function impacto(x,y,ang,forca=1,cores=TOM.pajau){
@@ -11,7 +11,7 @@ function poeira(x,y,n,dir=0){for(let i=0;i<n;i++)solta(x+rand(-5,5),y-rand(2),ra
 function bate(para,treme,dir=0){fx.para=Math.max(fx.para,para);fx.treme=Math.max(fx.treme,treme);fx.dir=dir;}
 function passoEfeitos(dt){
   for(let i=fx.p.length-1;i>=0;i--){const p=fx.p[i];p.l-=dt;if(p.l<=0){fx.p.splice(i,1);continue;}const k=Math.pow(p.a,dt*60);p.vx*=k;p.vy=p.vy*k+p.g*dt;p.x+=p.vx*dt+(p.onda?Math.sin(p.l*7+p.f)*p.onda*dt:0);p.y+=p.vy*dt;}
-  for(const n of['arcos','marcas','ecos','ondas'])for(let i=fx[n].length-1;i>=0;i--){fx[n][i].l-=dt;if(fx[n][i].l<=0)fx[n].splice(i,1);}}
+  for(const n of['arcos','marcas','ecos','ondas','sumicos','rastros'])for(let i=fx[n].length-1;i>=0;i--){fx[n][i].l-=dt;if(fx[n][i].l<=0)fx[n].splice(i,1);}}
 
 // Corte: faixa de elipse com cabeça rápida e cauda que afina. Calculado por pixel, sem suavização.
 // a0→a1 em radianos olhando para a direita; f=-1 espelha. A elipse inclinada (rot) dá a profundidade do golpe.
@@ -34,7 +34,12 @@ function lamina(x,y,a,L,al=1,sombra=false){const c=Math.cos(a),s=Math.sin(a),nx=
   for(let i=1;i<=10;i++){P(-i,-.5,i%3===0?'#e2bd6c':'#b3202f');P(-i,.6,i%3===0?'#8a6427':'#3a1226');}P(-11,0,'#e2bd6c',2);
   for(let i=0;i<11;i++){const px=x-c*11-lado*i*.75,py=y-s*11+i*.7+Math.sin(amb.t*6-i*.6)*1.6;R(g,px,py,2,1,i%4===3?'#8f1433':'#e0283f');}g.globalAlpha=1;}
 function riscoFino(x,y,a,t,larg,c0,c1){const c=Math.cos(a),s=Math.sin(a);for(let i=-t;i<=t;i++){const e=larg*(1-Math.abs(i)/t);R(g,x+c*i-e/2,y+s*i-e/2,Math.max(1,e),Math.max(1,e),c1);}for(let i=-t*.8;i<=t*.8;i++)R(g,x+c*i,y+s*i,1,1,c0);}
-function desenhaEfeitosTras(cx){for(const e of fx.ecos){const k=e.l/e.L;g.globalAlpha=k*.5;desenhaQuadro('pajauEco',e.anim,e.q,e.x-cx,e.y,e.f);g.globalAlpha=1;}}
+// Teleporte: a silhueta se desfaz em fatias que correm no sentido do passo; ao voltar, as fatias se juntam.
+const fatia=novo(100,72);
+function desenhaSumico(e,cx){const k=1-e.l/e.L,a=e.volta?1-k:k,q=fatia[1];q.clearRect(0,0,100,72);desenhaQuadro('pajauEco',e.anim,e.q,50,70,e.f,q);g.globalAlpha=e.volta?.85:(1-k)*.95;
+  for(let y=0;y<72;y+=2){const s=.35+dither(y,e.x|0)*1.5,d=Math.round(e.f*(e.volta?-1:1)*a*a*s*34),h=a>.65&&dither(y>>1,3)<(a-.5)?0:2;if(h)g.drawImage(fatia[0],0,y,100,h,Math.round(e.x-cx)-50+d,Math.round(e.y)-70+y,100,h);}g.globalAlpha=1;}
+function desenhaRastro(r,cx){const x0=r.x-cx,x1=(r.ref?r.ref.x:r.x1)-cx,y1=r.ref?chao(r.ref.x)-r.ref.z-28:r.y1,k=r.l/r.L,n=Math.ceil(Math.abs(x1-x0));for(const[o,c]of[[-13,'#5a3fd0'],[0,'#ffffff'],[1,'#8fb4ff'],[9,'#5a3fd0']])for(let i=0;i<=n;i++){const t=i/(n||1);if(t<1-k*1.25&&o)continue;if(t<(1-k)*.9)continue;R(g,lerp(x0,x1,t),lerp(r.y,y1,t)+o*k,1,1,c);}}
+function desenhaEfeitosTras(cx){for(const r of fx.rastros)desenhaRastro(r,cx);for(const e of fx.sumicos)desenhaSumico(e,cx);for(const e of fx.ecos){const k=e.l/e.L;g.globalAlpha=k*.5;desenhaQuadro('pajauEco',e.anim,e.q,e.x-cx,e.y,e.f);g.globalAlpha=1;}}
 function desenhaEfeitos(cx){
   for(const o of fx.arcos)desenhaArco(o,cx);
   for(const o of fx.ondas){const k=1-o.l/o.L,r=o.r*outCubic(k);for(let i=0;i<60;i++){const a=i/60*TAU;if(dither(i,o.r|0)<k*.9)continue;R(g,o.x-cx+Math.cos(a)*r,o.y+Math.sin(a)*r*(o.ach||.3),k<.4?2:1,1,o.c);}}

@@ -23,7 +23,7 @@ Ritmo: mais rápido e animado que o Onimusha (que é parado demais), sem virar e
 
 - Resposta imediata: acelera e freia rápido, sem deslizar; virar de direção na hora.
 - Corrida como padrão (sem precisar segurar botão), em torno de 7 m/s para um personagem de ~1,8 m (valor inicial).
-- Dash curto e rápido (~4 m em 0,2 s) com invencibilidade breve e recuperação curta; serve pra esquiva e pra fechar distância.
+- Dash curto e rápido (~4 m em 0,2 s) com invencibilidade breve e recuperação curta; serve pra esquiva e pra fechar distância. Implementado em 2026-12-18 como teleporte (detalhes em `12-jogo-base.md`).
 - Cancelar o fim dos golpes com dash, pra não ficar preso em animação longa.
 - Quicar na parede: correr até a parede, quicar e sair em outra direção.
 - Valores iniciais, a ajustar jogando.
