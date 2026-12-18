@@ -107,7 +107,7 @@ const S=()=>({p:0,v:0});
 function step(s,t,dt,k,d){s.v+=(t-s.p)*k*dt;s.v*=Math.pow(d,dt*60);s.p+=s.v*dt;}
 const cl=(x,a)=>Math.max(-a,Math.min(a,x));
 const sp={skx:S(),skz:S(),hz:S(),hx:S(),t0:S(),t1:S(),ta:S(),tb:S()};
-const keys=[[0,0,0.05,-1.25,0],[0.16,-2.7,0.55,0.35,0.55],[0.3,-0.55,-0.95,-0.25,-0.65],[0.48,-1.6,-1.25,0.05,-0.75],[0.62,-1.45,1.15,-0.35,0.85],[0.84,-3.0,0.1,0.65,0.15],[0.98,-0.45,0,-0.95,-0.15],[1.45,-0.45,0,-0.95,-0.15],[1.9,0,0.05,-1.25,0]];
+const keys=[[0,0,0.05,-1.25,0,0],[0.16,-2.8,0.7,0.35,0.6,0.15],[0.3,-1.0,-0.7,0.05,-0.7,0.6],[0.48,-1.65,-1.3,0.1,-0.8,0.7],[0.62,-1.55,1.35,-0.05,0.95,1.2],[0.84,-3.05,0.15,0.65,0.15,1.3],[0.98,-0.9,0.05,-0.55,-0.2,1.85],[1.45,-0.9,0.05,-0.55,-0.2,1.85],[1.9,0,0.05,-1.25,0,0]];
 const ease=x=>x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
 function pose(t){for(let i=0;i<keys.length-1;i++){const a=keys[i],b=keys[i+1];if(t<=b[0]){const f=ease((t-a[0])/(b[0]-a[0]));return a.map((v,j)=>v+(b[j]-v)*f);}}return keys[keys.length-1];}
 let spin=true,rotY=0.6,drag=false,lx=0,cT=-1,uT=-1,trailS=0,prevYaw=0,prevArm=0,last=performance.now(),show=false,showY=0.3;
@@ -124,7 +124,7 @@ const dim=document.getElementById('dim'),cut=document.getElementById('cut'),flas
 function loop(now){requestAnimationFrame(loop);let dt=Math.min(0.05,(now-last)/1000);last=now;const t=now*0.001;
 const tg=show?camS:camN;cp.lerp(tg.p,0.12);clk.lerp(tg.l,0.12);cam.position.copy(cp);cam.lookAt(clk);
 if(show){if(spin&&!drag)showY+=0.5*dt;showG.rotation.y=showY;renderer.render(scene,cam);return;}
-let frozen=false,P=[0,0,0.05,-1.25,0];
+let frozen=false,P=[0,0,0.05,-1.25,0,0];
 if(cT>=0){cT+=dt;P=pose(cT);trailS=1;if(cT>1.9)cT=-1;}
 else if(uT>=0){uT+=dt;const k=Math.min(1,uT/0.35);const e=ease(k);P=[0,-2.9*e,0.2*e,-1.25+1.9*e,0.3*e];
 if(uT>0.35&&uT<0.95){frozen=true;dim.style.opacity=0.55;const s=Math.max(0,Math.min(1,(uT-0.45)/0.18));cut.style.transform='rotate(-14deg) scaleX('+s+')';cut.style.opacity=1;}
@@ -133,6 +133,7 @@ if(uT>1.7){uT=-1;flash.style.opacity=0;dim.style.opacity=0;cut.style.opacity=0;c
 if(frozen){renderer.render(scene,cam);return;}
 if(spin&&!drag&&cT<0&&uT<0)rotY+=0.35*dt;
 ch.rotation.y=rotY;
+const lg=(P[5]||0)*0.75;ch.position.set(Math.sin(rotY)*lg,0,Math.cos(rotY)*lg);gnd.position.set(ch.position.x,-0.015,ch.position.z);
 const br=Math.sin(t*2)*0.015;
 armR.rotation.x=P[1]+br;armR.rotation.z=P[2];sw.rotation.x=P[3];up.rotation.y=P[4];
 armL.rotation.x=(cT>=0?-0.4:0)+br*0.5-P[4]*0.3;armL.rotation.z=-0.15-Math.abs(P[4])*0.3;
