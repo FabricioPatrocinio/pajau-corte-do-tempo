@@ -1,6 +1,6 @@
 // Efeitos: partículas, arco de corte por pixel, lâmina, marcas de impacto, tremor e hit-stop.
 'use strict';
-const fx={para:0,treme:0,dir:0,p:[],arcos:[],marcas:[],ecos:[],ondas:[]};
+const fx={lento:0,para:0,treme:0,dir:0,p:[],arcos:[],marcas:[],ecos:[],ondas:[]};
 const TOM={pajau:['#ffffff','#cfe2ff','#7f9fe0','#3c3f8f'],sombra:['#f3dcff','#b98af0','#6a3fa6','#2c1850']};
 function solta(x,y,vx,vy,vida,cores,o={}){if(fx.p.length<700)fx.p.push({x,y,vx,vy,l:vida,L:vida,c:cores,g:o.g||0,a:o.a??.98,s:o.s||1,risco:o.risco||0,onda:o.onda||0,f:rand(TAU)});}
 function impacto(x,y,ang,forca=1,cores=TOM.pajau){
@@ -38,5 +38,5 @@ function desenhaEfeitos(cx){
 const LINHAS={Idle:0,Run:1,Jump:2,Fall:3,Attack1:4,Attack2:5,'Take Hit':6,Death:7},LINLOBO={Run:0,Attack:1,Barking:2};
 const tinta={};
 function tingida(n,cor){const k=n+cor;if(!tinta[k]){const i=imgs[n];if(!i.complete||!i.naturalWidth)return i;const[c,q]=novo(i.width,i.height);q.drawImage(i,0,0);q.globalCompositeOperation='source-in';R(q,0,0,i.width,i.height,cor);tinta[k]=c;}return tinta[k];}
-function desenhaQuadro(n,anim,q,x,y,f,ctx=g,branco=null){const lobo=n==='lobo',w=lobo?112:100,h=lobo?64:72,pe=lobo?63:70,img=n==='pajauEco'?tingida('pajau','#5a5fd0'):branco?tingida(n,branco):imgs[n];
+function desenhaQuadro(n,anim,q,x,y,f,ctx=g,branco=null){const lobo=n==='lobo',w=lobo?112:100,h=lobo?64:72,pe=lobo?63:70,img=n==='pajau'&&!hist.espada?imgs['pajau-sem']:n==='pajauEco'?tingida('pajau','#5a5fd0'):branco?tingida(n,branco):imgs[n];
   x=Math.round(x);y=Math.round(y);ctx.save();ctx.translate(x,y);if(f<0)ctx.scale(-1,1);ctx.drawImage(img,q*w,(lobo?LINLOBO:LINHAS)[anim]*h,w,h,-w/2,-pe,w,h);ctx.restore();}

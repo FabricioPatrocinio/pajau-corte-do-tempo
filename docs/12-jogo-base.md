@@ -6,9 +6,9 @@ Versão jogável atual. Nasceu da V12, com a atmosfera da V10. V10, V11 e V12 co
 
 ## Controles
 
-A/D mover · Espaço pular · Shift esquivar · clique esquerdo combo · clique direito lâmina · R segurar e soltar (ult) · F tela cheia · M música · H ajuda · T reiniciar.
+A/D mover · Espaço pular · S descer de plataforma · Shift esquivar · Q defender · clique esquerdo combo · clique direito Corte Violeta · R segurar e soltar (ult) · F tela cheia · M música · H ajuda · T reiniciar.
 
-Shift voltou da V10 e é a única entrada de combate nova em relação à V12. Os tempos e níveis da ult não mudaram.
+Shift voltou da V10; Q (defesa) e S (descer) são novos. Os tempos e níveis da ult não mudaram.
 
 ## Onde mexer (leia só o arquivo do assunto)
 
@@ -20,6 +20,10 @@ Shift voltou da V10 e é a única entrada de combate nova em relação à V12. O
 | `inimigos.js` | lobo e cangaceiro sombra | tabela `TIPOS`, posições em `ORIGEM` |
 | `pajau.js` | movimento, combo, esquiva, lâmina, cabelo | tabela `GOLPES` e `AEREO` |
 | `ult.js` | ultimate | `nivelCarga()`, fases em `passoUlt()` |
+| `duelo.js` | defesa, contra-corte, Corte do Instante | janelas de tempo em `DUELO` |
+| `violeta.js` | Corte Violeta e suas extensões | dano, raio e brilho em `VIOLETA` |
+| `terreno.js` | árvores, pedras, igreja, plataformas, frutos, relatos | `ARVORES`, `PEDRAS`, `FRUTOS` |
+| `historia.js` | cenas, falas, dicas, legendas | `GATILHOS`, `DICAS` |
 | `som.js` | arquivos e síntese | objeto `sfx` |
 | `hud.js` | barras, estilo, lugares, título | `LUGARES`, `PATENTES` |
 | `principal.js` | ordem do laço, câmera, reinício | câmera em `atualiza()` |
@@ -36,6 +40,18 @@ São scripts clássicos que compartilham o escopo global, na ordem do `index.htm
 - **Ataque inimigo:** sempre tem aviso (olhos vermelhos), e só um inimigo ataca por vez.
 - **Ult:** os cortes ficam suspensos no tempo parado; corpos e tela só se partem quando a espada volta à bainha. Ela acerta todos os inimigos atravessados. Isso é **proposta**: a pergunta em `04-ult.md` ainda depende do usuário.
 
+## Golpes de habilidade
+
+- **Corte do Instante:** clicar no ataque quando o golpe inimigo está chegando (do fim do aviso até 0,24 s do ataque). Dano 6, atravessa o inimigo, câmera lenta e som de aço exclusivo. Só vale clique isolado: martelar o botão não ativa.
+- **Defesa perfeita:** apertar Q até 0,17 s antes do impacto. Atordoa o inimigo, reduz a recarga da ult e abre 0,8 s para o contra-corte (clique esquerdo, dano 4).
+- **Bloqueio:** segurar Q. Gasta um dos 4 segmentos de guarda; sem guarda, Pajau fica atordoado.
+- **Corte Violeta:** o acerto abre um selo. Quando ele brilha (o anel fecha sobre o círculo), apertar o direito de novo estende, até 3 explosões (2, 3 e 5 de dano). Cedo demais, desfaz. Recarga de 2,2 s.
+- **Frutos:** o vermelho cura 2; o violeta enche a guarda e zera a ult. Voltam em 15 s.
+
+## Terreno
+
+Plataformas são de uma via: atravessa por baixo, pisa por cima. Borda clara significa que dá para subir. Degraus de até 42 px; o pulo alcança cerca de 50 de altura e 80 de distância correndo. A câmera sobe junto (`TOPO`).
+
 ## Testar
 
 ```
@@ -44,14 +60,13 @@ node ferramentas/foto.mjs jogo/index.html /tmp/fotos "w1500;k:KeyH;w500;c:900,50
 
 Joga no Chrome headless, salva fotos e mostra cada erro de JS uma vez. O comando `e:` executa JS e acessa o estado (`pj`, `inimigos`, `ult`, `cam`). Roteiros independentes podem rodar em paralelo.
 
-Verificado em 2026-12-18: combo, golpe aéreo, lâmina, ult nível 3 e diagonal, retorno ao ponto inicial, dano, morte e reinício. Um robô atravessou o mapa em 36 s sem erros, com média de 2,4 ms por quadro. **Não verificado:** som (o teste roda mudo) e a sensação nas mãos de uma pessoa. O robô não tomou dano, então a dificuldade ainda precisa de calibragem humana.
+Verificado em 2026-12-18, no Chrome: abertura, espada, escalada e salto entre árvores, combo, as três extensões do violeta, Instante, defesa perfeita, bloqueio, contra-corte, morte com retorno ao ponto seguro e fim do capítulo. Média de 3 ms por quadro. **Não verificado:** som (o teste roda mudo), Firefox e a dificuldade nas mãos de uma pessoa.
 
 ## Próximos passos sugeridos, em ordem
 
-1. Feedback do usuário jogando: velocidade do combo, peso do hit-stop, dificuldade, leitura dos avisos.
-2. Frutos de carnaúba (vida e mana) da V10; hoje só reiniciar recupera vida.
-3. Defesa perfeita com contra-corte em micro câmera lenta (`03-combate.md`).
-4. Túnel abrindo após vencer as sombras, com um chefe na Boca do Tempo.
-5. Plataformas e quicada na parede da V10, quando houver relevo com colisão.
-6. Amanhecer da V10 como evento de progressão; controle; guitarra original do usuário.
-7. Ideia guardada no histórico (`b09a0c6`): lagos de pântano com reflexo da lua, juncos e vaga-lumes.
+1. Feedback do usuário: janelas do Instante e do brilho, dificuldade, ritmo das falas. O violeta com três extensões limpa a igreja inteira; avaliar se é recompensa justa.
+2. **Personagem próprio:** hoje é o Martial Hero repintado com terno, camisa e gravata. A silhueta ainda é de samurai (saia larga). Falta desenhar um sprite com calça social e paletó, com as mesmas animações e âncoras, e uma espada com a identidade de `02-personagem.md`.
+3. Primeiro chefe na Boca do Tempo e bioma subterrâneo.
+4. Vozes gravadas para as falas (hoje só texto) e guitarra original.
+5. Quicada na parede da V10, controle, amanhecer como evento da história.
+6. Ideia guardada no histórico (`b09a0c6`): lagos de pântano com reflexo da lua.

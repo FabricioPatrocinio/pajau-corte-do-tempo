@@ -1,5 +1,7 @@
 # 2. Personagem
 
+> Direção nova do usuário (2026-12-18): ele foi enterrado de **roupa social** e acha a espada ao sair da cova. No jogo ele já veste terno preto, camisa branca e gravata, com a faixa vermelha vindo da espada. O casaco azul-noite abaixo é a versão anterior.
+
 Conceito aprovado no protótipo v4.
 
 - Visual arredondado, estilo anime: sombreamento em faixas (toon/cel shading) e contorno preto.

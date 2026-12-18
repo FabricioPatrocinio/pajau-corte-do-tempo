@@ -5,6 +5,8 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 ## Estado agora
 
 - **A versão jogável atual é `jogo/index.html`.** Leia `docs/12-jogo-base.md`: mapa dos arquivos, decisões, como testar e próximos passos. Evolua essa base.
+- História e roteiro em `docs/13-historia.md`: a base é do usuário, as falas são proposta.
+- Nunca ponha comentário `//` no meio de uma linha longa de JS; rode `node --check` em `jogo/js/*.js` após editar.
 - V10, V11 e V12 em `prototipos/` são referências; não apague nem altere sem pedido explícito.
 - Sprites em `assets/gerados/` saem de `python3 ferramentas/gerar_sprites.py`; não edite à mão.
 - Antes de entregar, rode `ferramentas/foto.mjs`, olhe as fotos e confirme que não há erros de JS.

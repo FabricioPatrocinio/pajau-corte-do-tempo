@@ -20,6 +20,7 @@ Comece por [Contexto compartilhado](docs/00-contexto-compartilhado.md) para ente
 10. [Plano da primeira fatia jogável](docs/10-plano-primeira-fatia.md)
 11. [Plano da primeira área do mapa](docs/11-mapa-primeira-area.md)
 12. [Base do jogo: arquivos, decisões e próximos passos](docs/12-jogo-base.md)
+13. [História](docs/13-historia.md)
 
 ## Jogar
 

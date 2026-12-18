@@ -1,6 +1,7 @@
 // Base: tela, utilitários, entrada e fonte em pixel. Tudo em script clássico para abrir com duplo clique.
 'use strict';
-const W=480,H=270,CHAO=218,MUNDO=2400;             // resolução lógica; 1080p = escala 4 exata
+const W=480,H=270,CHAO=218,MUNDO=3600,TOPO=120,TX=MUNDO-82;   // TOPO = céu extra para escalar; TX = túnel
+// 1080p = escala 4 exata
 const tela=document.getElementById('jogo'),saida=tela.getContext('2d',{alpha:false});
 const buf=document.createElement('canvas');buf.width=W;buf.height=H;
 const g=buf.getContext('2d',{alpha:false});g.imageSmoothingEnabled=false;
@@ -9,8 +10,9 @@ const TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,smooth=
 const outCubic=t=>1-Math.pow(1-clamp(t,0,1),3);
 const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 function semente(s){return()=>(s=(s*16807)%2147483647)/2147483647;}
-// Altura do chão: ondulação leve, plana na chegada e na porta do túnel.
-function chao(x){const borda=Math.min(1,Math.max(0,(x-60)/160),Math.max(0,(MUNDO-190-x)/160));return CHAO-borda*(3+Math.sin(x*.0105)*3+Math.sin(x*.0237+1)*2);}
+// Altura do chão: ondulação leve mais colinas [centro, meia largura, altura]. Construções ficam fora das colinas.
+const COLINAS=[[440,130,16],[1340,170,34],[1890,130,22],[2500,140,26],[2740,150,20],[3150,120,24]];
+function chao(x){const borda=Math.min(1,Math.max(0,(x-60)/160),Math.max(0,(MUNDO-190-x)/160));let y=CHAO-borda*(3+Math.sin(x*.0105)*3+Math.sin(x*.0237+1)*2);for(const[c,l,h]of COLINAS){const d=Math.abs(x-c);if(d<l)y-=h*(.5+.5*Math.cos(d/l*Math.PI));}return y;}
 
 function novo(w,h){const c=document.createElement('canvas');c.width=Math.ceil(w);c.height=Math.ceil(h);const q=c.getContext('2d');q.imageSmoothingEnabled=false;return[c,q];}
 function R(q,x,y,w,h,c){q.fillStyle=c;q.fillRect(Math.round(x),Math.round(y),w,h);}
@@ -34,12 +36,12 @@ function ajusta(){const dpr=window.devicePixelRatio||1,e=Math.min(innerWidth/W,i
 addEventListener('resize',ajusta);ajusta();
 
 // ---------- entrada ----------
-const teclas=Object.create(null),rato={x:W*.7,y:H*.6},fila={pulo:0,golpe:0,lamina:0,esquiva:0};   // fila = buffer em segundos
+const teclas=Object.create(null),rato={x:W*.7,y:H*.6},fila={pulo:0,golpe:0,lamina:0,esquiva:0,defesa:0,desce:0};   // fila = buffer em segundos
 const aoApertar=[],aoSoltar=[];let modoTeste=false;
 const BUF=.16;
 addEventListener('keydown',e=>{if(['Space','ArrowUp','ArrowLeft','ArrowRight','ArrowDown'].includes(e.code))e.preventDefault();
   if(e.repeat)return;teclas[e.code]=true;aoApertar.forEach(f=>f(e.code));
-  if(['Space','KeyW','ArrowUp'].includes(e.code))fila.pulo=BUF;if(['ShiftLeft','ShiftRight'].includes(e.code))fila.esquiva=BUF;});
+  if(['Space','KeyW','ArrowUp'].includes(e.code))fila.pulo=BUF;if(['ShiftLeft','ShiftRight'].includes(e.code))fila.esquiva=BUF;if(['KeyS','ArrowDown'].includes(e.code))fila.desce=BUF;});
 addEventListener('keyup',e=>{teclas[e.code]=false;aoSoltar.forEach(f=>f(e.code));});
 addEventListener('blur',()=>{for(const k in teclas)teclas[k]=false;aoSoltar.forEach(f=>f('KeyR'));});
 function aponta(e){const r=tela.getBoundingClientRect();rato.x=(e.clientX-r.left)*W/r.width;rato.y=(e.clientY-r.top)*H/r.height;}
@@ -49,7 +51,7 @@ addEventListener('contextmenu',e=>e.preventDefault());
 
 // ---------- fonte 3x5 ----------
 const GLIFOS={A:'010101111101101',B:'110101110101110',C:'011100100100011',D:'110101101101110',E:'111100110100111',F:'111100110100100',G:'011100101101011',H:'101101111101101',I:'111010010010111',J:'001001001101010',K:'101101110101101',L:'100100100100111',M:'101111111101101',N:'110101101101101',O:'010101101101010',P:'110101110100100',Q:'010101101111011',R:'110101110101101',S:'011100010001110',T:'111010010010010',U:'101101101101111',V:'101101101101010',W:'101101111111101',X:'101101010101101',Y:'101101010010010',Z:'111001010100111',
-0:'111101101101111',1:'010110010010111',2:'110001010100111',3:'110001010001110',4:'101101111001001',5:'111100110001110',6:'011100111101111',7:'111001010010010',8:'111101111101111',9:'111101111001110','!':'010010010000010','.':'000000000000010',':':'000010000010000','/':'001001010100100','-':'000000111000000','+':'000010111010000','·':'000000010000000'};
+0:'111101101101111',1:'010110010010111',2:'110001010100111',3:'110001010001110',4:'101101111001001',5:'111100110001110',6:'011100111101111',7:'111001010010010',8:'111101111101111',9:'111101111001110','!':'010010010000010','.':'000000000000010',':':'000010000010000','/':'001001010100100','-':'000000111000000','+':'000010111010000','·':'000000010000000',',':'000000000010100','?':'110001010000010'};
 const ACENTO={'Á':'A´','Â':'A^','Ã':'A~','À':'A´','É':'E´','Ê':'E^','Í':'I´','Ó':'O´','Ô':'O^','Õ':'O~','Ú':'U´','Ç':'C,'};
 function larg(t,e=1){return t.length*4*e-e;}
 function texto(q,t,x,y,c,e=1,alinha=0){t=t.toUpperCase();x=Math.round(x-larg(t,e)*alinha);y=Math.round(y);q.fillStyle=c;
@@ -58,4 +60,4 @@ function texto(q,t,x,y,c,e=1,alinha=0){t=t.toUpperCase();x=Math.round(x-larg(t,e
 function textoS(q,t,x,y,c,e=1,al=0){texto(q,t,x+1,y+1,'#05030a',e,al);texto(q,t,x,y,c,e,al);}
 
 const imgs={};let prontos=0,totalImg=0;
-for(const n of['pajau','cangaceiro','lobo']){totalImg++;const i=new Image();i.onload=()=>prontos++;i.onerror=()=>console.error('sprite não carregou:',n);i.src='../assets/gerados/'+n+'.png';imgs[n]=i;}
+for(const n of['pajau','pajau-sem','cangaceiro','lobo']){totalImg++;const i=new Image();i.onload=()=>prontos++;i.onerror=()=>console.error('sprite não carregou:',n);i.src='../assets/gerados/'+n+'.png';imgs[n]=i;}

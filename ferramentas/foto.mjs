@@ -5,8 +5,9 @@
 //   k:Space         toca a tecla         m:960,400         move o mouse (janela 1280x720)
 //   c:900,400       clique esquerdo      r:900,400         clique direito
 //   s:nome          salva nome.png       e:<js>            executa JS e imprime o resultado
+//   j:arquivo.js    executa um arquivo JS na página (use quando o código tiver ';')
 import {spawn} from 'node:child_process';
-import {mkdtempSync,writeFileSync,mkdirSync,rmSync} from 'node:fs';
+import {mkdtempSync,readFileSync,writeFileSync,mkdirSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -37,6 +38,7 @@ try{
     else if(op==='m')await mouse('mouseMoved',arg);
     else if(op==='c'||op==='r'){const b=op==='c'?'left':'right';await mouse('mousePressed',arg,b);await mouse('mouseReleased',arg,b);}
     else if(op==='e'){const r=await send('Runtime.evaluate',{expression:arg,returnByValue:true});console.log(JSON.stringify(r.result?.value??r.exceptionDetails?.exception?.description??null));}
+    else if(op==='j'){const r=await send('Runtime.evaluate',{expression:readFileSync(arg,'utf8'),returnByValue:true});console.log(JSON.stringify(r.result?.value??null));}
     else if(op==='s'){const r=await send('Page.captureScreenshot',{format:'png'});writeFileSync(join(out,arg+'.png'),Buffer.from(r.data,'base64'));}
     else throw new Error('comando desconhecido: '+c);}
   ws.close();

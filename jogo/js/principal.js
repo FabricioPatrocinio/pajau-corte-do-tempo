@@ -1,19 +1,23 @@
 // Laço principal: ordem de atualização e de desenho. Câmera e reinício.
 'use strict';
-const jogo={comecou:false,t:0},cam={x:0,alvo:0};
-function recomeca(){Object.assign(pj,{x:110,z:0,vx:0,vz:0,f:1,hp:pj.hpMax,est:'livre',t:0,combo:-1,imune:1,cabelo:[]});Object.assign(ult,{fase:'nada',cd:0,cortes:[],racha:0});laminas.length=0;for(const k of['p','arcos','marcas','ecos','ondas'])fx[k].length=0;estilo.v=0;hud.lugar=-1;povoa();cam.x=0;}
-aoApertar.push(c=>{if(!jogo.comecou&&prontos===totalImg&&c!=='KeyF'&&c!=='KeyM'){jogo.comecou=true;hud.ajuda=11;for(const k in fila)fila[k]=0;setTimeout(()=>{for(const k in fila)fila[k]=0;},0);}
-  if(c==='KeyF'){document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();}if(c==='KeyT'&&jogo.comecou)recomeca();});
-function atualiza(dt){jogo.t+=dt;fx.treme=Math.max(0,fx.treme-dt*16);passoHud(dt);
-  if(!jogo.comecou){passoAmbiente(dt);escolheQuadro();pj.clk+=dt;passoCabelo(dt);cam.x=20-Math.cos(jogo.t*.12)*20;return;}
+const jogo={comecou:false,t:0},cam={x:0,y:0};
+function limpa(){Object.assign(pj,{z:0,vx:0,vz:0,f:1,hp:pj.hpMax,est:'livre',t:0,combo:-1,imune:1,cabelo:[],piso:null,guarda:4,contra:0});Object.assign(ult,{fase:'nada',cd:0,cortes:[],racha:0});selo=null;laminas.length=0;legendas.length=0;gritos.length=0;balao=null;for(const k of['p','arcos','marcas','ecos','ondas'])fx[k].length=0;estilo.v=0;hud.lugar=-1;for(const f of frutos)f.espera=0;}
+// morte: volta ao ponto seguro e revive só quem ainda está adiante
+function recomeca(){limpa();pj.x=pontoDeVolta();for(const e of inimigos)if(e.tipo==='boneco'||e.x0>(hist.igreja?BARREIRA:0))Object.assign(e,nasce(e.tipo,e.x0));cam.x=clamp(pj.x-W/2,0,MUNDO-W);}
+function novoJogo(){limpa();povoa();comecaHistoria();cam.x=0;cam.y=0;}
+aoApertar.push(c=>{if(!jogo.comecou&&prontos===totalImg&&c!=='KeyF'&&c!=='KeyM'){jogo.comecou=true;novoJogo();for(const k in fila)fila[k]=0;setTimeout(()=>{for(const k in fila)fila[k]=0;},0);}
+  if(c==='KeyF'){document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();}if(c==='KeyT'&&jogo.comecou)novoJogo();else if(hist.cena==='cova'&&hist.t>.6)hist.t=Math.max(hist.t,7.3);});
+function atualiza(dt){jogo.t+=dt;clarao.t=Math.max(0,clarao.t-dt);fx.treme=Math.max(0,fx.treme-dt*16);passoHud(dt);
+  if(!jogo.comecou){passoAmbiente(dt);escolheQuadro();pj.clk+=dt;passoCabelo(dt);cam.x=20-Math.cos(jogo.t*.12)*20;hist.espada=true;return;}
   if(fx.para>0){fx.para-=dt;return;}                                        // hit-stop: tudo segura por alguns quadros
-  if(!ultAtiva()){passoAmbiente(dt);passoSom(dt);passoHeroi(dt);passoInimigos(dt);}
+  if(fx.lento>0){fx.lento-=dt;dt*=.3;}
+  if(!ultAtiva()){passoHistoria(dt);passoVioleta(dt);passoFrutos(dt);passoAmbiente(dt);passoSom(dt);passoHeroi(dt);passoInimigos(dt);}
   passoUlt(dt);passoCabelo(dt);passoEfeitos(dt);
-  const folga=ultAtiva()?0:pj.f*26+pj.vx*.12;cam.x=lerp(cam.x,clamp(pj.x-W/2+folga,0,MUNDO-W),1-Math.pow(ultAtiva()?.004:.06,dt));}
-function desenha(){const tr=fx.treme,cx=clamp(Math.round(cam.x+(tr>.4?(Math.random()-.5)*tr+fx.dir*tr*.3:0)),0,MUNDO-W),cy=tr>.4?Math.round((Math.random()-.5)*tr*.7):0;
-  desenhaFundo(cx);g.save();g.translate(0,cy);desenhaPlano(cx);if(ult.escuro>.4)desenhaCapim(cx);g.restore();desenhaVeu();
-  g.save();g.translate(0,cy);if(jogo.comecou)desenhaInimigos(cx);desenhaEfeitosTras(cx);desenhaHeroi(cx);if(ult.escuro<=.4)desenhaCapim(cx);desenhaLaminas(cx);desenhaEfeitos(cx);desenhaUlt(cx);g.restore();
-  desenhaFrente(cx);desenhaRacha(cx);desenhaHud(cx);saida.drawImage(buf,0,0,tela.width,tela.height);}
+  const folga=ultAtiva()?0:pj.f*26+pj.vx*.12;cam.x=lerp(cam.x,clamp(pj.x-W/2+folga,0,MUNDO-W),1-Math.pow(ultAtiva()?.004:.06,dt));cam.y=lerp(cam.y,clamp(chao(pj.x)-pj.z-(pj.piso||pj.z<=0?132:104),-TOPO+6,0),1-Math.pow(.05,dt));}
+function desenha(){const tr=fx.treme,cx=clamp(Math.round(cam.x+(tr>.4?(Math.random()-.5)*tr+fx.dir*tr*.3:0)),0,MUNDO-W),vy=Math.round(cam.y),cy=(tr>.4?Math.round((Math.random()-.5)*tr*.7):0)-vy;
+  desenhaFundo(cx,vy);g.save();g.translate(0,cy);desenhaPlano(cx);if(ult.escuro>.4)desenhaCapim(cx);g.restore();desenhaVeu();
+  g.save();g.translate(0,cy);if(jogo.comecou){desenhaHistoriaMundo(cx);desenhaInimigos(cx);}desenhaEfeitosTras(cx);desenhaHeroi(cx);if(ult.escuro<=.4)desenhaCapim(cx);desenhaLaminas(cx);desenhaVioleta(cx);desenhaEfeitos(cx);desenhaUlt(cx);g.restore();
+  desenhaFrente(cx,vy);desenhaRacha(cx,vy);desenhaClarao(cx,vy);desenhaHud(cx);saida.drawImage(buf,0,0,tela.width,tela.height);}
 let antes=0;
 function laco(agora){requestAnimationFrame(laco);const dt=Math.min(1/30,(agora-antes)/1000||0);antes=agora;if(prontos<totalImg)return;atualiza(dt);desenha();}
 montaAmbiente();povoa();requestAnimationFrame(laco);

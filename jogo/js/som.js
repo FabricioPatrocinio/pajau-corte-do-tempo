@@ -16,5 +16,12 @@ const sfx={passo:()=>chiado(.05,.07,'lowpass',700,300),pulo:()=>chiado(.13,.12,'
   aviso:()=>{tom('triangle',1480,1980,.13,.07);},rosnado:()=>{tom('sawtooth',92,58,.3,.1);},dor:()=>{tom('square',210,70,.2,.1);chiado(.12,.2,'lowpass',1200,200);},
   nivel:n=>{tom('sine',300+n*150,620+n*220,.3,.14);tom('triangle',1200+n*300,1300+n*300,.5,.04);},parar:()=>{tom('sine',180,42,1.1,.4);chiado(.5,.2,'lowpass',2800,180);},
   embainha:()=>{chiado(.05,.5,'bandpass',2500,1800);tom('square',1300,900,.05,.05);},estoura:()=>{tom('sine',95,28,.9,.7);chiado(.7,.45,'lowpass',2200,80);[1850,2780,3710].forEach((f,i)=>tom('sine',f,f*.97,.8-i*.15,.05));}};
+Object.assign(sfx,{
+  // aço contra aço: parciais inarmônicas longas, estalo e um grave. Só toca no Corte do Instante.
+  instante:()=>{chiado(.04,.9,'highpass',6000,3000);[[1187,.2,1.7],[1871,.16,1.5],[2643,.13,1.2],[3967,.09,.9],[5410,.05,.6]].forEach(([f,p,d])=>{tom('sine',f,f*.995,d,p);tom('sine',f*1.007,f,d*.8,p*.5);});tom('sine',160,30,.7,.7,.03);chiado(.5,.3,'bandpass',5200,500,.05);},
+  perfeita:()=>{[1568,2349,3520].forEach((f,i)=>tom('triangle',f,f*.99,.5-i*.1,.11));chiado(.05,.4,'highpass',4500,2500);},bloqueia:()=>{tom('square',420,180,.09,.1);tom('triangle',900,640,.16,.1);chiado(.06,.35,'bandpass',2200,1200);},
+  selo:n=>{tom('sawtooth',70+n*18,34,.5,.2);tom('sine',420+n*160,90,.4,.16);chiado(.35,.28,'bandpass',900+n*500,3800);},brilho:()=>{tom('sine',1760,1780,.35,.14);tom('sine',2637,2650,.45,.1,.03);},falha:()=>tom('square',190,90,.14,.06),
+  fruto:()=>[660,880,1320].forEach((f,i)=>tom('triangle',f,f,.2,.09,i*.06)),papel:()=>{chiado(.18,.16,'highpass',2600,5200);tom('triangle',990,1180,.3,.06,.08);},
+  sino:()=>[196,392,466,588,784].forEach((f,i)=>tom('sine',f,f*.995,3.2-i*.45,.13-i*.018))});
 let grilo=2;function passoSom(dt){grilo-=dt;if(grilo<=0){grilo=rand(.9,3.2);const f=rand(3900,4700);for(let i=0;i<3;i++)tom('sine',f,f*.99,.045,.011,i*.07);}}
 aoApertar.push(c=>{iniciaSom();if(c==='KeyM'){som.musicaOn=!som.musicaOn;som.musicaOn?som.musica.play().catch(()=>{}):som.musica.pause();}});
