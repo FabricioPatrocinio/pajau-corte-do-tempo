@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Transforma os packs CC0 nos sprites do jogo (cangaceiro sombra e lobo sombra) e chama o desenho próprio do Pajau.
+"""Transforma o pack CC0 no lobo sombra e chama os desenhos próprios (Pajau e cangaceiro).
 
 Uso: python3 ferramentas/gerar_sprites.py      (precisa de Pillow)
 Saída: assets/gerados/*.png e jogo/js/sprites-dados.js (âncoras de cabeça e mão por quadro).
@@ -11,123 +11,20 @@ from pathlib import Path
 from PIL import Image
 
 RAIZ = Path(__file__).resolve().parent.parent
-HERO = RAIZ / 'assets/personagens/martial-hero'
 LOBO = RAIZ / 'assets/inimigos/shadow-monster/Monster'
 SAIDA = RAIZ / 'assets/gerados'
 SAIDA.mkdir(exist_ok=True)
 
 def h(s, a=255): return (int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16), a)
 
-# ---------- Martial Hero ----------
-CEL, X0, Y0, CW, CH = 200, 50, 52, 100, 72      # recorte útil de cada célula; pé em y=122
-ANIMS = [('Idle', 8), ('Run', 8), ('Jump', 2), ('Fall', 2), ('Attack1', 6), ('Attack2', 6), ('Take Hit', 4), ('Death', 6)]
-LAMINA = {h('ffffff'), h('dadada'), h('c1c1c1')}
-CHAPEU = {h('452432'), h('3c1e2b'), h('341a25'), h('4f2a3a')}
-PUNHO = {h('331685'), h('432792')}
-OLHO = h('ff0000')
-
-PAL_SOMBRA = {
-    'beacb3': '2a2140', '97828a': '1c162d', '97828b': '1c162d', '8a767e': '1c162d',
-    '331a19': '0b0913', '4d2d2c': '15101f',
-    '5c3747': '231b36', '4f2a3a': '191327', '452432': '130f1e', '3c1e2b': '0e0b17', '341a25': '0b0912',
-    'ce2038': '5c2a6e', '8a0b41': '3a1b4c',
-    '9e7688': '2a2140', '7c5969': '1c162d', '745663': '15101f', '9a7686': '2a2140',
-    '442b61': '0e0b17', '5f4181': '3b3158',
-    '331685': '6b5a9c', '432792': '4b3d72', 'ff0000': 'e2b8ff', 'ffffff': 'b9a4e8', 'dadada': '8f7cc0', 'c1c1c1': '6b5a9c'}
-
-# Cabeças desenhadas pixel a pixel, olhando para a direita. '@' marca o olho (âncora).
-CABECA_CANGACO = [   # chapéu de couro em meia-lua com a estrela
-    '.....bbbbbb.....',
-    '..bbbbccccbbbb..',
-    '.bbcccceecccbbb.',
-    'bbccccceeccccccb',
-    'b..bbbbbbbbbb..b',
-    '....kkkkkkk.....',
-    '....kkkkk@k.....',
-    '....kkkkkkk.....',
-    '.....kkkkk......',
-]
-COR = {'h': h('b9c8e4'), 'w': h('f3f6ff'), 'l': h('7f93bd'), 's': h('e2b48e'), '@': h('8fe0ff'), 'o': h('a8705a'),
-       'b': h('4b3d72'), 'c': h('1c162d'), 'e': h('a88be0'), 'k': h('0b0912')}
-
-def olho_de(img):
-    pts = [(x, y) for y in range(CH) for x in range(CW) if img.getpixel((x, y)) == OLHO]
-    return (max(p[0] for p in pts), min(p[1] for p in pts)) if pts else None
-
-def componente_chapeu(img, olho):
-    """Maior mancha com as cores do chapéu que começa no topo do sprite."""
-    px = img.load(); limite = olho[1] + 4 if olho else CH   # abaixo disso já é ombro
-    for y in range(CH):
-        for x in range(CW):
-            if px[x, y] in CHAPEU:
-                pilha, visto = [(x, y)], set()
-                while pilha:
-                    p = pilha.pop()
-                    if p in visto or not (0 <= p[0] < CW and 0 <= p[1] < min(CH, limite)) or px[p] not in CHAPEU: continue
-                    visto.add(p); pilha += [(p[0]+dx, p[1]+dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)]
-                if len(visto) > 60: return visto
-    return set()
-
-def carrega(nome, n):
-    folha = Image.open(HERO / f'{nome}.png').convert('RGBA')
-    return [folha.crop((i*CEL+X0, Y0, i*CEL+X0+CW, Y0+CH)) for i in range(n)]
-
-def limpa_golpe(anim, i, q, quadros):
-    """Tira o borrão branco embutido e reconstrói o corpo que ele cobria."""
-    if not anim.startswith('Attack'): return q
-    q = q.copy(); px = q.load()
-    branco = [(x, y) for y in range(CH) for x in range(CW) if px[x, y] in LAMINA]
-    base = None
-    if anim == 'Attack2' and i >= 4: base = quadros[3]
-    for x, y in branco:
-        px[x, y] = (0, 0, 0, 0)
-        if base and 30 < x < 82 and y > 36:
-            c = base.getpixel((x, y - 1 if y > 50 else y - 3))
-            if c[3] and c not in LAMINA and c not in (h('ce2038'), h('8a0b41')): px[x, y] = c
-    return q
-
 def media(pts): return [round(sum(p[0] for p in pts)/len(pts)), round(sum(p[1] for p in pts)/len(pts))]
 
-def monta(nome, pal, cabeca, contorno):
-    pal = {h(a): h(b) for a, b in pal.items()}
-    ax = next((r.index('@'), j) for j, r in enumerate(cabeca) if '@' in r)
-    folha = Image.new('RGBA', (CW*8, CH*len(ANIMS))); dados = {}
-    for linha, (anim, n) in enumerate(ANIMS):
-        quadros = carrega(anim, n); dados[anim] = []
-        for i, q in enumerate(quadros):
-            olho = olho_de(q); chapeu = componente_chapeu(q, olho)
-            if not olho and chapeu:
-                cx, cy = media(list(chapeu)); olho = (cx + 2, cy + 5)
-            q = limpa_golpe(anim, i, q, quadros); px = q.load()
-            punho = [(x, y) for y in range(CH) for x in range(CW) if px[x, y] in PUNHO]
-            for p in chapeu: px[p] = (0, 0, 0, 0)
-            for y in range(CH):
-                for x in range(CW):
-                    if px[x, y][3]: px[x, y] = pal.get(px[x, y], px[x, y])
-            if olho:
-                ox, oy = olho[0] - ax[0], olho[1] - ax[1] + 1
-                for j, r in enumerate(cabeca):
-                    for k, c in enumerate(r):
-                        if c != '.' and 0 <= ox+k < CW and 0 <= oy+j < CH: px[ox+k, oy+j] = COR[c]
-            # contorno escuro de 1 px: separa a silhueta do fundo sem depender de brilho
-            cheio = {(x, y) for y in range(CH) for x in range(CW) if px[x, y][3]}
-            for x, y in cheio:
-                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                    v = (x+dx, y+dy)
-                    if v not in cheio and 0 <= v[0] < CW and 0 <= v[1] < CH: px[v] = contorno
-            folha.paste(q, (i*CW, linha*CH))
-            # âncoras relativas ao pé (centro da célula, linha do chão)
-            rel = lambda p: [p[0] - CW//2, p[1] - (122 - Y0)]
-            dados[anim].append({'c': rel(olho) if olho else [0, -44], 'm': rel(media(punho)) if punho else [4, -22]})
-    folha.save(SAIDA / f'{nome}.png', optimize=True)
-    return dados
-
-# Pajau é desenhado do zero; do pack vem só o cangaceiro
+# Pajau e cangaceiro são desenhados do zero; do pack vem só o lobo
 dados = {'pajau': desenhar_pajau.gera(SAIDA),
-         'cangaceiro': monta('cangaceiro', PAL_SOMBRA, CABECA_CANGACO, h('4a3a72'))}
+         'cangaceiro': desenhar_pajau.gera_cangaceiro(SAIDA)}
 
 # ---------- Lobo sombra ----------
-LW, LH, ESC = 112, 64, .52
+LW, LH, ESC = 120, 68, .58
 LA = [('Run', 10), ('Attack', 13), ('Barking', 9)]
 folha = Image.new('RGBA', (LW*13, LH*3)); olhos = {}
 for linha, (anim, n) in enumerate(LA):

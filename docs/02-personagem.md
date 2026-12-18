@@ -6,10 +6,12 @@
 
 Sprite próprio, desenhado por `ferramentas/desenhar_pajau.py` (não usa mais o Martial Hero):
 
-- Terno preto, camisa branca, gravata vermelha, calça e sapato social. Cabelo prateado longo, simulado no código.
-- Sem a espada ele é só o homem enterrado. Ao pegá-la surgem a bainha na cintura e a faixa vermelha no pescoço.
-- Espada: lâmina larga de fio gelado, um veio de luz que corre por ela, furo com aro dourado, guarda em losango com pedra violeta e fita vermelha no cabo.
+- Magro e pálido: terno, calça e gravata pretos, camisa branca por dentro. Cabelo prateado longo, simulado no código.
+- **Regra de cor: no Pajau, vermelho é só o pano dela** (a amada). Nada mais nele usa vermelho.
+- Abas do paletó, barra da camisa e pano são tecido simulado, com peso e vento (`PANOS` em `pajau.js`).
+- Espada: lâmina larga de fio gelado, um veio de luz que corre por ela, furo com aro dourado, guarda em losango com pedra violeta e fita escura no cabo.
 - Nos golpes, o braço da espada é desenhado pelo jogo (`desenhaBraco`), para a mão acompanhar a lâmina. Braço erguido passa por trás da cabeça.
+- Escala: o cangaceiro sombra é um pouco maior que ele e o lobo tem quase o dobro do comprimento. O cangaceiro usa o mesmo esqueleto de desenho.
 - `Ajoelha` é a pose de dor, com a mão na cabeça.
 
 Conceito aprovado no protótipo v4.

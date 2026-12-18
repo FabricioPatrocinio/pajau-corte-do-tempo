@@ -31,7 +31,7 @@ Shift voltou da V10; Q (defesa) e S (descer) são novos. Os tempos e níveis da 
 | `principal.js` | ordem do laço, câmera, reinício | câmera em `atualiza()` |
 | `sprites-dados.js` | **gerado**, não editar | `ferramentas/gerar_sprites.py` |
 
-O desenho do Pajau (poses, roupa, cores) está em `ferramentas/desenhar_pajau.py`. Depois de mexer, rode `python3 ferramentas/gerar_sprites.py`.
+O desenho do Pajau e do cangaceiro (poses, roupa, cores) está em `ferramentas/desenhar_pajau.py`. Depois de mexer, rode `python3 ferramentas/gerar_sprites.py`.
 
 São scripts clássicos que compartilham o escopo global, na ordem do `index.html`. Módulos ES não abrem com duplo clique (`file://`). Cuidado com comentário `//` no meio das linhas longas: ele engole o resto do código.
 
@@ -40,7 +40,7 @@ São scripts clássicos que compartilham o escopo global, na ordem do `index.htm
 - **480×270 em vez de 320×180.** Na V12 o sprite era reduzido a 0,69× e perdia pixels. Agora ele entra em 1:1, Pajau ocupa cerca de 1/5 da altura (a régua aprovada) e 1080p é escala 4 exata.
 - **Regra de valor do cenário:** longe é claro e enevoado, perto é quase preto. Elementos novos devem seguir isso para não disputar atenção com a luta.
 - **Pajau:** sprite próprio de terno, montado por um esqueleto com articulações em `desenhar_pajau.py`. Cabelo, braço do golpe, lâmina e arco são desenhados no código.
-- **Cangaceiro sombra:** mesma base do Martial Hero, em silhueta com chapéu de couro.
+- **Cangaceiro sombra:** desenho próprio em `desenhar_pajau.py` (`cangaceiro()`), com chapéu de couro, cartucheiras e facão.
 - **Ataque inimigo:** sempre tem aviso (olhos vermelhos), e só um inimigo ataca por vez.
 - **Ult:** os cortes ficam suspensos no tempo parado; corpos e tela só se partem quando a espada volta à bainha. Ela acerta todos os inimigos atravessados. Isso é **proposta**: a pergunta em `04-ult.md` ainda depende do usuário.
 

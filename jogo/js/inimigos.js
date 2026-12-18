@@ -2,8 +2,8 @@
 'use strict';
 const TIPOS={
   boneco:{hp:999,vel:0,perto:0,corpo:9,alt:22,aviso:9,ativo:0,rec:0,espera:[9,9]},
-  lobo:{hp:4,vel:72,perto:62,corpo:26,alt:22,aviso:.46,ativo:.36,rec:.65,espera:[.2,.7]},
-  cangaceiro:{hp:6,vel:44,perto:54,corpo:13,alt:26,aviso:.54,ativo:.2,rec:.6,espera:[.25,.8]}};
+  lobo:{hp:4,vel:72,perto:64,corpo:28,alt:24,aviso:.46,ativo:.36,rec:.65,espera:[.2,.7]},
+  cangaceiro:{hp:6,vel:44,perto:56,corpo:14,alt:30,aviso:.54,ativo:.2,rec:.6,espera:[.25,.8]}};
 // Nada de inimigo antes da igreja: o começo é para aprender (pedido do usuário).
 const ORIGEM=[['boneco',655],['boneco',715],['lobo',2180],['lobo',2270],['cangaceiro',2330],['lobo',2385],['lobo',2570],['cangaceiro',2690],['lobo',2800],['cangaceiro',2960],['lobo',3040],['cangaceiro',3180],['lobo',3290],['cangaceiro',3370]];
 const inimigos=[];

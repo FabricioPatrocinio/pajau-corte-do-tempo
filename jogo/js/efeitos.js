@@ -21,7 +21,7 @@ function desenhaArco(o,cx){const k=1-o.l/o.L,cab=outCubic(k/.42),cau=smooth((k-.
   for(let y=-M;y<=M;y++)for(let x=-M;x<=M;x++){const u=(x*cs+y*sn)/o.rx,v=(-x*sn+y*cs)/o.ry,d2=u*u+v*v;if(d2>1||d2<.12)continue;
     const t=((((Math.atan2(v,u)-o.a0)*vai)%TAU+TAU)%TAU)/span;if(t>cab||t<cau)continue;const q=(t-cau)/vao,e=o.e*Math.pow(q,.8)*(q>.93?(1-q)/.07*.6+.4:1)*(1-k*.45),d=1-Math.sqrt(d2);if(d>e)continue;
     const z=d/e+(1-q)*.35,w=z+(dither(x+128,y+128)-.5)*.3;if(w>1.12)continue;g.fillStyle=o.cor[w<.3?0:w<.56?1:w<.84?2:3];g.fillRect(bx+x*o.f,by+y,1,1);}}
-// Espada do Pajau: lâmina larga de fio gelado, veio aceso, furo com aro dourado, guarda em losango com pedra violeta e fita.
+// Espada do Pajau: lâmina larga de fio gelado, veio aceso, furo com aro dourado, guarda em losango com pedra violeta e fita escura.
 // sombra=true desenha a lâmina simples dos inimigos.
 function lamina(x,y,a,L,al=1,sombra=false){const c=Math.cos(a),s=Math.sin(a),nx=-s,ny=c,lado=c<0?-1:1;if(L<3)return;g.globalAlpha=al;
   const P=(i,o,cor,l=1)=>R(g,x+c*i+nx*o*lado,y+s*i+ny*o*lado,l,l,cor),curva=i=>-Math.sin(i/L*Math.PI*.9)*L*.05;
@@ -31,8 +31,8 @@ function lamina(x,y,a,L,al=1,sombra=false){const c=Math.cos(a),s=Math.sin(a),nx=
     if(t>.2&&t<.8&&((i+amb.t*26)%L)<L*.3)P(i,v+.4,'#8fe9ff');}                                   // veio que corre pela lâmina
   const f=8;for(let k=0;k<10;k++){const q=k/10*TAU;P(f+Math.cos(q)*2.1,curva(f)+Math.sin(q)*2.1,'#e2bd6c');}P(f,curva(f),'#1a0f2e',2);
   for(let o=-4;o<=4;o++){const w=1.8*(1-Math.abs(o)/5);P(1-w,o,'#8a6427');P(1,o,'#e2bd6c');P(1+w,o,'#fff0b8');}P(1,0,'#b48aff',2);
-  for(let i=1;i<=10;i++){P(-i,-.5,i%3===0?'#e2bd6c':'#b3202f');P(-i,.6,i%3===0?'#8a6427':'#3a1226');}P(-11,0,'#e2bd6c',2);
-  for(let i=0;i<11;i++){const px=x-c*11-lado*i*.75,py=y-s*11+i*.7+Math.sin(amb.t*6-i*.6)*1.6;R(g,px,py,2,1,i%4===3?'#8f1433':'#e0283f');}g.globalAlpha=1;}
+  for(let i=1;i<=10;i++){P(-i,-.5,i%3===0?'#e2bd6c':'#4a3a78');P(-i,.6,i%3===0?'#8a6427':'#191228');}P(-11,0,'#e2bd6c',2);
+  for(let i=0;i<11;i++){const px=x-c*11-lado*i*.75,py=y-s*11+i*.7+Math.sin(amb.t*6-i*.6)*1.6;R(g,px,py,2,1,i%4===3?'#2a2048':'#5a4a92');}g.globalAlpha=1;}
 function riscoFino(x,y,a,t,larg,c0,c1){const c=Math.cos(a),s=Math.sin(a);for(let i=-t;i<=t;i++){const e=larg*(1-Math.abs(i)/t);R(g,x+c*i-e/2,y+s*i-e/2,Math.max(1,e),Math.max(1,e),c1);}for(let i=-t*.8;i<=t*.8;i++)R(g,x+c*i,y+s*i,1,1,c0);}
 // Teleporte: a silhueta se desfaz em fatias que correm no sentido do passo; ao voltar, as fatias se juntam.
 const fatia=novo(100,72);
@@ -50,5 +50,5 @@ function desenhaEfeitos(cx){
 const LINHAS={Idle:0,Run:1,Jump:2,Fall:3,Attack1:4,Attack2:5,'Take Hit':6,Death:7,Ajoelha:8},LINLOBO={Run:0,Attack:1,Barking:2};
 const tinta={};
 function tingida(n,cor){const k=n+cor;if(!tinta[k]){const i=imgs[n];if(!i.complete||!i.naturalWidth)return i;const[c,q]=novo(i.width,i.height);q.drawImage(i,0,0);q.globalCompositeOperation='source-in';R(q,0,0,i.width,i.height,cor);tinta[k]=c;}return tinta[k];}
-function desenhaQuadro(n,anim,q,x,y,f,ctx=g,branco=null){const lobo=n==='lobo',w=lobo?112:100,h=lobo?64:72,pe=lobo?63:70,img=n==='pajau'&&!hist.espada?imgs['pajau-sem']:n==='pajauEco'?tingida('pajau','#5a5fd0'):branco?tingida(n,branco):imgs[n];
+function desenhaQuadro(n,anim,q,x,y,f,ctx=g,branco=null){const lobo=n==='lobo',w=lobo?120:100,h=lobo?68:72,pe=lobo?67:70,img=n==='pajau'&&!hist.espada?imgs['pajau-sem']:n==='pajauEco'?tingida('pajau','#5a5fd0'):branco?tingida(n,branco):imgs[n];
   x=Math.round(x);y=Math.round(y);ctx.save();ctx.translate(x,y);if(f<0)ctx.scale(-1,1);ctx.drawImage(img,q*w,(lobo?LINLOBO:LINHAS)[anim]*h,w,h,-w/2,-pe,w,h);ctx.restore();}

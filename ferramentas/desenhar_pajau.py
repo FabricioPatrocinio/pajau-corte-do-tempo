@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Desenha o Pajau do zero: esqueleto com cinemática inversa, pintado pixel a pixel (arte própria do projeto).
+"""Desenha o Pajau e o cangaceiro do zero: esqueleto com cinemática inversa, pintado pixel a pixel (arte própria do projeto).
 
 É chamado por gerar_sprites.py. Para criar uma animação: adicione poses em ANIMS e a linha em LINHAS (jogo/js/efeitos.js).
 Coordenadas: (0,0) é o chão entre os pés, x para a frente (direita), y negativo para cima. Altura: ~52 px.
@@ -11,15 +11,14 @@ from PIL import Image
 CW, CH, PE = 100, 72, 70
 def h(s): return (int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16), 255)
 # tons: sombra, base, meia-luz, fio de lua
-PALETO = [h(c) for c in ('12131d', '20222f', '343848', '727a9c')]
-PALETO_F = [h(c) for c in ('0e0f17', '171922', '222532', '3a3f55')]
-CALCA = [h(c) for c in ('101119', '1b1d28', '2b2e3d', '596080')]
-CALCA_F = [h(c) for c in ('0c0d13', '13141c', '1c1e29', '2d3040')]
+PALETO = [h(c) for c in ('0a0b12', '14161f', '262a38', '68708f')]
+PALETO_F = [h(c) for c in ('08090f', '0f1118', '191c27', '2f3448')]
+CALCA = [h(c) for c in ('08090e', '101219', '1e212d', '4b5270')]
+CALCA_F = [h(c) for c in ('07080c', '0c0d13', '14161e', '242838')]
 SAPATO = [h(c) for c in ('07070b', '0e0f15', '1c1d27', '8d93ad')]
-PELE, PELE_S = h('e6bd9b'), h('a9745c')
+PELE, PELE_S = h('dcc6c4'), h('8f7683')          # pálido: ele esteve enterrado
 CAMISA, CAMISA_S = h('eef1fa'), h('a9b1cc')
-GRAVATA, GRAVATA_S = h('b3202f'), h('6c1020')
-FAIXA, FAIXA_S = h('e0283f'), h('8f1433')
+GRAVATA, GRAVATA_S = h('171923'), h('0a0b11')       # preta: no Pajau, vermelho é só o pano dela (desenhado no jogo)
 CABECA = [
     '.w.wwwww....',
     '..whhwhhww..',
@@ -33,7 +32,7 @@ CABECA = [
     '..l.lssss...',
     '.....sss....',
 ]
-COR = {'h': h('b9c8e4'), 'w': h('f6f8ff'), 'l': h('7f93bd'), 's': PELE, 'o': h('8d5548'), 'k': h('c79a7c'), '@': h('7fe0ff')}
+COR = {'h': h('b9c8e4'), 'w': h('f6f8ff'), 'l': h('7f93bd'), 's': PELE, 'o': h('6e4f5e'), 'k': h('9a7f90'), '@': h('7fe0ff')}
 CONTORNO = h('06070f')
 
 def ik(a, b, l1, l2, lado):
@@ -69,22 +68,16 @@ def desenha(P, espada=True):
     T = Tela(); hip = P['hip']; ln = P.get('inc', .05); cab = P.get('cab', 0)
     ux, uy = math.sin(ln), -math.cos(ln); fx, fy = math.cos(ln), math.sin(ln)      # eixo do tronco e frente do peito
     q = lambda alt, fr: (hip[0]+ux*alt+fx*fr, hip[1]+uy*alt+fy*fr)
-    ombro_l, ombro_p = q(16.5, 3.2), q(16.5, -2.6)
+    ombro_l, ombro_p = q(16.5, 2.4), q(16.5, -1.9)
     # braço de trás
     m2 = P.get('mao2', (hip[0]-3, hip[1]+2)); cot, mao = ik(ombro_l, m2, 9.5, 9.5, 1)
-    T.membro(ombro_l, cot, 2.3, 2.0, PALETO_F); T.membro(cot, mao, 2.0, 1.6, PALETO_F); T.px(*mao, CAMISA_S); T.membro(mao, (mao[0]+.8, mao[1]+1.4), 1.3, 1.2, [PELE_S]*4)
-    # abas do paletó, atrás
-    for k, (da, tons) in enumerate(((.16, PALETO_F), (-.12, PALETO))):
-        a = P.get('aba', 1.75)+da; b = q(3, -2.5); w = P.get('onda', 0)
-        for i in range(15):
-            t = i/14; ang = a+math.sin(t*3+w+k)*.22; L = t*15; cx, cy = b[0]+math.cos(ang)*L, b[1]+math.sin(ang)*L; lar = 3.2+t*1.6
-            for j in range(-5, 6):
-                if abs(j) <= lar and not (t > .86 and (j+k) % 3 == 0): T.px(cx-math.sin(ang)*j*.9, cy+math.cos(ang)*j*.9, tons[2] if j < -lar+1.4 else tons[1] if j < 1 else tons[0])
+    T.membro(ombro_l, cot, 1.9, 1.6, PALETO_F); T.membro(cot, mao, 1.6, 1.3, PALETO_F); T.px(*mao, CAMISA_S); T.membro(mao, (mao[0]+.8, mao[1]+1.4), 1.3, 1.2, [PELE_S]*4)
+    # as abas do paletó e a fralda da camisa são tecido simulado no jogo (passoPanos, em pajau.js)
     # pernas: [pé de trás, pé da frente]
-    for pe, des, tons in ((P['pes'][1 if P.get('troca') else 0], 1.6, CALCA_F), (P['pes'][0 if P.get('troca') else 1], -1.0, CALCA)):
+    for pe, des, tons in ((P['pes'][1 if P.get('troca') else 0], 1.1, CALCA_F), (P['pes'][0 if P.get('troca') else 1], -.7, CALCA)):
         quadril = (hip[0]+des, hip[1]); torn = (pe[0]-1, pe[1]-3.2); jo, torn = ik(quadril, torn, 11.8, 11.8, -1)
-        T.membro(quadril, jo, 3.5, 2.8, tons); T.membro(jo, torn, 2.8, 2.1, tons)
-        g = pe[2] if len(pe) > 2 else 0; bico = (torn[0]+5.2*math.cos(g), torn[1]+2+5.2*math.sin(g)); T.membro((torn[0]-.6, torn[1]+1.7), bico, 1.7, 1.2, SAPATO)
+        T.membro(quadril, jo, 2.7, 2.2, tons); T.membro(jo, torn, 2.2, 1.6, tons)
+        g = pe[2] if len(pe) > 2 else 0; bico = (torn[0]+5.2*math.cos(g), torn[1]+2+5.2*math.sin(g)); T.membro((torn[0]-.6, torn[1]+1.7), bico, 1.5, 1.0, SAPATO)
     # bainha: sai do quadril para trás
     if espada and P.get('bainha', True):
         s0 = q(1.5, 3.5); an = P.get('an_b', 2.72); c, s = math.cos(an), math.sin(an)
@@ -92,53 +85,94 @@ def desenha(P, espada=True):
             cv = math.sin(max(0, i)/36*math.pi)*-1.6; x, y = s0[0]+c*i, s0[1]+s*i+cv
             T.px(x, y+1, h('0c1226')); T.px(x, y, h('1d2a50')); T.px(x, y-1, h('6f8cc8') if i % 12 else h('d8b468'))
         for d in (-1, 0, 1): T.px(s0[0]+c*36, s0[1]+s*36+d, h('d8b468'))
-        for i in range(7): T.px(s0[0]+c*9+math.sin(i*.8+P.get('onda', 0))*1.2, s0[1]+s*9+1+i, FAIXA if i % 3 else FAIXA_S)     # fita vermelha
         if P.get('cabo', True):
-            for i in range(1, 11): T.px(s0[0]-c*i, s0[1]-s*i, h('d8b468') if i in (1, 10) else h('2a1a2e') if i % 2 else h('8f1433')); T.px(s0[0]-c*i, s0[1]-s*i-1, h('e0283f') if i % 2 else h('4a2438'))
+            for i in range(1, 11): T.px(s0[0]-c*i, s0[1]-s*i, h('d8b468') if i in (1, 10) else h('14101c') if i % 2 else h('3a2a55')); T.px(s0[0]-c*i, s0[1]-s*i-1, h('6a5a9a') if i % 2 else h('2a2140'))
             for d in (-3, -2, -1, 0, 1, 2): T.px(s0[0]-c*1.2-s*d, s0[1]-s*1.2+c*d, h('f0cf7c'))
     # tronco: ombros largos, cintura marcada, saia curta do paletó
     def tecido(x, y, t): return PALETO[3] if t > .9 else PALETO[2] if t > .52 else PALETO[1] if t > .16 else PALETO[0]
-    T.poligono([q(18.6, -3.6), q(18.8, 3.2), q(16.5, 5.6), q(9, 4.8), q(5, 3.9), q(-3.4, 5.4), q(-4, -4.8), q(5, -3.7), q(11, -4.7), q(16.5, -5.4)], tecido)
+    T.poligono([q(18.6, -3), q(18.8, 2.8), q(16.5, 4.5), q(9, 3.6), q(5, 2.7), q(-2.4, 3.6), q(-3, -3.4), q(5, -2.5), q(11, -3.5), q(16.5, -4.4)], tecido)
     # camisa, lapela e gravata (que voa com o movimento)
-    for i in range(10):
-        a = 18-i; l = 3.0-i*.3
-        for j in range(6):
-            o = 5.2-j*.8
-            if 5.2-o <= l: T.px(*q(a, o-.7), CAMISA if j < 3 else CAMISA_S)
-        T.px(*q(a, 4.5-l-.9), PALETO[3] if i % 3 else PALETO[2])
+    for i in range(15):
+        a = 18-i; l = 2.7-i*.1
+        for j in range(5):
+            o = 4.1-j*.8-(max(0, i-8)*.14)
+            if 4.1-o <= l: T.px(*q(a, o), CAMISA if j < 2 else CAMISA_S)
+        T.px(*q(a, 3.6-l-max(0, i-8)*.14), PALETO[3] if i % 3 else PALETO[2])
     vg = P.get('gravata', 0)
-    for i in range(11):
-        x, y = q(16.8-i, 3.5+i*.05); k = max(0, i-4); T.px(x-vg*k*.9, y-abs(vg)*k*.5, GRAVATA if i % 4 else GRAVATA_S)
+    for i in range(10):
+        x, y = q(16.2-i, 2.6-i*.03); k = max(0, i-4); T.px(x-vg*k*.9, y-abs(vg)*k*.5, GRAVATA if i % 4 else GRAVATA_S)
         if i > 6: T.px(x-vg*k*.9-1, y-abs(vg)*k*.5, GRAVATA_S)
-    T.px(*q(6.5, 3.6), h('c9b27a')); T.px(*q(3.8, 3.4), h('c9b27a'))
     # cabeça
     cx, cy = q(19.5, .6); cx += cab*1.5; T.membro(q(17.5, .4), (cx, cy-1), 1.9, 1.8, [PELE_S]*4)
     olho = (round(cx)+3, round(cy)-5+round(abs(cab)*1.2)); oy = olho[1]-6; ox = olho[0]-8
     for j, r in enumerate(CABECA):
         for i, c in enumerate(r):
             if c != '.': T.px(ox+i, oy+j, COR[c])
-    if espada:      # a faixa vermelha que veio com a espada, enrolada no pescoço
-        for i in range(-3, 5): T.px(cx+i*.9+.5, cy+1.2+abs(i-1)*-.15, FAIXA if i > -2 else FAIXA_S); T.px(cx+i*.9, cy+2.2, FAIXA_S if i % 3 == 0 else FAIXA)
-        vb = P.get('aba', 1.75)
-        for i in range(17):
-            a = vb+.55+math.sin(i*.45+P.get('onda', 0))*.35; bx, by = cx-3.5+math.cos(a)*i*.95, cy+2+math.sin(a)*i*.85
-            for d in range(3 if i < 13 else 2): T.px(bx, by+d, FAIXA_S if d == 2 or i % 7 == 6 else FAIXA)
     # braço da espada
     m1 = P.get('mao', (hip[0]+5, hip[1]+1))
     if P.get('braco', True):
-        cot, mao = ik(ombro_p, m1, 9.5, 9.5, P.get('cot', 1)); T.membro(ombro_p, cot, 2.8, 2.3, PALETO); T.membro(cot, mao, 2.3, 1.8, PALETO)
+        cot, mao = ik(ombro_p, m1, 9.5, 9.5, P.get('cot', 1)); T.membro(ombro_p, cot, 2.2, 1.8, PALETO); T.membro(cot, mao, 1.8, 1.4, PALETO)
         d = math.atan2(mao[1]-cot[1], mao[0]-cot[0]); T.membro((mao[0]+math.cos(d)*.4, mao[1]+math.sin(d)*.4), (mao[0]+math.cos(d)*.8, mao[1]+math.sin(d)*.8), 1.6, 1.6, [CAMISA_S, CAMISA, CAMISA, CAMISA])
         T.membro((mao[0]+math.cos(d)*2, mao[1]+math.sin(d)*2), (mao[0]+math.cos(d)*2.8, mao[1]+math.sin(d)*2.8), 1.5, 1.3, [PELE_S, PELE, PELE, PELE]); m1 = mao
-    img = Image.new('RGBA', (CW, CH)); p = img.load()
-    for (x, y) in T.p:
-        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            X, Y = x+dx+CW//2, y+dy+PE-1
-            if 0 <= X < CW and 0 <= Y < CH: p[X, Y] = CONTORNO
-    for (x, y), c in T.p.items():
-        X, Y = x+CW//2, y+PE-1
-        if 0 <= X < CW and 0 <= Y < CH: p[X, Y] = c
+    img = pinta(T)
     r = lambda v: [round(v[0]), round(v[1])]
-    return img, {'c': r(olho), 'm': r(m1), 'o': r(ombro_p)}
+    return img, {'c': r(olho), 'm': r(m1), 'o': r(ombro_p), 'p': r((cx-.5, cy+1.5)), 'q': r(q(1.5, -2.4)), 'f': r(q(-1, 1.6))}
+
+# ---------- cangaceiro sombra: mesmo esqueleto, maior e mais largo que o Pajau ----------
+SB = [h(c) for c in ('07060d', '110d1a', '211a33', '6f5aa8')]
+SB_F = [h(c) for c in ('06050b', '0c0912', '171226', '332a52')]
+CHAPEU = [
+    '......eeee......',
+    '...ccccccccccc...',
+    '.ccccbccebccbccc.',
+    'cccbbccEEEccbbccc',
+    'bccccccceccccccccb',
+    '.bb..ccccccccc..bb',
+    '.....kkkkkkk......',
+    '.....kkkkk@k......',
+    '.....kkkkkkk......',
+    '......ddddd.......',
+    '......dddd........',
+]
+COR_C = {'c': h('171024'), 'b': h('5a4690'), 'e': h('8f74d6'), 'E': h('d8b468'), 'k': h('08060e'), '@': h('f0c8ff'), 'd': h('241b38')}
+def cangaceiro(P):
+    T = Tela(); K = 1.12; e = lambda v: (v[0]*K, v[1]*K)+tuple(v[2:]); hip = e(P['hip']); ln = P.get('inc', .05)+.12
+    ux, uy = math.sin(ln), -math.cos(ln); fx, fy = math.cos(ln), math.sin(ln); q = lambda a, f: (hip[0]+(ux*a+fx*f)*K, hip[1]+(uy*a+fy*f)*K)
+    m2 = e(P.get('mao2', (-3, -22))); cot, mao = ik(q(16, 3.4), m2, 10.6, 10.6, 1); T.membro(q(16, 3.4), cot, 2.6, 2.2, SB_F); T.membro(cot, mao, 2.2, 1.8, SB_F)
+    w = P.get('onda', 0)
+    for k in range(3):                                # gibão em farrapos
+        a = P.get('aba', 1.75)+(k-1)*.22; b = q(4, -2+k*1.6)
+        for i in range(20-k*3):
+            t = i/19; ang = a+math.sin(t*3+w+k)*.25; lar = 2.6-t*1.3
+            for j in range(-3, 4):
+                if abs(j) <= lar: T.px(b[0]+math.cos(ang)*i-math.sin(ang)*j, b[1]+math.sin(ang)*i+math.cos(ang)*j, SB[2] if j < -1 else SB[1] if k else SB[0])
+    for pe, des, tons in ((e(P['pes'][0]), 1.6, SB_F), (e(P['pes'][1]), -1.2, SB)):
+        quadril = (hip[0]+des, hip[1]); jo, torn = ik(quadril, (pe[0]-1, pe[1]-3.2), 13, 13, -1); T.membro(quadril, jo, 3.4, 2.8, tons); T.membro(jo, torn, 2.8, 2.1, tons); T.membro((torn[0]-.6, torn[1]+1.7), (torn[0]+5.5, torn[1]+2), 1.8, 1.2, SB)
+    T.poligono([q(19, -4), q(19, 3.4), q(16, 6), q(8, 5.2), q(-3, 5), q(-3.4, -5), q(8, -5), q(16, -6)], lambda x, y, t: SB[3] if t > .92 else SB[2] if t > .6 else SB[1] if t > .18 else SB[0])
+    for i in range(22):                               # cartucheiras cruzadas
+        t = i/21
+        for a, c in ((q(17-t*14, -4+t*8), 'd8b468'), (q(17-t*14, 4-t*8), '8a6a3a')): T.px(*a, h(c) if i % 3 else h('3a2c1c'))
+    cx, cy = q(19.5, 1.4); cx += P.get('cab', 0)*1.5; ol = None; n = CHAPEU[7].index('@')
+    for j, l in enumerate(CHAPEU):
+        for i, c in enumerate(l):
+            x, y = round(cx)+i-n+3, round(cy)+j-10
+            if c != '.': T.px(x, y, COR_C[c])
+            if c == '@': ol = (x, y)
+    m1 = e(P.get('mao', (5, -24))); cot, mao = ik(q(16, -3), m1, 10.6, 10.6, P.get('cot', 1)); T.membro(q(16, -3), cot, 3.1, 2.6, SB); T.membro(cot, mao, 2.6, 2, SB); T.membro(mao, (mao[0]+1, mao[1]+.5), 1.9, 1.7, [h('2c2342')]*4)
+    a = P.get('faca', 1.1)                            # facão
+    for i in range(-3, 27):
+        x, y = mao[0]+math.cos(a)*i, mao[1]+math.sin(a)*i; nx, ny = -math.sin(a), math.cos(a)
+        for j in range(-1, 2 if i < 22 else 1): T.px(x+nx*j, y+ny*j, h('2a1a2e') if i < 1 else h('c9b4f4') if j < 0 else h('6b5a9c') if j == 0 else h('3b3158'))
+    return pinta(T), {'c': [round(ol[0]), round(ol[1])], 'm': [round(mao[0]), round(mao[1])]}
+
+def pinta(T):
+    img = Image.new('RGBA', (CW, CH)); p = img.load()
+    for cor, viz in ((CONTORNO, ((1, 0), (-1, 0), (0, 1), (0, -1))), (None, ((0, 0),))):
+        for (x, y), c in T.p.items():
+            for dx, dy in viz:
+                X, Y = x+dx+CW//2, y+dy+PE-1
+                if 0 <= X < CW and 0 <= Y < CH: p[X, Y] = cor or c
+    return img
 
 S = math.sin; TAU = math.tau
 def parado(i):
@@ -179,3 +213,22 @@ def gera(saida):
                 im, d = desenha(P, esp); folha.paste(im, (i*CW, l*CH)); dados[anim].append(d)
         folha.save(saida / f'{nome}.png', optimize=True)
     return dados
+
+def passo_c(i):
+    P = corrida(i); P.update(inc=.2, hip=(0, P['hip'][1]), mao=(9, -22), faca=.9, aba=2.4); return P
+def so(P, **k): return dict(P, **k)
+AVISO = dict(hip=(-3, -23), inc=-.08, pes=[(-12, 0), (9, 0)], mao2=(9, -30), aba=1.9, cot=-1)
+ANIMS_C = [
+    ('Idle', [so(parado(i), hip=(0, -24.5+S(i/8*TAU)*.5), mao=(8, -22), faca=1.15, pes=[(-8, 0), (8, 0)]) for i in range(8)]),
+    ('Run', [passo_c(i) for i in range(8)]),
+    ('Attack1', [so(AVISO, mao=(m, a), faca=f, onda=i) for i, (m, a, f) in enumerate(((4, -32, -.6), (-3, -38, -1.8), (-8, -40, -2.35), (-9, -41, -2.5)))]
+        + [so(BOTE, mao=(17, -22), faca=.35, onda=3), so(BOTE, hip=(0, -21), mao=(14, -14), faca=.9, onda=4)]),
+    ('Take Hit', [so(P, faca=.2) for P in dict(ANIMS)['Take Hit']]),
+]
+def gera_cangaceiro(saida):
+    folha = Image.new('RGBA', (CW*8, CH*len(ANIMS_C))); dados = {}
+    for l, (anim, poses) in enumerate(ANIMS_C):
+        dados[anim] = []
+        for i, P in enumerate(poses):
+            im, d = cangaceiro(P); folha.paste(im, (i*CW, l*CH)); dados[anim].append(d)
+    folha.save(saida / 'cangaceiro.png', optimize=True); return dados
