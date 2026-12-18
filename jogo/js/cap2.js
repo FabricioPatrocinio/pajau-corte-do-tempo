@@ -46,7 +46,7 @@ function luzesDois(q,pe){for(let x=4560;x<7800;x+=34+((x*7)%41)){if((x>CAMINHAO-
   for(const x of[4770,5460,6080]){for(const i of[-4,1,4])vela(q,x+i,pe(x)-7,3,i===1);}for(let i=-30;i<=30;i+=6)if(Math.abs(i)>7)vela(q,C2.porta+i*1.6,pe(C2.porta+i),3+Math.abs(i)%4,i%12===0);}
 
 // ---------- cinza no ar: alguma coisa queima longe ----------
-function desenhaCinzas(cx,cy){if(hist.cap!==2)return;const t=amb.t;for(let i=0;i<60;i++){const v=9+acaso(i)*15,f=.5+acaso(i+7)*.8,x=((acaso(i+3)*700+Math.sin(t*.7+i)*14-t*v*.8-cx*f)%(W+40)+W+40)%(W+40)-20,y=((acaso(i+5)*600+t*v+cy*-f)%(H+20)+H+20)%(H+20)-10;g.globalAlpha=.25+acaso(i+9)*.4;R(g,x,y,acaso(i+2)>.75?2:1,1,i%9===0?'#ffb45e':'#a9c4c0');}g.globalAlpha=1;}
+function desenhaCinzas(cx,cy){const q=quantaCinza();if(q<1)return;const t=amb.t;for(let i=0;i<q;i++){const v=9+acaso(i)*15,f=.5+acaso(i+7)*.8,x=((acaso(i+3)*700+Math.sin(t*.7+i)*14-t*v*.8-cx*f)%(W+40)+W+40)%(W+40)-20,y=((acaso(i+5)*600+t*v+cy*-f)%(H+20)+H+20)%(H+20)-10;g.globalAlpha=.25+acaso(i+9)*.4;R(g,x,y,acaso(i+2)>.75?2:1,1,i%9===0?'#ffb45e':'#a9c4c0');}g.globalAlpha=1;}
 
 // ---------- história ----------
 const PADRE='PADRE INÁCIO',CRIANCA='CRIANÇA',GENTE='GENTE NA CAPELA',MULHER='MULHER NA CAPELA',LONGE='ALGUÉM, LONGE';
@@ -70,7 +70,7 @@ function voltaCap2(){if(vig.est!=='nada'){for(let i=inimigos.length-1;i>=0;i--)i
   const m=MARCOS[hist.marco];for(const e of inimigos)if(e.tipo!=='boneco'&&e.x0>m+60)Object.assign(e,nasce(e.tipo,e.x0),{semPorta:false,porta:2});return m;}
 // O adro vira arena: quem ficou vivo na estrada some, e ninguém se afasta da porta que defende.
 function fechaAdro(){for(let i=inimigos.length-1;i>=0;i--)if(!inimigos[i].vigia)inimigos.splice(i,1);margem.a=C2.porta-620;}
-function comecaOnda(){if(vig.onda===0)fechaAdro();vig.est='luta';vig.t=0;vig.entre=0;vig.fila=ONDAS[vig.onda].map(q=>[...q]);grito(['PRIMEIRA NOITE','SEGUNDA NOITE','ÚLTIMA NOITE'][vig.onda],'#ffd68c');sfx.sino();}
+function comecaOnda(){if(vig.onda===0)fechaAdro();vig.est='luta';vig.t=0;vig.entre=0;vig.fila=ONDAS[vig.onda].map(q=>[...q]);grito(['PRIMEIRO ATAQUE','SEGUNDO ATAQUE','ÚLTIMO ATAQUE'][vig.onda],'#ffd68c');sfx.sino();}
 function passoCap2(dt){hist.entra=Math.max(0,hist.entra-dt);while(hist.marco<MARCOS.length-1&&pj.x>MARCOS[hist.marco+1]&&!emLuta())hist.marco++;
   vig.feV=lerp(vig.feV,vig.fe,1-Math.pow(.1,dt));vig.golpe=Math.max(0,vig.golpe-dt);passoLamentos(dt);
   if(vig.est==='nada'&&pj.x>C2.porta-70&&apoiado()&&pj.est==='livre'&&!emLuta()){Object.assign(hist,{cena:'porta',trava:true,t:0});vig.est='fala';pj.vx=0;pj.f=1;legendas.length=0;balao=null;lamentos.length=0;sfx.bateu();

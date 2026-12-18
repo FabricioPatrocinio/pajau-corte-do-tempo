@@ -4,13 +4,13 @@
 const LAVA='LAVADEIRA';
 Object.assign(CEUS,{manha:{cor:'#9cc6cc',f:0,peso:'#ffffff'},palido:{cor:'#7d8ba6',f:.8,peso:'#8f97ad'},seca:{cor:'#c79a63',f:.42,peso:'#e6d4ba'}});
 LARGOS.push([10060,10700],[11640,12400]);
-LUGARES.push([CAP3,'ONDE AMANHECEU'],[9880,'A CACHOEIRA'],[C3.estrada,'ESTRADA DE AREIA'],[C3.cidade,'A CIDADE ACESA']);
-for(const n of['ONDE AMANHECEU','A CACHOEIRA'])LUGAR_CALMO.add(n);
+LUGARES.push([CAP3,'O BURITIZAL'],[9880,'A CACHOEIRA'],[C3.estrada,'ESTRADA DE AREIA'],[C3.cidade,'A CIDADE ACESA']);
+for(const n of['O BURITIZAL','A CACHOEIRA'])LUGAR_CALMO.add(n);
 ORIGEM.push(['lobo',11070],['cangaceiro',11190],['lobo',11390],['carpideira',11500],['penitente',11690],['lobo',11750],['lobo',11790],['cangaceiro',11880],['carpideira',11950],['penitente',12010],['cangaceiro',12060]);
 FINAIS[3]=['A CIDADE TEM LUZ. E NÃO É VELA.'];
 GATILHOS.push(
-  ['c3dia',C3.ini+70,()=>{fala('É DIA.');}],
-  ['c3sol',9300,()=>diz(EU,'O SOL ANDOU. SÓ AQUI.')],
+  ['c3dia',C3.ini+70,()=>{fala('SOL.');}],
+  ['c3sol',9300,()=>diz(EU,'UM BURACO NA FUMAÇA. SÓ AQUI DÁ PRA VER O SOL.')],
   ['c3riso',9560,()=>{diz(EU,'NENHUM GRITO. NENHUMA BESTA.');diz(EU,'E O CHEIRO DELA. ELA PASSOU POR AQUI.');}],
   ['c3vem',9900,()=>{diz(LAVA,'QUEM É? FICA AÍ!',1.8);diz(EU,'EU SÓ PROCURO UMA MOÇA.',2.4);diz(LAVA,'AS CIDADES CAÍRAM FAZ DIAS. TÁ TUDO CHEIO DE BICHO.',3.4);diz(LAVA,'QUEM ESCAPOU SE ESCONDEU NO MATO. EU SÓ DESÇO PRA LAVAR E VOLTO.',4);diz(LAVA,'ENTRA. A ÁGUA NÃO PERGUNTA NADA.',2.8);}],
   ['c3seca',11010,()=>diz(EU,'A LUZ VAI FICANDO PRA TRÁS.')],

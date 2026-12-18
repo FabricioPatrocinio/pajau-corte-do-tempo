@@ -28,6 +28,7 @@ Regra: anotar aqui o que ele disser, com a data, separando o que é dele do que 
 - **Robôs com IA**, com poderes sinistros, como raios e lasers. Também fazem parte desse fim do mundo.
 - **Como contar:** com calma e emoção, descobrindo pouco a pouco. Feito para muita gente jogar.
 
+- **O sol raramente aparece (do usuário, 2026-12-18).** O céu fica coberto de fumaça e cinza quase o tempo todo; por isso "a noite venceu" não fazia sentido. Proposta aplicada: a fumaça tapou o sol no DIA 1, e só há duas frestas até aqui, a abertura e o buritizal.
 - **Ele ficou semanas enterrado (2026-12-18; substitui o mistério dos "três dias").** Por isso está péssimo: magro, desnutrido e **tomado de ódio**. Na igreja ou nos capítulos seguintes, gente comenta que ele **era um bom rapaz** e que mudou. *Proposta do Claude para a conta:* ele é enterrado; no dia seguinte o sol para (é o DIA 1 dos relatos); o jogo começa três semanas depois. Sem sol, o povo conta os dias pelo sino. Toda fala nova segue essa conta.
 
 - **Eles eram noivos (2026-12-18).** Ela já conhecia Pajau, e **o fim veio antes do casamento**. É daí que a história começa. *Proposta do Claude:* o jogador descobre no capítulo 3, junto com o pano branco, e o terno preto do enterro pode ser o terno do casamento. Continuam valendo: ela não tem nome, e ninguém confirma de quem é o sangue.
@@ -41,11 +42,11 @@ Regra: anotar aqui o que ele disser, com a data, separando o que é dele do que 
 
 - A morte dele foi a causa ou só coincidiu? "Tudo indica" é mais forte que uma resposta: cada pessoa pode contar uma data que bate com o enterro, sem ninguém ligar os pontos.
 - Os robôs: máquinas de guerra dos homens que passaram a caçar gente, ou coisa dos demônios? De que lado estão? Um primeiro sinal leve, antes de aparecerem, pode ser uma carcaça metálica queimada na estrada ou um feixe de luz reto demais no horizonte.
-- O sol parado na beira do mundo termina de cair quando Pajau arranca a espada (proposta já no jogo, ligada à cena do pôr do sol). Combina com a acusação do Luzeiro: "Cortou a lua e esqueceu".
+- A fresta de sol na fumaça se fecha quando Pajau arranca a espada (proposta já no jogo, ligada à cena do pôr do sol). Combina com a acusação do Luzeiro: "Cortou a lua e esqueceu".
 
 ## Capítulo 1 implementado (falas e detalhes são proposta do Claude, ajustar com o usuário)
 
-1. **Cova sem dono (`abertura.js`, `poente.js`):** tela preta, coração, "O sol parou na beira do mundo. Ninguém ficou para ver." Pôr do sol no cemitério, corvos na lápide, a pá de quem o enterrou. Uma mão sai da lama, depois a outra; ele se puxa para fora e cai: "...Ar." **O jogador segura a direção e o arrasta** até uma poça, onde ele vê o próprio reflexo: "Esse rosto... De quem é?" Um cheiro passa: "Esse cheiro..." O pano dela se solta da lápide, voa por cima dele e se enrola no cabo da espada: "Você." Ele levanta, manca até lá e se apoia nela: "Você ficou." Ao arrancá-la, três raios descem, o sol termina de cair e a chuva começa a lavar a lama. "O que estou fazendo aqui?"
+1. **Cova sem dono (`abertura.js`, `poente.js`):** tela preta, coração, "A fumaça abriu. Deu pra ver o sol. Ninguém ficou para ver." Pôr do sol no cemitério, corvos na lápide, a pá de quem o enterrou. Uma mão sai da lama, depois a outra; ele se puxa para fora e cai: "...Ar." **O jogador segura a direção e o arrasta** até uma poça, onde ele vê o próprio reflexo: "Esse rosto... De quem é?" Um cheiro passa: "Esse cheiro..." O pano dela se solta da lápide, voa por cima dele e se enrola no cabo da espada: "Você." Ele levanta, manca até lá e se apoia nela: "Você ficou." Ao arrancá-la, três raios descem, o sol termina de cair e a chuva começa a lavar a lama. "O que estou fazendo aqui?"
 2. **Carnaubal:** treino com espantalhos, árvores para escalar, dicas que somem ao serem cumpridas.
 3. **Casa de taipa:** uma voz atrás da porta avisa que as bestas seguem a luz e que todos correram para a igreja.
 4. **Igreja do Último Sino:** primeira luta, com barreira de sombras. Depois, um senhor velho (decisão do usuário) fala sem abrir a porta, com medo: "Eu enterrei um rapaz com esse rosto. Já faz semanas." Era um bom rapaz, que nunca levantou a voz: "Esse ódio no teu olho, ele não tinha." "Então eu não sou ele." Ele viu uma moça desconhecida no enterro, levando um pano: "Mas não era assim." "Quem chora daquele jeito não é parente."
@@ -62,7 +63,7 @@ Quatro relatos de fugitivos ficam em lugares altos. O último diz: "Vi um homem 
 
 1. **Estrada:** postes sem luz, um pau de arara largado, a ponte, a rua com cruzes de giz nas portas. A cada trecho, sinais de quem fugiu.
 2. **Capela de Santa Luzia:** dentro, cantam. Padre Inácio não abre a porta: "Besta também aprendeu a pedir pra entrar." Uma criança é a única que percebe quem está lutando do lado de fora.
-3. **A vigília:** três noites segurando a porta. As velas são a fé deles; a cada batida, uma se apaga.
+3. **A vigília:** três ataques segurando a porta. As velas são a fé deles; a cada batida, uma se apaga.
 4. **A porta abre:** o padre ainda desconfia ("Quem luta com besta pode ser besta também." "Pode."); uma mulher reconhece Pajau: carregou o pai dela nas costas na cheia e ria, agora está "seco de fome e cheio de ódio". "O ódio é o que me deixa de pé."; a criança viu tudo pelo buraco da porta. Uma moça passou por ali, com sangue na manga, e disse o próprio nome, mas a criança, o padre e Pajau não conseguem lembrar. Ela é chamada de **a Menina Esquecida**.
 5. **Final:** as estrelas começam a cair. "Não era uma. Eram todas." O Luzeiro foi só o primeiro.
 
@@ -118,6 +119,6 @@ Foi o próprio Pajau quem cortou a lua e parou a noite, antes de morrer. A espad
 
 - **Capítulo 2:** feito, acima. Substituiu a ideia de bioma subterrâneo, que fica guardada.
 - **Capítulo 3:** o velho da igreja sabe como ele morreu.
-- **Final possível:** desfazer o corte traz o amanhecer, mas ele volta à cova.
+- **Final possível:** desfazer o corte abre a fumaça e traz o sol, mas ele volta à cova.
 
 O código está em `jogo/js/historia.js`: `GATILHOS`, `DICAS` e `passoHistoria()`. Relatos e frutos ficam em `terreno.js`.

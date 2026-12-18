@@ -6,7 +6,7 @@ Jogo de ação 2D em pixel art, com espada, escuridão e sertão. Roda direto no
 
 ## A história
 
-O sol desceu e não voltou. Um homem sai da própria cova, de terno, sem lembrar quem era. Na lápide está o nome dele: Pajau. Preso nela, um pano vermelho com o cheiro de alguém que ele não consegue lembrar, e uma mancha que não é de terra.
+A fumaça tapou o sol e chove cinza. Um homem sai da própria cova, de terno, sem lembrar quem era. Na lápide está o nome dele: Pajau. Preso nela, um pano vermelho com o cheiro de alguém que ele não consegue lembrar, e uma mancha que não é de terra.
 
 As bestas tomaram a estrada, o povo se escondeu nas igrejas e a lua tem um corte no meio.
 
@@ -66,7 +66,7 @@ Se ele não responder, confira se está pareado no sistema, clique na janela do 
 ![Pajau diante da capela de Santa Luzia, com velas acesas nas janelas](docs/imagens/capela.png)
 
 - **Capítulo 1:** do cemitério à igreja e à estrada, com o primeiro boss.
-- **Capítulo 2, Quem Reza:** a estrada até a capela onde o povo se esconde, e três noites defendendo a porta.
+- **Capítulo 2, Quem Reza:** a estrada até a capela onde o povo se esconde, e três ataques seguidos contra a porta.
 - **Capítulo 3, Água Clara:** um minuto de paz numa cachoeira, o arqueiro que não olha quem mata e uma cidade tomada.
 - Progresso salvo no próprio navegador e nota no fim de cada capítulo.
 

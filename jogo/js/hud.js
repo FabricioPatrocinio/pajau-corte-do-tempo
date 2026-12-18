@@ -14,13 +14,12 @@ function desenhaHud(cx){if(!jogo.comecou){desenhaTitulo();return;}if(hist.cena==
   for(let i=0;i<4;i++){const k=clamp(pj.guarda-i,0,1);R(g,12+i*18,34,16,2,'#241c30');R(g,12+i*18,34,16*k,2,k>=1?'#8fd0f0':'#4a6a8f');}
   desenhaFaixas();
   if(ult.fase==='carga'){for(let i=0;i<estagio();i++)R(g,12+i*9,43,7,2,i<ult.nivel?FOME.cores[i]:'#3b3160');textoS(g,ult.n||ult.nivel?ult.nivel===4?'FINALIZAÇÃO':`${ISSEN.cortes[ult.nivel-1]+1} CORTES`:'',16+estagio()*9,42,'#dfe8ff');}
-  else if(ult.fase==='vidro')textoS(g,`CORTE ${ult.i+1}/${ult.n+1}`,12,42,'#dfe8ff');
   if(estilo.r>=0&&estilo.mostra>0){const[b,n,c]=PATENTES[estilo.r],px=PATENTES[estilo.r+1]?.[0]||330,s=estilo.pop>0?3:2,w=larg(n,2);g.globalAlpha=Math.min(1,estilo.mostra);textoS(g,n,W-12,14,c,s,1);R(g,W-12-w,28,w,1,'#2c2440');R(g,W-12-w*clamp((estilo.v-b)/(px-b),0,1),28,w*clamp((estilo.v-b)/(px-b),0,1),1,c);g.globalAlpha=1;}
   if(hud.t<3.6&&!naArena()&&!naVigia()&&hist.entra<=0&&hud.lugar>=0&&!gritos.length){const a=Math.min(1,hud.t*1.6,(3.6-hud.t)*1.4),n=LUGARES[hud.lugar][1],w=larg(n,2)/2+14;g.globalAlpha=clamp(a,0,1);textoS(g,n,172,58,'#efe8ff',2,.5);R(g,172-w*smooth(hud.t),74,w*2*smooth(hud.t),1,'#8f7dff');g.globalAlpha=1;}
   if(hud.ajuda>0){g.globalAlpha=Math.min(1,hud.ajuda)*.92;const t=pad.ativo?ajudaPad():[['A D','MOVER'],['ESPAÇO','PULAR'],['J','COMBO'],['K','SAQUES'],['L','TELEPORTE'],['Q','DEFENDER'],['R','SEGURAR'],['ESC','PAUSA']];let x=14;for(const[a,b]of t){textoS(g,a,x,H-13,'#ffffff');x+=larg(a)+5;textoS(g,b,x,H-13,'#a79cc4');x+=larg(b)+13;}g.globalAlpha=1;}
   desenhaBarraChefe();if(hist.cap===2)desenhaHud2();else if(hist.cap===3)desenhaHud3();
   desenhaHistoriaTela(cx,Math.round(cam.y));
-  if(pj.est==='morto'){g.globalAlpha=smooth(pj.t/1.1)*.8;R(g,0,0,W,H,'#05030a');g.globalAlpha=smooth(pj.t-.5);textoS(g,'A NOITE VENCEU',W/2,120,'#e0283f',3,.5);g.globalAlpha=1;}
+  if(pj.est==='morto'){g.globalAlpha=smooth(pj.t/1.1)*.8;R(g,0,0,W,H,'#05030a');g.globalAlpha=smooth(pj.t-.5);textoS(g,'VOCÊ CAIU',W/2,120,'#e0283f',3,.5);g.globalAlpha=1;}
   else desenhaMira();}
 function desenhaMira(){const e=LB/visao.vw,x=Math.round(rato.x*e),y=Math.round(rato.y*e),c=iai.cd>0?'#6a5f8f':'#efe8ff';for(const[a,b,l,h]of[[-5,0,3,1],[3,0,3,1],[0,-5,1,3],[0,3,1,3]]){R(g,x+a+1,y+b+1,l,h,'#05030a');R(g,x+a,y+b,l,h,c);}R(g,x,y,1,1,'#e0283f');}
 function desenhaTitulo(){const t=jogo.t,k=outCubic(t/1.2);g.globalAlpha=.34;R(g,0,0,W,H,'#05030a');g.globalAlpha=k;textoS(g,'PAJAU',W/2,86,'#f4f0ff',8,.5);textoS(g,'CORTE DO TEMPO',W/2,136,'#b7a8ef',2,.5);g.globalAlpha=1;

@@ -126,12 +126,12 @@ Os dois capítulos ficam no mesmo mapa: o 1 vai até `CAP1` (4150) e o 2 daí at
 - **Paleta:** `GRADE` esfria o cenário por multiplicação, só onde há desenho (senão pinta o céu). As velas continuam quentes.
 - **Penitente:** carrega uma porta como escudo. Golpe de frente não passa; vale ir pelas costas (Shift), usar golpe forte ou a ult. Duas quebras destroem a porta.
 - **Carpideira:** flutua e solta lamentos teleguiados. Um corte derruba; a defesa perfeita devolve com 4 de dano.
-- **Vigília:** três noites em `ONDAS`. `vig.fe` são as 10 velas. Besta na porta, com Pajau a mais de 60 px, apaga uma vela a cada 1,8 s, e nunca duas em menos de 1,5 s. Sem velas, recomeça a noite com 6. Cada noite vencida devolve 2.
+- **Vigília:** três ataques em `ONDAS`. `vig.fe` são as 10 velas. Besta na porta, com Pajau a mais de 60 px, apaga uma vela a cada 1,8 s, e nunca duas em menos de 1,5 s. Sem velas, recomeça o ataque com 6. Cada ataque vencido devolve 2.
 - **Adro fechado:** `fechaAdro()` tira os inimigos deixados na estrada e limita a arena durante a vigília.
 
 **Progresso:** salva em `localStorage`. Recomeçar o capítulo 2 restaura vida e cortes do início dele, para o amuleto não somar sem fim. As notas são DE PÉ, BRABO, ARRETADO e LENDA.
 
-**Medido com robô:** estrada em cerca de 1 min; vigília em 1 min, sem mortes, com 10, 7 e 4 velas ao longo das noites. O robô reage mais rápido que uma pessoa: a dificuldade humana ainda precisa de retorno.
+**Medido com robô:** estrada em cerca de 1 min; vigília em 1 min, sem mortes, com 10, 7 e 4 velas ao longo dos ataques. O robô reage mais rápido que uma pessoa: a dificuldade humana ainda precisa de retorno.
 
 ## Capítulo 3: ÁGUA CLARA (2026-12-18)
 
@@ -161,6 +161,10 @@ Em chefes novos, siga as quatro regras. O Luzeiro ainda usa `musicaChefe` (`peso
 - Chuva leve e neblina no cemitério e no carnaubal; a chuva some antes da casa de taipa. A neblina fica mais densa nos lugares listados em `BRUMAS`. Raios a cada 5 a 14 s, ao acaso, com trovão atrasado. Tudo depende de `amb.t`: na ult, as gotas param no ar.
 - Abertura em `COVA` (`historia.js`), 12 s, qualquer tecla pula: raio, terra rachando, ele sobe da fenda, cai de joelhos com a dor, levanta.
 - `GATILHOS` usa nomes (`casa`, `besta`...). Uma fala espera a anterior e não dispara em luta.
+
+## Fumaça e cinza (`fumaca.js`, 2026-12-18)
+
+O usuário definiu que o sol raramente aparece: o céu vive coberto de fumaça e cinza. `FUMACA` diz quanto cada céu de `ceus.js` fica coberto (0 a 1) e `fumaca.k` segue esse valor aos poucos. Duas faixas de rolos correm em velocidades diferentes, atrás do cenário. `quantaCinza()` controla a cinza que cai e some com chuva forte e nas frestas de sol. Frestas: abertura (fecha quando ele arranca a espada) e buritizal (fecha quando o Serafim aparece e na estrada da cidade).
 
 ## Som da tempestade
 

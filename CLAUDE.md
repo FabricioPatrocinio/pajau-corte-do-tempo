@@ -24,7 +24,8 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - **História pé no chão:** demônios iniciaram o fim do mundo e pouco se sabe. Capítulos se ligam por névoa (`bruma.js`), nunca por portal.
 - **Morte de chefe é execução com interrogatório** (`juizo.js`): espadas negras o prendem no ar, ele mente, Pajau vai embora e elas terminam. Todo chefe novo precisa de falas em `INTERROGA` e `SUPLICA`.
 - **Símbolos proibidos (usuário):** nada de pentagrama, estrela de Davi ou símbolo religioso/esotérico no poder do Pajau; ele não acredita nos falsos mestres.
-- **Pajau ficou três semanas enterrado** (usuário, 2026-12-18): magro, desnutrido e tomado de ódio; quem o conheceu diz que era um bom rapaz. O sol parou no dia seguinte ao enterro (DIA 1 dos relatos). Não existe mais o mistério dos "três dias".
+- **Pajau ficou três semanas enterrado** (usuário, 2026-12-18): magro, desnutrido e tomado de ódio; quem o conheceu diz que era um bom rapaz. A fumaça tapou o sol no dia seguinte ao enterro (DIA 1 dos relatos). Não existe mais o mistério dos "três dias".
+- **O sol quase nunca aparece** (usuário, 2026-12-18): céu coberto de fumaça e cinza. Só há duas frestas, a abertura e o buritizal do capítulo 3. Nada de "a noite venceu", "amanheceu" ou contar noites. Quantidade por céu em `FUMACA` (`fumaca.js`); céu novo precisa de um valor lá.
 - **Nunca há paz** (usuário): ele busca a noiva; monstros em todo lugar, cidades tomadas há dias, quem sobrou se esconde no mato. Gente em cena é exceção, e lugar calmo é interrompido sem aviso.
 - **Eles eram noivos; o fim veio antes do casamento** (usuário). Ninguém confia no Pajau de cara. Conversa nunca durante a luta (`conversaEspera`, em `historia.js`).
 - **Música avisa a situação:** lugar desconhecido, monstro perto e todos mortos têm sons diferentes (`musica.js`).

@@ -85,7 +85,7 @@ function passoHistoria(dt){hist.t+=dt;hist.aviso=Math.max(0,hist.aviso-dt);hist.
   if(viu('besta')&&!hist.igreja){if(pj.x>BARREIRA-14){pj.x=BARREIRA-14;if(!hist.aviso){hist.aviso=5;fala('AS SOMBRAS FECHARAM O CAMINHO.');}}
     if(hist.luta&&!restam(2000,BARREIRA)){hist.igreja=true;sfx.estoura();sfx.sino();Object.assign(hist,{cena:'velho',trava:true,t:0});pj.est='livre';pj.vx=0;legendas.length=0;balao=null;
       diz(VELHO,'NÃO CHEGA PERTO DESSA PORTA.',2.6);diz(EU,'AS BESTAS CAÍRAM. TODAS.',2.4);diz(VELHO,'EU VI. FOI ISSO QUE ME DEU MEDO.',3);
-      diz(VELHO,'EU ENTERREI UM RAPAZ COM ESSE ROSTO. JÁ FAZ SEMANAS.',3.8);diz(EU,'SEMANAS?',1.6);diz(VELHO,'TRÊS. NO DIA SEGUINTE O SOL PAROU. HOJE EU CONTO PELO SINO.',4.2);
+      diz(VELHO,'EU ENTERREI UM RAPAZ COM ESSE ROSTO. JÁ FAZ SEMANAS.',3.8);diz(EU,'SEMANAS?',1.6);diz(VELHO,'TRÊS. NO DIA SEGUINTE A FUMAÇA TAPOU O SOL. EU CONTO PELO SINO.',4.6);
       diz(VELHO,'TU TÁ SÓ PELE E OSSO.',2.4);diz(EU,'QUEM FOI QUE ME ACORDOU?',2.2);diz(VELHO,'NÃO SEI. QUEM EU ENTERREI ERA UM BOM RAPAZ. NUNCA LEVANTOU A VOZ.',4.4);diz(VELHO,'ESSE ÓDIO NO TEU OLHO, ELE NÃO TINHA.',3.2);diz(EU,'ENTÃO EU NÃO SOU ELE.',2.4);
       diz(VELHO,'TINHA UMA MOÇA NO ENTERRO. FICOU LONGE, NÃO FALOU COM NINGUÉM.',4.2);diz(VELHO,'LEVAVA UM PANO IGUAL AO DA TUA BAINHA. MAS NÃO ERA ASSIM.',4);diz(EU,'QUEM ERA ELA?',1.8);diz(VELHO,'QUEM CHORA DAQUELE JEITO NÃO É PARENTE. MAS NINGUÉM AQUI SABE.',4.2);
       diz(VELHO,'ELES SAEM DA NÉVOA, NO FIM DA ESTRADA. SE TU É GENTE, PROVA LÁ.',4.2);}}
