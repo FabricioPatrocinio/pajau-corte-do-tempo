@@ -41,6 +41,8 @@ Se ele não responder, confira se está pareado no sistema, clique na janela do 
 | Surgir em cima do inimigo | W + Shift | Cima + B | Cima + ○ |
 | Defender | Q | LB ou LT | L1 ou L2 |
 | Corte do Tempo (segure e solte) | R | RT | R2 |
+| Guardar a espada com calma (opcional, depois da luta) | Botão direito | Y | Triângulo |
+| Revide: ataque na hora em que o tiro inimigo chega, e ataque de novo | Clique | X | Quadrado |
 | Mirar | Mouse | Analógico direito, ou automático | Analógico direito, ou automático |
 | Ajuda | H | Start | Options |
 | Recomeçar | T | Segure Select por 1 s | Segure Share/Create por 1 s |

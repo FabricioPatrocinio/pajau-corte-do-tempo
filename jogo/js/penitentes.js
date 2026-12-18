@@ -11,7 +11,7 @@ function aparaPorta(e,dir,forca,ang){if(e.tipo!=='penitente'||e.semPorta||ultAti
   if(forca>=2.2){e.porta=(e.porta??2)-1;sfx.palha();toca('divide',.5,.8);e.est='dor';e.t=0;e.tonto=1.1;e.vx=dir*90;for(let i=0;i<22;i++)solta(x,y+rand(-18,18),dir*rand(20,190),rand(-160,20),rand(.4,1),['#b5956a','#7a5a3a','#3a2a20'],{g:380,s:rand()<.5?3:2});
     if(e.porta<=0){e.semPorta=true;grito('PORTA PARTIDA','#e0bd7c');}return true;}
   e.branco=.04;sfx.bloqueia();bate(.04,2,dir);pj.vx=-dir*120;for(let i=0;i<8;i++)solta(x,y+rand(-14,14),-dir*rand(30,150),rand(-90,30),rand(.15,.4),['#ffe9b0','#b5956a'],{g:300,risco:1});feito('tentou');return true;}
-function passoCarpideira(e,dt){const T=e.T,dx=pj.x-e.x,ad=Math.abs(dx);e.voo=12+Math.sin(amb.t*2+e.x0)*4;
+function passoCarpideira(e,dt){const T=e.T,dx=pj.x-e.x,ad=Math.abs(dx);e.voo=12+Math.sin(amb.t*2+e.x0)*4;if(passoMedo(e,dt))return;
   if(e.est==='livre'){const visto=ad<300&&pj.hp>0;if(visto)e.f=dx<0?-1:1;const alvo=visto?(ad<130?-e.f:ad>190?e.f:0):Math.abs(e.x0-e.x)>12?Math.sign(e.x0-e.x)*.5:0;e.vx=lerp(e.vx,alvo*T.vel,dt*4);if(visto&&(e.esp-=dt)<=0){e.est='aviso';e.t=0;sfx.pranto();}}
   else if(e.est==='aviso'){e.vx*=Math.pow(.02,dt);e.f=dx<0?-1:1;if(Math.random()<dt*40){const a=rand(TAU);solta(e.x+Math.cos(a)*24,meioY(e)-12+Math.sin(a)*24,-Math.cos(a)*60,-Math.sin(a)*60,.38,PRANTO,{a:1});}
     if(e.t>=T.aviso){lamentos.push({x:e.x+e.f*12,y:meioY(e)-14,a:Math.atan2(peY()-24-meioY(e)+14,dx),t:0,de:e});e.est='rec';e.t=0;}}
@@ -22,7 +22,7 @@ const cortando=d=>((pj.est==='golpe'&&pj.arcoFeito&&pj.t<pj.golpe.prep+pj.golpe.
 function passoLamentos(dt){for(let i=lamentos.length-1;i>=0;i--){const l=lamentos[i];l.t+=dt;let fim=l.t>4;
   if(l.volta){const e=l.de;if(!vivo(e))fim=true;else{l.a=Math.atan2(meioY(e)-l.y,e.x-l.x);if(Math.hypot(e.x-l.x,meioY(e)-l.y)<15){fere(e,{dano:4,dir:Math.cos(l.a)<0?-1:1,forca:2});fim=true;}}}
   else{let d=Math.atan2(peY()-25-l.y,pj.x-l.x)-l.a;d=Math.atan2(Math.sin(d),Math.cos(d));l.a+=clamp(d,-1.5*dt,1.5*dt);
-    if(pj.hp>0&&pj.est!=='esquiva'){const s=Math.cos(l.a)<0?-1:1,perto=Math.abs(l.x-pj.x),alto=Math.abs(l.y-peY()+25);if(perto<52&&alto<36&&cortando(s)){fim=true;sfx.corteV();somaEstilo(12);bate(.04,2,pj.f);}
+    if(pj.hp>0&&pj.est!=='esquiva'){const s=Math.cos(l.a)<0?-1:1,perto=Math.abs(l.x-pj.x),alto=Math.abs(l.y-peY()+25);if(perto<52&&alto<36&&cortando(s)){fim=true;tentaRevide(l.de);sfx.corteV();somaEstilo(12);bate(.04,2,pj.f);}
       else if(perto<12&&alto<28){if(pj.est==='defesa'&&pj.t<DUELO.perfeita){l.volta=true;l.t=0;sfx.perfeita();bate(.07,3,-s);somaEstilo(26);grito('DEVOLVIDO','#9fe8ff');}else if(pj.est==='defesa'&&s*pj.f<0){pj.guarda=Math.max(0,pj.guarda-1);pj.gEspera=1.1;sfx.bloqueia();fim=true;}else if(fereHeroi(s))fim=true;}}}
   const v=l.volta?420:118;l.x+=Math.cos(l.a)*v*dt;l.y+=Math.sin(l.a)*v*dt;if(l.y>chao(l.x)-4)l.y=chao(l.x)-4;if(Math.random()<dt*30)solta(l.x,l.y,rand(-8,8),rand(-8,8),.5,PRANTO,{});
   if(fim){for(let k=0;k<14;k++)solta(l.x,l.y,rand(-110,110),rand(-110,110),rand(.2,.5),PRANTO,{a:.93,risco:1});lamentos.splice(i,1);}}}

@@ -14,7 +14,8 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - **Decisões de história:** o início lento é intencional, não acelerar. A amada é "a Menina Esquecida": ninguém lembra o nome dela, nunca dê um nome.
 - **Visual novo do Pajau já está no jogo** (`docs/14-conceito-pajau.md`): magro, terno preto, sem capa, pano dela na bainha. Aguarda retorno do usuário.
 - **Direção (usuário, 2026-12-18):** menos referência regional, mais cinematográfico. Cada fase tem um céu próprio (`ceus.js`); vermelho-sangue é do capítulo final.
-- **Falta fazer, já combinado:** estágios do R por combo sem apanhar e finalização por monstro (`docs/14`); avanço segurando triângulo; guardar a espada devagar no fim da luta; perto de gente ele não saca.
+- **Feito em 2026-12-18, aguarda retorno:** estágios do R, espadas negras e finalizações (`fome.js`, `docs/04-ult.md`); guardar a espada, aura e revide contra ataque de longe (`guardar.js`, `cratera.js`, `revide.js`, `docs/12`).
+- **Falta fazer, já combinado:** finalização própria do Luzeiro; avanço segurando triângulo; perto de gente ele não saca.
 - Nunca ponha comentário `//` no meio de uma linha longa de JS; rode `node --check` em `jogo/js/*.js` após editar.
 - V10, V11 e V12 em `prototipos/` são referências; não apague nem altere sem pedido explícito.
 - Sprites em `assets/gerados/` saem de `python3 ferramentas/gerar_sprites.py`; não edite à mão.
@@ -26,7 +27,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 
 ## Ultimate V12: decisão e implementação
 
-- **Em `jogo/`, a ult começa com 2 cortes** e cresce com as lascas da lua dos espantalhos (`amuletos.js`). Os níveis abaixo são o máximo.
+- **Em `jogo/`, o R tem 4 estágios** que sobem lutando sem apanhar; as lascas da lua são o teto. Leia o começo de `docs/04-ult.md`. Os níveis abaixo são os da V12.
 - Segurar **R** concentra; soltar executa. A mira acompanha o cursor e é travada ao soltar.
 - Carga abaixo de 0,68 s: nível 1, duas passagens. De 0,68 s até antes de 1,30 s: nível 2, quatro passagens. A partir de 1,30 s: nível 3, seis passagens.
 - Pajau alterna passagens pela linha da mira, avançando e voltando. Se houver inimigo alinhado dentro do alcance, atravessa esse alvo; caso contrário, percorre uma distância fixa.

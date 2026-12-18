@@ -179,6 +179,16 @@ Joga no Chrome headless, salva fotos e mostra cada erro de JS uma vez. O comando
 
 Verificado em 2026-12-18, no Chrome: abertura, espada, escalada e salto entre árvores, combo, as três extensões do violeta, Instante, defesa perfeita, bloqueio, contra-corte, morte com retorno ao ponto seguro e fim do capítulo. Média de 3 ms por quadro. **Não verificado:** som (o teste roda mudo), Firefox e a dificuldade nas mãos de uma pessoa.
 
+## Guardar a espada, aura e revide (2026-12-18)
+
+- **Guarda seca (`guardar.js`, `GUA.seca`):** combo terminado e jogador parado, Pajau gira a lâmina e encaixa em 0,56 s. Qualquer ação interrompe.
+- **Guarda com calma (`GUA.calma`):** opcional. Ao matar o último inimigo por perto aparece o convite por 6 s; botão direito (triângulo/Y) saca, sacode, gira, desliza devagar, para e encaixa (3 s). Mover ou atacar cancela. Recompensa: guarda cheia e +6 de fome.
+- **Som da bainha:** sintetizado em `guardar.js`: `raspa` (aço na boca da bainha), `aco` (ressonância da lâmina), `sala` (eco). Substitui `desliza` e `encaixa` do `som.js`.
+- **Aura (`cratera.js`):** esfera roxa fechada em volta do corpo, na defesa, na defesa perfeita e na queda do Luzeiro.
+- **Revide (`revide.js`, `REV`):** atacar com clique limpo (até 0,28 s antes) quando o lamento da carpideira ou a espada do Luzeiro chega corta o projétil e leva Pajau para cima de quem atirou. O mundo quase para por 0,95 s; outro toque desce a lâmina e mata (no chefe, 4 de dano). Sem toque, ele poupa o monstro. Fora do tempo, só corta o projétil, como antes. Defesa perfeita continua devolvendo.
+- **Medo:** quem está perto interrompe o ataque, treme e recua por cerca de 3 s (`assusta`, `passoMedo`).
+- Verificado no Chrome sem erros de JS: capítulo 1, controle, vigília (robô, 0 mortes), Luzeiro (robô, 50 s). O revide com o clique certo foi testado na carpideira; na espada do Luzeiro, ainda não. Som não foi ouvido.
+
 ## Próximos passos sugeridos, em ordem
 
 1. Feedback do usuário: janelas do Instante e do brilho, dificuldade, ritmo das falas. O violeta com três extensões limpa a igreja inteira; avaliar se é recompensa justa.
