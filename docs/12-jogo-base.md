@@ -17,6 +17,7 @@ Shift voltou da V10; Q (defesa) e S (descer) são novos. Os tempos e níveis da 
 | `base.js` | tela, entrada, relevo `chao(x)`, fonte em pixel | resolução, buffer de comandos |
 | `ambiente.js` | céu, lua, nuvens, camadas, mundo, luzes, capim | paleta `COR`, posições em `fazMundo()` |
 | `pecas.js` | peças reutilizáveis: cruzes, lápides, mausoléu, portão, velas | `cemiterio()` com outra `sem` gera outro cemitério |
+| `construcoes.js` | casa, igreja, carroça e cruzeiro em escala real | régua `METRO` |
 | `clima.js` | chuva, neblina, raios no céu, fenda do túmulo | tabela `CLIMA` |
 | `efeitos.js` | partículas, arco de corte, lâmina, tremor, hit-stop | cores em `TOM`, `impacto()` |
 | `inimigos.js` | lobo e cangaceiro sombra | tabela `TIPOS`, posições em `ORIGEM` |
@@ -30,7 +31,7 @@ Shift voltou da V10; Q (defesa) e S (descer) são novos. Os tempos e níveis da 
 | `som.js` | arquivos e síntese | objeto `sfx` |
 | `musica.js` | trilha que reage à cena, tema dela | `TEMA`, `ACORDES`, `cenaMusical()` |
 | `hud.js` | barras, estilo, lugares, título | `LUGARES`, `PATENTES` |
-| `visao.js` | recuo da câmera no alto, vulto de vermelho | `NIVEIS` |
+| `visao.js` | recuo da câmera no alto, vulto de vermelho | `NIVEIS`, `LARGOS` |
 | `principal.js` | ordem do laço, câmera, reinício | câmera em `atualiza()` |
 | `sprites-dados.js` | **gerado**, não editar | `ferramentas/gerar_sprites.py` |
 
@@ -70,7 +71,7 @@ Pedido do usuário: dash como o do Vergil. Pajau some, cruza 104 px em 0,12 s se
 
 Ideia do usuário: em cima das árvores o campo de visão aumenta, para ajudar a resolver mistérios.
 
-- Em plataformas a partir de 70 px de altura a vista vai de 480 para 640 de largura; a partir de 116 px, para 960 (o dobro). No chão, volta. Céu, HUD e textos ficam na tela base (`LB`×`AB`); `W` e `H` são a vista atual.
+- Em plataformas a partir de 60 px de altura a vista vai de 480 para 640 de largura; a partir de 150 px, para 960 (o dobro). No chão, volta, menos nos trechos de `LARGOS` (carnaubal, igreja e Boca), que ficam em 640 para as construções caberem. Céu, HUD e textos ficam na tela base (`LB`×`AB`); `W` e `H` são a vista atual.
 - **Primeiro mistério:** no topo das árvores do carnaubal dá para ver alguém de vermelho parado na pedra distante. Um relâmpago, e sumiu. Do chão não se vê.
 - Para criar outra pista do alto, use `visao.k` (0 no chão, 1 no topo) como transparência, igual a `desenhaVulto`.
 
@@ -82,6 +83,23 @@ Composta no código, em Si menor, o tom medido de `music-sertao.ogg`, que contin
 - **Luta:** violoncelo e tambor; mais estilo acrescenta camadas, e em BRABO ou acima o tema dela entra.
 - **Cova:** graves longos e piano esparso. **Alto das árvores:** coro leve. **Ult:** tudo abafado, como se o tempo parasse.
 - A guitarra original do usuário pode substituir qualquer camada.
+
+## Escala real
+
+Pedido do usuário: cada coisa do tamanho que tem na vida real. Pajau tem 1,80 m = 52 px, então **1 m = 29 px** (`METRO`). Toda peça nova deve seguir esta régua:
+
+| Peça | Tamanho | Pixels |
+|---|---|---|
+| Porta de casa | 2,2 m | 64 |
+| Casa de taipa, até a cumeeira | 4,3 m | 126 |
+| Igreja, até a ponta da cruz | 12 m | 350 |
+| Mausoléu, com porta de 2,1 m | 4 m | 115 |
+| Carnaúba | 7 a 10 m | 214 a 288 |
+| Árvore de escalar | 10 a 12 m | 285 a 340 |
+| Mandacaru | 3 a 4 m | 78 a 118 |
+| Cerca | 1,1 m | 32 |
+
+O telhado da casa, o andaime, a cornija e a sineira da igreja são escaláveis. O último sino, um fruto e um relato estão na sineira.
 
 ## Terreno
 

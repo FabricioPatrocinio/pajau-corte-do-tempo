@@ -87,7 +87,7 @@ function desenhaHistoriaMundo(cx){const t=amb.t;desenhaPanoDela(cx);desenhaPega(
   for(const r of RELATOS){if(hist.lidos.has(r[0]))continue;const x=r[0]-cx,y=chao(r[0])-r[1]-9+Math.sin(t*2+r[0])*1.5;if(x<-20||x>W+20)continue;luz(x,y,15,'#ffb45e',.6);R(g,x-4,y-5,8,9,'#e8dcc4');R(g,x-4,y-5,8,1,'#fff6de');for(const j of[-2,0,2])R(g,x-3,y+j,5,1,'#8a6f5c');}
   for(const f of frutos){if(f.espera>0)continue;const x=f.x-cx,y=chao(f.x)-f.z-9+Math.sin(t*2.2+f.x)*1.6,v=f.tipo==='vida';if(x<-20||x>W+20)continue;luz(x,y,13,v?'#ff5a3a':'#8a5cff',.55);R(g,x-1,y-7,2,3,'#7d5a4b');for(const[a,b]of[[-4,-3],[1,-4],[-2,1]]){R(g,x+a,y+b,4,4,v?'#8f2a2a':'#4a2f8f');R(g,x+a+1,y+b,2,2,v?'#ff8a5c':'#b99aff');R(g,x+a+1,y+b,1,1,'#ffffff');}}
   if(viu('besta')&&!hist.igreja){const x=BARREIRA-cx;if(x<W+40)for(let j=0;j<46;j++){const y=chao(BARREIRA)-j*4,s=Math.sin(t*2.4+j*.5)*7;R(g,x-9+s,y,18+Math.sin(t*3+j)*5,4,j%2?'#0b0711':'#1a1030');if(j%4===0)R(g,x+s*1.4,y,2,1,'#8a5cff');}}
-  if(passagemAberta()){const x=TX-cx,y=chao(TX);luz(x,y-24,70+Math.sin(t*3)*6,'#8a4dff',.9);for(let i=0;i<5;i++){const a=t*1.4+i*1.26;raio(x,y-24,x+Math.cos(a)*27,y-24+Math.sin(a)*24,'#d9a0ff');}}}
+  if(passagemAberta()){const x=TX-cx,y=chao(TX);luz(x,y-40,90+Math.sin(t*3)*6,'#8a4dff',.9);for(let i=0;i<5;i++){const a=t*1.4+i*1.26;raio(x,y-40,x+Math.cos(a)*42,y-40+Math.sin(a)*38,'#d9a0ff');}}}
 const frutos=FRUTOS.map(([x,tipo,z])=>({x,tipo,z,espera:0}));
 function passoFrutos(dt){for(const f of frutos){if(f.espera>0){f.espera-=dt;continue;}if(Math.abs(pj.x-f.x)>15||Math.abs(pj.z-f.z-4)>26||pj.hp<=0)continue;
   if(f.tipo==='vida'){if(pj.hp>=pj.hpMax)continue;pj.hp=Math.min(pj.hpMax,pj.hp+2);}else{if(pj.guarda>=4&&ult.cd<=0)continue;pj.guarda=4;ult.cd=0;}

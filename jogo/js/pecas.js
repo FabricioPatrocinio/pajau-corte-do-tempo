@@ -25,14 +25,15 @@ function lapide(q,x,b,w,h,{topo='redondo',inc=0,nome=null,T=TOM_PEDRA}={}){for(l
 const vela=(q,x,b,h=4,mundo=true)=>{R(q,x,b-h,2,h,'#e8dcd0');R(q,x,b-1,3,1,'#b8a8a0');R(q,x,b-h-2,1,2,'#ffd68c');if(mundo)amb.luzes.push({x,y:b-h-1,r:12,c:'#ff8a3d',f:1+(x%9)*.7});};
 function monte(q,x,b,w=26,h=6){for(let i=-w/2;i<w/2;i++){const k=Math.round(Math.sqrt(Math.max(0,1-(i/(w/2))**2))*h);R(q,x+i,b-k+1,1,k+1,i%4?'#4e3040':'#3a2233');if(k>1&&i%3)R(q,x+i,b-k+1,1,1,'#8a6a74');}}
 // mausoléu pequeno com cruz celta no topo
-function mausoleu(q,x,b,n){const w=58,h=52,T=TOM_PEDRA;for(let j=0;j<h;j++)for(let i=0;i<w;i++){const v=n((x+i)/7,(j)/5);R(q,x-w/2+i,b-h+j,1,1,i>w-3?T.fio:j%9===8?T.esc:v>.66?T.claro:v<.3?T.esc:T.base);}
-  for(let j=0;j<15;j++)R(q,x-(w/2+4)*(1-j/15),b-h-j,(w+8)*(1-j/15),1,j===0||j===14?T.fio:j%4?T.base:T.esc);R(q,x-w/2-4,b-h,w+8,3,T.claro);R(q,x-w/2-4,b-h,w+8,1,T.fio);R(q,x-w/2-5,b-4,w+10,4,T.claro);R(q,x-w/2-5,b-4,w+10,1,T.fio);
-  for(const i of[-24,-16,14,22])for(let j=0;j<h-7;j++){R(q,x+i,b-5-j,4,1,T.claro);R(q,x+i+3,b-5-j,1,1,T.fio);}
-  R(q,x-10,b-38,21,34,'#0b0710');for(let i=0;i<10;i++)R(q,x-10+i,b-38-Math.round(Math.sqrt(100-(i-10)**2)*.6),21-i*2,1,'#0b0710');for(let i=-8;i<10;i+=4)R(q,x+i,b-41,1,37,'#5f5070');R(q,x-10,b-22,21,1,'#5f5070');
-  cruz(q,x,b-h-14,27,{tipo:'celta'});}
-function portao(q,x,b,w=46){const T=TOM_PEDRA;for(const s of[-1,1]){const p=x+s*w/2;for(let j=0;j<62;j++){R(q,p-5,b-j,10,1,j%10===9?T.esc:T.base);R(q,p+4,b-j,1,1,T.fio);}R(q,p-7,b-65,14,3,T.claro);R(q,p-7,b-65,14,1,T.fio);cruz(q,p,b-65,14,{tipo:'ferro'});}
-  for(let i=-w/2+5;i<=w/2-5;i++){const y=b-66-Math.round(Math.sqrt(Math.max(0,1-(i/(w/2-4))**2))*13);R(q,x+i,y,1,2,'#5f5070');if(i%6===0)R(q,x+i,y-4,1,4,'#8a7192');}
-  for(let i=0;i<3;i++)for(const k of[0,15])R(q,x-w/2+6+i*4,b-44+k,1,28,'#3d3050');linha(q,x-w/2+5,b-40,x-w/2+16,b-37,'#6b5a80');linha(q,x-w/2+5,b-12,x-w/2+16,b-9,'#6b5a80');}
+function mausoleu(q,x,b,n){const w=88,h=90,T=TOM_PEDRA;       // porta de 2,1 m
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const v=n((x+i)/7,(j)/5);R(q,x-w/2+i,b-h+j,1,1,i>w-3?T.fio:j%9===8?T.esc:v>.66?T.claro:v<.3?T.esc:T.base);}
+  for(let j=0;j<22;j++)R(q,x-(w/2+4)*(1-j/24),b-h-j,(w+8)*(1-j/24),1,j===0||j===21?T.fio:j%4?T.base:T.esc);R(q,x-w/2-4,b-h,w+8,3,T.claro);R(q,x-w/2-4,b-h,w+8,1,T.fio);R(q,x-w/2-5,b-4,w+10,4,T.claro);R(q,x-w/2-5,b-4,w+10,1,T.fio);
+  for(const i of[-40,-30,26,36])for(let j=0;j<h-7;j++){R(q,x+i,b-5-j,4,1,T.claro);R(q,x+i+3,b-5-j,1,1,T.fio);}
+  R(q,x-17,b-62,34,58,'#0b0710');for(let i=0;i<17;i++)R(q,x-17+i,b-62-Math.round(Math.sqrt(289-(i-17)**2)*.6),34-i*2,1,'#0b0710');for(let i=-14;i<17;i+=5)R(q,x+i,b-66,1,62,'#5f5070');for(const j of[24,46])R(q,x-17,b-j,34,1,'#5f5070');
+  cruz(q,x,b-h-21,34,{tipo:'celta'});}
+function portao(q,x,b,w=46){const T=TOM_PEDRA;for(const s of[-1,1]){const p=x+s*w/2;for(let j=0;j<104;j++){R(q,p-7,b-j,14,1,j%10===9?T.esc:T.base);R(q,p+6,b-j,1,1,T.fio);}R(q,p-10,b-108,20,4,T.claro);R(q,p-10,b-108,20,1,T.fio);cruz(q,p,b-108,22,{tipo:'ferro'});}
+  for(let i=-w/2+5;i<=w/2-5;i++){const y=b-108-Math.round(Math.sqrt(Math.max(0,1-(i/(w/2-4))**2))*22);R(q,x+i,y,1,2,'#5f5070');if(i%6===0)R(q,x+i,y-4,1,4,'#8a7192');}
+  for(let i=0;i<3;i++)R(q,x-w/2+9+i*5,b-82,1,80,'#4b3d60');linha(q,x-w/2+8,b-76,x-w/2+21,b-71,'#6b5a80',2);linha(q,x-w/2+8,b-14,x-w/2+21,b-9,'#6b5a80',2);}
 // Mausoléu e portão entram por posição; o resto a semente espalha em duas fileiras, sem cobrir os vãos pedidos.
 function cemiterio(q,x0,x1,pe,n,{sem=7,vaos=[],passo=14}={}){const r=semente(sem),livre=x=>!vaos.some(([a,b])=>x>a&&x<b),pano=['#5c1f33','#3b3158','#4a3543'];
   for(let x=x0+5;x<x1;x+=13+r()*15){const k=r(),a=r(),i=(r()-.5)*.22;if(k<.75)cruz(q,x,pe(x)-1,30+a*26,{tipo:['lenho','celta','pedra'][k*4|0],inc:i,T:TOM_MEIO});else lapide(q,x,pe(x)-1,12,20+a*8|0,{inc:i,T:TOM_MEIO});}
