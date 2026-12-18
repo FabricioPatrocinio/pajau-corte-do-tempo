@@ -25,7 +25,7 @@ Comece por [Contexto compartilhado](docs/00-contexto-compartilhado.md) para ente
 Abra no navegador:
 
 - [prototipos/v11-personagem-sombra.html](prototipos/v11-personagem-sombra.html): teste novo com o Martial Hero e o Shadow Monster reais; movimento, pulo, combo no clique esquerdo, lâmina no clique direito e ult com R.
-- [prototipos/v12-mapa-sertao.html](prototipos/v12-mapa-sertao.html): primeira área jogável do sertão, com câmera lateral, carnaúbas, túnel distante e os mesmos sprites/controles da V11.
+- [prototipos/v12-mapa-sertao.html](prototipos/v12-mapa-sertao.html): primeira área jogável do sertão em cinco telas de percurso, com câmera lateral, carnaúbas, túnel distante, layout que ocupa a janela e botão/atalho F para fullscreen.
 - [prototipos/v10-pixel-mini.html](prototipos/v10-pixel-mini.html): referência jogável de movimento, combate, câmera, ciclo do céu e atmosfera do sertão.
 
 As versões anteriores V5–V9 foram retiradas da pasta ativa para simplificar o projeto; continuam recuperáveis pelo histórico do Git. A V11 é um teste visual em HTML para validar os sprites antes da próxima etapa de engine. A visão de longo prazo ainda precisa decidir entre 2D e 3D.

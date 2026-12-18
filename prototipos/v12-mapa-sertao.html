@@ -7,27 +7,28 @@
 <style>
 :root{color-scheme:dark;--ink:#e9e4ef;--muted:#aaa3b5;--line:#403746;--accent:#a995ff}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#09080d;color:var(--ink);font:14px/1.45 system-ui,sans-serif}
-body{display:grid;place-items:center;padding:18px}
-main{width:min(100%,1040px)}
-header{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 auto 10px;max-width:960px}
-h1{font-size:17px;letter-spacing:.08em;text-transform:uppercase;margin:0;color:#f4efff}
-header p{margin:3px 0 0;color:var(--muted);font-size:12px}
-#reset{border:1px solid #554b63;background:#17131d;color:#eee7f5;padding:8px 12px;border-radius:4px;cursor:pointer}
-#reset:hover{border-color:#a995ff}
-#stage{width:100%;aspect-ratio:16/9;display:grid;place-items:center;background:#0b0910;border:1px solid var(--line);box-shadow:0 20px 70px #0009;overflow:hidden}
-canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges}
-footer{max-width:960px;margin:10px auto 0;color:#c3bdca;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px}
-.controls{display:flex;gap:14px;flex-wrap:wrap}.controls b{color:#f0e8ff;font-weight:650}
-#status{color:#a99fb0;text-align:right}
-@media(max-width:620px){body{padding:8px}header{align-items:start}footer{font-size:11px}#status{width:100%;text-align:left}}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#09080d;color:var(--ink);font:14px/1.45 system-ui,sans-serif}
+body{display:block;padding:0}
+main{width:100vw;height:100dvh}
+header{position:fixed;z-index:2;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:start;gap:12px;pointer-events:none}
+header>div,header button{pointer-events:auto}
+h1{font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0;color:#f4efff;text-shadow:0 1px 5px #000}
+header p{margin:2px 0 0;color:#d0c7d6;font-size:10px;text-shadow:0 1px 4px #000}
+button{border:1px solid #746783;background:#17131ddd;color:#eee7f5;padding:6px 9px;border-radius:4px;cursor:pointer;font:11px system-ui,sans-serif}
+button:hover{border-color:#c6b6ff}
+#stage{position:fixed;inset:0;width:100vw;height:100dvh;display:grid;place-items:center;background:#0b0910;overflow:hidden}
+canvas{display:block;max-width:100vw;max-height:100dvh;image-rendering:pixelated;image-rendering:crisp-edges}
+footer{position:fixed;z-index:2;left:0;right:0;bottom:0;margin:0;padding:20px 12px 9px;color:#ded7e3;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;font-size:10px;background:linear-gradient(transparent,#09080ddd);pointer-events:none}
+.controls{display:flex;gap:10px;flex-wrap:wrap}.controls b{color:#fff;font-weight:700}
+#status{color:#d4c9dd;text-align:right;text-shadow:0 1px 3px #000}
+@media(max-width:620px){header{left:8px;right:8px;top:7px}footer{font-size:9px;padding-left:8px;padding-right:8px}.controls{gap:5px 9px}#status{width:100%;text-align:left}}
 </style>
 </head>
 <body>
 <main>
   <header>
     <div><h1>Teste 02 · Sertão noturno</h1><p>Primeiro trecho explorável · mapa e combate em construção</p></div>
-    <button id="reset" type="button">Reiniciar trecho</button>
+    <div><button id="fullscreen" type="button">Tela cheia · F</button> <button id="reset" type="button">Reiniciar</button></div>
   </header>
   <div id="stage"><canvas id="game" width="320" height="180" aria-label="Primeira área do sertão noturno"></canvas></div>
   <footer>
@@ -38,7 +39,7 @@ footer{max-width:960px;margin:10px auto 0;color:#c3bdca;display:flex;justify-con
 <script>
 (() => {
   'use strict';
-  const W=320,H=180,GROUND=145,WORLD_W=960,canvas=document.getElementById('game'),ctx=canvas.getContext('2d',{alpha:false}),stage=document.getElementById('stage');
+  const W=320,H=180,GROUND=145,WORLD_W=1600,canvas=document.getElementById('game'),ctx=canvas.getContext('2d',{alpha:false}),stage=document.getElementById('stage');
   ctx.imageSmoothingEnabled=false;
   let camX=0;
   const ASSET='../assets/';
@@ -66,6 +67,9 @@ footer{max-width:960px;margin:10px auto 0;color:#c3bdca;display:flex;justify-con
     canvas.style.height=`${Math.floor(H*scale)}px`;
   }
   new ResizeObserver(fit).observe(stage);fit();
+  function toggleFullscreen(){if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.();}
+  document.getElementById('fullscreen').addEventListener('click',toggleFullscreen);
+  document.addEventListener('fullscreenchange',fit);
   function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
   function point(e){const r=canvas.getBoundingClientRect();mouse.x=(e.clientX-r.left)*W/r.width;mouse.y=(e.clientY-r.top)*H/r.height;}
   function frameAt(img,cell,clock,fps){if(!img||!img.complete||!img.naturalWidth)return 0;return Math.min(Math.floor(img.naturalWidth/cell)-1,Math.floor(clock*fps));}
@@ -106,7 +110,7 @@ footer{max-width:960px;margin:10px auto 0;color:#c3bdca;display:flex;justify-con
   function pointSegmentDistance(px,py,x1,y1,x2,y2){const dx=x2-x1,dy=y2-y1,t=clamp(((px-x1)*dx+(py-y1)*dy)/(dx*dx+dy*dy||1),0,1);return Math.hypot(px-(x1+t*dx),py-(y1+t*dy));}
   function resetFight(){hero.x=82;hero.z=0;hero.vz=0;hero.hp=5;hero.invuln=0;hero.stun=0;hero.anim='Idle';hero.clock=0;hero.combo=-1;hero.queued=false;enemy.x=236;enemy.hp=5;enemy.hit=0;enemy.stun=0;enemy.dead=0;enemy.attackWait=.8;enemy.anim='Run';enemy.clock=0;enemy.attackHit=false;projectiles.length=0;ult.time=0;ult.cooldown=0;camX=0;}
   document.getElementById('reset').addEventListener('click',resetFight);
-  addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowLeft','ArrowRight','ArrowUp'].includes(e.code))e.preventDefault();if(e.repeat)return;if(e.code==='KeyR')ultimate();});
+  addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowLeft','ArrowRight','ArrowUp'].includes(e.code))e.preventDefault();if(e.repeat)return;if(e.code==='KeyR')ultimate();if(e.code==='KeyF')toggleFullscreen();});
   addEventListener('keyup',e=>{keys[e.code]=false;});
   canvas.addEventListener('pointermove',point);
   canvas.addEventListener('pointerdown',e=>{point(e);if(e.button===0){e.preventDefault();melee();}else if(e.button===2){e.preventDefault();throwBlade();}});
@@ -150,8 +154,8 @@ footer{max-width:960px;margin:10px auto 0;color:#c3bdca;display:flex;justify-con
   }
   let skyClock=0;
   const stars=Array.from({length:38},(_,i)=>({x:(i*83+17)%W,y:8+(i*47)%82,p:i*1.71,size:i%7===0?2:1}));
-  const palms=[{x:38,h:39,far:true},{x:118,h:54},{x:203,h:46,far:true},{x:336,h:57},{x:454,h:43,far:true},{x:575,h:52},{x:707,h:60},{x:817,h:45,far:true},{x:852,h:48}];
-  const grass=[58,74,157,173,268,286,392,410,524,542,652,674,762,780,858,878];
+  const palms=[{x:38,h:39,far:true},{x:118,h:54},{x:203,h:46,far:true},{x:336,h:57},{x:454,h:43,far:true},{x:575,h:52},{x:707,h:60},{x:817,h:45,far:true},{x:852,h:48},{x:1012,h:55},{x:1138,h:42,far:true},{x:1244,h:61},{x:1382,h:49},{x:1484,h:44,far:true}];
+  const grass=[58,74,157,173,268,286,392,410,524,542,652,674,762,780,858,878,971,990,1075,1095,1170,1188,1298,1318,1404,1422,1511];
   function background(){
     skyClock+=1/60;
     const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#10101d');sky.addColorStop(.56,'#1d1a2b');sky.addColorStop(1,'#322536');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
@@ -176,7 +180,7 @@ footer{max-width:960px;margin:10px auto 0;color:#c3bdca;display:flex;justify-con
     for(let x=12;x<WORLD_W;x+=23){ctx.fillStyle=x%4?'#393139':'#514238';ctx.fillRect(x,GROUND+12+(x*7%19),x%5===0?3:1,1);}
     palms.filter(p=>!p.far).forEach(p=>drawPalm(p.x,GROUND+1,p.h));
     grass.forEach((x,i)=>{const base=GROUND+1;for(let j=0;j<3;j++){const bx=x+j*2-2,len=4+((i+j)%5);pixelLine(bx,base,bx-2+(j%2)*2,base-len,['#9b8550','#807347','#b59a58'][(i+j)%3]);}});
-    drawTunnel(914,GROUND+1);
+    drawTunnel(1534,GROUND+1);
   }
   function drawTunnel(x,base){
     ctx.fillStyle='#26212c';ctx.beginPath();ctx.moveTo(x-23,base);ctx.lineTo(x-18,base-17);ctx.lineTo(x-10,base-24);ctx.lineTo(x+10,base-24);ctx.lineTo(x+19,base-16);ctx.lineTo(x+24,base);ctx.closePath();ctx.fill();
@@ -221,7 +225,7 @@ footer{max-width:960px;margin:10px auto 0;color:#c3bdca;display:flex;justify-con
     drawTerrain();
     ctx.fillStyle='#0b090e66';ctx.beginPath();ctx.ellipse(hero.x,GROUND+1,11,2,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(enemy.x,GROUND+1,16,3,0,0,Math.PI*2);ctx.fill();
     drawEnemy();drawHero();drawEffects();ctx.restore();drawUI();
-    status.textContent=ready===total?'A/D mover · Espaço pular · mouse ataca · R ultimate · explore até o túnel':`Carregando sprites ${ready}/${total}…`;
+    status.textContent=ready===total?'A/D mover · Espaço pular · mouse ataca · R ultimate · F tela cheia':`Carregando sprites ${ready}/${total}…`;
   }
   function loop(now){const dt=Math.min(.04,(now-last)/1000);last=now;if(!paused)update(dt);draw();requestAnimationFrame(loop);}
   requestAnimationFrame(loop);
