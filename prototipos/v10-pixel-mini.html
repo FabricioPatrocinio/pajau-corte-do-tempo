@@ -149,13 +149,13 @@ const gp=navigator.getGamepads?navigator.getGamepads()[0]:null;let gx=0;if(gp){g
 if(ultQ&&ult<0&&P.ground){ult=0;}ultQ=false;
 const locked=ult>=0;
 let ix=locked?0:((keys.ArrowRight||keys.KeyD||touch.R)?1:0)-((keys.ArrowLeft||keys.KeyA||touch.L)?1:0)+gx;ix=Math.max(-1,Math.min(1,ix));
-if(dashQ&&!locked&&P.dashCd<=0){P.dash=9;P.dashCd=28;P.vy=Math.min(P.vy,0);sfx('dash');}dashQ=false;P.dashCd--;
+if(dashQ&&!locked&&P.dashCd<=0&&(P.ground||!P.airDashed)){if(!P.ground)P.airDashed=true;P.dash=9;P.dashCd=50;P.vy=Math.min(P.vy,0);sfx('dash');}dashQ=false;P.dashCd--;
 if(P.dash>0){P.dash--;P.vx=P.face*5;P.vy=0;}else{const tv=ix*2.2;P.vx+=(tv-P.vx)*(P.ground?0.35:0.18);if(Math.abs(P.vx)<0.05)P.vx=0;}
 if(Math.abs(ix)>0.1&&!locked)P.face=ix>0?1:-1;
-if(jumpQ&&!locked){if(P.air<6){P.vy=-5;P.air=99;sfx('jump');}else if(P.wall>0){P.vy=-4.6;P.vx=P.wallN*3.4;P.face=P.wallN;P.wall=0;P.dashCd=0;sfx('bounce');}}jumpQ=false;
+if(jumpQ&&!locked){if(P.air<6){P.vy=-5;P.air=99;sfx('jump');}else if(P.wall>0){P.vy=-4.6;P.vx=P.wallN*3.4;P.face=P.wallN;P.wall=0;sfx('bounce');}}jumpQ=false;
 if(P.dash<=0){P.vy+=0.2;if(P.vy>3)P.vy=3;}
 P.x+=P.vx;const hx=collideX();if(hx){if(P.dash>0){P.face=-hx;P.dash=0;P.vx=-hx*3;P.vy=-3;sfx('bounce');}else P.vx=0;if(!P.ground){P.wall=8;P.wallN=-hx;}}
-P.y+=P.vy;const hy=collideY();P.ground=hy===1;if(P.ground)P.air=0;else P.air++;P.wall--;
+P.y+=P.vy;const hy=collideY();P.ground=hy===1;if(P.ground){P.air=0;P.airDashed=false;}else P.air++;P.wall--;
 if(P.y>MAP.length*T+60){P.x=40;P.y=100;P.vy=0;}
 if(P.ground&&Math.abs(P.vx)>0.6&&!locked){P.step+=Math.abs(P.vx);if(P.step>14){P.step=0;sfx('step');}}
 P.frame++;
@@ -185,6 +185,7 @@ const sh=[x-f*1,y-7+Math.round(crouch)];const sa=fl?Math.PI-SHEATH:SHEATH;line(s
 sprite(BODY,bx,by,fl);
 const hand=[x+f*3,by+8];
 if(swordL>0){const a=fl?Math.PI-swordA:swordA;const ex=hand[0]+Math.cos(a)*swordL,ey=hand[1]+Math.sin(a)*swordL;line(hand[0],hand[1],ex,ey,'#b9a8ff',1);line(hand[0],hand[1],hand[0]+Math.cos(a)*(swordL-1),hand[1]+Math.sin(a)*(swordL-1),'#eeeaff',1);R(hand[0]-Math.cos(a)*2,hand[1]-Math.sin(a)*2,1,1,'#d9a441');}
+if(P.dashCd>0&&P.dash<=0){const k=1-P.dashCd/50;R(x-4,y+2,8,1,'#2a2238');R(x-4,y+2,Math.round(8*k),1,'#7d5cff');}
 if(P.dash>0){g.globalAlpha=0.35;sprite(BODY,bx-f*6,by,fl);sprite(BODY,bx-f*12,by,fl);g.globalAlpha=1;}
 flames.forEach(fm=>{const k=fm.l/40;R(fm.x-cx,fm.y-cy,k>0.5?2:1,k>0.5?2:1,'#1a1030');R(fm.x-cx-1,fm.y-cy,1,1,'#7d5cff');});
 if(cutP>0){const yy=Math.round(P.y-12-cy),half=Math.round(cutP*VW);const x0=Math.round(P.x-cx+f*14);R(x0-half,yy,half*2,1,'#ffffff');R(x0-half,yy-1,half*2,1,'#b9a8ff');R(x0-half,yy+1,half*2,1,'#b9a8ff');}
