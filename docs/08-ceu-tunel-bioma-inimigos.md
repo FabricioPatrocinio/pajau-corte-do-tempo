@@ -14,6 +14,13 @@ O cenário deve trazer referências reconhecíveis do Piauí e do sertão, inclu
 - Tufos de capim seco foram distribuídos de forma reproduzível pelo terreno; as hastes balançam levemente.
 - A vegetação é decorativa nesta etapa e não altera colisões ou movimentação.
 
+### Polimento do céu e do fundo implementado
+
+- O gradiente do céu agora tem mais faixas de cor interpoladas e um brilho quente no horizonte durante o amanhecer.
+- As nuvens têm mais variação de tamanho, camadas de luz e sombra, movimento e cores que acompanham a hora do dia.
+- Estrelas brilhantes cintilam com pequenos halos; lua e sol têm brilho próprio.
+- As colinas distantes mudam de tom com a luz do céu e receberam pequenas marcas de relevo.
+
 ## Céu em movimento
 
 ### Ideia
