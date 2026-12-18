@@ -5,7 +5,7 @@ Referência de sensação: jogos de luta em arena 3D estilo anime (como o de Ble
 ## Espada embainhada e saque que para o tempo
 
 - Todo personagem começa com a espada embainhada.
-- Triângulo: saca a espada e fica pronto pro confronto.
+- Um botão de saque (a definir) saca a espada e deixa pronto pro confronto.
 - O saque em si para o tempo por um instante (congelada curta), mais fraca e mais curta que a ult.
 - O saque tem cooldown. Cada personagem tem um cooldown padrão próprio.
 - Valores iniciais (ajustar jogando): congelada de 0,5 s e cooldown de 8 s.
@@ -33,14 +33,24 @@ Ritmo: mais rápido e animado que o Onimusha (que é parado demais), sem virar e
 - Elenco com vários personagens, cada um com cooldown de saque, combos e ults próprios.
 - Protagonista: Pajau.
 
-## Controles (rascunho, controle estilo PlayStation)
+## Controles (rascunho)
 
-| Botão | Ação |
-| --- | --- |
-| Triângulo | Sacar / guardar espada (para o tempo por um instante; tem cooldown) |
-| R2 + Quadrado | Ult 1 |
-| R2 + Triângulo | Ult 2 |
-| Sequências de ataque | Combos (ver [03-combate.md](03-combate.md)) |
+Dois estados de luta, com os mesmos dois botões de ataque:
+
+- Embainhada (padrão): Quadrado / Q = golpe rápido com a bainha; Triângulo / E = golpe forte com a bainha.
+- Espada sacada: Quadrado / Q = corte rápido; Triângulo / E = combo forte com a espada (pancadas mais pesadas).
+- Cada personagem tem seus próprios golpes no Q e no E, nos dois estados.
+
+| Controle | Teclado | Ação |
+| --- | --- | --- |
+| Quadrado | Q | Ataque rápido (bainha ou espada) |
+| Triângulo | E | Ataque forte (bainha ou espada) |
+| A definir (proposta: segurar Triângulo / E, ou R1 / F) | A definir | Sacar / guardar (congela 0,5 s, cooldown 8 s) |
+| R2 + Quadrado / R2 + Triângulo | A definir | Ults |
+| X | Espaço | Pulo (no ar, encostado na parede: quique) |
+| Círculo | Shift | Dash |
+
+Obs.: no protótipo v7, Q e E giram a câmera; isso muda quando os ataques entrarem (câmera fica no mouse e no analógico direito).
 
 ## Em aberto
 
