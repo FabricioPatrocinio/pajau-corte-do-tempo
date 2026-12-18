@@ -33,6 +33,13 @@ Ritmo: mais rápido e animado que o Onimusha (que é parado demais), sem virar e
 - Elenco com vários personagens, cada um com cooldown de saque, combos e ults próprios.
 - Protagonista: Pajau.
 
+## Interface (HUD)
+
+- Painel com retrato do Pajau, nome, barra de vida (com rastro branco do dano recebido) e barra de guarda.
+- Guarda: mistura de defesa e recarga. 4 segmentos que recarregam com o tempo; dash gasta 1; bloqueio vai gastar guarda; guarda vazia = guarda quebrada.
+- Ult = lua: o ícone vai de lua nova a lua cheia conforme a energia enche. A lua do cenário nasce no horizonte e sobe junto, e o céu e o painel ganham brilho. Lua cheia libera a ult; depois dela a lua volta a ser nova.
+- Estilo próprio (pixel, dourado e roxo), sem copiar interface de outro jogo.
+
 ## Controles (rascunho)
 
 Dois estados de luta, com os mesmos dois botões de ataque:
