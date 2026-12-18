@@ -33,6 +33,8 @@ Regra: anotar aqui o que ele disser, com a data, separando o que é dele do que 
 - **Eles eram noivos (2026-12-18).** Ela já conhecia Pajau, e **o fim veio antes do casamento**. É daí que a história começa. *Proposta do Claude:* o jogador descobre no capítulo 3, junto com o pano branco, e o terno preto do enterro pode ser o terno do casamento. Continuam valendo: ela não tem nome, e ninguém confirma de quem é o sangue.
 - **Ninguém confia nele de cara (2026-12-18).** O velho e o padre não sabem se ele é do bem ou do mal. Falam de trás da porta, com medo. Confiança se ganha depois, e nunca inteira.
 - **Conversa nunca durante a luta (2026-12-18).** A história tem que fluir.
+- **Símbolo é coisa do diabo (2026-12-18).** O diabo e as bestas amam simbologia, mentira e confusão. As pessoas de verdade só buscam paz nesse caos. E força não é o assunto da história: Pajau já é absurdamente forte; o que importa é o resto. *Proposta:* quando houver símbolo em cena, foi uma besta que fez.
+- **Nunca há paz (2026-12-18).** Ele busca a noiva. O mundo está cheio de monstro em todo lugar, e as cidades foram as primeiras a cair, há vários dias. No interior, quem sobrou fugiu para o mato e se esconde; encontrar alguém é acaso. Todo lugar calmo é interrompido.
 - **Pajau não acredita nos falsos mestres (2026-12-18).** Nada de pentagrama, estrela de Davi ou outro símbolo religioso ou esotérico no poder dele.
 
 **Perguntas em aberto (propostas do Claude, decidir com o usuário)**
@@ -68,17 +70,19 @@ Quatro relatos de fugitivos ficam em lugares altos. O último diz: "Vi um homem 
 
 ## Capítulo 3 implementado: ÁGUA CLARA
 
-**Do usuário:** gente se banhando numa cachoeira, brejo típico do Piauí com águas claras, dia amanhecido e tranquilo, som profundo e tocante; um anjo caído com arco poderoso; repelir tudo e surgir atrás dele; ele foge um pouco; depois, outra cidade. O pano era branco. Eles eram noivos e o fim veio antes do casamento.
+**Do usuário:** uma cachoeira, com no máximo uma pessoa por acaso; no meio da calma o chefe surge do nada; brejo típico do Piauí com águas claras, dia amanhecido e tranquilo, som profundo e tocante; um anjo caído com arco poderoso; repelir tudo e surgir atrás dele; ele foge um pouco; depois, outra cidade. O pano era branco. Eles eram noivos e o fim veio antes do casamento.
 
 **Proposta do Claude (falas e detalhes, ajustar com o usuário):**
 
 - Pajau entra na queda d'água e sente alguma coisa pela primeira vez. Lava o pano: o sangue velho não sai, mas a ponta clareia. É barra de vestido de noiva, e ele está vestido de noivo. A frase na tela é "O FIM VEIO ANTES".
 - A lavadeira repara que ele é puro osso. "Três semanas" sem comer. "Ninguém aguenta isso, moço." "Eu não aguentei."
 - "De quem é esse sangue?" "A água não diz." **Continua sem confirmar.** Daqui em diante a ponta do pano fica branca.
-- Os passarinhos param, cai uma pena, e o povo acha que Deus lembrou deles. O anjo, vendado, mira numa criança; Pajau corta a flecha.
+- Uma lavadeira, que se esconde no mato e só desce para lavar roupa. Ela viu a moça passar faz dias, sozinha, com pressa.
+- "Senta um pouco, moço. Aqui eles nunca vêm, aqui é o único lugar que" e a flecha corta a frase. Pajau apara. "Nem um minuto." O anjo vendado cai do céu de uma vez.
 - **Serafim, o que não olha quem mata.** Diz que o céu esvaziou, que ela esperou de branco e que Pajau não foi porque já sabia. É demônio, então pode ser tudo mentira.
-- O povo volta com medo dele: "E tu? O que é que tu é?" "Ainda não sei."
-- A moça do pano foi para a cidade, sozinha. A cidade está acesa e vazia, e um corte reto e queimado atravessa as paredes: primeiro sinal, bem leve, dos robôs com laser do caderno.
+- A lavadeira volta com medo dele: "E tu? O que é que tu é?" "Ainda não sei."
+- "Ela falou que tinha casamento marcado." "Então eu tô atrasado."
+- A moça do pano foi para a cidade, sozinha. A cidade caiu faz dias, está acesa e cheia de besta, e um corte reto e queimado atravessa as paredes: primeiro sinal, bem leve, dos robôs com laser do caderno.
 
 ## Pistas sobre a amada (proposta, soltar devagar)
 

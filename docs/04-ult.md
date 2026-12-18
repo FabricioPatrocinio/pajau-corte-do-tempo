@@ -6,21 +6,20 @@ Sensação do corte: limpo, preciso e elegante, na pegada dos cortes do Vergil (
 
 A ult começa com a espada embainhada. A implementação simplificada da V10 serve apenas de referência; a sequência abaixo registra o comportamento atual da V12 e os pontos que ainda podem ser refinados.
 
-## Vidro partido e espadas negras (em `jogo/`, 2026-12-18)
+## Um corte só (em `jogo/`, 2026-12-18)
 
-Código em `jogo/js/vidro.js`. **Regra do usuário:** o R não pode formar pentagrama, estrela ou qualquer símbolo religioso ou esotérico. A versão anterior ligava pontas em estrela e foi retirada. Cinco retas em ângulos variados já lembram um pentagrama: por isso os cortes são quase paralelos, com um ou dois atravessando. Confira nas fotos ao mexer em `VIDRO.ang`.
+Código em `jogo/js/issen.js`. Referências do usuário: a **Yamato** do Vergil (DMC) e o **issen** do Onimusha, com a forma oni. Só o método e a sensação, sem copiar golpe ou arte.
 
-1. **Uma travessia só** (0,30 s) pela linha da mira.
-2. **Trincas:** Pajau some e dá 3, 5, 7 ou 9 cortes longos, cada vez mais rápidos. Só o vulto dele aparece nas pontas. Cada corte sobe uma nota.
-3. **Silêncio** de 0,3 s: os pedaços da imagem saem do lugar, como vidro. Ele reaparece onde começou.
-4. **Espadas negras** (do estágio 2 em diante): 6, 8 ou 12 espadas param como as horas de um relógio, viradas para dentro, giram acelerando e entram uma a uma nos alvos. No estágio 4 há mais 4 por dentro, girando ao contrário.
-5. A espada volta à bainha e a tela se parte.
+**Regra do usuário:** "forma geométrica" queria dizer **simetria**, não figura. Nada de cubo, estrela, cruz, pentagrama ou qualquer símbolo. Pajau não usa simbologia; quem gosta disso são o diabo e as bestas.
 
-**A gaiola (pedido do usuário):** uma caixa de linhas envolve cada alvo (até 3) e quatro fios prendem mãos e pés (`desenhaGaiola`, `membros`). Gira só no eixo vertical, para nunca parecer estrela. No chefe, os fios seguem as mãos e os pés de verdade (`prego`).
+1. **Saque:** uma lua enorme nasce atrás do alvo. Todo mundo vira silhueta nela, e as espadas negras finalmente aparecem. Pajau toma a forma oni: cabelo que sobe, fumaça negra, olho que risca o ar. Sem chifre nem marca.
+2. **Travessia** (0,20 s) pela linha da mira.
+3. **Passadas:** 2, 4, 6 ou 8, cada uma espelho da anterior, cada vez mais rápidas. São rasas de propósito (`ISSEN.ang`, até 0,42 rad): linhas abertas demais no mesmo ponto virariam estrela.
+4. **Silêncio:** ele para do outro lado, de costas para os inimigos, e começa a guardar a espada.
+5. **Asas negras** (estágio 2 em diante): 6, 8 ou 12 espadas abrem dos dois lados, recuam e entram aos pares; no 4 há mais 4 por dentro. O alto e o chão ficam abertos, para nunca formar roda ou cruz. Fios pretos prendem mãos e pés (`desenhaFios`).
+6. **O clique:** a espada encaixa na bainha e só então **todo o dano acontece** (`marca` anota, `cobra` aplica), a lua parte ao meio e a tela desliza no mesmo corte. Ele volta exatamente ao ponto de início.
 
-**As espadas que flutuam são negras** (`espadaNegra`): corpo preto, um vulto roxo quase apagado e raios pequenos e raros. Servem também ao cerco e à execução.
-
-No chefe, as espadas dão lugar ao cerco (`juizo.js`). Números em `VIDRO` e `COROA`.
+No chefe, as asas dão lugar ao cerco (`juizo.js`), e o dano das passadas é cobrado antes de o cerco começar. Números em `ISSEN`, `ASAS` e `LUNA`. Dura cerca de 1,3 s no estágio 1 e 4,8 s no 4. Finalização do penitente: antes tinha duas linhas em cruz; agora é um corte inclinado.
 
 ## Estágios e espadas negras (em `jogo/`, 2026-12-18)
 
@@ -28,16 +27,16 @@ Vale sobre o texto da V12 abaixo. Código em `jogo/js/fome.js`; números na tabe
 
 | Estágio | Pontos | Segurar R | O que sai |
 |---|---|---|---|
-| 1 Quieta | 0 | toque | travessia + 3 trincas |
-| 2 Inquieta | 8 | 0,68 s | travessia + 5 trincas + 6 espadas |
-| 3 Acordada | 18 | 1,30 s | travessia + 7 trincas + 8 espadas |
-| 4 Faminta | 30 | 1,85 s | travessia + 9 trincas + 16 espadas + finalização de cada monstro |
+| 1 Quieta | 0 | toque | travessia + 2 passadas |
+| 2 Inquieta | 8 | 0,68 s | travessia + 4 passadas + 6 espadas |
+| 3 Acordada | 18 | 1,30 s | travessia + 6 passadas + 8 espadas |
+| 4 Faminta | 30 | 1,85 s | travessia + 8 passadas + 16 espadas + finalização de cada monstro |
 
 - **Sobe:** acerto +1; golpe diferente do anterior +1 extra; encaixe no ritmo +2; defesa perfeita, Instante e revide +3; guardar com calma +6.
 - **Desce:** levar dano derruba um estágio; fora de luta, esvazia devagar depois de 8 s; usar o R zera.
 - **Teto:** lascas da lua. Sem lasca vai até o 2, com uma até o 3, com duas até o 4 (simplifica a proposta do `docs/14`, que abria o 4 ao vencer o Luzeiro).
 - **Na tela:** a bainha brilha, vaza luz e solta raios conforme o estágio; quatro marcas ao lado do R.
-- **Finalizações (`FINAL`):** lobo aberto ao meio no ar; cangaceiro em fatias; penitente em cruz, com a porta; carpideira se desfaz para cima. Em chefes, as espadas circulam e entram (cerco), e a morte é uma execução com interrogatório: veja `docs/12-jogo-base.md`.
+- **Finalizações (`FINAL`):** lobo aberto ao meio no ar; cangaceiro em fatias; penitente em quatro, com a porta; carpideira se desfaz para cima. Em chefes, as espadas circulam e entram (cerco), e a morte é uma execução com interrogatório: veja `docs/12-jogo-base.md`.
 
 ## Comportamento implementado na V12
 

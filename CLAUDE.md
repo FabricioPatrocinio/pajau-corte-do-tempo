@@ -16,7 +16,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - História e roteiro em `docs/13-historia.md`: a base é do usuário, as falas são proposta.
 - **Caderno de ideias da história em `docs/13-historia.md`:** o usuário conta aos poucos. Anote lá na hora, com data, e separe o que é dele do que é proposta.
 - **Decisões de história:** o início lento é intencional, não acelerar. A amada é "a Menina Esquecida": ninguém lembra o nome dela, nunca dê um nome. O pano tem sangue, provavelmente dela: nunca confirmar. O pano era branco (revelado no capítulo 3). As pessoas sabem pouco e só dão pistas soltas (`docs/13-historia.md`).
-- **Visual novo do Pajau já está no jogo** (`docs/14-conceito-pajau.md`): magro, terno preto, sem capa, pano dela na bainha. Aguarda retorno do usuário.
+- **Visual novo do Pajau já está no jogo** (`docs/14-conceito-pajau.md`): magro e acabado, terno preto rasgado e sujo de terra, sem capa, pano dela na bainha. Aguarda retorno do usuário.
 - **Direção (usuário, 2026-12-18):** menos referência regional, mais cinematográfico. Cada fase tem um céu próprio (`ceus.js`); vermelho-sangue é do capítulo final.
 - **Feito em 2026-12-18, aguarda retorno:** estágios do R, espadas negras e finalizações (`fome.js`, `docs/04-ult.md`); guardar a espada, aura e revide contra ataque de longe (`guardar.js`, `cratera.js`, `revide.js`, `docs/12`).
 - **Abertura ao pôr do sol** (cena do usuário, `abertura.js` + `poente.js`): lenta, melódica, o jogador arrasta o Pajau. Não encurtar. Pular pede dois toques. O céu dourado é só dela; vermelho-sangue continua reservado.
@@ -25,6 +25,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - **Morte de chefe é execução com interrogatório** (`juizo.js`): espadas negras o prendem no ar, ele mente, Pajau vai embora e elas terminam. Todo chefe novo precisa de falas em `INTERROGA` e `SUPLICA`.
 - **Símbolos proibidos (usuário):** nada de pentagrama, estrela de Davi ou símbolo religioso/esotérico no poder do Pajau; ele não acredita nos falsos mestres.
 - **Pajau ficou três semanas enterrado** (usuário, 2026-12-18): magro, desnutrido e tomado de ódio; quem o conheceu diz que era um bom rapaz. O sol parou no dia seguinte ao enterro (DIA 1 dos relatos). Não existe mais o mistério dos "três dias".
+- **Nunca há paz** (usuário): ele busca a noiva; monstros em todo lugar, cidades tomadas há dias, quem sobrou se esconde no mato. Gente em cena é exceção, e lugar calmo é interrompido sem aviso.
 - **Eles eram noivos; o fim veio antes do casamento** (usuário). Ninguém confia no Pajau de cara. Conversa nunca durante a luta (`conversaEspera`, em `historia.js`).
 - **Música avisa a situação:** lugar desconhecido, monstro perto e todos mortos têm sons diferentes (`musica.js`).
 - **Falta fazer, já combinado:** avanço segurando triângulo. Perto de gente ele não saca: feito no capítulo 3 (`hist.paz`).
@@ -39,7 +40,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 
 ## Ultimate V12: decisão e implementação
 
-- **Em `jogo/`, o R não vai e volta mais** (pedido do usuário): uma travessia, cortes que trincam o ar e espadas negras (`vidro.js`).
+- **Em `jogo/`, o R não vai e volta mais** (pedido do usuário): lua que nasce, passadas espelhadas, espadas negras dos dois lados e dano só no clique da bainha (`issen.js`, referências: Yamato e issen). "Forma geométrica" era **simetria**; nada de cubo, estrela ou cruz.
 - **Em `jogo/`, o R tem 4 estágios** que sobem lutando sem apanhar; as lascas da lua são o teto. Leia o começo de `docs/04-ult.md`. Os níveis abaixo são os da V12.
 - Segurar **R** concentra; soltar executa. A mira acompanha o cursor e é travada ao soltar.
 - Carga abaixo de 0,68 s: nível 1, duas passagens. De 0,68 s até antes de 1,30 s: nível 2, quatro passagens. A partir de 1,30 s: nível 3, seis passagens.
@@ -53,7 +54,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 
 1. Pedir ao usuário para jogar `jogo/index.html` e colher feedback de ritmo, peso, dificuldade e ult.
 2. Ajustar pelas tabelas `GOLPES` e `TIPOS`, sem mudar controles ou níveis da ult sem registrar a decisão.
-   Novidades que aguardam retorno (2026-12-18): abertura ao pôr do sol, R em vidro partido, menus e pausa, mata em chamas (`mata.js`).
+   Novidades que aguardam retorno (2026-12-18): abertura ao pôr do sol, R de um corte só, menus e pausa, mata em chamas (`mata.js`).
 3. O primeiro boss (Luzeiro, `jogo/js/chefe.js`) está pronto; falta retorno sobre dificuldade. O capítulo 2 também aguarda retorno, principalmente a vigília. O capítulo 3 e o Serafim também aguardam retorno. Fatia seguinte sugerida: capítulo 4, na cidade acesa.
 4. Seguir a lista de próximos passos de `docs/12-jogo-base.md`, uma fatia por vez.
 

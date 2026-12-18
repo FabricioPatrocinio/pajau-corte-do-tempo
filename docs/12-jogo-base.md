@@ -33,7 +33,7 @@ Pedido do usuário: chamas intensas e coisas que caem **sobre ele ou sobre os in
 | `inimigos.js` | lobo e cangaceiro sombra | tabela `TIPOS`, posições em `ORIGEM` |
 | `pajau.js` | movimento, combo, teleporte, lâmina, cabelo | tabelas `GOLPES`, `AEREO` e `TELE` |
 | `ult.js` | ultimate | `nivelCarga()`, fases em `passoUlt()` |
-| `vidro.js` | R: o ar trinca como vidro e espadas negras em relógio. Nunca formar estrela ou símbolo | `VIDRO`, `COROA` |
+| `issen.js` | R: lua, passadas espelhadas, asas de espadas negras, dano no clique, forma oni. Simetria, nunca símbolo | `ISSEN`, `ASAS`, `LUNA` |
 | `musica.js` | Música por situação: lugar desconhecido (`tensao`), monstro em cima (`luta`), todos mortos (`venceu`, `alivio`) | `PERTO`, `LUGAR_CALMO` |
 | `duelo.js` | defesa, contra-corte, Corte do Instante | janelas de tempo em `DUELO` |
 | `iaido.js` | botão direito: combo de saques, ondas, bainha | `IAI` (tempos) e `SAQUES` (cortes) |
@@ -135,10 +135,11 @@ Os dois capítulos ficam no mesmo mapa: o 1 vai até `CAP1` (4150) e o 2 daí at
 
 ## Capítulo 3: ÁGUA CLARA (2026-12-18)
 
-Pedido do usuário: manhã tranquila num brejo de água clara com cachoeira e gente tomando banho; som profundo; um anjo caído arqueiro aparece na mesma cena; repelir **todas** as flechas faz Pajau surgir atrás dele; ele foge; depois do chefe, seguir até outra cidade.
+Pedido do usuário: manhã tranquila num brejo de água clara com cachoeira; som profundo; **uma pessoa só, por acaso** (todos fugiram para o mato, as cidades estão tomadas); no meio da calma o chefe surge do nada, para nunca haver paz; um anjo caído arqueiro; repelir **todas** as flechas faz Pajau surgir atrás dele; ele foge; depois do chefe, seguir até outra cidade.
 
 - **Mundo próprio de dia.** O cenário é um canvas à parte (`fazBrejo()`), criado só quando o capítulo começa. O mundo noturno dos capítulos 1 e 2 não muda. `capDe(x)` diz o capítulo de uma posição.
-- **Ordem:** brejo, cachoeira, banho (cena `lava`), descida do anjo (cena `desce`), luta, volta do povo, estrada de areia, cidade acesa, névoa.
+- **Ordem:** brejo, cachoeira, banho (cena `lava`), conversa cortada pela flecha e queda do anjo (cena `desce`), luta, volta da lavadeira, estrada de areia, cidade acesa, névoa.
+- **A cena `desce`** é só conversa até `DS.tiro`: câmera perto, música do brejo, dia claro. A flecha corta a última frase no meio (`FRASE_CORTADA`, `DS.corte`), a música some na hora e ele cai do céu. Não dar nenhum aviso antes.
 - **Perto de gente ele não saca** (`hist.paz`).
 - **Serafim:** os riscos sobre a cabeça contam as flechas da salva. Cortar ou defender todas leva às costas dele, aberto por `SF.aberto` (3,1 s), com dano 1,45×. Fora disso o dano é 0,5× e ele voa para longe. `pesada` quebra a guarda; `chuva` cai do céu e só dá para desviar. Na metade da vida ele passa a atirar de cima dos degraus.
 - `surgeAtras` esvazia a lista `flechas` no meio do laço de `passoFlechas`; a checagem `if(!f)continue` é necessária.
