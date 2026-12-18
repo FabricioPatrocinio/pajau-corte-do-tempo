@@ -25,7 +25,7 @@ function passoControle(dt){pad.aviso=Math.max(0,pad.aviso-dt);const p=[...(navig
   const anda=c=>c==='KeyD'||c==='KeyA';for(const c in agora)if(!pad.antes[c]){if(anda(c))teclas[c]=true;else if(c!=='KeyS'||jogo.comecou||temMenu())apertaPad(c);}
   for(const c in pad.antes)if(!agora[c]){teclas[c]=false;aoSoltar.forEach(f=>f(c));}pad.antes=agora;
   pad.reinicia=on(8)?pad.reinicia+dt:0;if(pad.reinicia>1){pad.reinicia=-99;apertaPad('KeyT');teclas.KeyT=false;}                    // SELECT segurado 1 s: recomeça
-  if(pad.ativo&&fx.treme>pad.treme+1.4){const f=clamp(fx.treme/12,.12,1);p.vibrationActuator?.playEffect?.('dual-rumble',{duration:80+f*220,strongMagnitude:f,weakMagnitude:f*.6})?.catch?.(()=>{});}pad.treme=fx.treme;}
+  if(!passoVibra(p,dt)&&pad.ativo&&fx.treme>pad.treme+1.4){const f=clamp(fx.treme/12,.12,1);p.vibrationActuator?.playEffect?.('dual-rumble',{duration:80+f*220,strongMagnitude:f,weakMagnitude:f*.6})?.catch?.(()=>{});}pad.treme=fx.treme;}
 addEventListener('gamepadconnected',e=>{pad.aviso=4;pad.ps=/054c|playstation|dualsense|dualshock|sony/i.test(e.gamepad.id);});
 // teclado ou mouse usados: dicas e mira voltam para eles. O navegador só libera som depois de um clique ou tecla de verdade.
 for(const t of['keydown','pointerdown'])addEventListener(t,()=>{pad.ativo=false;if(som.ctx?.state==='suspended')som.ctx.resume();if(som.iniciado&&som.musicaOn&&som.musica.paused)som.musica.play().catch(()=>{});});

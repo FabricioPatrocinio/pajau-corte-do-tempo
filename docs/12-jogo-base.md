@@ -189,6 +189,17 @@ Verificado em 2026-12-18, no Chrome: abertura, espada, escalada e salto entre á
 - **Medo:** quem está perto interrompe o ataque, treme e recua por cerca de 3 s (`assusta`, `passoMedo`).
 - Verificado no Chrome sem erros de JS: capítulo 1, controle, vigília (robô, 0 mortes), Luzeiro (robô, 50 s). O revide com o clique certo foi testado na carpideira; na espada do Luzeiro, ainda não. Som não foi ouvido.
 
+## O peso dos chefes (2026-12-18)
+
+Pedido do usuário: som mais pesado contra chefes, cenas mais lentas e cinematográficas, vibração junto. Código em `peso.js`; tempos da cena em `QUEDA` (`chefe.js`).
+
+- **Queda:** cerca de 25 s com as falas (antes, 15). Estrela e batimento de coração; estilhaços caem longe (`LASCAS`); o meteoro leva 2,6 s; pouco antes do impacto, câmera lenta e silêncio (`PESO`); clarão; e só então o estrondo. Depois de vista uma vez, qualquer tecla pula.
+- **Som:** `sfx.abalo(f)` (pancada grave), `sfx.metal(nota,dur,vol)` (metal de cinema) e o ronco do meteoro, que acompanha o tempo da cena. Tudo passa por distorção, eco e limitador.
+- **Música do chefe (`musicaChefe`):** mais lenta na fase 1, tambores grandes, metal grave; a fase 2 acelera e dobra os tambores.
+- **Luta:** passos do Luzeiro pesam; postura quebrada, mudança de fase e morte têm câmera lenta. Os avisos e tempos dos golpes não mudaram; só a queda do cometa dele ganhou uma pausa curta.
+- **Vibração:** `vibra([atraso,forte,fraco,duração],...)` toca uma sequência; `vibraSempre(forte,fraco)` mantém enquanto a cena pede. O tremor comum continua igual fora disso.
+- Próximos chefes devem reutilizar `abalo`, `metal`, `vibra` e as faixas (`cine`).
+
 ## Próximos passos sugeridos, em ordem
 
 1. Feedback do usuário: janelas do Instante e do brilho, dificuldade, ritmo das falas. O violeta com três extensões limpa a igreja inteira; avaliar se é recompensa justa.

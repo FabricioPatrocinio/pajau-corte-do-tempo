@@ -25,12 +25,13 @@ const MAR=.31;                                                                  
 function passoMusica(dt){if(!som.iniciado)return;const c=som.ctx,cena=cenaMusical();
   const base={titulo:.16,cova:.015,anda:.15,alto:.05,luta:.05,chefe:0,canto:0,queda:0,ult:.02,morte:.02,fim:0}[cena]*(c&&c.currentTime<mus.ate?.22:1);mus.vol=lerp(mus.vol,hist.espada?base:Math.min(base,.04),1-Math.pow(.35,dt));som.musica.volume=clamp(mus.vol,0,1);
   if(!c||!mus.bus||!som.musicaOn)return;const agora=c.currentTime;mus.filtro.frequency.setTargetAtTime(cena==='ult'?240:cena==='morte'?500:9000,agora,.12);
-  if(cena!==mus.cena){if(cena==='fim')tocaTema(TEMA.length,agora+1.2,.95,.2,true);if(cena==='luta'||mus.cena==='luta')mus.passo=0;mus.cena=cena;mus.t=agora+.08;}
+  if(cena!==mus.cena){if(cena==='fim')tocaTema(TEMA.length,agora+1.2,.95,.2,true);if(cena==='luta'||mus.cena==='luta'||cena==='chefe')mus.passo=0;mus.cena=cena;mus.t=agora+.08;}
   if(mus.t<agora-.5)mus.t=agora+.08;
   while(mus.t<agora+.25){const t=mus.t,i=mus.passo++;
-    if(cena==='luta'||cena==='chefe'){const CH=cena==='chefe',F2=CH&&chefe.fase===2,comp=(i/16|0)%4,a=ACORDES[comp],k=i%8,f=CH?Math.max(estilo.r,F2?3:1):estilo.r;if(CH&&k%4===0)cello(a[0]-12+(comp===3&&k?6:0),t,MAR*1.8,.1);if(F2&&k%2)tambor(t,.22);cello([a[0],a[0],a[0]+7,a[0],a[0]+12,a[0],a[0]+7,a[0]+3][k],t,MAR*.55,.075);
+    if(cena==='chefe'){const M=MAR*(chefe.fase===2?.94:1.22);musicaChefe(t,i,M);mus.t+=M;}
+    else if(cena==='luta'){const comp=(i/16|0)%4,a=ACORDES[comp],k=i%8,f=estilo.r;cello([a[0],a[0],a[0]+7,a[0],a[0]+12,a[0],a[0]+7,a[0]+3][k],t,MAR*.55,.075);
       if(k===0||k===3||k===6)tambor(t,k?.3:.5);if(f>=1&&k%2)voz('triangle',hz(a[2]+12+(k>4?3:0)),t,MAR*.4,.03,{corte:1800,fim:.08});if(f>=2&&k===0)coro(a[2]+12,t,MAR*7,.022);if(hist.cap===2&&naVigia()&&i%8===0){const[m,d]=TEMA[(i/8|0)%TEMA.length];coro(m-12,t,MAR*7,.05*vig.feV/10);}if(f>=3&&i%16===0){let p=t;for(const[m,d]of TEMA.slice(comp*4%12,comp*4%12+4)){cello(m,p,d*MAR*2.6,.05);p+=d*MAR*3.2;}}      // o tema dela entra quando ele luta bem
-      mus.t+=MAR*(F2?.8:CH?.9:1);}
+      mus.t+=MAR;}
     else if(cena==='cova'||(cena==='anda'&&!hist.espada)){const a=ACORDES[i%4];cello(a[0]-(i%2?0:12),t,3.6,.09);coro(a[2],t+.4,3.4,.022);if(i%2)piano(a[2]+12,t+1.9,.12);mus.t+=4.2;}
     else if(cena==='canto'){const[m,d]=TEMA[i%TEMA.length],v=hist.cap===2?clamp(1-(C2.porta-pj.x)/900,.12,1)*(hist.cena==='amem'?.6:1):.5;for(const[o,q]of[[-12,1],[-24,.8],[-19,.35]])coro(m+o,t,d*1.05,.045*v*q);if(i%4===0)cello(ACORDES[(i/4|0)%4][0],t,3.6,.035*v);mus.t+=d*1.05;}
     else if(cena==='alto'){const a=ACORDES[[0,2,1,3][i%4]];coro(a[1]+12,t,4.2,.034);coro(a[2]+12,t+.3,4,.028);if(i%2===0&&t>mus.ate)piano(TEMA[(i*2)%8][0]+12,t+1.6,.06);mus.t+=4.6;}

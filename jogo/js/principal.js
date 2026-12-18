@@ -7,12 +7,12 @@ function recomeca(){limpa();zeraVisao();pj.x=pontoDeVolta();lamentos.length=0;if
 function novoJogo(){hist.cap=1;margem.a=0;margem.b=CAP1;zeraAmuletos();zeraChefe();limpa();zeraVisao();povoa();comecaHistoria();cam.x=0;cam.y=0;}
 aoApertar.push(c=>{if(!jogo.comecou&&prontos===totalImg&&c!=='KeyF'&&c!=='KeyM'){if(temMenu()&&['KeyW','ArrowUp','KeyS','ArrowDown'].includes(c)){menu.i=1-menu.i;sfx.encaixa(.5);return;}jogo.comecou=true;comecaDoTitulo();for(const k in fila)fila[k]=0;setTimeout(()=>{for(const k in fila)fila[k]=0;},0);}
   if(c==='KeyF'){document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();}if(c==='KeyT'&&jogo.comecou)hist.cap===2?continuaCap2():novoJogo();else if(hist.cena==='cova'&&hist.t>.6)hist.t=Math.max(hist.t,COVA.fim);});
-function atualiza(dt){passoControle(dt);jogo.t+=dt;clarao.t=Math.max(0,clarao.t-dt);fx.treme=Math.max(0,fx.treme-dt*16);passoHud(dt);passoMusica(dt);
+function atualiza(dt){passoControle(dt);jogo.t+=dt;clarao.t=Math.max(0,clarao.t-dt);fx.treme=Math.max(0,fx.treme-dt*16);passoHud(dt);passoMusica(dt);passoPeso(dt);
   if(!jogo.comecou){passoAmbiente(dt);escolheQuadro();pj.clk+=dt;passoCabelo(dt);passoPanos(dt);cam.x=20-Math.cos(jogo.t*.12)*20;hist.espada=hist.pano=true;return;}
   if(fx.para>0){fx.para-=dt;return;}                                        // hit-stop: tudo segura por alguns quadros
   const mundo=ultAtiva()?1:passoCorrente(dt);if(mundo<1)dt*=mundo;else if(fx.lento>0){fx.lento-=dt;dt*=.3;}
   if(!ultAtiva()){passoHistoria(dt);passoVioleta(dt);passoFrutos(dt);passoAmuletos(dt);passoAmbiente(dt);if(hist.cena!=='queda')passoSom(dt);passoHeroi(dt);passoInimigos(dt);}
-  somTempestade(dt,clima.chuva,ultAtiva());passoUlt(dt);passoCabelo(dt);passoPanos(dt);passoCratera(dt);passoCeu(dt);passoAura(dt);passoEfeitos(dt);
+  somTempestade(dt,clima.chuva*(hist.cena==='queda'&&hist.t<QUEDA.bate?.35:1),ultAtiva()||ficaSurdo());passoUlt(dt);passoCabelo(dt);passoPanos(dt);passoCratera(dt);passoCeu(dt);passoAura(dt);passoEfeitos(dt);
   const folga=ultAtiva()?0:pj.f*26+(pj.est==='esquiva'?16*pj.f:pj.vx*.12);cam.x=lerp(cam.x,clamp((focoChefe()??pj.x+folga)-W/2,margem.a,margem.b-W),1-Math.pow(ultAtiva()?.004:.06,dt));cam.y=lerp(cam.y,clamp(peY()-H*(pj.piso||pj.z<=0?.49:.385),AB-H-TOPO+6,AB-H),1-Math.pow(.05,dt));passoVisao(dt);}
 function desenha(){const tr=fx.treme,cx=clamp(Math.round(cam.x+(tr>.4?(Math.random()-.5)*tr+fx.dir*tr*.3:0)),margem.a,margem.b-W),vy=Math.round(cam.y),cy=(tr>.4?Math.round((Math.random()-.5)*tr*.7):0)-vy;
   const vw=W,vh=H;palco(ceuQ,LB,AB);desenhaCeu(cx,vy+vh-AB);palco(G,vw,vh);g.drawImage(ceuB,0,0,W,H);desenhaCamadas(cx,vy);desenhaTomDoCeu();desenhaNeblina(cx,vy,2);g.save();g.translate(0,cy);desenhaPlano(cx);desenhaLuzes(cx);desenhaCap2(cx);desenhaFenda(cx);desenhaCratera(cx);if(ult.escuro>.4)desenhaCapim(cx);g.restore();desenhaChuvaLonge(cx,vy);desenhaNeblina(cx,vy,0);desenhaVeu();
