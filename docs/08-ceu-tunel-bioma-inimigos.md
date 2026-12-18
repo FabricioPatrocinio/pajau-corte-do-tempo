@@ -2,6 +2,18 @@
 
 Este documento registra uma direção proposta para expandir o protótipo jogável. Os itens abaixo ainda precisam ser experimentados no jogo antes de virarem decisões finais.
 
+## Identidade do sertão piauiense
+
+### Direção confirmada
+
+O cenário deve trazer referências reconhecíveis do Piauí e do sertão, incluindo carnaúbas e capim alto e seco, mantendo o estilo de pixel art e a atmosfera noturna.
+
+### Primeira camada implementada na V10
+
+- As palmeiras de fundo ganharam copas em leque inspiradas na carnaúba e balanço sutil nas frondes.
+- Tufos de capim seco foram distribuídos de forma reproduzível pelo terreno; as hastes balançam levemente.
+- A vegetação é decorativa nesta etapa e não altera colisões ou movimentação.
+
 ## Céu em movimento
 
 ### Ideia

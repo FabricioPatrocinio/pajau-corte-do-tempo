@@ -71,8 +71,12 @@ const clouds=[{x:18,y:29,s:0.12,w:31},{x:151,y:48,s:0.08,w:24},{x:273,y:22,s:0.1
 const hillsFar=[],hillsNear=[];for(let x=0;x<=MW;x+=8){hillsFar.push(Math.round(118-Math.sin(x*0.01)*10-Math.sin(x*0.033)*4));hillsNear.push(Math.round(132-Math.sin(x*0.017+2)*8-Math.sin(x*0.05)*3));}
 const palms=[60,150,290,420,560,700,830,980,1120].map((x,i)=>({x,h:38+(i*13)%20,f:i%2?0.35:0.5}));
 const cacti=[110,340,610,900,1180].map(x=>({x}));
-function palm(px,base,h,col,sway){line(px,base,px+sway,base-h,col,2);const tx=px+sway,ty=base-h;
-[[-12,2],[-10,-3],[-6,-6],[0,-7],[6,-6],[10,-3],[12,2],[-8,5],[8,5]].forEach(([dx,dy])=>line(tx,ty,tx+dx+sway*0.3,ty+dy,col,1));}
+function carnauba(px,base,h,col,sway){const tx=px+sway,ty=base-h;line(px,base,tx,ty,col,2);line(px+1,base,tx+1,ty,'#302334',1);
+// Copa em leque: frondes compridas e folíolos curtos dão à árvore uma silhueta própria.
+for(let i=0;i<10;i++){const a=-Math.PI*0.92+i*(Math.PI*0.84/9),len=10+(i%3)*2,ex=tx+Math.cos(a)*len,ey=ty+Math.sin(a)*len;line(tx,ty,ex,ey,col,1);for(let t=0.35;t<0.9;t+=0.22){const fx=tx+(ex-tx)*t,fy=ty+(ey-ty)*t,side=(i%2?1:-1)*(2+(i%3));line(fx,fy,fx+side,fy-2,'#21192c',1);}}}
+let grassSeed=7319;const grassRand=()=>{grassSeed=(grassSeed*16807)%2147483647;return (grassSeed-1)/2147483646;};
+const dryGrass=[];for(let wx=12;wx<MW;wx+=19){if(grassRand()>0.72)continue;const col=Math.floor(wx/T);let base=MAP.length*T;for(let row=0;row<MAP.length;row++)if(tile(col,row)!=='.'){base=row*T;break;}const blades=[];for(let j=0,n=3+Math.floor(grassRand()*4);j<n;j++)blades.push({dx:Math.round((grassRand()-0.5)*7),h:5+Math.floor(grassRand()*8),phase:grassRand()*6.28,c:grassRand()});dryGrass.push({x:wx,base,blades});}
+function drawDryGrass(cx,cy,tw){dryGrass.forEach(t=>{const sx=t.x-cx;if(sx<-8||sx>VW+8)return;t.blades.forEach(b=>{const sway=Math.sin(tw*1.2+b.phase)*1.2,x=sx+b.dx,y=t.base-cy;const col=b.c<0.34?'#827044':b.c<0.68?'#a18b4f':'#c0a55e';line(x,y,x+sway-1,y-b.h+2,'#5f593b',1);line(x,y,x+sway,y-b.h,col,1);line(x,y,x+sway+1,y-b.h+3,'#716843',1);});});}
 function drawBack(cx,cy,tw){
 const day=Math.max(0,Math.min(1,(Math.sin(tw*2*Math.PI/180- Math.PI/2)+1)/2));
 const night=['#0b0716','#120a22','#1a0f2e','#24133a','#2f1843','#3a1d4a'],dawn=['#47304f','#684253','#95605c','#bd7964','#ce8968','#ae705b'];
@@ -85,9 +89,9 @@ const mx=232-cx*0.05,my=Math.round(28+day*104-ULTM*10),moonAlpha=Math.max(0,1-da
 const sunX=Math.round(232-cx*0.025),sunY=Math.round(126-day*102),sunAlpha=Math.max(0,Math.min(1,(day-0.28)*3));g.globalAlpha=sunAlpha;for(let y=-7;y<=7;y++)for(let x=-7;x<=7;x++)if(x*x+y*y<=49)R(sunX+x,sunY+y,x*x+y*y>38?1:1,x*x+y*y>38?1:1,x*x+y*y>38?'#ffd18a':'#ffe8ae');g.globalAlpha=1;
 clouds.forEach(cl=>{const x=((cl.x+tw*cl.s)%(VW+cl.w))-cl.w,y=cl.y-day*4;const col=day>0.55?'#b98b82':day>0.25?'#745363':'#30233e';R(x+5,y,cl.w-10,3,col);R(x+2,y+3,cl.w-4,3,col);R(x,y+6,cl.w,2,col);});
 for(let i=0;i<VW;i++){const wx=Math.floor((i+cx*0.2)/8)*8,k=Math.max(0,Math.min(hillsFar.length-1,Math.floor((i+cx*0.2)/8)));const h=hillsFar[k]-cy*0.2;R(i,h,1,VH-h,'#261638');}
-palms.filter(p=>p.f===0.35).forEach(p=>palm(p.x-cx*0.35,128-cy*0.35,p.h,'#1d1029',0));
+palms.filter(p=>p.f===0.35).forEach(p=>carnauba(p.x-cx*0.35,128-cy*0.35,p.h,'#30243a',Math.sin(tw*0.5+p.x)*0.7));
 for(let i=0;i<VW;i++){const k=Math.max(0,Math.min(hillsNear.length-1,Math.floor((i+cx*0.4)/8)));const h=hillsNear[k]-cy*0.4;R(i,h,1,VH-h,'#1a0f24');}
-palms.filter(p=>p.f===0.5).forEach(p=>palm(p.x-cx*0.5,150-cy*0.5,p.h+8,'#130a1b',0));
+palms.filter(p=>p.f===0.5).forEach(p=>carnauba(p.x-cx*0.5,150-cy*0.5,p.h+8,'#21182b',Math.sin(tw*0.65+p.x)*1.1));
 cacti.forEach(c=>{const x=Math.round(c.x-cx*0.6),b=Math.round(156-cy*0.6);R(x,b-26,4,26,'#100818');R(x-5,b-16,5,3,'#100818');R(x-5,b-22,3,8,'#100818');R(x+4,b-12,5,3,'#100818');R(x+6,b-18,3,8,'#100818');});}
 
 // ---------- bonecos de treino ----------
@@ -220,6 +224,7 @@ function render(){const sx=shake>0?Math.round((Math.random()-0.5)*4):0,sy=shake>
 drawBack(cx,cy,tw);
 const c0=Math.floor(cx/T),c1=Math.floor((cx+VW)/T)+1,r0=Math.floor(cy/T),r1=Math.floor((cy+VH)/T)+1;
 for(let ty=r0;ty<=r1;ty++)for(let tx=c0;tx<=c1;tx++){const t=tile(tx,ty);if(t==='.')continue;const above=tile(tx,ty-1)==='.';g.drawImage(above?tTop:tDirt,tx*T-cx,ty*T-cy);}
+drawDryGrass(cx,cy,tw);
 dummies.forEach(d=>drawDummy(d,cx,cy));
 drawShadow(cx,cy);
 blasts.forEach(b=>{const x=Math.round(b.x-cx),y=Math.round(b.y-cy);R(x-2,y-1,5,3,'#7148ca');R(x-1,y-2,3,5,'#b99aff');R(x,y-1,1,2,'#f1eaff');});

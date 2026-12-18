@@ -7,6 +7,7 @@ Este é o ponto de entrada para qualquer pessoa ou assistente que vá trabalhar 
 - O repositório contém protótipos HTML independentes. A V10 (`prototipos/v10-pixel-mini.html`) é o protótipo 2D jogável mais recente listado no README.
 - A V10 usa Canvas 2D em resolução interna de 320×180, com movimento, mapa, câmera, ult, ciclo de céu e um primeiro teste de combate.
 - As 70 estrelas têm posições reproduzíveis e cintilam; nuvens passam e o céu percorre noite, amanhecer e dia em um ciclo de 180 segundos.
+- O cenário inclui carnaúbas estilizadas em pixel art e tufos de capim seco com balanço leve, sem colisão.
 - O botão esquerdo faz ataque próximo e o direito lança uma rajada. Há uma sombra parada com três pontos de vida para testar os golpes.
 - A ult no R mira na direção do cursor no momento da ativação e tem alcance limitado de 112 unidades, com faixa de acerto estreita.
 - O README e `docs/01-visao.md` também descrevem um jogo 3D e apontam Godot 4 como destino. A relação entre esse plano e a linha atual do protótipo 2D ainda precisa ser decidida. Não presuma que uma dessas direções substituiu a outra.
