@@ -5,6 +5,9 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 ## Estado agora
 
 - **A versão jogável atual é `jogo/index.html`.** Leia `docs/12-jogo-base.md`: mapa dos arquivos, decisões, como testar e próximos passos. Evolua essa base.
+- Controles novos desde a V12: Shift = teleporte, Q = defesa, S = descer, botão direito = combo de saques (iaidô). Detalhes em `docs/12-jogo-base.md`.
+- **Escala real:** 1 m = 29 px (`METRO` em `jogo/js/construcoes.js`). Toda construção, árvore ou objeto novo segue essa régua.
+- Um commit por implementação, documentado, para poder regredir.
 - História e roteiro em `docs/13-historia.md`: a base é do usuário, as falas são proposta.
 - Nunca ponha comentário `//` no meio de uma linha longa de JS; rode `node --check` em `jogo/js/*.js` após editar.
 - V10, V11 e V12 em `prototipos/` são referências; não apague nem altere sem pedido explícito.
@@ -29,7 +32,8 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 
 1. Pedir ao usuário para jogar `jogo/index.html` e colher feedback de ritmo, peso, dificuldade e ult.
 2. Ajustar pelas tabelas `GOLPES` e `TIPOS`, sem mudar controles ou níveis da ult sem registrar a decisão.
-3. Seguir a lista de próximos passos de `docs/12-jogo-base.md`, uma fatia por vez.
+3. Fatia seguinte sugerida: primeiro chefe caindo do céu como cometa; roteiro em `docs/13-historia.md`.
+4. Seguir a lista de próximos passos de `docs/12-jogo-base.md`, uma fatia por vez.
 
 ## Direção do projeto e colaboração
 

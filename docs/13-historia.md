@@ -9,6 +9,7 @@
 - Ele acorda para o caos, atormentado por não saber. Sente uma dor que é a falta de quem amou e da vida normal que tinha. Aos poucos, não sabe o que se tornou.
 - **O pano vermelho é da amada dele.** Antes de sumir, ela visitava o túmulo e deixou o pano lá. Ele descobre isso aos poucos, ao longo do jogo.
 - Pegar a espada chama raios.
+- **Os chefes caem do céu como cometas**, em cenas bem cinematográficas.
 - O protagonista foi enterrado de roupa social; com a espada, as coisas começam a fazer sentido.
 
 ## Capítulo 1 implementado (falas e detalhes são proposta do Claude, ajustar com o usuário)
@@ -34,6 +35,21 @@ Quatro relatos de fugitivos ficam em lugares altos. O último diz: "Vi um homem 
 | Boca do Tempo | O pano puxa para dentro: ela passou por ali |
 | Capítulo 2 | O nome dela |
 | Capítulo 3 | Por que ela sumiu, e se foi ela quem o acordou |
+
+## Chegada dos chefes (ideia do usuário; roteiro abaixo é proposta, ainda não implementado)
+
+Cerca de 9 s, com qualquer tecla pulando depois da primeira vez:
+
+1. **Silêncio.** Música, chuva e grilos param. Uma estrela do céu fica mais forte que as outras.
+2. **Ela se mexe.** A câmera recua (`visao`), o céu clareia e as sombras do chão giram com a luz. O capim deita para longe.
+3. **Queda.** Um risco de fogo corta a lua. O som só chega depois, como no trovão.
+4. **Impacto.** Tela branca por um instante, silêncio, e então o estrondo com eco. Cratera, terra no ar, ondas no capim.
+5. **Ele se levanta.** Na fumaça, primeiro o sorriso branco, depois as espadas em brasa acendendo uma a uma. Pajau não recua: só põe a mão na espada.
+6. **Nome do chefe** na tela e a luta começa. A cratera fica no mapa.
+
+Visual, a partir das referências do usuário: figura angular, alta, de membros longos, quase só silhueta, com sorriso branco e espadas em brasa flutuando em volta.
+
+Ligação com a história: os chefes podem cair **do corte na lua**. Cada queda lembra que foi Pajau quem abriu aquilo.
 
 ## Mistério proposto para a sequência
 

@@ -29,6 +29,8 @@ Para sessões com o Claude, consulte também o [CLAUDE.md](../CLAUDE.md), que re
 - Há issues no GitHub para documentar a V10, modularizar o jogo, separar câmera/viewport e planejar multiplayer. Consulte-as antes de iniciar trabalho relacionado.
 - O usuário aprovou usar o Martial Hero e o Shadow Monster no primeiro teste. Os arquivos CC0 estão em `assets/personagens/martial-hero/` e `assets/inimigos/shadow-monster/`; fontes e limites em [09-personagem-inimigo-assets.md](09-personagem-inimigo-assets.md). A V11 usa as animações originais e mantém o Pajau final de acordo com `docs/02-personagem.md`.
 
+- **Estado em 2026-12-18:** a versão jogável é `jogo/index.html`, descrita em [12-jogo-base.md](12-jogo-base.md). Já tem abertura, personagem de terno, espada negra, teleporte, saques, música adaptativa, mapa em escala real e som de tempestade. A história está em [13-historia.md](13-historia.md). Os itens acima sobre V10 a V12 são histórico.
+
 ## Como manter o contexto útil
 
 - Trate itens marcados como **proposta** ou **em aberto** como ideias, não como decisões aprovadas.
