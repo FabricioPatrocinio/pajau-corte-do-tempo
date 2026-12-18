@@ -22,6 +22,17 @@
 - Ao sacar, sai uma energia da bainha/lâmina (efeito a definir: faísca, onda roxa, rastro).
 - Lâmina reduzida para 0,95 (bainha acompanha) para o braço alcançar o saque de forma realista.
 
+## Defesa e contra-ataque
+
+A defesa é parte central do duelo (diferente de jogos de pura habilidade como LoL): defender bem recompensa, errar o tempo pune.
+
+- Bloqueio (segurar defesa): segura golpes comuns, mas gasta uma barra de guarda. Guarda quebrada = atordoado por um instante.
+- Defesa perfeita (apertar defesa no instante do golpe): desvia o golpe, não gasta guarda, enche a barra de energia e abre uma janela curta de contra-ataque.
+- Contra-corte: atacar dentro dessa janela dá um golpe forte e estiloso, com um micro câmera lenta (combina com o tema do tempo).
+- Errar o tempo: apertar defesa cedo ou tarde demais deixa uma brecha de recuperação; o adversário pode punir.
+- Golpes pesados ou carregados quebram bloqueio comum, mas podem ser desviados com defesa perfeita.
+- Inspiração na sensação do Onimusha (defender bem compensa, contra-ataque no tempo certo), com regras e nomes próprios.
+
 ## Combos por sequência de botões
 
 - Cada combo é disparado por uma sequência de botões própria (ex.: ataque, ataque, ataque = combo base; variações com segurar, pausar entre toques ou direção mudam o combo).
