@@ -7,6 +7,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - A fatia jogável atual é `prototipos/v12-mapa-sertao.html`. Preserve V10 e V11 como referências paralelas; não apague nem substitua versões sem pedido explícito.
 - O mapa V12 tem cinco telas, câmera lateral, cenário de sertão noturno, carnaúbas, túnel ao fundo, pulo, combate com mouse, sons e música opcional.
 - O commit mais recente é `de548b0` (`Add charged multi-pass ultimate to V12`). A ultimate ainda aguarda validação jogando no navegador.
+- Issue de playtest: [#8 — Validar ultimate carregável da V12 no gameplay](https://github.com/FabricioPatrocinio/pajau-corte-do-tempo/issues/8). Use o checklist da issue para registrar o feedback do jogador.
 
 ## Ultimate V12: decisão e implementação
 
