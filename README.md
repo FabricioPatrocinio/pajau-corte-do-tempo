@@ -1,6 +1,6 @@
 # Pajau: Corte do Tempo
 
-Jogo 3D de ação com espada, open source, feito em live no canal Pajau.
+Jogo de ação com espada, open source, feito em live no canal Pajau.
 
 O protagonista é o Pajau. Um corte dele congela o tempo. O estilo mistura a pegada de Final Fantasy, Devil May Cry, Onimusha e jogos de luta em arena de anime, mas o personagem, os nomes e o visual são 100% próprios.
 
@@ -16,20 +16,17 @@ Comece por [Contexto compartilhado](docs/00-contexto-compartilhado.md) para ente
 6. [Mecânicas centrais e controles](docs/06-mecanicas-e-controles.md)
 7. [Multiplayer e interação entre ults](docs/07-multiplayer-e-ults.md)
 8. [Ciclo do céu, túnel, bioma e inimigos](docs/08-ceu-tunel-bioma-inimigos.md)
+9. [Referências de personagem e inimigo](docs/09-personagem-inimigo-assets.md)
+10. [Plano da primeira fatia jogável](docs/10-plano-primeira-fatia.md)
 
-## Protótipos de conceito
+## Protótipo jogável de referência
 
 Abra no navegador:
 
-- [prototipos/v5-combo-ult-espada.html](prototipos/v5-combo-ult-espada.html): personagem, combo de 3 golpes, ult com congelamento de tela e close na espada.
-- [prototipos/v6-saque-ik.html](prototipos/v6-saque-ik.html): braços articulados, saque e guarda da espada, câmera lenta.
-- [prototipos/v7-movimento.html](prototipos/v7-movimento.html): movimentação numa arena: corrida, pulo, dash e quique na parede. Teclado, controle ou toque.
-- [prototipos/v8-conceito-2d.html](prototipos/v8-conceito-2d.html): conceito 2D em silhueta com luz de recorte, noite de lua no sertão (carnaúbas e mandacarus), chamas negras e a ult completa com som e boneco de treino partido ao meio.
-- [prototipos/v9-pixel-art.html](prototipos/v9-pixel-art.html): mesmo cenário do v8, com o Pajau em pixel art colorido (contorno e luz de recorte automáticos) e a ult completa.
-- [prototipos/v10-pixel-mini.html](prototipos/v10-pixel-mini.html): jogável. Tela baixa (320x180) ampliada, Pajau pequeno feito pixel a pixel, mapa em texto, fundo em camadas, câmera suave e pulo com tolerância (sacadas do my-firstgame-use-pygame), dash, quique na parede e a ult com o mundo escuro.
+- [prototipos/v10-pixel-mini.html](prototipos/v10-pixel-mini.html): referência jogável de movimento, combate, câmera, ciclo do céu e atmosfera do sertão.
 
-Próximo passo: projeto Godot 4.
+As versões anteriores V5–V9 foram retiradas da pasta ativa para simplificar o projeto; continuam recuperáveis pelo histórico do Git. A primeira fatia nova será um teste 2D de personagem e inimigo em Godot 4, com cenário provisório. A visão de longo prazo ainda precisa decidir entre 2D e 3D.
 
 ## Licença
 
-Definir: MIT para o código, CC BY 4.0 para arte e textos.
+Definir a licença do código do jogo. Assets de terceiros mantêm as licenças próprias, que devem ser registradas por arquivo ou pacote; não presumir que a licença do código também cobre essas artes.

@@ -17,7 +17,7 @@
 
 - Os movimentos precisam ser fisicamente plausíveis, mas rápidos e estilosos.
 - Braços com articulação (ombro, cotovelo, mão) via IK: as mãos seguem o cabo e a bainha de verdade.
-- Sacar (protótipo v6): mão direita no cabo e mão esquerda na boca da bainha; o tronco gira; a bainha é puxada para trás enquanto a lâmina desliza pra fora, acelerando; o arco grande do braço vira um corte horizontal; depois uma sacudida da lâmina e a guarda com as duas mãos.
+- Saque planejado: mão direita no cabo e mão esquerda na boca da bainha; o tronco gira; a bainha é puxada para trás enquanto a lâmina desliza pra fora, acelerando; o arco grande do braço vira um corte horizontal; depois uma sacudida da lâmina e a guarda com as duas mãos.
 - Guardar: a ponta volta até a boca da bainha, entra devagar e fecha rápido no final.
 - Ao sacar, sai uma energia da bainha/lâmina (efeito a definir: faísca, onda roxa, rastro).
 - Lâmina reduzida para 0,95 (bainha acompanha) para o braço alcançar o saque de forma realista.
@@ -44,7 +44,7 @@
 
 ## Timing dos golpes
 
-O timing do combo do protótipo v5 precisa melhorar. Regras para os próximos:
+O timing do combo precisa melhorar. Regras para as próximas versões:
 
 - Cada golpe em 3 partes: preparação curta e legível, impacto rápido, recuperação.
 - Golpe rápido (Q / Quadrado): preparação mínima, recuperação curta, encadeia fácil.

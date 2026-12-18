@@ -58,7 +58,7 @@ Dois estados de luta, com os mesmos dois botões de ataque:
 | X | Espaço | Pulo (no ar, encostado na parede: quique) |
 | Círculo | Shift | Dash |
 
-Obs.: no protótipo v7, Q e E giram a câmera; isso muda quando os ataques entrarem (câmera fica no mouse e no analógico direito).
+O mapeamento final de câmera deve ser definido conforme a perspectiva escolhida para o jogo; na fatia 2D inicial, priorizar movimento e ataques.
 
 ## Em aberto
 
