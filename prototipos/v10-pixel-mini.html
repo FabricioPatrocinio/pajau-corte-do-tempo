@@ -182,6 +182,7 @@ let rangedCd=0;const rangedCuts=[];
 function startMelee(){if(comboActive){if(comboStep<3)comboQueued=true;return;}comboStep=comboWindow>0&&comboStep<3?comboStep+1:0;comboWindow=0;comboFrame=0;comboActive=true;comboHitDone=false;sfx(comboStep===3?'bladeFinal':'bladeSwing');}
 function activateAudioSafely(){try{A();}catch(_){soundOn=false;}}
 const ULT_RANGE=112,ULT_WIDTH=4.5;let ultAngle=0,mousePos={x:VW*0.75,y:VH/2};
+const ultSplitCanvas=document.createElement('canvas');ultSplitCanvas.width=VW;ultSplitCanvas.height=VH;const ultSplitContext=ultSplitCanvas.getContext('2d');
 const keys={};let jumpQ=false,dashQ=false,ultQ=false;
 addEventListener('keydown',e=>{activateAudioSafely();if(e.repeat)return;keys[e.code]=true;if(['ArrowUp','KeyW','Space'].includes(e.code)){jumpQ=true;e.preventDefault();}if(['ShiftLeft','ShiftRight','KeyK'].includes(e.code))dashQ=true;if(['KeyR','Enter','KeyL'].includes(e.code))ultQ=true;if(e.code==='KeyM')setSoundEnabled(!soundOn);});
 addEventListener('keyup',e=>keys[e.code]=false);
@@ -203,7 +204,7 @@ function collideY(){const l=P.x-P.w/2+0.5,r=P.x+P.w/2-0.5;if(P.vy>=0){if(solid(l
 // ---------- ult ----------
 let ult=-1,frozen=false,tint=0,cutP=0,flash=0,shake=0,swordA=0,swordL=0,crouch=0,tw=0;
 const SHEATH=Math.PI*0.86; // bainha longa aponta para trás e para baixo
-const UCUE={1:'hum',26:'stop',42:'metal',52:'bladeFinal',100:'bladeSwing',139:'metal',140:'bladeImpact'};
+const UCUE={1:'hum',26:'stop',42:'metal',52:'bladeFinal',62:'bladeImpact'};
 const flames=[];
 function stepUlt(){ult++;if(UCUE[ult])sfx(UCUE[ult]);const f=ult;
 crouch=f<26?Math.min(1,f/12):f<140?1:Math.max(0,1-(f-140)/15);
@@ -215,8 +216,8 @@ else if(f<92){swordL=23;swordA=Math.PI*2+(f>=80&&f<88?Math.sin((f-80)/8*Math.PI)
 else if(f<118){const k=(f-92)/26;swordL=23;swordA=Math.PI*2+(SHEATH+Math.PI*2-Math.PI*2)*k;}
 else if(f<140){swordL=23*(1-Math.pow((f-118)/22,2.2));swordA=SHEATH;}
 else swordL=0;
-cutP=f>=52&&f<=140?Math.min(1,(f-52)/8):Math.max(0,cutP-0.15);
-if(f===140){flash=4;shake=8;addStyle(160);const chestY=P.y-12;dummies.forEach(d=>{if(insideUltRange(d.x,d.y-11)&&!d.top){const cutY=Math.max(2,Math.min(21,Math.round(d.y-chestY)));d.top={x:d.x,y:d.y,vx:(d.x>P.x?1.2:-1.2),vy:-2.2,cutY};}});if(insideUltRange(shadow.x,shadow.y-10))hurtShadow();}
+cutP=f>=52&&f<=68?Math.min(1,(f-52)/5):f>68&&f<84?Math.max(0,1-(f-68)/16):0;
+if(f===62){flash=4;shake=8;addStyle(160);const chestY=P.y-12;dummies.forEach(d=>{if(insideUltRange(d.x,d.y-11)&&!d.top){const cutY=Math.max(2,Math.min(21,Math.round(d.y-chestY)));d.top={x:d.x,y:d.y,vx:(d.x>P.x?1.2:-1.2),vy:-2.2,cutY};}});if(insideUltRange(shadow.x,shadow.y-10))hurtShadow();}
 if(f>175)ult=-1;}
 
 // ---------- laço principal (60 passos por segundo, física de quadro como no seu jogo) ----------
@@ -295,8 +296,10 @@ if(swordL>0){const a=ult>=52&&ult<=140?ultAngle:(fl?Math.PI-swordA:swordA),nx=-M
 if(comboActive){const move=COMBO[comboStep],progress=Math.min(1,comboFrame/move.duration),end=move.from+(move.to-move.from)*progress,trailStart=Math.max(0,progress-0.7);for(let layer=-1;layer<=1;layer++){let prev=null;for(let j=0;j<=10;j++){const t=trailStart+(progress-trailStart)*j/10,base=move.from+(move.to-move.from)*t,a=fl?Math.PI-base:base,rad=23+layer*2,px=x+f*2+Math.cos(a)*rad,py=y-11+Math.sin(a)*rad;if(prev)line(prev.x,prev.y,px,py,layer===0?'#f0f3f5':move.color,1);prev={x:px,y:py};}}const a=fl?Math.PI-end:end;bladeShape(x+f*3,y-10,a,23,2.2,'#263957','#d9e3eb');}
 if(P.dash>0){g.globalAlpha=0.35;sprite(BODY,bx-f*6,by,fl);sprite(BODY,bx-f*12,by,fl);g.globalAlpha=1;}
 flames.forEach(fm=>{const k=fm.l/40;R(fm.x-cx,fm.y-cy,k>0.5?2:1,k>0.5?2:1,'#1a1030');R(fm.x-cx-1,fm.y-cy,1,1,'#7d5cff');});
-if(cutP>0){const ox=P.x-cx,oy=P.y-12-cy,len=ULT_RANGE*cutP;bladeShape(ox,oy,ultAngle,len,2.4,'#263957','#d5dfe9');}
-if(flash>0){const ix=P.x-cx+Math.cos(ultAngle)*ULT_RANGE,iy=P.y-12-cy+Math.sin(ultAngle)*ULT_RANGE;R(ix-1,iy,3,1,'#e1e6eb');R(ix,iy-1,1,3,'#8798b4');}
+if(cutP>0){g.globalAlpha=cutP*0.3;R(0,0,VW,VH,'#05040b');g.globalAlpha=1;}
+if(ult>=58&&ult<=65){ultSplitContext.drawImage(cv,0,0);const a=ultAngle,dx=Math.cos(a),dy=Math.sin(a),nx=-dy,ny=dx,cx0=VW/2,cy0=VH/2,L=Math.hypot(VW,VH),gap=4*Math.sin((ult-58)/7*Math.PI);for(const side of [-1,1]){const ox=nx*side*gap,oy=ny*side*gap;g.save();g.beginPath();g.moveTo(cx0-dx*L,cy0-dy*L);g.lineTo(cx0+dx*L,cy0+dy*L);g.lineTo(cx0+dx*L+nx*side*L,cy0+dy*L+ny*side*L);g.lineTo(cx0-dx*L+nx*side*L,cy0-dy*L+ny*side*L);g.closePath();g.clip();g.drawImage(ultSplitCanvas,ox,oy);g.restore();}}
+if(cutP>0){const a=ultAngle,dx=Math.cos(a),dy=Math.sin(a),cx0=VW/2,cy0=VH/2,L=Math.hypot(VW,VH)*cutP,x0=cx0-dx*L,y0=cy0-dy*L,x1=cx0+dx*L,y1=cy0+dy*L,fade=Math.min(1,cutP*3,(1-cutP)*5+0.25);g.globalAlpha=fade;line(x0,y0,x1,y1,'#392365',5);line(x0,y0,x1,y1,'#9a7cff',3);line(x0,y0,x1,y1,'#f1f4ff',1);g.globalAlpha=1;}
+if(flash>0){const a=ultAngle,dx=Math.cos(a),dy=Math.sin(a),cx0=VW/2,cy0=VH/2,L=Math.hypot(VW,VH);g.globalAlpha=flash/4*0.9;line(cx0-dx*L,cy0-dy*L,cx0+dx*L,cy0+dy*L,'#e1e6eb',2);g.globalAlpha=1;}
 drawHUD();
 if(P.frame===1)document.getElementById('hud').innerHTML='PAJAU · V10 · TESTE DE COMBATE<br>←→/AD mover · ↑/W/Espaço pular · Shift dash · R ult · M som<br>Mouse esquerdo: combo de 4 cortes · botão direito: lâmina em rajada<br>Coquinho vermelho recupera vida · violeta recupera mana';}
 function loop(now){requestAnimationFrame(loop);acc+=Math.min(100,now-last);last=now;while(acc>=1000/60){update();acc-=1000/60;}render();}
