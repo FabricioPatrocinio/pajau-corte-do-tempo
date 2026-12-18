@@ -20,18 +20,18 @@ function desenhaRaioCeu(cy){const b=brilhoRaio();if(b<.02)return;const q=clima.r
   if(b>.1){for(const[a,c,d,e]of q.r)linha(g,a,c+s,d,e+s,b>.4?'#b9b4ff':'#6f62c8');for(const[a,c,d,e]of q.p)linha(g,a-1,c+s,d-1,e+s,'#7f6cf0',3);for(const[a,c,d,e]of q.p)linha(g,a,c+s,d,e+s,b>.25?'#ffffff':'#c9c4ff');}}
 
 // Chuva: posição é conta de amb.t, sem guardar gota por gota.
-function gotas(cx,cy,n,f,vel,tam,cor,al){const t=amb.t,lw=W+60,lh=H+40;g.globalAlpha=al;g.fillStyle=cor;
-  for(let i=0;i<n;i++){const v=vel*(.85+acaso(i+n)*.3),y=((acaso(i)*lh+t*v+cy*f)%lh+lh)%lh-20,x=((acaso(i+.5)*lw-t*v*.22-cx*f)%lw+lw)%lw-30;for(let k=0;k<tam;k++)g.fillRect(Math.round(x-k*.22*-1),Math.round(y-k),1,1);}g.globalAlpha=1;}
+function gotas(cx,cy,n,f,vel,tam,cor,al){const t=amb.t,lw=LB+60,lh=AB+40;g.globalAlpha=al;g.fillStyle=cor;
+  for(let i=0;i<n;i++){const v=vel*(.85+acaso(i+n)*.3),y=((acaso(i)*lh+t*v+cy*f)%lh+lh)%lh-20,x=((acaso(i+.5)*lw-t*v*.22-cx*f)%lw+lw)%lw-30;for(let X=x;X<W+30;X+=lw)for(let Y=y;Y<H+20;Y+=lh)for(let k=0;k<tam;k++)g.fillRect(Math.round(X+k*.22),Math.round(Y-k),1,1);}g.globalAlpha=1;}
 function desenhaChuvaLonge(cx,cy){const k=clima.chuva;if(k>.03)gotas(cx,-cy,CLIMA.gotas*k|0,.5,300,5,'#7f86c8',.42);}
 function desenhaChuvaPerto(cx,cy){const k=clima.chuva;if(k<=.03)return;gotas(cx,-cy,CLIMA.gotas*.6*k|0,1.15,430,9,'#b3bdf0',.4);}
-function desenhaRespingos(cx){const k=clima.chuva,t=amb.t*2.1;if(k<=.03)return;for(let i=0;i<30*k;i++){const s=t+acaso(i+90)*7,n=Math.floor(s),q=s-n;if(q>.3)continue;const base=acaso(i*3.7+n*1.3)*W,x=((base-cx)%W+W)%W,y=Math.round(chao(x+cx)),a=q/.3*3|0;R(g,x-a,y-1-a%2,1,1,'#aab4ea');R(g,x+a,y-1-a%2,1,1,'#aab4ea');if(!a)R(g,x,y-2,1,2,'#dfe4ff');}}
+function desenhaRespingos(cx){const k=clima.chuva,t=amb.t*2.1;if(k<=.03)return;for(let i=0;i<30*k;i++){const s=t+acaso(i+90)*7,n=Math.floor(s),q=s-n;if(q>.3)continue;const base=acaso(i*3.7+n*1.3)*LB,a=q/.3*3|0;for(let x=((base-cx)%LB+LB)%LB;x<W;x+=LB){const y=Math.round(chao(x+cx));R(g,x-a,y-1-a%2,1,1,'#aab4ea');R(g,x+a,y-1-a%2,1,1,'#aab4ea');if(!a)R(g,x,y-2,1,2,'#dfe4ff');}}}
 
 // Neblina rente ao chão: duas faixas que se repetem e correm em velocidades diferentes.
 function fazNeblina(sem,alt){const L=960,[c,q]=novo(L,alt),a=ruido(sem,12),b=ruido(sem+5,32);for(let x=0;x<L;x++)for(let y=0;y<alt;y++){const v=a(x/80,y/18)*.65+b(x/30,y/8)*.35,k=clamp((v-.34)*2.4,0,1)*Math.sin(Math.min(1,y/(alt*.62))*Math.PI/2)*Math.min(1,(alt-y)/14),n=Math.floor(k*5+dither(x,y)*.95)/5;if(n>0){q.globalAlpha=n*.72;R(q,x,y,1,1,y<alt*.4?'#a79ad0':'#7c6aa6');}}return c;}
 const neblina=[fazNeblina(303,74),fazNeblina(404,56),fazNeblina(505,104)];
 // densidade por lugar: cemitério fechado, resto do caminho mais limpo. Novos lugares com bruma: acrescente [centro, alcance, força].
 const BRUMAS=[[200,420,1],[2180,330,.6]],densidade=x=>BRUMAS.reduce((m,[c,a,f])=>Math.max(m,f*(1-smooth((Math.abs(x-c)-a*.5)/(a*.5)))),.18);
-function desenhaNeblina(cx,cy,qual){const d=densidade(cx+W/2),k=(qual===2?d*d*.85:.35+.65*d)*(1-ult.escuro*.75);const c=neblina[qual],L=c.width,x=-(((amb.t*[-7,13,4][qual]+cx*[.9,1.2,.7][qual])%L+L)%L),y=[CHAO-62,CHAO-30,CHAO-96][qual]+Math.sin(amb.t*.3+qual*2)*3-cy*[.9,1.1,.7][qual];g.globalAlpha=k*[1,.8,.95][qual];g.drawImage(c,Math.round(x),Math.round(y));if(x+L<W)g.drawImage(c,Math.round(x+L),Math.round(y));g.globalAlpha=1;}
+function desenhaNeblina(cx,cy,qual){const oy=H-AB,d=densidade(cx+W/2),k=(qual===2?d*d*.85:.35+.65*d)*(1-ult.escuro*.75);const c=neblina[qual],L=c.width,x=-(((amb.t*[-7,13,4][qual]+cx*[.9,1.2,.7][qual])%L+L)%L),y=[CHAO-62,CHAO-30,CHAO-96][qual]+Math.sin(amb.t*.3+qual*2)*3+oy-(cy+oy)*[.9,1.1,.7][qual];g.globalAlpha=k*[1,.8,.95][qual];for(let X=x;X<W;X+=L)g.drawImage(c,Math.round(X),Math.round(y));g.globalAlpha=1;}
 
 // Fenda do túmulo: o chão se abre de hist.abre=0 a 1 e depois repousa entreaberto.
 const RACHAS=[[-9,-1,38],[-5,-1,23],[7,1,30],[11,1,44],[2,1,17]].map(([x,s,n],j)=>{const p=[[x,3]];for(let i=0;i<n;i+=3){const[a,b]=p[p.length-1];p.push([a+s*(1.6+acaso(i+j*9)*1.6),Math.min(34,b+(acaso(i*2.1+j)-.3)*3)]);}return p;});

@@ -29,6 +29,7 @@ Quatro relatos de fugitivos ficam em lugares altos. O último diz: "Vi um homem 
 | Quando | O que ele descobre |
 |---|---|
 | Cova | O pano tem um cheiro que ele conhece, sem saber de quem |
+| Topo das árvores | Alguém de vermelho na pedra distante, que some no relâmpago |
 | Igreja | Uma mulher visitou o túmulo e depois sumiu |
 | Boca do Tempo | O pano puxa para dentro: ela passou por ali |
 | Capítulo 2 | O nome dela |

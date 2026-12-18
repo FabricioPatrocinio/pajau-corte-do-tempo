@@ -33,8 +33,8 @@ function desenhaUlt(cx){if(!ultAtiva())return;const[mx,my]=ancora('m'),x=mx-cx;
   for(const c of ult.cortes){if(ult.fase==='fim')continue;const t=c.t*c.k;riscoFino(c.x-cx,c.y,c.a,t,3,'#f4f7ff','#6a5ce0');}
   if(ult.fase==='corte'||ult.fase==='pausa'){const c=ult.cortes[ult.cortes.length-1],o=ancora('o'),h=desenhaBraco(o[0]-cx,o[1],o[0]-cx+Math.cos(c.a)*17,o[1]+Math.sin(c.a)*17);lamina(h[0],h[1],c.a,58);}}
 // Fecha a ult: a tela inteira se parte ao longo da mira e volta.
-const[cvR,qR]=novo(W,H);
-function desenhaRacha(cx,cy=0){if(ult.racha<=0)return;const k=ult.racha/.3,v=Math.sin(k*Math.PI)*7;qR.drawImage(buf,0,0);const a=ult.ang,ux=Math.cos(a),uy=Math.sin(a),px=(ult.ini[0]+ult.fim[0])/2-cx,py=-cy+chao(ult.ini[0])-24-(ult.ini[1]+ult.fim[1])/2,L=700;
+const[cvR,qR]=novo(LB*2,AB*2);
+function desenhaRacha(cx,cy=0){if(ult.racha<=0)return;const k=ult.racha/.3,v=Math.sin(k*Math.PI)*7;qR.clearRect(0,0,LB*2,AB*2);qR.drawImage(buf,0,0);const a=ult.ang,ux=Math.cos(a),uy=Math.sin(a),px=(ult.ini[0]+ult.fim[0])/2-cx,py=-cy+chao(ult.ini[0])-24-(ult.ini[1]+ult.fim[1])/2,L=700;
   R(g,0,0,W,H,'#e9e4ff');for(const l of[-1,1]){g.save();g.beginPath();g.moveTo(px-ux*L,py-uy*L);g.lineTo(px+ux*L,py+uy*L);g.lineTo(px+ux*L-uy*l*L,py+uy*L+ux*l*L);g.lineTo(px-ux*L-uy*l*L,py-uy*L+ux*l*L);g.closePath();g.clip();g.drawImage(cvR,Math.round(-uy*l*v*.5+ux*l*v),Math.round(ux*l*v*.5+uy*l*v));g.restore();}
   riscoFino(px,py,a,520,2+k*3,'#ffffff','#8f7dff');}
 aoApertar.push(c=>{if(c==='KeyR'&&jogo.comecou)carregaUlt();});aoSoltar.push(c=>{if(c==='KeyR')soltaUlt();});

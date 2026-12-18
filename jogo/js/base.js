@@ -1,10 +1,12 @@
 // Base: tela, utilitários, entrada e fonte em pixel. Tudo em script clássico para abrir com duplo clique.
 'use strict';
-const W=480,H=270,CHAO=218,MUNDO=3600,TOPO=120,TX=MUNDO-82;   // TOPO = céu extra para escalar; TX = túnel
+const LB=480,AB=270;let W=LB,H=AB;                         // tela base e vista atual do mundo (ver visao.js)
+const CHAO=218,MUNDO=3600,TOPO=120,TX=MUNDO-82;   // TOPO = céu extra para escalar; TX = túnel
 // 1080p = escala 4 exata
 const tela=document.getElementById('jogo'),saida=tela.getContext('2d',{alpha:false});
 const buf=document.createElement('canvas');buf.width=W;buf.height=H;
-const g=buf.getContext('2d',{alpha:false});g.imageSmoothingEnabled=false;
+const G=buf.getContext('2d',{alpha:false});G.imageSmoothingEnabled=false;
+let g=G;                                                   // g = onde se desenha agora: mundo, céu ou HUD
 
 const TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
 const outCubic=t=>1-Math.pow(1-clamp(t,0,1),3);
@@ -31,8 +33,8 @@ function ruido(s,px=1e9){const t=new Float32Array(4096),r=semente(s);for(let i=0
   return(x,y)=>{const i=Math.floor(x),j=Math.floor(y),a=smooth(x-i),b=smooth(y-j);return lerp(lerp(v(i,j),v(i+1,j),a),lerp(v(i,j+1),v(i+1,j+1),a),b);};}
 
 // ---------- tela: amplia em escala inteira e só depois encaixa, para o pixel ficar uniforme ----------
-function ajusta(){const dpr=window.devicePixelRatio||1,e=Math.min(innerWidth/W,innerHeight/H),k=Math.max(1,Math.ceil(e*dpr-.01));
-  tela.width=W*k;tela.height=H*k;tela.style.width=Math.floor(W*e)+'px';tela.style.height=Math.floor(H*e)+'px';saida.imageSmoothingEnabled=false;}
+function ajusta(){const dpr=window.devicePixelRatio||1,e=Math.min(innerWidth/LB,innerHeight/AB),k=Math.max(1,Math.ceil(e*dpr-.01));
+  tela.width=LB*k;tela.height=AB*k;tela.style.width=Math.floor(LB*e)+'px';tela.style.height=Math.floor(AB*e)+'px';saida.imageSmoothingEnabled=false;}
 addEventListener('resize',ajusta);ajusta();
 
 // ---------- entrada ----------

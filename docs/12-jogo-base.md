@@ -28,6 +28,7 @@ Shift voltou da V10; Q (defesa) e S (descer) são novos. Os tempos e níveis da 
 | `historia.js` | cenas, falas, dicas, legendas | `GATILHOS`, `DICAS` |
 | `som.js` | arquivos e síntese | objeto `sfx` |
 | `hud.js` | barras, estilo, lugares, título | `LUGARES`, `PATENTES` |
+| `visao.js` | recuo da câmera no alto, vulto de vermelho | `NIVEIS` |
 | `principal.js` | ordem do laço, câmera, reinício | câmera em `atualiza()` |
 | `sprites-dados.js` | **gerado**, não editar | `ferramentas/gerar_sprites.py` |
 
@@ -61,6 +62,14 @@ Pedido do usuário: dash como o do Vergil. Pajau some, cruza 104 px em 0,12 s se
 - Chuva leve e neblina no cemitério e no carnaubal; a chuva some antes da casa de taipa. A neblina fica mais densa nos lugares listados em `BRUMAS`. Raios a cada 5 a 14 s, ao acaso, com trovão atrasado. Tudo depende de `amb.t`: na ult, as gotas param no ar.
 - Abertura em `COVA` (`historia.js`), 12 s, qualquer tecla pula: raio, terra rachando, ele sobe da fenda, cai de joelhos com a dor, levanta.
 - `GATILHOS` usa nomes (`casa`, `besta`...). Uma fala espera a anterior e não dispara em luta.
+
+## Visão do alto
+
+Ideia do usuário: em cima das árvores o campo de visão aumenta, para ajudar a resolver mistérios.
+
+- Em plataformas a partir de 70 px de altura a vista vai de 480 para 640 de largura; a partir de 116 px, para 960 (o dobro). No chão, volta. Céu, HUD e textos ficam na tela base (`LB`×`AB`); `W` e `H` são a vista atual.
+- **Primeiro mistério:** no topo das árvores do carnaubal dá para ver alguém de vermelho parado na pedra distante. Um relâmpago, e sumiu. Do chão não se vê.
+- Para criar outra pista do alto, use `visao.k` (0 no chão, 1 no topo) como transparência, igual a `desenhaVulto`.
 
 ## Terreno
 
