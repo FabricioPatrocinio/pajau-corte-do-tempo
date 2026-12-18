@@ -8,7 +8,7 @@ const visao={alvo:LB,w:LB,k:0,vw:LB};
 const[ceuB,ceuQ]=novo(LB,AB),[hudB,hudQ]=novo(LB,AB);
 function palco(q,w,h){g=q;W=w;H=h;}
 function medeVista(w){if(w===W)return;const h=w*AB/LB,k=w/W,fy=(peY()-cam.y)/H;cam.x=clamp(cam.x-(w-W)/2,margem.a,margem.b-w);cam.y-=(h-H)*fy;rato.x*=k;rato.y*=k;W=w;H=h;visao.vw=w;buf.width=w;buf.height=h;G.imageSmoothingEnabled=false;}
-function passoVisao(dt){const A=cameraAbertura();if(A)visao.alvo=A[1];else if(hist.cena==='queda')visao.alvo=hist.t>QUEDA.mexe&&hist.t<QUEDA.sorri-.5?960:640;else if(!ultAtiva()&&apoiado()&&hist.cena!=='cova'){const f=visao.alvo>LB?40:0,largo=LARGOS.some(([a,b])=>pj.x>a-f&&pj.x<b+f)?640:LB;visao.alvo=pj.piso?Math.max(largo,NIVEIS.find(n=>pj.z>=n[0])[1]):largo;}
+function passoVisao(dt){const A=cameraAbertura()||cameraBanho();if(A)visao.alvo=A[1];else if(hist.cena==='queda')visao.alvo=hist.t>QUEDA.mexe&&hist.t<QUEDA.sorri-.5?960:640;else if(!ultAtiva()&&apoiado()&&hist.cena!=='cova'){const f=visao.alvo>LB?40:0,largo=LARGOS.some(([a,b])=>pj.x>a-f&&pj.x<b+f)?640:LB;visao.alvo=pj.piso?Math.max(largo,NIVEIS.find(n=>pj.z>=n[0])[1]):largo;}
   visao.w=lerp(visao.w,visao.alvo,1-Math.pow(A?.4:.06,dt));if(Math.abs(visao.w-visao.alvo)<5)visao.w=visao.alvo;visao.k=(visao.w-LB)/LB;medeVista(Math.round(visao.w/16)*16);passoVulto(dt);}
 function zeraVisao(){visao.alvo=visao.w=LB;visao.k=0;medeVista(LB);Object.assign(vulto,{est:'espera',t:0});}
 

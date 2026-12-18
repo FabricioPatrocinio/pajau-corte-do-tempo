@@ -9,7 +9,7 @@ const ORIGEM=[['lobo',2180],['lobo',2270],['cangaceiro',2330],['lobo',2385],['lo
   ['lobo',5130],['cangaceiro',5420],['penitente',5640],['penitente',5930],['lobo',5990],['carpideira',6420],['lobo',6480],['carpideira',6600],['penitente',6680],['cangaceiro',7000],['carpideira',7160],['lobo',7240],['penitente',7330],['lobo',7480],['carpideira',7540],['cangaceiro',7650]];
 const inimigos=[];
 function nasce(tipo,x0){const T=TIPOS[tipo];return{tipo,T,x0,x:x0,z:0,vx:0,vz:0,f:-1,hp:T.hp,est:'livre',t:rand(1),esp:rand(.3,1),bateu:false,branco:0,barra:0,corte:0,ang:0};}
-function povoa(){inimigos.length=0;const daqui=x=>(x>CAP1)===(hist.cap===2);for(const[t,x]of ORIGEM)if(daqui(x))inimigos.push(nasce(t,x));for(const[x,guarda]of ESPANTALHOS)if(daqui(x))inimigos.push(Object.assign(nasce('boneco',x),{guarda,t:9}));}
+function povoa(){inimigos.length=0;const daqui=x=>capDe(x)===hist.cap;for(const[t,x]of ORIGEM)if(daqui(x))inimigos.push(nasce(t,x));for(const[x,guarda]of ESPANTALHOS)if(daqui(x))inimigos.push(Object.assign(nasce('boneco',x),{guarda,t:9}));}
 const vivo=e=>e.est!=='morto';
 const meioY=e=>chao(e.x)-e.z-e.T.alt;
 function fere(e,{dano=1,dir=1,ang=0,kb=90,sobe=0,forca=1,mudo=false,para=.055}={}){if(!vivo(e))return false;if(e.T.chefe)return fereChefe(e,{dano,dir,ang,forca,mudo,para});
@@ -38,7 +38,7 @@ function passoInimigos(dt){
       if(e.t>=T.ativo&&e.z===0){e.est='rec';e.t=0;}}
     else if(e.est==='rec'){e.vx*=Math.pow(.002,dt);if(e.t>=T.rec)solto(e);}
     else if(e.est==='dor'){e.vx*=Math.pow(.02,dt);if(e.t>=(e.tonto||.3)&&e.z===0){e.tonto=0;solto(e);}}
-    const preso=!hist.igreja;e.x=clamp(e.x+e.vx*dt,preso&&e.x0>BARREIRA?BARREIRA+30:24,preso&&e.x0<BARREIRA?BARREIRA-30:margem.b-(hist.cap===2?60:130));
+    const preso=!hist.igreja;e.x=clamp(e.x+e.vx*dt,preso&&e.x0>BARREIRA?BARREIRA+30:24,preso&&e.x0<BARREIRA?BARREIRA-30:margem.b-(hist.cap>1?60:130));
     for(const o of inimigos)if(o!==e&&o.tipo!=='boneco'&&vivo(o)&&Math.abs(o.x-e.x)<26)e.x+=(e.x<o.x?-1:1)*22*dt;                     // não empilham
     if(Math.random()<dt*9)solta(e.x-e.f*rand(T.corpo),chao(e.x)-e.z-rand(8,T.alt*1.7),rand(-8,8)-e.f*8,rand(-26,-8),rand(.4,.9),['#4b3d72','#1c162d'],{g:-8,s:2,onda:10});}}
 function solto(e){e.est='livre';e.t=0;e.esp=rand(...e.T.espera);}

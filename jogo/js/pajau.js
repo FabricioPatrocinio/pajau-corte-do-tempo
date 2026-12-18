@@ -82,6 +82,7 @@ function escolheQuadro(){let a='Idle',q=(pj.clk*8|0)%8;
   else if(pj.est==='revide')[a,q]=quadroRevide();
   else if(pj.est==='guarda'){a='Attack1';q=gua.t<GUA[gua.modo].clique?5:1;if(gua.t>=GUA[gua.modo].clique){a='Idle';q=0;}}
   else if(pj.est==='golpe'){const G=pj.golpe;[a,q]=G.q[pj.t<G.prep?0:pj.t<G.prep+G.ativo?1:2];}
+  else if(pj.est==='lava'){a='Ajoelha';q=Math.min(SPR.pajau.Ajoelha.length-1,pj.t*4|0);}
   else if(pj.est==='cova')[a,q]=quadroAbertura();else if(pj.est==='pega'){a=hist.espada?'Attack2':'Apoia';q=hist.espada?0:(hist.t*1.4&1);}else if(pj.est==='pose'){a='Attack1';q=5;}else if(pj.est==='defesa'){a='Attack1';q=3;}
   else if(!apoiado()){a=pj.vz>0?'Jump':'Fall';q=(pj.clk*8|0)%2;}else if(manco()&&Math.abs(pj.vx)>4){a='Manca';q=(pj.clk*7|0)%8;}else if(manco()){a='Levanta';q=2;}else if(Math.abs(pj.vx)>25){a='Run';q=(pj.clk*13|0)%8;}pj.anim=a;pj.q=q;}
 function ancora(k){const s=SPR.pajau[pj.anim][pj.q][k];return[pj.x+s[0]*pj.f,chao(pj.x)-pj.z+s[1]];}
@@ -112,7 +113,7 @@ function passoPanos(dt){if(dt<=0)return;if(!pj.panos)pj.panos=PANOS.map(()=>[]);
 function desenhaPanos(cx,id){if(!pj.panos)return;PANOS.forEach((P,k)=>{if(P.id!==id)return;const c=pj.panos[k];
   for(let passe=0;passe<2;passe++)for(let i=1;i<c.length;i++){const a=c[i-1],p=c[i],dx=p.x-a.x,dy=p.y-a.y,d=Math.hypot(dx,dy)||1,n=Math.ceil(d*1.3);let nx=-dy/d,ny=dx/d;if(ny>0||(ny===0&&nx<0)){nx=-nx;ny=-ny;}
     for(let j=0;j<n;j++){const u=(i-1+j/n)/(c.length-1),L=lerp(P.l[0],P.l[1],u),x=lerp(a.x,p.x,j/n)-cx,y=lerp(a.y,p.y,j/n);if(!passe)continue;
-      const dobra=Math.sin(u*9-amb.t*5+k);for(let o=-L/2;o<=L/2;o+=.9){const q=o/L+.5;R(g,x+nx*o,y+ny*o,1,1,naMancha(u,q)?MANCHA[q>.6?1:0]:P.c[q>.84?3:q+dobra*.18>.5?2:q>.14?1:0]);}}}});}
+      const dobra=Math.sin(u*9-amb.t*5+k);for(let o=-L/2;o<=L/2;o+=.9){const q=o/L+.5;R(g,x+nx*o,y+ny*o,1,1,tomDoPano(u,q)?tomDoPano(u,q)[q>.84?3:q>.5?2:q>.14?1:0]:naMancha(u,q)?MANCHA[q>.6?1:0]:P.c[q>.84?3:q+dobra*.18>.5?2:q>.14?1:0]);}}}});}
 function desenhaNo(cx){const p=noPano(),x=Math.round(p[0]-cx),y=Math.round(p[1]);if(hist.espada)for(const[a,c]of[[-1,1],[0,2],[1,3]])R(g,x+a*pj.f,y-1-(a===0?1:0),1,4,PANO_DELA[c]);else{R(g,x-2,y-2,4,1,PANO_DELA[3]);R(g,x-2,y-1,4,2,PANO_DELA[2]);R(g,x-1,y+1,3,1,PANO_DELA[1]);}}
 // Braço da espada: nos quadros de golpe ele é desenhado aqui, para a mão acompanhar a lâmina de verdade.
 function desenhaBraco(ox,oy,mx,my){const dx=mx-ox,dy=my-oy,d=Math.min(18.5,Math.hypot(dx,dy))||1,a=Math.atan2(dy,dx),k=Math.acos(clamp(d/19,-1,1))*pj.f,cxx=ox+Math.cos(a+k)*9.5,cyy=oy+Math.sin(a+k)*9.5,X=ox+Math.cos(a)*d,Y=oy+Math.sin(a)*d;

@@ -4,13 +4,13 @@
 const menu={tela:'titulo',i:0,t:0,volta:null,de:0,mouse:false};
 // No jogo online futuro ninguém para o mundo (decisão do usuário): com jogo.online ligado o menu abre por cima e a luta continua.
 const pausado=()=>!!menu.tela&&jogo.comecou&&hist.cena!=='fim'&&!jogo.online;
-const temSalvo=()=>(leSalvo()?.cap||1)>1;
+const temSalvo=()=>(leSalvo()?.cap||1)>1,temCap3=()=>{const a=leSalvo();return !!a&&(a.cap>=3||!!a.melhor?.[2]);};
 const MUSICA=()=>['MÚSICA: '+(som.musicaOn?'LIGADA':'DESLIGADA'),alternaMusica];
 const CONTROLES=['CONTROLES',()=>{menu.volta=menu.tela;menu.de=menu.i;abreMenu('controles');}];
 const TELAS={
-  titulo:()=>[...(temSalvo()?[['CONTINUAR NO CAPÍTULO 2',()=>comeca(continuaCap2)]]:[]),[temSalvo()?'JOGAR DESDE O COMEÇO':'JOGAR',()=>comeca(novoJogo)],CONTROLES,MUSICA()],
+  titulo:()=>[...(temCap3()?[['CONTINUAR NO CAPÍTULO 3',()=>comeca(continuaCap3)]]:[]),...(temSalvo()?[[temCap3()?'VOLTAR AO CAPÍTULO 2':'CONTINUAR NO CAPÍTULO 2',()=>comeca(continuaCap2)]]:[]),[temSalvo()?'JOGAR DESDE O COMEÇO':'JOGAR',()=>comeca(novoJogo)],CONTROLES,MUSICA()],
   pausa:()=>[['CONTINUAR',fechaMenu],['RECOMEÇAR O CAPÍTULO',()=>comeca(recomecaCapitulo)],CONTROLES,MUSICA(),['VOLTAR AO INÍCIO',vaiAoTitulo]],
-  fim:()=>[...(hist.cap===1?[['SEGUIR PARA O CAPÍTULO 2',()=>comeca(comecaCap2)]]:[]),['JOGAR DE NOVO',()=>comeca(recomecaCapitulo)],['VOLTAR AO INÍCIO',vaiAoTitulo]],
+  fim:()=>[...(hist.cap===1?[['SEGUIR PARA O CAPÍTULO 2',()=>comeca(comecaCap2)]]:hist.cap===2?[['SEGUIR PARA O CAPÍTULO 3',()=>comeca(comecaCap3)]]:[]),['JOGAR DE NOVO',()=>comeca(recomecaCapitulo)],['VOLTAR AO INÍCIO',vaiAoTitulo]],
   controles:()=>[['VOLTAR',voltaMenu]]};
 const ONDE={titulo:[170,13],pausa:[112,15],fim:[222,12],controles:[232,12]};
 function abreMenu(n,i=0){menu.tela=n;menu.i=i;menu.t=0;menu.mouse=false;}
@@ -20,7 +20,7 @@ function abrePausa(){if(!jogo.comecou||menu.tela||hist.cena==='fim')return;if(ul
 function fechaMenu(){menu.tela=null;limpaFila();silencio(false);}
 function voltaMenu(){if(menu.tela==='controles')abreMenu(menu.volta,menu.de);else if(menu.tela==='pausa')fechaMenu();}
 function comeca(f){fechaMenu();jogo.comecou=true;f();limpaFila();}
-function recomecaCapitulo(){hist.cap===2?continuaCap2():novoJogo();}
+function recomecaCapitulo(){hist.cap===3?continuaCap3():hist.cap===2?continuaCap2():novoJogo();}
 function vaiAoTitulo(){silencio(false);novoJogo();jogo.comecou=false;jogo.t=0;Object.assign(hist,{cena:'nada',trava:false,fim:0});Object.assign(pj,{x:110,est:'livre',t:0});hud.ajuda=0;poente.k=0;pj.lama=0;clima.chuva=1;abreMenu('titulo');limpaFila();}
 function alternaMusica(){aoApertar.forEach(f=>f('KeyM'));if(pausado())som.musica.pause();}
 function escolhe(){const o=TELAS[menu.tela]()[menu.i];if(!o||menu.t<.12)return;toca('lanca',.35,1.1);o[1]();}

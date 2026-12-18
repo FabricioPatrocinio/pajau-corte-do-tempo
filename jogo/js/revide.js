@@ -17,7 +17,7 @@ function tentaRevide(e){if(!e||!vivo(e)||e.marca||rev.fase||corr.on||corr.solta>
 function assusta(dur){for(const e of inimigos)if(vivo(e)&&e!==rev.e&&!e.T.chefe&&e.tipo!=='boneco'&&Math.abs(e.x-pj.x)<330){e.medo=Math.max(e.medo||0,dur*rand(.8,1.2));if(['aviso','livre'].includes(e.est)){e.est='livre';e.t=0;e.esp=Math.max(e.esp,.5);}}}
 // devolve true enquanto o medo manda no monstro
 function passoMedo(e,dt){if(!(e.medo>0)||e.est!=='livre'||e.z>0)return false;e.medo-=dt;const d=e.x>=pj.x?1:-1,ad=Math.abs(e.x-pj.x);e.f=-d;e.anda=ad<210;e.vx=lerp(e.vx,e.anda?d*e.T.vel*.95:0,dt*5);
-  e.x=clamp(e.x+e.vx*dt,hist.cap===2?CAP1+200:e.x0>BARREIRA&&!hist.igreja?BARREIRA+30:24,margem.b-60);if(Math.random()<dt*7)solta(e.x+rand(-8,8),meioY(e)-e.T.alt,rand(-30,30),rand(-70,-30),rand(.3,.6),['#e8f6ff','#8fb4d8'],{g:260});return true;}
+  e.x=clamp(e.x+e.vx*dt,hist.cap>1?margem.a+20:e.x0>BARREIRA&&!hist.igreja?BARREIRA+30:24,margem.b-60);if(Math.random()<dt*7)solta(e.x+rand(-8,8),meioY(e)-e.T.alt,rand(-30,30),rand(-70,-30),rand(.3,.6),['#e8f6ff','#8fb4d8'],{g:260});return true;}
 function cortaRevide(){const e=rev.e,d=pj.f,y=chao(e.x);e.marca=false;rev.e=null;rev.fase='solta';rev.t=0;pj.z=0;pj.x=clamp(e.x-d*(e.T.corpo+12),margem.a+22,margem.b-60);
   for(let i=0;i<30;i++)solta(e.x+rand(-3,3),y-rand(e.T.alt*2),rand(-240,240),rand(-190,30),rand(.2,.65),['#ffffff','#d9a0ff','#8a3cff'],{g:340,risco:1});
   fx.ondas.push({x:e.x,y,r:90,l:.5,L:.5,c:'#d9a0ff',ach:.2});poeira(e.x,y,20);sopraCapim(e.x,190,7);sopraCapim(e.x-40,150,-7);sfx.estoura();sfx.peso();

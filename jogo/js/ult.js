@@ -5,7 +5,7 @@
 const ult={fase:'nada',max:1,t:0,cd:0,ang:0,nivel:0,i:0,n:0,ini:[0,0],fim:[0,0],de:[0,0],para:[0,0],cortes:[],atingiu:null,racha:0,dir:1,escuro:0,some:false};
 const ULT_CORRE=.3;                                                // uma travessia só; o resto é a estrela (estrela.js)
 const ultAtiva=()=>ult.fase!=='nada',nivelCarga=t=>Math.min(estagio(),t>=FOME.carga[3]?4:t>=1.3?3:t>=.68?2:1),centro=()=>[pj.x,chao(pj.x)-pj.z-24];
-function carregaUlt(){if(ult.cd>0||ultAtiva()||!hist.espada||hist.trava||selo||!['livre','golpe','iaido'].includes(pj.est)||pj.hp<=0||laminas.length)return;Object.assign(ult,{fase:'carga',t:0,nivel:1,cortes:[],ini:[pj.x,pj.z]});pj.est='livre';pj.vx=0;fx.arcos.length=0;sfx.parar();toca('saque',.25,.6);}
+function carregaUlt(){if(ult.cd>0||ultAtiva()||!hist.espada||hist.trava||hist.paz||selo||!['livre','golpe','iaido'].includes(pj.est)||pj.hp<=0||laminas.length)return;Object.assign(ult,{fase:'carga',t:0,nivel:1,cortes:[],ini:[pj.x,pj.z]});pj.est='livre';pj.vx=0;fx.arcos.length=0;sfx.parar();toca('saque',.25,.6);}
 function soltaUlt(){if(ult.fase!=='carga')return;ult.nivel=nivelCarga(ult.t);ult.n=VIDRO.cortes[ult.nivel-1];ult.some=false;ult.vit=new Set();ult.i=0;mira();const[sx,sy]=centro(),c=Math.cos(ult.ang),s=Math.sin(ult.ang);let alvo=null;
   for(const e of inimigos){if(!vivo(e))continue;const ex=e.x-sx,ey=meioY(e)-sy,ao=ex*c+ey*s,lado=Math.abs(-ex*s+ey*c);if(ao>0&&ao<252&&lado<57&&(!alvo||ao<alvo))alvo=ao;}
   const d=alvo?alvo+52:168;ult.fim=[clamp(sx+c*d,margem.a+30,margem.b-70),clamp(ult.ini[1]-s*d,0,Math.max(78,ult.ini[1]+30))];ult.fase='saque';ult.t=0;toca('saque',.8);fala(ult.nivel===3?sorte(['NEM A LUA SE MEXE.','O MUNDO ESPERA POR MIM.']):sorte(['PARE.','SILÊNCIO.']));}

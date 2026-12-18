@@ -17,7 +17,7 @@ function passoCarpideira(e,dt){const T=e.T,dx=pj.x-e.x,ad=Math.abs(dx);e.voo=12+
     if(e.t>=T.aviso){lamentos.push({x:e.x+e.f*12,y:meioY(e)-14,a:Math.atan2(peY()-24-meioY(e)+14,dx),t:0,de:e});e.est='rec';e.t=0;}}
   else if(e.est==='rec'){e.vx*=Math.pow(.05,dt);if(e.t>=T.rec)solto(e);}
   else if(e.est==='dor'){e.vx*=Math.pow(.02,dt);if(e.t>(e.tonto||.35)){e.tonto=0;solto(e);}}
-  e.z=0;e.vz=0;e.x=clamp(e.x+e.vx*dt,CAP1+200,MUNDO-60);if(Math.random()<dt*8)solta(e.x+rand(-7,7),chao(e.x)-rand(4,20),rand(-5,5),rand(5,18),rand(.5,1),PRANTO,{});}
+  e.z=0;e.vz=0;e.x=clamp(e.x+e.vx*dt,margem.a+20,margem.b-60);if(Math.random()<dt*8)solta(e.x+rand(-7,7),chao(e.x)-rand(4,20),rand(-5,5),rand(5,18),rand(.5,1),PRANTO,{});}
 const cortando=d=>((pj.est==='golpe'&&pj.arcoFeito&&pj.t<pj.golpe.prep+pj.golpe.ativo+.09)||(pj.est==='iaido'&&iai.foi>=1&&iai.foi<3))&&d*pj.f<=0;
 function passoLamentos(dt){for(let i=lamentos.length-1;i>=0;i--){const l=lamentos[i];l.t+=dt;let fim=l.t>4;
   if(l.volta){const e=l.de;if(!vivo(e))fim=true;else{l.a=Math.atan2(meioY(e)-l.y,e.x-l.x);if(Math.hypot(e.x-l.x,meioY(e)-l.y)<15){fere(e,{dano:4,dir:Math.cos(l.a)<0?-1:1,forca:2});fim=true;}}}

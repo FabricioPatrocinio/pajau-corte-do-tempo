@@ -1,7 +1,7 @@
 // História, capítulo 1: "Acorda". Roteiro completo em docs/13-historia.md.
 // Um gatilho = [id, x, função]. Espera a fala anterior acabar e não dispara no meio de luta. Dicas somem quando o jogador faz a ação.
 'use strict';
-const hist={cena:'nada',t:0,trava:false,espada:false,preto:1,visto:new Set(),checa:null,luta:false,igreja:false,fim:0,abre:0,pontada:0,pano:false,lidos:new Set(),dica:null,feitos:new Set(),aviso:0,sino:3,pegos:{patua:0,lasca:0},ganho:null,chefe:'nada',cratera:0,cap:1,marco:0,entra:0,nome:0,res:null,falou:0};
+const hist={cena:'nada',t:0,trava:false,espada:false,preto:1,visto:new Set(),checa:null,luta:false,igreja:false,fim:0,abre:0,pontada:0,pano:false,lidos:new Set(),dica:null,feitos:new Set(),aviso:0,sino:3,pegos:{patua:0,lasca:0},ganho:null,chefe:'nada',cratera:0,cap:1,marco:0,entra:0,nome:0,res:null,falou:0,branco:0,banho:false,silencio:false,paz:false};
 const legendas=[],gritos=[];let balao=null;
 function diz(quem,texto,dur){legendas.push({quem,texto,t:0,dur:dur||1.6+texto.length*.055});}
 function fala(t){balao={t:0,dur:1.1+t.length*.045,texto:t};}
@@ -27,7 +27,7 @@ const GATILHOS=[
   ['lua',3060,()=>diz(EU,'A LUA... TEM UM CORTE. EU CONHEÇO ESSE CORTE.')]];
 // Conversa e luta não se misturam (pedido do usuário): com besta em cima a fala espera, e volta do começo da frase quando a luta acaba.
 const conversaEspera=()=>legendas.length>0&&hist.cena==='livre'&&emLuta();
-const CENA_DE_FALA=['besta','velho','porta','amem'],emConversa=()=>CENA_DE_FALA.includes(hist.cena);
+const CENA_DE_FALA=['besta','velho','porta','amem','lava','desce'],emConversa=()=>CENA_DE_FALA.includes(hist.cena);
 const viu=id=>hist.visto.has(id),emLuta=()=>inimigos.some(e=>e.tipo!=='boneco'&&vivo(e)&&Math.abs(e.x-pj.x)<210);
 function passoGatilhos(){if(hist.cena!=='livre')return;
   const b=GATILHOS.find(q=>q[0]==='besta');                                // urgente: vem antes de tudo e corta a conversa
@@ -44,9 +44,9 @@ const DICAS=[
   [3500,3940,'chefe','Q NA HORA CERTA DEVOLVE AS ESPADAS.  PULE O FOGO'],
   [1990,2200,'defesa','Q   DEFENDER NA HORA CERTA ABRE O CONTRA-ATAQUE'],[2120,2420,'instante','ATAQUE NO MESMO INSTANTE QUE ELES: CORTE DO INSTANTE']];
 const feito=id=>hist.feitos.add(id);
-function comecaHistoria(){zeraConta();Object.assign(hist,{cap:1,res:null,entra:0,nome:0,cena:'cova',t:0,trava:true,espada:false,preto:1,luta:false,igreja:false,fim:0,aviso:0,abre:0,pontada:0,pano:false});clima.raio=null;clima.trovoes.length=0;clima.prox=9;clima.chuva=1;mus.trecho=0;hist.visto.clear();hist.lidos.clear();hist.feitos.clear();legendas.length=0;balao=null;pj.x=TUMULO;pj.est='cova';pj.f=1;hud.lugar=0;hud.t=9;comecaAbertura();}
+function comecaHistoria(){zeraConta();Object.assign(hist,{branco:0,banho:false,silencio:false,paz:false,cap:1,res:null,entra:0,nome:0,cena:'cova',t:0,trava:true,espada:false,preto:1,luta:false,igreja:false,fim:0,aviso:0,abre:0,pontada:0,pano:false});clima.raio=null;clima.trovoes.length=0;clima.prox=9;clima.chuva=1;mus.trecho=0;hist.visto.clear();hist.lidos.clear();hist.feitos.clear();legendas.length=0;balao=null;pj.x=TUMULO;pj.est='cova';pj.f=1;hud.lugar=0;hud.t=9;comecaAbertura();}
 // Morreu? Volta ao último lugar seguro, com a história no ponto em que estava.
-function pontoDeVolta(){if(hist.cap===2)return voltaCap2();return!hist.espada?TUMULO:hist.chefe!=='nada'?ARENA.a+36:hist.igreja?2350:viu('besta')?1960:viu('casa')?1500:ESPADA+30;}
+function pontoDeVolta(){if(hist.cap===2)return voltaCap2();if(hist.cap===3)return voltaCap3();return!hist.espada?TUMULO:hist.chefe!=='nada'?ARENA.a+36:hist.igreja?2350:viu('besta')?1960:viu('casa')?1500:ESPADA+30;}
 const restam=(a,b)=>inimigos.some(e=>e.tipo!=='boneco'&&vivo(e)&&e.x0>a&&e.x0<b);
 const passagemAberta=()=>hist.igreja&&hist.chefe==='vencido';
 // Ele se apoia na espada, respira, e só então a arranca.
@@ -73,9 +73,10 @@ function passoHistoria(dt){hist.t+=dt;hist.aviso=Math.max(0,hist.aviso-dt);hist.
   if(hist.cena==='pega'){if(!hist.espada){if(hist.t>=0)arranca();return;}passoPega();if(hist.t>2.5){hist.cena='livre';hist.trava=false;pj.est='livre';fala('O QUE ESTOU FAZENDO AQUI?');}return;}
   if(hist.cena==='fim'){hist.fim+=dt;return;}if(hist.cena==='bruma'){passoNaBruma(dt);return;}passoConta(dt);hist.nome=Math.max(0,hist.nome-dt);
   if(hist.cap===2){if(passoCenas2(dt))return;passoCap2(dt);if(hist.cena!=='livre')return;}
+  if(hist.cap===3&&hist.cena!=='apaga'){if(passoCenas3(dt))return;passoCap3(dt);if(hist.cena!=='livre')return;}
   if(hist.cena==='queda'){passoQueda(dt);return;}if(hist.cena==='apaga'){passoPose(chefe.e,dt);passoEspadas(dt);passoApaga(dt);return;}
   if(naArena())pj.x=clamp(pj.x,ARENA.a,ARENA.b);
-  if(hist.igreja&&hist.chefe==='nada'&&pj.x>ARENA.a-20){if(restam(2420,MUNDO)){pj.x=ARENA.a-20;if(!hist.aviso){hist.aviso=5;fala('AINDA TEM BESTA NA ESTRADA. NÃO DEIXO NENHUMA.');}}
+  if(hist.cap===1&&hist.igreja&&hist.chefe==='nada'&&pj.x>ARENA.a-20){if(restam(2420,MUNDO)){pj.x=ARENA.a-20;if(!hist.aviso){hist.aviso=5;fala('AINDA TEM BESTA NA ESTRADA. NÃO DEIXO NENHUMA.');}}
     else if(pj.x>=ARENA.gatilho&&apoiado()&&pj.est==='livre'&&!laminas.length&&!selo){hist.chefe=hist.cena='queda';hist.t=0;hist.trava=true;pj.vx=0;pj.f=1;legendas.length=0;balao=null;chefe.feitos.clear();return;}}
   if(!hist.espada){if(pj.x>ESPADA-15&&pj.z<=0){hist.cena='pega';hist.t=-3.6;hist.trava=true;pj.vx=0;pj.est='pega';pj.f=1;pj.x=ESPADA-12;som2.folego(.8);canta(11,14,1.1,.14);fala('VOCÊ FICOU.');}
     else if(pj.x>ESPADA+44){pj.x=ESPADA+44;if(!hist.aviso){hist.aviso=4;fala('AQUELE BRILHO... NÃO POSSO DEIXAR.');}}}

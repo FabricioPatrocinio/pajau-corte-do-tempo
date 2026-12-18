@@ -35,5 +35,5 @@ Object.assign(sfx,{
   corteV:()=>{tom('sawtooth',300,60,.16,.12);chiado(.16,.3,'bandpass',5200,900);},
   fruto:()=>[660,880,1320].forEach((f,i)=>tom('triangle',f,f,.2,.09,i*.06)),papel:()=>{chiado(.18,.16,'highpass',2600,5200);tom('triangle',990,1180,.3,.06,.08);},
   sino:()=>[196,392,466,588,784].forEach((f,i)=>tom('sine',f,f*.995,3.2-i*.45,.13-i*.018))});
-let grilo=2;function passoSom(dt){grilo-=dt;if(grilo<=0){grilo=rand(.9,3.2);const f=rand(3900,4700);for(let i=0;i<3;i++)tom('sine',f,f*.99,.045,.011,i*.07);}}
+let grilo=2;function passoSom(dt){if(hist.cap===3)return;grilo-=dt;if(grilo<=0){grilo=rand(.9,3.2);const f=rand(3900,4700);for(let i=0;i<3;i++)tom('sine',f,f*.99,.045,.011,i*.07);}}
 aoApertar.push(c=>{iniciaSom();if(c==='KeyM'){som.musicaOn=!som.musicaOn;som.musicaOn?som.musica.play().catch(()=>{}):som.musica.pause();}});
