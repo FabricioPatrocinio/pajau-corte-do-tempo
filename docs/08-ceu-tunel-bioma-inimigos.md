@@ -40,7 +40,7 @@ O céu muda com o passar do tempo: estrelas em lugares fixos cintilam, nuvens pa
 ### Estado implementado na V10
 
 - O fundo noturno já tem lua e estrelas.
-- As 70 estrelas agora usam uma semente fixa, mantêm posição/tamanho entre execuções e cintilam com fases próprias.
+- As 48 estrelas usam uma semente fixa e mantêm suas posições entre execuções; nas maiores, pixels individuais apagam e reacendem em fases diferentes para sugerir pequenas brasas.
 - Nuvens passam lentamente e o céu percorre noite, amanhecer, dia e entardecer em um ciclo com durações definidas abaixo.
 - A lua se põe e o sol nasce durante a transição. A ult ainda influencia a altura da lua.
 - Ainda não há túnel acionado pelo nascer do sol nem bioma subterrâneo.
