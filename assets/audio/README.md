@@ -1,28 +1,26 @@
-# Áudio do jogo
+# Áudio do protótipo
 
-## Pacotes selecionados para o protótipo
+## V12
 
-### Cortes de espada
+- `blade-swing.mp3`: início dos cortes próximos e whoosh leve do pulo.
+- `blade-throw.mp3`: lançamento do corte à distância.
+- `blade-impact.mp3`: acerto de lâmina.
+- `blade-split.mp3`: finalização/divisão da sombra.
+- `sword-01-audione.mp3`: saque na ultimate.
+- `sword-whizz-velcronator.mp3`: passagens rápidas e ataque anunciado da sombra.
+- `music-sertao.ogg`: **Pale Breath (Loop)**, da coleção gratuita *Dark Fantasy Orchestral Music*, de Elie Automata. Duração aproximada: 66,7 s. O arquivo já está extraído e toca em loop; M alterna a música. A reprodução começa no primeiro comando do jogador por exigência do navegador.
 
-- **Sword Slash – Free Pixel FX**, de Skulitom: https://skulitom.itch.io/sword-slash-pixel-fx
-- CC0 1.0; uso e adaptação permitidos sem exigir crédito.
-- Inclui um som de corte e, no arquivo `v2-sounds`, efeitos para flick, cleave, thrust e sweep.
-- Vamos testar esses sons para os ataques e manter só os que combinarem com a espada do Pajau.
+Os seis MP3 já estavam na pasta do projeto e foram indicados pelo usuário como sons gratuitos. A origem/autoria individual ainda não está registrada; preservar os arquivos e completar a fonte antes de uma distribuição pública.
 
-### Ambiência e música temporárias
+## Licença da música
 
-- **Dark Fantasy Soulslike SFX Pack**, de Mauricio Paz: https://mauriciopazp.itch.io/dark-fantasy-soulslike-sfx-pack
-- Gratuito / “name your own price”; a página informa 164 arquivos WAV, incluindo espadas, inimigos, seis loops de ambiência e quatro loops de música.
-- A licença permite uso em jogos, inclusive comerciais, com crédito a **Gomo Sounds (gomosounds.com)**.
-- A música será apenas uma referência temporária. A trilha própria poderá substituir esses loops quando for gravada.
-- O ZIP tem 111 MB. A página permite avançar com valor zero pelo botão “No thanks, just take me to the downloads”.
+A página do autor permite uso, corte e loop em jogos comerciais e pessoais; crédito é opcional, mas recomendado: **Music by Elie Automata**. O pack foi produzido com assistência de IA e usa MuseScore General SoundFont. As licenças incluídas com a faixa foram preservadas em `licenses/dark-fantasy-orchestral/`; manter os avisos de terceiros ao distribuir o jogo.
 
-## Estado do download
+- Pack: https://elie-automata.itch.io/dark-fantasy-orchestral-music
+- Faixa usada: `OGG/05 Pale Breath (Loop).ogg`
 
-Os dois pacotes acima **ainda não estão baixados nesta pasta**. O ambiente de edição não conseguiu resolver o endereço externo para baixar os arquivos diretamente. Não adicionar MP3 sem origem conhecida ao jogo até confirmarmos a licença.
+## Controles de áudio
 
-Os arquivos MP3 que já estavam em `assets/audio/` foram encontrados sem README, metadados de fonte ou licença. Foram preservados, mas não estão aprovados para redistribuição nem ligados ao protótipo neste registro.
-
-## Próximo passo de integração
-
-Depois de baixar os ZIPs pelas páginas dos autores, extrair em uma pasta temporária, ouvir os arquivos de espada e escolher uma ambiência noturna discreta. Copiar para o jogo somente os arquivos escolhidos e manter junto deste README o nome original e a licença do pack.
+- O navegador só permite iniciar áudio depois de uma tecla ou clique do jogador.
+- `M` pausa/retoma a música de fundo.
+- Os efeitos de espada e impacto são reproduzidos como sons curtos separados, sem misturar o combo próximo com o projétil ativo.

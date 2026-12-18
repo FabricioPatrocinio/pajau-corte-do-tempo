@@ -37,6 +37,14 @@
 - Há uma camada ambiente baixa, sem melodia, para sustentar o cenário noturno. Ela é provisória e pode ser substituída pela música de guitarra do projeto.
 - A tecla M alterna todos os sons.
 
+## Combate e áudio na V12
+
+- O pulo usa velocidade vertical e gravidade em unidades por segundo, com entrada única por pressionamento da tecla.
+- O corte próximo e o corte arremessado são exclusivos durante suas janelas de ação; enquanto o projétil está no ar, o combo próximo espera. Isso mantém um intervalo visual entre os ataques.
+- Sons separados acompanham corte próximo, pulo, lançamento, impacto, saque da ultimate e divisão da sombra. A música provisória `Pale Breath (Loop)` começa na primeira tecla/clique e pode ser alternada com M.
+- A ultimate executa saque, passagem até atrás do inimigo, hit-stop curto, corte de retorno ao ponto inicial e nova pausa no impacto. A sombra se divide no segundo corte.
+- O HUD da V12 usa barras finas e curtas de vida e mana, com a mana representando a recarga da ultimate.
+
 ## Lâmina arremessada na V10
 
 - O botão direito lança pelo ar um corte metálico apontado pelo cursor, com rastro e núcleo de lâmina claro.
