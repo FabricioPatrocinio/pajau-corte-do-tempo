@@ -6,13 +6,29 @@ Sensação do corte: limpo, preciso e elegante, na pegada dos cortes do Vergil (
 
 A ult começa com a espada embainhada. A implementação simplificada da V10 serve apenas de referência; a sequência abaixo registra o comportamento atual da V12 e os pontos que ainda podem ser refinados.
 
+## Quatro golpes, um por barra (em `jogo/`, 2026-12-18; vale sobre o resto deste arquivo)
+
+Pedido do usuário: tirar a bola branca de trás, pôr chama roxa com raios, e cada barra ser uma ult diferente, mais sinistra e mais forte. Código em `jogo/js/chama.js`.
+
+| Barra | Fogo atrás | Golpe depois das passadas | Dano num alvo só |
+|---|---|---|---|
+| 1 | labareda baixa | nenhum: corte rápido | 3 |
+| 2 Asas Negras | duas colunas espelhadas | 6 espadas negras | cerca de 23 |
+| 3 Tempestade | muralha de ponta a ponta | 5 pares de raios, de fora para dentro, e um no meio | cerca de 37 |
+| 4 A Espada Tem Fome | magenta de miolo preto | 16 espadas e a sombra gigante do próprio Pajau, que corta a tela | mata tudo que não é chefe |
+
+- O fogo é ruído esticado na vertical (`passoFogo`), com contorno espelhado (`PERFIL`). No clique da bainha ele é cortado ao meio, como a lua era.
+- A sombra usa o corpo do próprio sprite (`corpoNoFogo`). Sem chifre, marca ou símbolo.
+- No chefe: 2 = cerco; 3 = cerco e tempestade; 4 = cerco e sombra. A mudança de fase do chefe espera o R acabar (`viraNaHora`).
+- Passadas: 2, 4, 6 e 6. O 4 dura cerca de 5,5 s e custa 7 ms por quadro no Chrome de teste.
+
 ## Um corte só (em `jogo/`, 2026-12-18)
 
 Código em `jogo/js/issen.js`. Referências do usuário: a **Yamato** do Vergil (DMC) e o **issen** do Onimusha, com a forma oni. Só o método e a sensação, sem copiar golpe ou arte.
 
 **Regra do usuário:** "forma geométrica" queria dizer **simetria**, não figura. Nada de cubo, estrela, cruz, pentagrama ou qualquer símbolo. Pajau não usa simbologia; quem gosta disso são o diabo e as bestas.
 
-1. **Saque:** uma lua enorme nasce atrás do alvo. Todo mundo vira silhueta nela, e as espadas negras finalmente aparecem. Pajau toma a forma oni: cabelo que sobe, fumaça negra, olho que risca o ar. Sem chifre nem marca.
+1. **Saque:** o fogo roxo sobe atrás do alvo (antes era uma lua). Todo mundo vira silhueta nele, e as espadas negras finalmente aparecem. Pajau toma a forma oni: cabelo que sobe, fumaça negra, olho que risca o ar. Sem chifre nem marca.
 2. **Travessia** (0,20 s) pela linha da mira.
 3. **Passadas:** 2, 4, 6 ou 8, cada uma espelho da anterior, cada vez mais rápidas. São rasas de propósito (`ISSEN.ang`, até 0,42 rad): linhas abertas demais no mesmo ponto virariam estrela.
 4. **Silêncio:** ele para do outro lado, de costas para os inimigos, e começa a guardar a espada.

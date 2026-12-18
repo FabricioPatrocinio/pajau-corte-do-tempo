@@ -44,10 +44,11 @@ function surgeAtras(e){const x0=pj.x,y0=peY(),d=e.x>=pj.x?1:-1;flechas.length=0;
 function fereSerafim(e,{dano,dir,ang,forca,mudo,para}){if(hist.chefe!=='luta'||e.est==='vira'||e.est==='voa'||e.z>70)return false;const aberto=e.est==='tonto'||cerco.on,d=dano*(ultAtiva()?1.6:1)*(aberto?1.45:.5);e.hp-=d;e.branco=.06;impacto(e.x,meioY(e),dir>0?ang:Math.PI-ang,forca,TOM.pajau);
   if(!mudo)toca('impacto',.75);sfx.peso();sfx.abalo(.1+Math.min(3,forca)*.07);bate(para,1.5+forca,dir);somaEstilo(aberto?8+forca*5:3);for(let i=0;i<5+d*2;i++)solta(e.x+rand(-8,8),meioY(e)+rand(-16,16),dir*rand(10,120),rand(-120,10),rand(.6,1.5),PLUMA,{g:60,a:.95,s:rand()<.4?2:1,onda:20});
   if(e.hp<=0){flechas.length=0;salva1.marcas.length=0;morreChefe(e,dir);return true;}
-  if(chefe.fase===1&&e.hp<=e.T.hp*.5){viraSerafim(e);return true;}
+  if(viraNaHora(e))return true;
   if(!aberto&&!ultAtiva()&&e.fuga<1.5)foge(e);return true;}
 function viraSerafim(e){chefe.fase=2;Object.assign(e,{est:'vira',t:0,vx:0,puxa:0});flechas.length=0;salva1.ok=false;sfx.trovao(.8,0,.1);raioNoCeu(true,true);sfx.metal(34,3.6,.8);sfx.abalo(.9);vibra([0,1,.7,.5],[.8,.5,.4,.3]);fx.treme=11;fx.lento=1;grito('ELE ESCUTA O SEU CORAÇÃO','#dfe8ff');fx.ondas.push({x:e.x,y:meioY(e),r:140,l:.7,L:.7,c:'#ffffff',ach:1});
   if(Math.abs(pj.x-e.x)<120&&!ultAtiva())pj.vx=Math.sign(pj.x-e.x||1)*280;for(let i=0;i<70;i++){const a=rand(TAU),v=rand(40,280);solta(e.x,meioY(e),Math.cos(a)*v,Math.sin(a)*v,rand(.6,1.8),PLUMA,{a:.95,s:rand()<.4?2:1,onda:18});}}
+VIRADAS.serafim=viraSerafim;
 // ---------- decisões ----------
 function foge(e){const alto=chefe.fase===2&&Math.random()<.45,op=(alto?[[10482,122],[10552,82]]:[[ARENA.a+70,0],[ARENA.b-60,0],[10250,0],[10400,0]]).filter(([x])=>Math.abs(x-pj.x)>(alto?110:190)&&Math.abs(x-e.x)>40),[x,z]=op.length?sorte(op):[pj.x<(ARENA.a+ARENA.b)/2?ARENA.b-60:ARENA.a+70,0];
   Object.assign(e,{est:'voa',t:0,vx:0,puxa:0,de:[e.x,e.z],para:[x,z?chao(x)-(Math.round(chao(10370))-z):0],fuga:SF.fuga[chefe.fase-1]});salva1.ok=false;chiado(.5,.3,'bandpass',300,900);chiado(.4,.22,'bandpass',260,800,.28);ondaNaAgua(e.x,2);for(let i=0;i<22;i++)solta(e.x+rand(-16,16),meioY(e)+rand(-20,30),rand(-90,90),rand(-70,50),rand(.8,2),PLUMA,{g:26,a:.96,s:rand()<.4?2:1,onda:24});}

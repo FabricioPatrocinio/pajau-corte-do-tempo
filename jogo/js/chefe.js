@@ -46,9 +46,12 @@ aoApertar.push(c=>{if(hist.cena!=='queda'||c==='KeyF'||c==='KeyM')return;if(chef
 function fereChefe(e,{dano,dir,ang,forca,mudo,para}){if(e.tipo==='serafim')return fereSerafim(e,{dano,dir,ang,forca,mudo,para});if(hist.chefe!=='luta'||e.est==='vira'||e.z>70)return false;const tonto=e.est==='tonto',d=dano*(ultAtiva()?2:1)*(tonto?1.5:1);e.hp-=d;e.branco=.06;impacto(e.x,meioY(e),dir>0?ang:Math.PI-ang,forca,d?TOM.pajau:BRASA);
   if(!mudo)toca('impacto',.75);sfx.peso();sfx.abalo(.1+Math.min(3,forca)*.07);bate(para+(forca>=2?.03:0),1.5+forca,dir);somaEstilo(8+forca*5);for(let i=0;i<4+d*2;i++)solta(e.x,meioY(e),dir*rand(20,180),rand(-130,30),rand(.3,.8),BRASA,{g:260,risco:1});
   if(e.hp<=0){morreChefe(e,dir);return true;}
-  if(chefe.fase===1&&e.hp<=e.T.hp*.5){viraChefe(e);return true;}
+  if(viraNaHora(e))return true;
   if(!tonto){chefe.postura+=d*1.5+forca*.7;if(forca>=3){chefe.postura+=18;if(e.z<=0){e.est='rec';e.t=0;e.vx=dir*60;}}if(chefe.postura>=100&&e.z<=0)quebraPostura(e);}
   return true;}
+// a mudança de fase nunca corta o R no meio: se ele estiver em curso, o chefe só vira quando o golpe acaba
+function viraNaHora(e){if(chefe.fase!==1||e.hp>e.T.hp*.5||ultAtiva()&&ult.fase!=='nada')return false;(VIRADAS[e.tipo]||viraChefe)(e);return true;}
+const VIRADAS={};
 function quebraPostura(e){chefe.postura=0;e.est='tonto';e.t=0;e.vx=0;sfx.perfeita();sfx.parar();sfx.abalo(.7);sfx.metal(42,2.4,.5);vibra([0,.9,.8,.4],[.5,.4,.2,.25]);fx.lento=.9;grito('POSTURA QUEBRADA','#ffd68c');fx.ondas.push({x:e.x,y:meioY(e),r:60,l:.4,L:.4,c:'#ffd68c',ach:1});}
 function aparouChefe(e){e.est='rec';e.t=0;e.vx=pj.f*90;chefe.postura+=30;if(chefe.postura>=100)quebraPostura(e);}
 function viraChefe(e){chefe.fase=2;chefe.postura=0;Object.assign(e,{est:'vira',t:0,vx:0});sfx.riso();sfx.trovao(.9,0,.2);raioNoCeu(true,true);sfx.abalo(.9);sfx.metal(34,3.6,.8);vibra([0,1,.7,.6],[.75,.6,.5,.3],[1.15,.4,.3,.3]);fx.treme=12;fx.lento=1.2;grito('A ESTRELA ACENDEU','#ffb45e');fx.ondas.push({x:e.x,y:meioY(e),r:130,l:.6,L:.6,c:'#ff8a3d',ach:1});

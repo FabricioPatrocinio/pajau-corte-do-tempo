@@ -44,8 +44,9 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 
 ## Ultimate V12: decisão e implementação
 
-- **Em `jogo/`, o R não vai e volta mais** (pedido do usuário): lua que nasce, passadas espelhadas, espadas negras dos dois lados e dano só no clique da bainha (`issen.js`, referências: Yamato e issen). "Forma geométrica" era **simetria**; nada de cubo, estrela ou cruz.
-- **Em `jogo/`, o R tem 4 estágios** que sobem lutando sem apanhar; as lascas da lua são o teto. Leia o começo de `docs/04-ult.md`. Os níveis abaixo são os da V12.
+- **Em `jogo/`, o R não vai e volta mais** (pedido do usuário): passadas espelhadas, espadas negras dos dois lados e dano só no clique da bainha (`issen.js`, referências: Yamato e issen). "Forma geométrica" era **simetria**; nada de cubo, estrela ou cruz.
+- **O R tem um golpe diferente por barra, com chama roxa e raios** (usuário, 2026-12-18; `chama.js`, tabela no começo de `docs/04-ult.md`). Nada de lua ou bola branca atrás.
+- **Em `jogo/`, o R tem 4 estágios** que sobem lutando sem apanhar; as lascas da lua são o teto. Os níveis abaixo são os da V12.
 - Segurar **R** concentra; soltar executa. A mira acompanha o cursor e é travada ao soltar.
 - Carga abaixo de 0,68 s: nível 1, duas passagens. De 0,68 s até antes de 1,30 s: nível 2, quatro passagens. A partir de 1,30 s: nível 3, seis passagens.
 - Pajau alterna passagens pela linha da mira, avançando e voltando. Se houver inimigo alinhado dentro do alcance, atravessa esse alvo; caso contrário, percorre uma distância fixa.
