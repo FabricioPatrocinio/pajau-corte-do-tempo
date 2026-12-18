@@ -3,7 +3,7 @@
 'use strict';
 const ult={fase:'nada',t:0,cd:0,ang:0,nivel:0,i:0,n:0,ini:[0,0],fim:[0,0],de:[0,0],para:[0,0],cortes:[],atingiu:null,racha:0,dir:1,escuro:0};
 const ultAtiva=()=>ult.fase!=='nada',nivelCarga=t=>t>=1.3?3:t>=.68?2:1,centro=()=>[pj.x,chao(pj.x)-pj.z-24];
-function carregaUlt(){if(ult.cd>0||ultAtiva()||!hist.espada||hist.trava||selo||!['livre','golpe'].includes(pj.est)||pj.hp<=0||laminas.length)return;Object.assign(ult,{fase:'carga',t:0,nivel:1,cortes:[],ini:[pj.x,pj.z]});pj.est='livre';pj.vx=0;fx.arcos.length=0;sfx.parar();toca('saque',.25,.6);}
+function carregaUlt(){if(ult.cd>0||ultAtiva()||!hist.espada||hist.trava||selo||!['livre','golpe','iaido'].includes(pj.est)||pj.hp<=0||laminas.length)return;Object.assign(ult,{fase:'carga',t:0,nivel:1,cortes:[],ini:[pj.x,pj.z]});pj.est='livre';pj.vx=0;fx.arcos.length=0;sfx.parar();toca('saque',.25,.6);}
 function soltaUlt(){if(ult.fase!=='carga')return;ult.nivel=nivelCarga(ult.t);ult.n=ult.nivel*2;ult.i=0;mira();const[sx,sy]=centro(),c=Math.cos(ult.ang),s=Math.sin(ult.ang);let alvo=null;
   for(const e of inimigos){if(!vivo(e))continue;const ex=e.x-sx,ey=meioY(e)-sy,ao=ex*c+ey*s,lado=Math.abs(-ex*s+ey*c);if(ao>0&&ao<252&&lado<57&&(!alvo||ao<alvo))alvo=ao;}
   const d=alvo?alvo+52:168;ult.fim=[clamp(sx+c*d,30,MUNDO-70),clamp(ult.ini[1]-s*d,0,Math.max(78,ult.ini[1]+30))];ult.fase='saque';ult.t=0;toca('saque',.8);fala(ult.nivel===3?sorte(['NEM A LUA SE MEXE.','O MUNDO ESPERA POR MIM.']):sorte(['PARE.','SILÊNCIO.']));}
@@ -19,7 +19,7 @@ function passoUlt(dt){ult.cd=Math.max(0,ult.cd-dt);ult.racha=Math.max(0,ult.rach
     pj.tEco-=dt;if(pj.tEco<=0){pj.tEco=.028;eco(.3);}
     const c=ult.cortes[ult.cortes.length-1];for(const en of inimigos){if(!vivo(en)||ult.atingiu.has(en))continue;const ex=en.x-c.x,ey=meioY(en)-c.y,lado=Math.abs(-ex*Math.sin(c.a)+ey*Math.cos(c.a));if(lado<46&&Math.abs(en.x-pj.x)<24){ult.atingiu.add(en);const d=pj.f;fere(en,{dir:d,ang:d>0?c.a:Math.PI-c.a,kb:0,forca:1.6,para:0});}}
     if(k>=1){pj.x=ult.para[0];pj.z=ult.para[1];ult.i++;ult.fase='pausa';ult.t=0;fx.treme=2.5;}}
-  else if(ult.fase==='pausa'){if(ult.t>=.15){if(ult.i<ult.n)passagem();else{ult.fase='fim';ult.t=0;pj.x=ult.ini[0];pj.z=ult.ini[1];pj.f=ult.dir;pj.vz=0;ult.racha=.3;fala(sorte(['CORTADO.','O TEMPO VOLTA. VOCÊS NÃO.']));sfx.embainha();sfx.estoura();toca('divide',.9);fx.treme=7;
+  else if(ult.fase==='pausa'){if(ult.t>=.15){if(ult.i<ult.n)passagem();else{ult.fase='fim';ult.t=0;pj.x=ult.ini[0];pj.z=ult.ini[1];pj.f=ult.dir;pj.vz=0;ult.racha=.3;fala(sorte(['CORTADO.','O TEMPO VOLTA. VOCÊS NÃO.']));encaixa(1);sfx.estoura();toca('divide',.9);fx.treme=7;
       for(const c of ult.cortes)for(let i=0;i<16;i++){const p=rand(-c.t,c.t);solta(c.x+Math.cos(c.a)*p,c.y+Math.sin(c.a)*p,rand(-90,90),rand(-90,60),rand(.25,.6),TOM.pajau,{g:120,risco:1});}}}}
   else if(ult.fase==='fim'){pj.anim='Idle';pj.q=0;if(ult.t>=.24){ult.fase='nada';ult.cd=3.2;pj.est='livre';pj.combo=-1;pj.imune=Math.max(pj.imune,.4);for(const k in fila)fila[k]=0;}}}
 function desenhaVeu(){if(ult.escuro<=0)return;g.globalCompositeOperation='multiply';g.globalAlpha=ult.escuro;R(g,0,0,W,H,'#4a3f96');g.globalCompositeOperation='source-over';g.globalAlpha=ult.escuro*.42;R(g,0,0,W,H,'#05030f');g.globalAlpha=1;}
@@ -29,9 +29,9 @@ function desenhaUlt(cx){if(!ultAtiva())return;const[mx,my]=ancora('m'),x=mx-cx;
     const y=chao(pj.x);for(let i=0;i<48;i++){const a=i/48*TAU+ult.t*.9;if(i%6<4)R(g,pj.x-cx+Math.cos(a)*(16+k*16),y+Math.sin(a)*(3+k*3),1,1,i/48<k?'#dfe8ff':'#4a3fa0');}
     for(let i=0;i<n;i++){const a=ult.t*3.4+i*TAU/n,r=24;const px=pj.x-cx+Math.cos(a)*r,py=my-8+Math.sin(a)*r*.45;R(g,px-1,py,3,1,'#dfe8ff');R(g,px,py-1,1,3,'#dfe8ff');}
     luz(x,my,16+k*26,'#5a5cff',.5+.15*Math.sin(ult.t*22));lamina(x,my,pj.f>0?-.12:Math.PI+.12,5+k*9);}
-  else if(ult.fase==='saque'){const k=outCubic(ult.t/.32);lamina(x,my,lerp(pj.f>0?-.12:Math.PI+.12,ult.ang,k),14+k*44);luz(x+Math.cos(ult.ang)*k*50,my+Math.sin(ult.ang)*k*50,18,'#9fc0ff',.9);}
+  else if(ult.fase==='saque'){const k=outCubic(ult.t/.32);lamina(x,my,lerp(pj.f>0?-.12:Math.PI+.12,ult.ang,k),14+k*(LAMINA-14));luz(x+Math.cos(ult.ang)*k*50,my+Math.sin(ult.ang)*k*50,18,'#9fc0ff',.9);}
   for(const c of ult.cortes){if(ult.fase==='fim')continue;const t=c.t*c.k;riscoFino(c.x-cx,c.y,c.a,t,3,'#f4f7ff','#6a5ce0');}
-  if(ult.fase==='corte'||ult.fase==='pausa'){const c=ult.cortes[ult.cortes.length-1],o=ancora('o'),h=desenhaBraco(o[0]-cx,o[1],o[0]-cx+Math.cos(c.a)*17,o[1]+Math.sin(c.a)*17);lamina(h[0],h[1],c.a,58);}}
+  if(ult.fase==='corte'||ult.fase==='pausa'){const c=ult.cortes[ult.cortes.length-1],o=ancora('o'),h=desenhaBraco(o[0]-cx,o[1],o[0]-cx+Math.cos(c.a)*17,o[1]+Math.sin(c.a)*17);lamina(h[0],h[1],c.a,LAMINA);}}
 // Fecha a ult: a tela inteira se parte ao longo da mira e volta.
 const[cvR,qR]=novo(LB*2,AB*2);
 function desenhaRacha(cx,cy=0){if(ult.racha<=0)return;const k=ult.racha/.3,v=Math.sin(k*Math.PI)*7;qR.clearRect(0,0,LB*2,AB*2);qR.drawImage(buf,0,0);const a=ult.ang,ux=Math.cos(a),uy=Math.sin(a),px=(ult.ini[0]+ult.fim[0])/2-cx,py=-cy+chao(ult.ini[0])-24-(ult.ini[1]+ult.fim[1])/2,L=700;

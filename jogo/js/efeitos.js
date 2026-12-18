@@ -2,6 +2,8 @@
 'use strict';
 const fx={lento:0,para:0,treme:0,dir:0,p:[],arcos:[],marcas:[],ecos:[],ondas:[],sumicos:[],rastros:[]};
 const TOM={pajau:['#ffffff','#cfe2ff','#7f9fe0','#3c3f8f'],sombra:['#f3dcff','#b98af0','#6a3fa6','#2c1850']};
+// corte da espada negra: fio branco na frente, corpo preto atrás
+const CORTE=['#ffffff','#b3a4ff','#33256e','#08060f'];
 function solta(x,y,vx,vy,vida,cores,o={}){if(fx.p.length<700)fx.p.push({x,y,vx,vy,l:vida,L:vida,c:cores,g:o.g||0,a:o.a??.98,s:o.s||1,risco:o.risco||0,onda:o.onda||0,f:rand(TAU)});}
 function impacto(x,y,ang,forca=1,cores=TOM.pajau){
   for(let i=0;i<9+forca*7;i++){const a=ang+rand(-.55,.55)+(Math.random()<.22?Math.PI:0),v=rand(60,300)*(.7+forca*.3);solta(x,y,Math.cos(a)*v,Math.sin(a)*v-20,rand(.12,.34),cores,{g:260,a:.94,risco:1});}
@@ -15,21 +17,22 @@ function passoEfeitos(dt){
 
 // Corte: faixa de elipse com cabeça rápida e cauda que afina. Calculado por pixel, sem suavização.
 // a0→a1 em radianos olhando para a direita; f=-1 espelha. A elipse inclinada (rot) dá a profundidade do golpe.
-function arco(o){fx.arcos.push(Object.assign({rx:50,ry:34,rot:0,e:.42,L:.2,cor:TOM.pajau,f:1},o,{l:o.L||.2}));}
+function arco(o){fx.arcos.push(Object.assign({rx:50,ry:34,rot:0,e:.42,L:.2,cor:CORTE,f:1},o,{l:o.L||.2}));}
 function desenhaArco(o,cx){const k=1-o.l/o.L,cab=outCubic(k/.42),cau=smooth((k-.22)/.78),vao=cab-cau;if(vao<=.01)return;
   const bx=Math.round((o.ref?o.ref.x+o.dx*o.f:o.x)-cx),by=Math.round(o.ref?chao(o.ref.x)-o.ref.z+o.dy:o.y),M=Math.ceil(Math.max(o.rx,o.ry))+1,cs=Math.cos(o.rot),sn=Math.sin(o.rot),vai=o.a1>o.a0?1:-1,span=Math.abs(o.a1-o.a0);
   for(let y=-M;y<=M;y++)for(let x=-M;x<=M;x++){const u=(x*cs+y*sn)/o.rx,v=(-x*sn+y*cs)/o.ry,d2=u*u+v*v;if(d2>1||d2<.12)continue;
     const t=((((Math.atan2(v,u)-o.a0)*vai)%TAU+TAU)%TAU)/span;if(t>cab||t<cau)continue;const q=(t-cau)/vao,e=o.e*Math.pow(q,.8)*(q>.93?(1-q)/.07*.6+.4:1)*(1-k*.45),d=1-Math.sqrt(d2);if(d>e)continue;
     const z=d/e+(1-q)*.35,w=z+(dither(x+128,y+128)-.5)*.3;if(w>1.12)continue;g.fillStyle=o.cor[w<.3?0:w<.56?1:w<.84?2:3];g.fillRect(bx+x*o.f,by+y,1,1);}}
-// Espada do Pajau: lâmina larga de fio gelado, veio aceso, furo com aro dourado, guarda em losango com pedra violeta e fita escura.
+// Espada do Pajau: lâmina negra, longa e fina, só o fio brilha; veio violeta, furo com aro dourado, guarda em losango com pedra violeta e fita escura.
 // sombra=true desenha a lâmina simples dos inimigos.
+const LAMINA=66;                                  // comprimento da lâmina na mão
 function lamina(x,y,a,L,al=1,sombra=false){const c=Math.cos(a),s=Math.sin(a),nx=-s,ny=c,lado=c<0?-1:1;if(L<3)return;g.globalAlpha=al;
   const P=(i,o,cor,l=1)=>R(g,x+c*i+nx*o*lado,y+s*i+ny*o*lado,l,l,cor),curva=i=>-Math.sin(i/L*Math.PI*.9)*L*.05;
   if(sombra){for(let i=0;i<=L;i++){const v=curva(i);P(i,v+1.5,'#1c162d');P(i,v+.5,'#6b5a9c');P(i,v-.5,'#b98af0');}for(let i=-3;i<=3;i++)P(1,i,'#6b5a9c');g.globalAlpha=1;return;}
-  for(let i=2;i<=L;i+=.8){const t=i/L,v=curva(i),e=t>.84?(1-t)/.16:1,m=2.5*e;
-    for(let o=-m;o<=m;o+=.8){const k=o/2.5;P(i,v+o,k<-.62?'#ffffff':k<-.2?'#cfe6ff':k<.3?'#8fa6d4':'#26315a');}
-    if(t>.2&&t<.8&&((i+amb.t*26)%L)<L*.3)P(i,v+.4,'#8fe9ff');}                                   // veio que corre pela lâmina
-  const f=8;for(let k=0;k<10;k++){const q=k/10*TAU;P(f+Math.cos(q)*2.1,curva(f)+Math.sin(q)*2.1,'#e2bd6c');}P(f,curva(f),'#1a0f2e',2);
+  for(let i=2;i<=L;i+=.8){const t=i/L,v=curva(i),e=t>.84?(1-t)/.16:1,m=1.9*e;
+    for(let o=-m;o<=m;o+=.8){const k=o/1.9;P(i,v+o,k<-.55?(i%9<1?'#ffffff':'#b7aef0'):k<-.1?'#1a1728':k<.5?'#08070e':'#3a3260');}
+    if(t>.2&&t<.8&&((i+amb.t*26)%L)<L*.3)P(i,v+.3,'#7a4dff');}                                   // veio que corre pela lâmina
+  const f=8;for(let k=0;k<10;k++){const q=k/10*TAU;P(f+Math.cos(q)*1.9,curva(f)+Math.sin(q)*1.9,'#e2bd6c');}P(f,curva(f),'#1a0f2e',2);
   for(let o=-4;o<=4;o++){const w=1.8*(1-Math.abs(o)/5);P(1-w,o,'#8a6427');P(1,o,'#e2bd6c');P(1+w,o,'#fff0b8');}P(1,0,'#b48aff',2);
   for(let i=1;i<=10;i++){P(-i,-.5,i%3===0?'#e2bd6c':'#4a3a78');P(-i,.6,i%3===0?'#8a6427':'#191228');}P(-11,0,'#e2bd6c',2);
   for(let i=0;i<11;i++){const px=x-c*11-lado*i*.75,py=y-s*11+i*.7+Math.sin(amb.t*6-i*.6)*1.6;R(g,px,py,2,1,i%4===3?'#2a2048':'#5a4a92');}g.globalAlpha=1;}

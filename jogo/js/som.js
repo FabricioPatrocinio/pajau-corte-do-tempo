@@ -30,6 +30,9 @@ Object.assign(sfx,{
   terra:()=>{chiado(2.4,.55,'lowpass',90,420);tom('sine',34,62,2.2,.4);for(let i=0;i<6;i++)chiado(.07,.3,'bandpass',rand(500,1200),240,.2+i*rand(.22,.36));},
   vento:()=>{chiado(1.5,.3,'bandpass',300,1500);chiado(1.2,.16,'bandpass',1800,600,.4);},
   pulso:()=>{tom('sine',64,36,.16,.5);tom('sine',58,32,.2,.4,.2);tom('sine',1320,1290,.9,.018,.05);},
+  // bainha: o aço raspa (desliza) e a guarda bate na madeira (encaixa)
+  desliza:()=>{chiado(.15,.2,'bandpass',2300,6200);tom('sine',2400,3900,.14,.02);},encaixa:(f=1)=>{chiado(.018,.7*f,'highpass',5200,3000);tom('square',2100,1500,.03,.09*f);tom('triangle',520,330,.07,.28*f,.004);tom('sine',3150,3110,.28,.05*f,.006);},
+  corteV:()=>{tom('sawtooth',300,60,.16,.12);chiado(.16,.3,'bandpass',5200,900);},
   fruto:()=>[660,880,1320].forEach((f,i)=>tom('triangle',f,f,.2,.09,i*.06)),papel:()=>{chiado(.18,.16,'highpass',2600,5200);tom('triangle',990,1180,.3,.06,.08);},
   sino:()=>[196,392,466,588,784].forEach((f,i)=>tom('sine',f,f*.995,3.2-i*.45,.13-i*.018))});
 function somChuva(k){if(som.chuva)som.chuva.gain.value=lerp(som.chuva.gain.value,som.ligado?k*.06:0,.08);}

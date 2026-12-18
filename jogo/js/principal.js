@@ -1,7 +1,7 @@
 // Laço principal: ordem de atualização e de desenho. Câmera e reinício.
 'use strict';
 const jogo={comecou:false,t:0},cam={x:0,y:0};
-function limpa(){Object.assign(pj,{z:0,vx:0,vz:0,f:1,hp:pj.hpMax,est:'livre',t:0,combo:-1,imune:1,cabelo:[],panos:null,piso:null,guarda:4,contra:0});Object.assign(ult,{fase:'nada',cd:0,cortes:[],racha:0});selo=null;laminas.length=0;legendas.length=0;gritos.length=0;balao=null;for(const k of['p','arcos','marcas','ecos','ondas','sumicos','rastros'])fx[k].length=0;estilo.v=0;hud.lugar=-1;for(const f of frutos)f.espera=0;}
+function limpa(){Object.assign(pj,{z:0,vx:0,vz:0,f:1,hp:pj.hpMax,est:'livre',t:0,combo:-1,imune:1,cabelo:[],panos:null,piso:null,guarda:4,contra:0});Object.assign(ult,{fase:'nada',cd:0,cortes:[],racha:0});selo=null;Object.assign(iai,{i:-1,nivel:0,cd:0,janela:0,quer:false});laminas.length=0;legendas.length=0;gritos.length=0;balao=null;for(const k of['p','arcos','marcas','ecos','ondas','sumicos','rastros'])fx[k].length=0;estilo.v=0;hud.lugar=-1;for(const f of frutos)f.espera=0;}
 // morte: volta ao ponto seguro e revive só quem ainda está adiante
 function recomeca(){limpa();zeraVisao();pj.x=pontoDeVolta();for(const e of inimigos)if(e.tipo==='boneco'||e.x0>(hist.igreja?BARREIRA:0))Object.assign(e,nasce(e.tipo,e.x0));cam.x=clamp(pj.x-W/2,0,MUNDO-W);}
 function novoJogo(){limpa();zeraVisao();povoa();comecaHistoria();cam.x=0;cam.y=0;}

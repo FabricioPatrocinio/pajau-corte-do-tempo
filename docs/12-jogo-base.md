@@ -6,7 +6,7 @@ Versão jogável atual. Nasceu da V12, com a atmosfera da V10. V10, V11 e V12 co
 
 ## Controles
 
-A/D mover · Espaço pular · S descer de plataforma · Shift teleporte · Q defender · clique esquerdo combo · clique direito Corte Violeta · R segurar e soltar (ult) · F tela cheia · M música · H ajuda · T reiniciar.
+A/D mover · Espaço pular · S descer de plataforma · Shift teleporte · Q defender · clique esquerdo combo · clique direito saques (iaidô) · R segurar e soltar (ult) · F tela cheia · M música · H ajuda · T reiniciar.
 
 Shift voltou da V10; Q (defesa) e S (descer) são novos. Os tempos e níveis da ult não mudaram.
 
@@ -23,7 +23,8 @@ Shift voltou da V10; Q (defesa) e S (descer) são novos. Os tempos e níveis da 
 | `pajau.js` | movimento, combo, teleporte, lâmina, cabelo | tabelas `GOLPES`, `AEREO` e `TELE` |
 | `ult.js` | ultimate | `nivelCarga()`, fases em `passoUlt()` |
 | `duelo.js` | defesa, contra-corte, Corte do Instante | janelas de tempo em `DUELO` |
-| `violeta.js` | Corte Violeta e suas extensões | dano, raio e brilho em `VIOLETA` |
+| `iaido.js` | botão direito: combo de saques, ondas, bainha | `IAI` (tempos) e `SAQUES` (cortes) |
+| `violeta.js` | selo que a onda abre ao acertar | dano, raio e duração em `VIOLETA` |
 | `terreno.js` | árvores, pedras, igreja, plataformas, frutos, relatos | `ARVORES`, `PEDRAS`, `FRUTOS` |
 | `historia.js` | cenas, falas, dicas, legendas | `GATILHOS`, `DICAS` |
 | `som.js` | arquivos e síntese | objeto `sfx` |
@@ -54,7 +55,8 @@ Pedido do usuário: dash como o do Vergil. Pajau some, cruza 104 px em 0,12 s se
 - **Corte do Instante:** clicar no ataque quando o golpe inimigo está chegando (do fim do aviso até 0,24 s do ataque). Dano 6, atravessa o inimigo, câmera lenta e som de aço exclusivo. Só vale clique isolado: martelar o botão não ativa.
 - **Defesa perfeita:** apertar Q até 0,17 s antes do impacto. Atordoa o inimigo, reduz a recarga da ult e abre 0,8 s para o contra-corte (clique esquerdo, dano 4).
 - **Bloqueio:** segurar Q. Gasta um dos 4 segmentos de guarda; sem guarda, Pajau fica atordoado.
-- **Corte Violeta:** o acerto abre um selo. Quando ele brilha (o anel fecha sobre o círculo), apertar o direito de novo estende, até 3 explosões (2, 3 e 5 de dano). Cedo demais, desfaz. Recarga de 2,2 s.
+- **Saques (botão direito):** combo de quatro cortes, sempre da bainha e de volta a ela: de lado, subindo, de volta, em cruz. Cada um lança uma onda que abre um selo no inimigo (dano 1, 2 ou 5). O "clac" do encaixe é o ritmo: apertar até 0,11 s antes ou depois sobe o nível do próximo. Depois da cruz, recarga de 1,1 s. Substitui o antigo Corte Violeta com brilho.
+- **Espada negra:** lâmina longa e fina, só o fio brilha. Comprimento em `LAMINA`. O combo do botão esquerdo também termina com o encaixe na bainha.
 - **Frutos:** o vermelho cura 2; o violeta enche a guarda e zera a ult. Voltam em 15 s.
 
 ## Clima e abertura

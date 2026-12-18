@@ -33,7 +33,7 @@ function passoGatilhos(){if(hist.cena!=='livre')return;
 // [x inicial, x final, id, texto, condição]
 const DICAS=[
   [0,200,'anda','A  D   ANDAR'],[200,330,'espada','CHEGUE PERTO DA ESPADA'],
-  [330,540,'pulo','ESPAÇO   PULAR'],[600,700,'combo','BOTÃO ESQUERDO   COMBO DE 4 CORTES'],[600,760,'violeta','BOTÃO DIREITO   CORTE VIOLETA. QUANDO BRILHAR, APERTE DE NOVO'],
+  [330,540,'pulo','ESPAÇO   PULAR'],[600,700,'combo','BOTÃO ESQUERDO   COMBO DE 4 CORTES'],[600,760,'violeta','BOTÃO DIREITO   SAQUES. APERTE DE NOVO NO SOM DA BAINHA'],
   [820,960,'sobe','PULE DE GALHO EM GALHO.  S   DESCE'],[1200,1440,'esquiva','SHIFT   SUMIR E SURGIR ADIANTE'],[1620,1760,'ult','SEGURE  R  E SOLTE   CORTE DO TEMPO'],
   [1990,2200,'defesa','Q   DEFENDER NA HORA CERTA ABRE O CONTRA-ATAQUE'],[2120,2420,'instante','ATAQUE NO MESMO INSTANTE QUE ELES: CORTE DO INSTANTE']];
 const feito=id=>hist.feitos.add(id);
@@ -52,7 +52,7 @@ function passoCova(dt){const t=hist.t,C=COVA,uma=(id,q,f)=>{if(t>=q&&!viu(id)){h
   if(t>C.racha&&t<C.dor){fx.treme=Math.max(fx.treme,1.5);if(Math.random()<dt*(t<C.sobe?55:30))solta(x+rand(-17,17)*Math.max(.3,hist.abre),y-rand(6),rand(-55,55),rand(-170,-50),rand(.4,.9),['#a98a84','#5c3d4b','#2a1a28'],{g:420,s:rand()<.4?3:2});if(Math.random()<dt*22)solta(x+rand(-14,14),y-2,rand(-8,8),rand(-70,-25),rand(.5,1.1),['#ffffff','#b184ff','#5a2fb0'],{onda:12});}
   if(t>C.fim){hist.cena='livre';hist.trava=false;pj.est='livre';pj.z=0;hist.pano=true;hist.preto=0;hist.t=0;hist.abre=Math.max(hist.abre,.8);fala('O QUE ESTOU FAZENDO AQUI?');}}
 // Pegar a espada chama três raios. O primeiro desce nela; a lâmina fica elétrica até ele abaixá-la.
-const PEGA=[{t:.05,f:1},{t:.75,f:.7},{t:1.45,f:1}],pontaEspada=()=>{const m=ancora('m');return[m[0]+Math.cos(-1.25)*58*pj.f,m[1]+Math.sin(-1.25)*58];};
+const PEGA=[{t:.05,f:1},{t:.75,f:.7},{t:1.45,f:1}],pontaEspada=()=>{const m=ancora('m');return[m[0]+Math.cos(-1.25)*LAMINA*pj.f,m[1]+Math.sin(-1.25)*LAMINA];};
 function passoPega(){for(const q of PEGA)if(!q.foi&&hist.t>=q.t){q.foi=true;raioNoCeu(true);const[x,y]=pontaEspada();fx.treme=5*q.f;sfx.trovao(.95);fx.ondas.push({x,y,r:60*q.f,l:.35,L:.35,c:'#dfe8ff',ach:1});sopraCapim(pj.x,170,q.f*6);for(let i=0;i<22*q.f;i++){const a=rand(TAU),v=rand(60,280);solta(x,y,Math.cos(a)*v,Math.sin(a)*v,rand(.2,.6),['#ffffff','#b9c4ff','#6a4fe0'],{g:200,risco:1,a:.94});}}
   if(Math.random()<.5){const m=ancora('m'),[x,y]=pontaEspada(),k=rand();solta(lerp(m[0],x,k),lerp(m[1],y,k),rand(-40,40),rand(-50,20),rand(.1,.3),['#ffffff','#8fb4ff'],{risco:1});}}
 function desenhaPega(cx){if(hist.cena!=='pega')return;const[X,y]=pontaEspada(),x=X-cx,m=ancora('m');for(const q of PEGA){const k=(hist.t-q.t)/.2;if(k<0||k>1)continue;for(const[d,c]of[[2,'#5a3fd0'],[-2,'#5a3fd0'],[1,'#b9c4ff'],[0,'#ffffff']])raio(x+d*6+30,-TOPO,x+d*.5,y,c,16);luz(x,y,70,'#8f9cff',1-k);luz(x,y+30,120,'#4a3fc0',(1-k)*.8);}
@@ -79,10 +79,10 @@ function passoHistoria(dt){hist.t+=dt;hist.aviso=Math.max(0,hist.aviso-dt);hist.
   for(const r of RELATOS){if(hist.lidos.has(r[0]))continue;if(Math.abs(pj.x-r[0])<15&&Math.abs(pj.z-r[1])<26){hist.lidos.add(r[0]);sfx.papel();diz('RELATO '+hist.lidos.size+'/4',r[2],4.5);somaEstilo(20);}}
   if(passagemAberta()){if(!hist.visto.has('p')){hist.visto.add('p');sfx.parar();sfx.sino();diz(EU,'A BOCA ABRIU.');diz(EU,'O PANO DELA... TÁ PUXANDO PRA LÁ.');}if(Math.abs(pj.x-TX)<10&&pj.z<=0){hist.cena='fim';hist.trava=true;hist.fim=0;pj.vx=0;sfx.estoura();}}
   if(hist.cena==='livre'&&viu('sino')&&!hist.igreja){hist.sino-=dt;if(hist.sino<0){hist.sino=11;sfx.sino();}}
-  if(Math.abs(pj.vx)>60&&hist.t>3)feito('anda');if(!pj.piso&&pj.z>20)feito('pulo');if(pj.piso&&pj.z>70)feito('sobe');if(pj.est==='esquiva')feito('esquiva');if(pj.combo===3)feito('combo');if(selo&&selo.n>0)feito('violeta');if(ult.fase==='corte')feito('ult');if(pj.contra>0)feito('defesa');if(clarao.t>0)feito('instante');
+  if(Math.abs(pj.vx)>60&&hist.t>3)feito('anda');if(!pj.piso&&pj.z>20)feito('pulo');if(pj.piso&&pj.z>70)feito('sobe');if(pj.est==='esquiva')feito('esquiva');if(pj.combo===3)feito('combo');if(ult.fase==='corte')feito('ult');if(pj.contra>0)feito('defesa');if(clarao.t>0)feito('instante');
   hist.dica=null;for(const d of DICAS)if(pj.x>=d[0]&&pj.x<d[1]&&!hist.feitos.has(d[2])){hist.dica=d[3];break;}}
 function desenhaHistoriaMundo(cx){const t=amb.t;desenhaPanoDela(cx);desenhaPega(cx);
-  if(!hist.espada){const x=ESPADA-cx,y=chao(ESPADA);luz(x,y-30,40+Math.sin(t*2)*4,'#4a6cff',.55);lamina(x,y-48,Math.PI/2,50);const k=(t*.6)%1;riscoFino(x,y-45+k*42,0,5*(1-k),1,'#ffffff','#9fc0ff');if(Math.random()<.12)solta(ESPADA+rand(-9,9),y-rand(50),0,rand(-26,-8),rand(.6,1.1),['#dfe8ff','#7d6cff','#2b2560'],{});}
+  if(!hist.espada){const x=ESPADA-cx,y=chao(ESPADA);luz(x,y-30,40+Math.sin(t*2)*4,'#4a6cff',.55);lamina(x,y-56,Math.PI/2,58);const k=(t*.6)%1;riscoFino(x,y-45+k*42,0,5*(1-k),1,'#ffffff','#9fc0ff');if(Math.random()<.12)solta(ESPADA+rand(-9,9),y-rand(50),0,rand(-26,-8),rand(.6,1.1),['#dfe8ff','#7d6cff','#2b2560'],{});}
   for(const r of RELATOS){if(hist.lidos.has(r[0]))continue;const x=r[0]-cx,y=chao(r[0])-r[1]-9+Math.sin(t*2+r[0])*1.5;if(x<-20||x>W+20)continue;luz(x,y,15,'#ffb45e',.6);R(g,x-4,y-5,8,9,'#e8dcc4');R(g,x-4,y-5,8,1,'#fff6de');for(const j of[-2,0,2])R(g,x-3,y+j,5,1,'#8a6f5c');}
   for(const f of frutos){if(f.espera>0)continue;const x=f.x-cx,y=chao(f.x)-f.z-9+Math.sin(t*2.2+f.x)*1.6,v=f.tipo==='vida';if(x<-20||x>W+20)continue;luz(x,y,13,v?'#ff5a3a':'#8a5cff',.55);R(g,x-1,y-7,2,3,'#7d5a4b');for(const[a,b]of[[-4,-3],[1,-4],[-2,1]]){R(g,x+a,y+b,4,4,v?'#8f2a2a':'#4a2f8f');R(g,x+a+1,y+b,2,2,v?'#ff8a5c':'#b99aff');R(g,x+a+1,y+b,1,1,'#ffffff');}}
   if(viu('besta')&&!hist.igreja){const x=BARREIRA-cx;if(x<W+40)for(let j=0;j<46;j++){const y=chao(BARREIRA)-j*4,s=Math.sin(t*2.4+j*.5)*7;R(g,x-9+s,y,18+Math.sin(t*3+j)*5,4,j%2?'#0b0711':'#1a1030');if(j%4===0)R(g,x+s*1.4,y,2,1,'#8a5cff');}}

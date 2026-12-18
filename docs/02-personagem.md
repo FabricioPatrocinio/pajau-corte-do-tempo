@@ -10,7 +10,7 @@ Sprite próprio, desenhado por `ferramentas/desenhar_pajau.py` (não usa mais o 
 - **Regra de cor: no Pajau, vermelho é só o pano dela** (a amada). Nada mais nele usa vermelho.
 - O pano estava na lápide e vai até ele na abertura (`hist.pano`).
 - Abas do paletó, barra da camisa e pano são tecido simulado, com peso e vento (`PANOS` em `pajau.js`).
-- Espada: lâmina larga de fio gelado, um veio de luz que corre por ela, furo com aro dourado, guarda em losango com pedra violeta e fita escura no cabo.
+- Espada: lâmina **negra**, longa e fina, só o fio brilha; veio violeta, furo com aro dourado, guarda em losango com pedra violeta, fita escura e bainha preta comprida. Inspirações do usuário: a cor da Zangetsu em bankai e o porte da Yamato, sem copiar o desenho. Ela vive na bainha: todo combo termina guardando.
 - Nos golpes, o braço da espada é desenhado pelo jogo (`desenhaBraco`), para a mão acompanhar a lâmina. Braço erguido passa por trás da cabeça.
 - Escala: o cangaceiro sombra é um pouco maior que ele e o lobo tem quase o dobro do comprimento. O cangaceiro usa o mesmo esqueleto de desenho.
 - `Ajoelha` é a pose de dor, com a mão na cabeça.

@@ -81,10 +81,10 @@ def desenha(P, espada=True):
     # bainha: sai do quadril para trás
     if espada and P.get('bainha', True):
         s0 = q(1.5, 3.5); an = P.get('an_b', 2.72); c, s = math.cos(an), math.sin(an)
-        for i in range(-1, 37):
-            cv = math.sin(max(0, i)/36*math.pi)*-1.6; x, y = s0[0]+c*i, s0[1]+s*i+cv
-            T.px(x, y+1, h('0c1226')); T.px(x, y, h('1d2a50')); T.px(x, y-1, h('6f8cc8') if i % 12 else h('d8b468'))
-        for d in (-1, 0, 1): T.px(s0[0]+c*36, s0[1]+s*36+d, h('d8b468'))
+        for i in range(-1, 47):  # longa, como a lâmina
+            cv = math.sin(max(0, i)/46*math.pi)*-2; x, y = s0[0]+c*i, s0[1]+s*i+cv
+            T.px(x, y+1, h('08090f')); T.px(x, y, h('14172a')); T.px(x, y-1, h('5b6796') if i % 12 else h('d8b468'))
+        for d in (-1, 0, 1): T.px(s0[0]+c*46, s0[1]+s*46+d, h('d8b468'))
         if P.get('cabo', True):
             for i in range(1, 11): T.px(s0[0]-c*i, s0[1]-s*i, h('d8b468') if i in (1, 10) else h('14101c') if i % 2 else h('3a2a55')); T.px(s0[0]-c*i, s0[1]-s*i-1, h('6a5a9a') if i % 2 else h('2a2140'))
             for d in (-3, -2, -1, 0, 1, 2): T.px(s0[0]-c*1.2-s*d, s0[1]-s*1.2+c*d, h('f0cf7c'))
