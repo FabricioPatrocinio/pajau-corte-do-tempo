@@ -6,16 +6,19 @@
 - O começo não tem inimigos: serve para aprender a mecânica e interagir com árvores e ambiente.
 - Os primeiros monstros aparecem perto de uma igreja, e a trama se desenrola a partir daí.
 - Núcleo: apocalipse. O mundo está um caos, e as pessoas se escondem e fogem das bestas.
+- Ele acorda para o caos, atormentado por não saber. Sente uma dor que é a falta de quem amou e da vida normal que tinha. Aos poucos, não sabe o que se tornou.
 - O protagonista foi enterrado de roupa social; com a espada, as coisas começam a fazer sentido.
 
 ## Capítulo 1 implementado (falas e detalhes são proposta do Claude, ajustar com o usuário)
 
-1. **Cova sem dono:** ele sai da cova de terno. A lápide tem o nome dele. A faixa vermelha só aparece quando pega a espada.
+1. **Cova sem dono:** chuva leve, neblina e raios. O chão se abre, ele sai da cova de terno e cai de joelhos: "Dói. Mas não é no corpo." A lápide tem o nome dele. A faixa vermelha só aparece quando pega a espada.
 2. **Carnaubal:** treino com espantalhos, árvores para escalar, dicas que somem ao serem cumpridas.
 3. **Casa de taipa:** uma voz atrás da porta avisa que as bestas seguem a luz e que todos correram para a igreja.
 4. **Igreja do Último Sino:** primeira luta, com barreira de sombras. Depois, a voz reconhece o rosto: "Eu mesma te enterrei, três dias atrás."
 5. **Estrada da Fuga:** pertences largados, mais bestas. Ele reconhece o corte na lua.
 6. **Boca do Tempo:** abre quando a estrada fica limpa. Do outro lado, alguém chama o nome dele.
+
+**Lembranças que escapam** (a tela pulsa com a dor): o cheiro de café sem saber quem fazia; não sentir frio nem fome, só falta; alguém que o esperava em casa e não tem rosto; "O que foi que eu virei?"
 
 Quatro relatos de fugitivos ficam em lugares altos. O último diz: "Vi um homem cortar a lua."
 

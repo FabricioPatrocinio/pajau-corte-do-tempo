@@ -1,21 +1,34 @@
 // História, capítulo 1: "Acorda". Roteiro completo em docs/13-historia.md.
-// Um gatilho = [x, função]. Dicas somem quando o jogador faz a ação.
+// Um gatilho = [id, x, função]. Espera a fala anterior acabar e não dispara no meio de luta. Dicas somem quando o jogador faz a ação.
 'use strict';
-const hist={cena:'nada',t:0,trava:false,espada:false,preto:1,visto:new Set(),checa:null,luta:false,igreja:false,fim:0,lidos:new Set(),dica:null,feitos:new Set(),aviso:0,sino:3};
+const hist={cena:'nada',t:0,trava:false,espada:false,preto:1,visto:new Set(),checa:null,luta:false,igreja:false,fim:0,abre:0,pontada:0,lidos:new Set(),dica:null,feitos:new Set(),aviso:0,sino:3};
 const legendas=[],gritos=[];let balao=null;
 function diz(quem,texto,dur){legendas.push({quem,texto,t:0,dur:dur||1.6+texto.length*.055});}
 function fala(t){balao={t:0,dur:1.1+t.length*.045,texto:t};}
 function grito(t,c){gritos.length=0;gritos.push({t:0,texto:t,c});}
 const EU='PAJAU',VOZ='VOZ ATRÁS DA PORTA';
+// dói(t): lembrança que escapa. A tela pulsa junto, porque a dor dele é essa.
+const doi=t=>{fala(t);hist.pontada=1.5;sfx.pulso();};
 const GATILHOS=[
-  [ESPADA+60,()=>fala('POR QUE TEM O MEU NOME NAQUELA PEDRA?')],
-  [760,()=>diz(EU,'ESSAS ÁRVORES... DÁ PRA VER LONGE LÁ DE CIMA.')],
-  [1460,()=>diz(EU,'LUZ. TEM ALGUÉM VIVO.')],
-  [1555,()=>{diz(VOZ,'VAI EMBORA! ELES SEGUEM A LUZ!');diz(EU,'ELES QUEM?');diz(VOZ,'AS BESTAS. O MUNDO ACABOU, MOÇO.');diz(VOZ,'QUEM SOBROU CORREU PRA IGREJA.');}],
-  [1900,()=>{sfx.sino();diz(EU,'UM SINO. ENTÃO AINDA TEM GENTE.');}],
-  [2010,()=>{hist.trava=true;pj.vx=0;sfx.rosnado();setTimeout(()=>sfx.rosnado(),500);diz(EU,'QUE BICHO É ESSE?',1.9);fx.treme=4;hist.cena='besta';hist.t=0;}],
-  [2560,()=>diz(EU,'LARGARAM TUDO. CORRERAM SEM OLHAR PRA TRÁS.')],
-  [3060,()=>diz(EU,'A LUA... TEM UM CORTE. EU CONHEÇO ESSE CORTE.')]];
+  ['nome',ESPADA+60,()=>fala('POR QUE TEM O MEU NOME NAQUELA PEDRA?')],
+  ['cafe',500,()=>doi('LEMBRO DO CHEIRO DE CAFÉ. NÃO LEMBRO DE QUEM FAZIA.')],
+  ['arvore',760,()=>diz(EU,'ESSAS ÁRVORES... DÁ PRA VER LONGE LÁ DE CIMA.')],
+  ['falta',1180,()=>doi('NÃO SINTO FRIO. NEM FOME. SÓ FALTA.')],
+  ['luz',1460,()=>diz(EU,'LUZ. TEM ALGUÉM VIVO.')],
+  ['casa',1555,()=>{diz(VOZ,'VAI EMBORA! ELES SEGUEM A LUZ!');diz(EU,'ELES QUEM?');diz(VOZ,'AS BESTAS. O MUNDO ACABOU, MOÇO.');diz(VOZ,'QUEM SOBROU CORREU PRA IGREJA.');}],
+  ['moco',1700,()=>doi('MOÇO. FAZ TEMPO QUE NINGUÉM ME CHAMA DE GENTE.')],
+  ['sino',1900,()=>{sfx.sino();diz(EU,'UM SINO. ENTÃO AINDA TEM GENTE.');}],
+  ['besta',2010,()=>{hist.trava=true;pj.vx=0;sfx.rosnado();setTimeout(()=>sfx.rosnado(),500);diz(EU,'QUE BICHO É ESSE?',1.9);fx.treme=4;hist.cena='besta';hist.t=0;}],
+  ['virei',2470,()=>doi('ENTERRADO HÁ TRÊS DIAS. ENTÃO... O QUE FOI QUE EU VIREI?')],
+  ['fuga',2560,()=>diz(EU,'LARGARAM TUDO. CORRERAM SEM OLHAR PRA TRÁS.')],
+  ['rosto',2800,()=>doi('ALGUÉM ME ESPERAVA EM CASA. SÓ NÃO ACHO O ROSTO.')],
+  ['lua',3060,()=>diz(EU,'A LUA... TEM UM CORTE. EU CONHEÇO ESSE CORTE.')]];
+const viu=id=>hist.visto.has(id),emLuta=()=>inimigos.some(e=>e.tipo!=='boneco'&&vivo(e)&&Math.abs(e.x-pj.x)<210);
+function passoGatilhos(){if(hist.cena!=='livre')return;
+  for(const[id,x,f]of GATILHOS){if(viu(id)||pj.x<x)continue;
+    if(id==='besta'){for(const q of GATILHOS){hist.visto.add(q[0]);if(q[0]===id)break;}legendas.length=0;balao=null;f();return;}     // urgente: corta a conversa
+    if(pj.x>x+420&&id!=='casa'){hist.visto.add(id);continue;}                                                                       // ficou para trás
+    if(legendas.length||balao||emLuta())return;hist.visto.add(id);f();return;}}
 // [x inicial, x final, id, texto, condição]
 const DICAS=[
   [0,200,'anda','A  D   ANDAR'],[200,330,'espada','CHEGUE PERTO DA ESPADA'],
@@ -23,34 +36,43 @@ const DICAS=[
   [820,960,'sobe','PULE DE GALHO EM GALHO.  S   DESCE'],[1200,1440,'esquiva','SHIFT   SUMIR E SURGIR ADIANTE'],[1620,1760,'ult','SEGURE  R  E SOLTE   CORTE DO TEMPO'],
   [1990,2200,'defesa','Q   DEFENDER NA HORA CERTA ABRE O CONTRA-ATAQUE'],[2120,2420,'instante','ATAQUE NO MESMO INSTANTE QUE ELES: CORTE DO INSTANTE']];
 const feito=id=>hist.feitos.add(id);
-function comecaHistoria(){Object.assign(hist,{cena:'cova',t:0,trava:true,espada:false,preto:1,luta:false,igreja:false,fim:0,aviso:0});hist.visto.clear();hist.lidos.clear();hist.feitos.clear();legendas.length=0;balao=null;pj.x=TUMULO;pj.est='cova';pj.f=1;hud.lugar=0;hud.t=9;}
+function comecaHistoria(){Object.assign(hist,{cena:'cova',t:0,trava:true,espada:false,preto:1,luta:false,igreja:false,fim:0,aviso:0,abre:0,pontada:0});clima.raio=null;clima.trovoes.length=0;clima.prox=9;clima.chuva=1;hist.visto.clear();hist.lidos.clear();hist.feitos.clear();legendas.length=0;balao=null;pj.x=TUMULO;pj.est='cova';pj.f=1;hud.lugar=0;hud.t=9;}
 // Morreu? Volta ao último lugar seguro, com a história no ponto em que estava.
-function pontoDeVolta(){return!hist.espada?TUMULO:hist.igreja?2350:hist.visto.has(5)?1960:hist.visto.has(3)?1500:ESPADA+30;}
+function pontoDeVolta(){return!hist.espada?TUMULO:hist.igreja?2350:viu('besta')?1960:viu('casa')?1500:ESPADA+30;}
 const restam=(a,b)=>inimigos.some(e=>e.tipo!=='boneco'&&vivo(e)&&e.x0>a&&e.x0<b);
 const passagemAberta=()=>hist.igreja&&!restam(2420,MUNDO);
-function passoHistoria(dt){hist.t+=dt;hist.aviso=Math.max(0,hist.aviso-dt);
+// Abertura, em segundos: raio e terra rachando → ele sobe → cai de joelhos com a dor → levanta.
+const COVA={raio:3.5,racha:3.9,sobe:6,dor:8.1,raio2:9.2,levanta:11.3,fim:12};
+function passoCova(dt){const t=hist.t,C=COVA,uma=(id,q,f)=>{if(t>=q&&!viu(id)){hist.visto.add(id);if(t<q+.6)f();}},x=TUMULO,y=chao(TUMULO);hist.preto=1-smooth((t-2.6)/1.3);
+  hist.abre=t<C.racha?0:.35*smooth((t-C.racha)/.5)+.65*smooth((t-C.racha-.8)/1.5);pj.z=t<C.sobe?-60:-60*(1-smooth((t-C.sobe)/(C.dor-C.sobe-.2)));
+  uma('c1',C.raio,()=>{raioNoCeu(true);fx.treme=3;});uma('c2',C.racha,()=>{sfx.terra();fx.treme=6;});uma('c3',C.racha+.9,()=>{sfx.parar();fx.treme=7;fx.ondas.push({x,y,r:80,l:.5,L:.5,c:'#b184ff',ach:.2});sopraCapim(x,130,6);});
+  uma('c4',C.sobe,()=>sfx.terra());uma('c5',C.dor,()=>{poeira(x,y,16);fx.treme=3;doi('DÓI. MAS NÃO É NO CORPO.');});uma('c6',C.raio2,()=>{raioNoCeu();hist.pontada=1.5;sfx.pulso();});
+  if(t>C.racha&&t<C.dor){fx.treme=Math.max(fx.treme,1.5);if(Math.random()<dt*(t<C.sobe?55:30))solta(x+rand(-17,17)*Math.max(.3,hist.abre),y-rand(6),rand(-55,55),rand(-170,-50),rand(.4,.9),['#a98a84','#5c3d4b','#2a1a28'],{g:420,s:rand()<.4?3:2});if(Math.random()<dt*22)solta(x+rand(-14,14),y-2,rand(-8,8),rand(-70,-25),rand(.5,1.1),['#ffffff','#b184ff','#5a2fb0'],{onda:12});}
+  if(t>C.fim){hist.cena='livre';hist.trava=false;pj.est='livre';pj.z=0;hist.preto=0;hist.t=0;hist.abre=Math.max(hist.abre,.8);fala('O QUE ESTOU FAZENDO AQUI?');}}
+// moldura escura que aperta e solta com a dor
+function desenhaPontada(){if(hist.pontada<=0||!jogo.comecou)return;const k=hist.pontada/1.5,b=k*(.55+.45*Math.sin(k*18));g.globalAlpha=clamp(b,0,1);g.drawImage(amb.vinheta,0,0);g.drawImage(amb.vinheta,0,0);g.globalAlpha=1;}
+function passoHistoria(dt){hist.t+=dt;hist.aviso=Math.max(0,hist.aviso-dt);hist.pontada=Math.max(0,hist.pontada-dt);
   if(legendas.length){legendas[0].t+=dt;if(legendas[0].t>legendas[0].dur)legendas.shift();}if(balao&&(balao.t+=dt)>balao.dur)balao=null;if(gritos.length&&(gritos[0].t+=dt)>1.5)gritos.shift();
-  if(hist.cena==='cova'){const t=hist.t;hist.preto=1-smooth((t-2.6)/1.6);
-    if(t>3.6&&t<5.6&&Math.random()<dt*40){solta(TUMULO+rand(-13,13),chao(TUMULO)-2,rand(-40,40),rand(-120,-40),rand(.3,.7),['#a98a84','#5c3d4b','#2a1a28'],{g:420,s:2});fx.treme=1.4;}if(t>3.6&&!hist.visto.has('a')){hist.visto.add('a');sfx.parar();}
-    if(t>7.4){hist.cena='livre';hist.trava=false;pj.est='livre';hist.preto=0;fala('O QUE ESTOU FAZENDO AQUI?');}return;}
+  if(hist.cena==='cova'){passoCova(dt);return;}
+  hist.abre=lerp(hist.abre,.55,1-Math.pow(.25,dt));
   if(hist.cena==='besta'&&hist.t>2){hist.cena='livre';hist.trava=false;hist.luta=true;}
   if(hist.cena==='pega'){pj.anim='Attack2';if(hist.t>1.5){hist.cena='livre';hist.trava=false;pj.est='livre';}return;}
   if(hist.cena==='fim'){hist.fim+=dt;return;}
   if(!hist.espada){if(Math.abs(pj.x-ESPADA)<13&&pj.z<=0){hist.espada=true;hist.cena='pega';hist.t=0;hist.trava=true;pj.vx=0;pj.est='pega';pj.f=1;feito('espada');toca('saque',.9);sfx.instante();fx.treme=5;fx.lento=.4;fx.ondas.push({x:ESPADA,y:chao(ESPADA)-20,r:90,l:.6,L:.6,c:'#cfe2ff',ach:.5});sopraCapim(ESPADA,150,6);for(let i=0;i<40;i++){const a=rand(TAU);solta(ESPADA,chao(ESPADA)-30,Math.cos(a)*rand(40,230),Math.sin(a)*rand(40,230),rand(.3,.9),TOM.pajau,{risco:1,a:.95});}fala('ESSA ESPADA... ELA ME CONHECE.');}
     else if(pj.x>ESPADA+44){pj.x=ESPADA+44;if(!hist.aviso){hist.aviso=4;fala('AQUELE BRILHO... NÃO POSSO DEIXAR.');}}}
-  GATILHOS.forEach(([x,f],i)=>{if(pj.x>=x&&!hist.visto.has(i)&&hist.cena==='livre'){hist.visto.add(i);legendas.length=0;f();}});
-  if(hist.visto.has(5)&&!hist.igreja){if(pj.x>BARREIRA-14){pj.x=BARREIRA-14;if(!hist.aviso){hist.aviso=5;fala('AS SOMBRAS FECHARAM O CAMINHO.');}}
+  passoGatilhos();
+  if(viu('besta')&&!hist.igreja){if(pj.x>BARREIRA-14){pj.x=BARREIRA-14;if(!hist.aviso){hist.aviso=5;fala('AS SOMBRAS FECHARAM O CAMINHO.');}}
     if(hist.luta&&!restam(2000,BARREIRA)){hist.igreja=true;sfx.estoura();sfx.sino();diz(VOZ,'PAROU... VOCÊ MATOU ELES?');diz(VOZ,'ESPERA. EU CONHEÇO ESSE ROSTO.');diz(VOZ,'EU MESMA TE ENTERREI, TRÊS DIAS ATRÁS.',4);diz(EU,'ENTÃO QUEM FOI QUE ME ACORDOU?');diz(VOZ,'ELES SAEM DE UM BURACO NO FIM DA ESTRADA. A BOCA DO TEMPO.',4.5);}}
   for(const r of RELATOS){if(hist.lidos.has(r[0]))continue;if(Math.abs(pj.x-r[0])<15&&Math.abs(pj.z-r[1])<26){hist.lidos.add(r[0]);sfx.papel();diz('RELATO '+hist.lidos.size+'/4',r[2],4.5);somaEstilo(20);}}
-  if(passagemAberta()){if(!hist.visto.has('p')){hist.visto.add('p');sfx.parar();sfx.sino();diz(EU,'A BOCA ABRIU.');}if(Math.abs(pj.x-TX)<10&&pj.z<=0){hist.cena='fim';hist.trava=true;hist.fim=0;pj.vx=0;sfx.estoura();}}
-  if(hist.cena==='livre'&&hist.visto.has(4)&&!hist.igreja){hist.sino-=dt;if(hist.sino<0){hist.sino=11;sfx.sino();}}
+  if(passagemAberta()){if(!hist.visto.has('p')){hist.visto.add('p');sfx.parar();sfx.sino();diz(EU,'A BOCA ABRIU.');diz(EU,'SEJA LÁ O QUE EU FOR AGORA, A RESPOSTA TÁ AÍ DENTRO.');}if(Math.abs(pj.x-TX)<10&&pj.z<=0){hist.cena='fim';hist.trava=true;hist.fim=0;pj.vx=0;sfx.estoura();}}
+  if(hist.cena==='livre'&&viu('sino')&&!hist.igreja){hist.sino-=dt;if(hist.sino<0){hist.sino=11;sfx.sino();}}
   if(Math.abs(pj.vx)>60&&hist.t>3)feito('anda');if(!pj.piso&&pj.z>20)feito('pulo');if(pj.piso&&pj.z>70)feito('sobe');if(pj.est==='esquiva')feito('esquiva');if(pj.combo===3)feito('combo');if(selo&&selo.n>0)feito('violeta');if(ult.fase==='corte')feito('ult');if(pj.contra>0)feito('defesa');if(clarao.t>0)feito('instante');
   hist.dica=null;for(const d of DICAS)if(pj.x>=d[0]&&pj.x<d[1]&&!hist.feitos.has(d[2])){hist.dica=d[3];break;}}
 function desenhaHistoriaMundo(cx){const t=amb.t;
   if(!hist.espada){const x=ESPADA-cx,y=chao(ESPADA);luz(x,y-30,40+Math.sin(t*2)*4,'#4a6cff',.55);lamina(x,y-48,Math.PI/2,50);const k=(t*.6)%1;riscoFino(x,y-45+k*42,0,5*(1-k),1,'#ffffff','#9fc0ff');if(Math.random()<.12)solta(ESPADA+rand(-9,9),y-rand(50),0,rand(-26,-8),rand(.6,1.1),['#dfe8ff','#7d6cff','#2b2560'],{});}
   for(const r of RELATOS){if(hist.lidos.has(r[0]))continue;const x=r[0]-cx,y=chao(r[0])-r[1]-9+Math.sin(t*2+r[0])*1.5;if(x<-20||x>W+20)continue;luz(x,y,15,'#ffb45e',.6);R(g,x-4,y-5,8,9,'#e8dcc4');R(g,x-4,y-5,8,1,'#fff6de');for(const j of[-2,0,2])R(g,x-3,y+j,5,1,'#8a6f5c');}
   for(const f of frutos){if(f.espera>0)continue;const x=f.x-cx,y=chao(f.x)-f.z-9+Math.sin(t*2.2+f.x)*1.6,v=f.tipo==='vida';if(x<-20||x>W+20)continue;luz(x,y,13,v?'#ff5a3a':'#8a5cff',.55);R(g,x-1,y-7,2,3,'#7d5a4b');for(const[a,b]of[[-4,-3],[1,-4],[-2,1]]){R(g,x+a,y+b,4,4,v?'#8f2a2a':'#4a2f8f');R(g,x+a+1,y+b,2,2,v?'#ff8a5c':'#b99aff');R(g,x+a+1,y+b,1,1,'#ffffff');}}
-  if(hist.visto.has(5)&&!hist.igreja){const x=BARREIRA-cx;if(x<W+40)for(let j=0;j<46;j++){const y=chao(BARREIRA)-j*4,s=Math.sin(t*2.4+j*.5)*7;R(g,x-9+s,y,18+Math.sin(t*3+j)*5,4,j%2?'#0b0711':'#1a1030');if(j%4===0)R(g,x+s*1.4,y,2,1,'#8a5cff');}}
+  if(viu('besta')&&!hist.igreja){const x=BARREIRA-cx;if(x<W+40)for(let j=0;j<46;j++){const y=chao(BARREIRA)-j*4,s=Math.sin(t*2.4+j*.5)*7;R(g,x-9+s,y,18+Math.sin(t*3+j)*5,4,j%2?'#0b0711':'#1a1030');if(j%4===0)R(g,x+s*1.4,y,2,1,'#8a5cff');}}
   if(passagemAberta()){const x=TX-cx,y=chao(TX);luz(x,y-24,70+Math.sin(t*3)*6,'#8a4dff',.9);for(let i=0;i<5;i++){const a=t*1.4+i*1.26;raio(x,y-24,x+Math.cos(a)*27,y-24+Math.sin(a)*24,'#d9a0ff');}}}
 const frutos=FRUTOS.map(([x,tipo,z])=>({x,tipo,z,espera:0}));
 function passoFrutos(dt){for(const f of frutos){if(f.espera>0){f.espera-=dt;continue;}if(Math.abs(pj.x-f.x)>15||Math.abs(pj.z-f.z-4)>26||pj.hp<=0)continue;

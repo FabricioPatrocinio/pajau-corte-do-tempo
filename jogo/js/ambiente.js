@@ -137,7 +137,7 @@ function tunel(q,x,b,n){const w=82,h=92;for(let i=-w;i<=w;i++){const k=1-Math.po
 
 // ---------- quadro a quadro ----------
 function passoAmbiente(dt){amb.t+=dt;amb.proxCadente-=dt;if(amb.proxCadente<=0){amb.proxCadente=9+rand(14);amb.cadente={x:rand(60,400),y:rand(8,60),v:0,s:Math.random()<.5?-1:1};}
-  if(amb.cadente){amb.cadente.v+=dt;if(amb.cadente.v>.7)amb.cadente=null;}for(const c of amb.capim)c.e*=Math.pow(.02,dt);}
+  if(amb.cadente){amb.cadente.v+=dt;if(amb.cadente.v>.7)amb.cadente=null;}for(const c of amb.capim)c.e*=Math.pow(.02,dt);passoClima(dt);}
 function sopraCapim(x,raio,forca){for(const c of amb.capim){const d=c.x-x;if(Math.abs(d)<raio)c.e=clamp(c.e+forca*(1-Math.abs(d)/raio),-7,7);}}
 const halos={};
 function luz(x,y,r,c,a){r=Math.max(2,Math.round(r));const k=r+c;if(!halos[k]){const[cv,q]=novo(r*2,r*2);for(let j=0;j<r*2;j++)for(let i=0;i<r*2;i++){const d=Math.hypot(i-r,j-r)/r,v=Math.floor((1-d)**1.6*6+dither(i,j)*.9)/6;if(d<1&&v>0){q.globalAlpha=v;R(q,i,j,1,1,c);}}halos[k]=cv;}
@@ -150,6 +150,7 @@ function desenhaFundo(cx,cy=0){const t=amb.t,s0=f=>Math.round(-cy*f);g.drawImage
   const lx=LUA.x-cx*.018;g.drawImage(amb.lua,Math.round(lx-LUA.r-30),LUA.y-LUA.r-30+s0(.04));
   nuvem(amb.nuvemLonge,52,2.2,cx*.03);nuvem(amb.nuvemPerto,82,4.6,cx*.05);
   luz(lx,LUA.y+s0(.04),112,'#3a2a78',.24+.03*Math.sin(t*.4));
+  desenhaRaioCeu(cy);
   const nev=[amb.nevoa1,amb.nevoa2,amb.nevoa3,amb.nevoa4];amb.camadas.forEach((c,i)=>{g.drawImage(c.c,-Math.round(cx*c.f),s0(c.f));
     if(i===1)for(const[x,f,e]of incendios){const X=x-cx*f;if(X<-80||X>W+80)continue;luz(X,202+s0(f),54,'#c43a1e',.34*e+.07*Math.sin(t*5+x));luz(X,205+s0(f),18,'#ff9a45',.5+.14*Math.sin(t*9+x));for(let k=0;k<26;k++){const y=k*5+(t*7%5);g.globalAlpha=.3*(1-k/26);R(g,X+Math.sin(k*.35+t*.4)*k*.5+k*.7,198-y+s0(f),3+k*.5,4,'#1c1228');}g.globalAlpha=1;}      // vilas queimando no horizonte
     if(i===3)for(const p of fuga){const L=1900,x=((p.x-t*p.v)%L+L)%L+300-cx*c.f,y=211+s0(c.f),b=Math.abs(Math.sin(t*9+p.p));if(x<-20||x>W+20)continue;R(g,x,y-9-b,3,3,'#0e0918');R(g,x,y-6-b,3,4,'#0e0918');R(g,x+(b>.5?-1:2),y-2,1,2,'#0e0918');R(g,x+1,y-2,1,2,'#0e0918');if(p.o){R(g,x-2,y-10-b,1,3,'#ffd68c');luz(x-2,y-9-b,11,'#ff8a3d',.6);}}                       // gente fugindo com tochas
