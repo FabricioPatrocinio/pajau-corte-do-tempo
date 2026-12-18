@@ -1,41 +1,84 @@
 # Pajau: Corte do Tempo
 
-Jogo de ação com espada, open source, feito em live no canal Pajau.
+![Tela de título, com Pajau no cemitério sob uma lua cortada ao meio](docs/imagens/titulo.png)
 
-O protagonista é o Pajau. Um corte dele congela o tempo. O estilo mistura a pegada de Final Fantasy, Devil May Cry, Onimusha e jogos de luta em arena de anime, mas o personagem, os nomes e o visual são 100% próprios.
+Jogo de ação 2D em pixel art, com espada, escuridão e sertão. Roda direto no navegador, sem instalar nada. É open source e feito em live no canal Pajau.
 
-## Documentação
+## A história
 
-Comece por [Contexto compartilhado](docs/00-contexto-compartilhado.md) para entender o estado atual, as decisões e como retomar o trabalho.
+O sol desceu e não voltou. Um homem sai da própria cova, de terno, sem lembrar quem era. Na lápide está o nome dele: Pajau. Preso nela, um pano vermelho com o cheiro de alguém que ele não consegue lembrar.
 
-1. [Visão geral](docs/01-visao.md)
-2. [Personagem](docs/02-personagem.md)
-3. [Combate e animação](docs/03-combate.md)
-4. [Ult: Corte do Tempo](docs/04-ult.md)
-5. [Ideias em aberto](docs/05-ideias-abertas.md)
-6. [Mecânicas centrais e controles](docs/06-mecanicas-e-controles.md)
-7. [Multiplayer e interação entre ults](docs/07-multiplayer-e-ults.md)
-8. [Ciclo do céu, túnel, bioma e inimigos](docs/08-ceu-tunel-bioma-inimigos.md)
-9. [Referências de personagem e inimigo](docs/09-personagem-inimigo-assets.md)
-10. [Plano da primeira fatia jogável](docs/10-plano-primeira-fatia.md)
-11. [Plano da primeira área do mapa](docs/11-mapa-primeira-area.md)
-12. [Base do jogo: arquivos, decisões e próximos passos](docs/12-jogo-base.md)
-13. [História](docs/13-historia.md)
+As bestas tomaram a estrada, o povo se escondeu nas igrejas e a lua tem um corte no meio.
 
-## Jogar
+O começo é lento de propósito. Leia as falas, suba nas árvores e olhe para longe: a história está espalhada pelo caminho.
 
-Abra [jogo/index.html](jogo/index.html) no navegador. É a versão atual.
+## Como jogar
 
-## Protótipos de referência
+1. Baixe o projeto: no GitHub, clique em **Code → Download ZIP** e extraia a pasta.
+2. Abra o arquivo `jogo/index.html` com dois cliques. Ele abre no navegador.
+3. Aperte qualquer tecla ou botão para começar e **F** para tela cheia.
 
-Abra no navegador:
+Dá para jogar com **teclado e mouse** ou com **controle**. Use fone, se puder: o som da tempestade e a música fazem parte do clima.
 
-- [prototipos/v11-personagem-sombra.html](prototipos/v11-personagem-sombra.html): teste novo com o Martial Hero e o Shadow Monster reais; movimento, pulo, combo no clique esquerdo, lâmina no clique direito e ult com R.
-- [prototipos/v12-mapa-sertao.html](prototipos/v12-mapa-sertao.html): primeira área jogável do sertão em cinco telas de percurso, com câmera lateral, carnaúbas, túnel distante, layout que ocupa a janela e botão/atalho F para fullscreen.
-- [prototipos/v10-pixel-mini.html](prototipos/v10-pixel-mini.html): referência jogável de movimento, combate, câmera, ciclo do céu e atmosfera do sertão.
+### Jogando com controle
 
-As versões anteriores V5–V9 foram retiradas da pasta ativa para simplificar o projeto; continuam recuperáveis pelo histórico do Git. A V11 é um teste visual em HTML para validar os sprites antes da próxima etapa de engine. A visão de longo prazo ainda precisa decidir entre 2D e 3D.
+Ligue o controle por Bluetooth ou cabo, abra o jogo e aperte um botão. Não precisa configurar nada.
 
-## Licença
+Já foi jogado no **Ubuntu** com controle por **Bluetooth**, reconhecido na hora, e também com mouse. Os botões seguem o padrão Xbox e PlayStation, e as dicas na tela mudam conforme o controle.
 
-Definir a licença do código do jogo. Assets de terceiros mantêm as licenças próprias, que devem ser registradas por arquivo ou pacote; não presumir que a licença do código também cobre essas artes.
+Se ele não responder, confira se está pareado no sistema, clique na janela do jogo e aperte um botão. O som também só começa depois do primeiro clique ou tecla, por regra do navegador.
+
+### Comandos
+
+| Ação | Teclado e mouse | Xbox | PlayStation |
+|---|---|---|---|
+| Andar | A / D | Analógico esquerdo ou direcional | Analógico esquerdo ou direcional |
+| Pular | Espaço | A | ✕ |
+| Descer de plataforma | S | Para baixo | Para baixo |
+| Combo de espada | Clique esquerdo | X | □ |
+| Saques à distância | Clique direito | Y | △ |
+| Teleporte | Shift | B ou RB | ○ ou R1 |
+| Defender | Q | LB ou LT | L1 ou L2 |
+| Corte do Tempo (segure e solte) | R | RT | R2 |
+| Mirar | Mouse | Analógico direito, ou automático | Analógico direito, ou automático |
+| Ajuda | H | Start | Options |
+| Recomeçar | T | Segure Select por 1 s | Segure Share/Create por 1 s |
+| Tela cheia / música | F / M | – | – |
+
+## Dicas de combate
+
+![Pajau cortando uma besta na estrada](docs/imagens/combate.png)
+
+- **Todo ataque avisa antes.** Os olhos do inimigo ficam vermelhos.
+- **Defenda no último instante** para uma defesa perfeita e responda com um contra-ataque.
+- **Ataque no mesmo instante que o inimigo** para soltar o Corte do Instante.
+- **Segure o Corte do Tempo** para carregar mais cortes. Ele começa com dois e cresce ao longo do jogo.
+- **Espantalhos são raros** e guardam amuletos, que aumentam a vida ou os cortes.
+- **Frutos recuperam vida.** Muitos ficam no alto das árvores e dos telhados.
+
+## O que já tem
+
+![Pajau diante da capela de Santa Luzia, com velas acesas nas janelas](docs/imagens/capela.png)
+
+- **Capítulo 1:** do cemitério à igreja e à estrada, com o primeiro boss.
+- **Capítulo 2, Quem Reza:** a estrada até a capela onde o povo se esconde, e três noites defendendo a porta.
+- Progresso salvo no próprio navegador e nota no fim de cada capítulo.
+
+O jogo ainda está em desenvolvimento. Se travar em algum ponto ou achar algo estranho, [abra uma issue](https://github.com/FabricioPatrocinio/pajau-corte-do-tempo/issues) contando onde foi e se estava no teclado ou no controle.
+
+## Para quem quer mexer no código
+
+É HTML, Canvas e JavaScript puro, sem dependências e sem build. Comece por:
+
+- [Base do jogo](docs/12-jogo-base.md): arquivos, decisões e como testar.
+- [História](docs/13-historia.md): capítulos e mistérios (contém spoilers).
+- [Contexto compartilhado](docs/00-contexto-compartilhado.md): estado do projeto e índice dos outros documentos.
+
+As versões antigas, só para referência, estão em [prototipos/](prototipos/).
+
+## Licença e créditos
+
+A licença do código ainda vai ser definida. Artes e sons de terceiros mantêm as licenças próprias, que a do código não cobre.
+
+- Parte da música: *Pale Breath*, de Elie Automata. Detalhes em [assets/audio](assets/audio/README.md).
+- Pacotes de personagem e inimigo: origem em [docs/09](docs/09-personagem-inimigo-assets.md).
