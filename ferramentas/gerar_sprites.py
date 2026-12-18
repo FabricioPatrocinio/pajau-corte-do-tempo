@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Transforma os packs CC0 nos sprites do jogo (Pajau, cangaceiro sombra e lobo sombra).
+"""Transforma os packs CC0 nos sprites do jogo (cangaceiro sombra e lobo sombra) e chama o desenho próprio do Pajau.
 
 Uso: python3 ferramentas/gerar_sprites.py      (precisa de Pillow)
 Saída: assets/gerados/*.png e jogo/js/sprites-dados.js (âncoras de cabeça e mão por quadro).
 Nunca edite os arquivos gerados à mão: mude aqui e rode de novo.
 """
 import json
+import desenhar_pajau
 from pathlib import Path
 from PIL import Image
 
@@ -25,17 +26,6 @@ CHAPEU = {h('452432'), h('3c1e2b'), h('341a25'), h('4f2a3a')}
 PUNHO = {h('331685'), h('432792')}
 OLHO = h('ff0000')
 
-PAL_PAJAU = {
-    # terno preto de enterro; o lado da lua puxa para o azul para destacar do fundo
-    'beacb3': '6a7090', '97828a': '3f4459', '97828b': '3f4459', '8a767e': '3f4459',
-    '331a19': '14151f', '4d2d2c': '232533',
-    '5c3747': '474c64', '4f2a3a': '323648', '452432': '282b3a', '3c1e2b': '1f212d', '341a25': '14151f',
-    'ce2038': 'e0283f', '8a0b41': '8f1433',                                           # cachecol
-    '9e7688': 'e2b48e', '7c5969': 'b98468', '745663': '9a6a56', '9a7686': 'd9a883',   # pele
-    '442b61': '1b2746', '5f4181': '6d83b0',                                           # bainha
-    '331685': 'd8b468', '432792': 'a97f3c', 'ff0000': '8fe0ff', 'ffffff': 'f4f7ff', 'dadada': 'cfd8ea', 'c1c1c1': '9fb0cf'}
-# antes da espada não há faixa vermelha: ela vem com a espada
-PAL_TERNO = {**PAL_PAJAU, 'ce2038': '474c64', '8a0b41': '282b3a'}
 PAL_SOMBRA = {
     'beacb3': '2a2140', '97828a': '1c162d', '97828b': '1c162d', '8a767e': '1c162d',
     '331a19': '0b0913', '4d2d2c': '15101f',
@@ -46,17 +36,6 @@ PAL_SOMBRA = {
     '331685': '6b5a9c', '432792': '4b3d72', 'ff0000': 'e2b8ff', 'ffffff': 'b9a4e8', 'dadada': '8f7cc0', 'c1c1c1': '6b5a9c'}
 
 # Cabeças desenhadas pixel a pixel, olhando para a direita. '@' marca o olho (âncora).
-CABECA_PAJAU = [
-    '...wwwww...',
-    '..wwhhhhw..',
-    '.whhwhhhhw.',
-    '.hhwhhwhhh.',
-    'hhhhhwhsss.',
-    'hhhhhlss@s.',
-    'hlhhhlssss.',
-    '.llhhlsso..',
-    '..llhlss...',
-]
 CABECA_CANGACO = [   # chapéu de couro em meia-lua com a estrela
     '.....bbbbbb.....',
     '..bbbbccccbbbb..',
@@ -109,7 +88,7 @@ def limpa_golpe(anim, i, q, quadros):
 
 def media(pts): return [round(sum(p[0] for p in pts)/len(pts)), round(sum(p[1] for p in pts)/len(pts))]
 
-def monta(nome, pal, cabeca, contorno, apaga=(), camisa=False):
+def monta(nome, pal, cabeca, contorno):
     pal = {h(a): h(b) for a, b in pal.items()}
     ax = next((r.index('@'), j) for j, r in enumerate(cabeca) if '@' in r)
     folha = Image.new('RGBA', (CW*8, CH*len(ANIMS))); dados = {}
@@ -124,24 +103,12 @@ def monta(nome, pal, cabeca, contorno, apaga=(), camisa=False):
             for p in chapeu: px[p] = (0, 0, 0, 0)
             for y in range(CH):
                 for x in range(CW):
-                    if px[x, y] in apaga: px[x, y] = (0, 0, 0, 0)
-            for y in range(CH):
-                for x in range(CW):
                     if px[x, y][3]: px[x, y] = pal.get(px[x, y], px[x, y])
             if olho:
                 ox, oy = olho[0] - ax[0], olho[1] - ax[1] + 1
                 for j, r in enumerate(cabeca):
                     for k, c in enumerate(r):
                         if c != '.' and 0 <= ox+k < CW and 0 <= oy+j < CH: px[ox+k, oy+j] = COR[c]
-            if camisa and olho and anim != 'Death':
-                # peito da camisa e gravata, só por cima do tecido do terno
-                tecido = {h(v) for v in ('6a7090', '3f4459', '474c64', '323648', '282b3a', 'e0283f', '8f1433')}
-                dx = -5 if anim.startswith('Attack') and (i >= 4 or anim == 'Attack2') else -1 if anim == 'Run' else -2
-                for j, larg in enumerate((5, 5, 4, 3, 3, 2, 1)):
-                    for k in range(larg):
-                        v = (olho[0]+dx-larg//2+k, olho[1]+6+j)
-                        if 0 <= v[0] < CW and 0 <= v[1] < CH and px[v] in tecido:
-                            px[v] = h('a01f33') if k == larg//2 and j > 0 else h('e9edf7')
             # contorno escuro de 1 px: separa a silhueta do fundo sem depender de brilho
             cheio = {(x, y) for y in range(CH) for x in range(CW) if px[x, y][3]}
             for x, y in cheio:
@@ -155,11 +122,9 @@ def monta(nome, pal, cabeca, contorno, apaga=(), camisa=False):
     folha.save(SAIDA / f'{nome}.png', optimize=True)
     return dados
 
-dados = {'pajau': monta('pajau', PAL_PAJAU, CABECA_PAJAU, h('0a0c1c'), camisa=True),
+# Pajau é desenhado do zero; do pack vem só o cangaceiro
+dados = {'pajau': desenhar_pajau.gera(SAIDA),
          'cangaceiro': monta('cangaceiro', PAL_SOMBRA, CABECA_CANGACO, h('4a3a72'))}
-
-# antes de achar a espada: mesmo corpo, sem bainha nem punho (usa as âncoras do 'pajau')
-monta('pajau-sem', PAL_TERNO, CABECA_PAJAU, h('0a0c1c'), {h('442b61'), h('5f4181'), *PUNHO}, camisa=True)
 
 # ---------- Lobo sombra ----------
 LW, LH, ESC = 112, 64, .52

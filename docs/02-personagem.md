@@ -1,6 +1,16 @@
 # 2. Personagem
 
-> Direção nova do usuário (2026-12-18): ele foi enterrado de **roupa social** e acha a espada ao sair da cova. No jogo ele já veste terno preto, camisa branca e gravata, com a faixa vermelha vindo da espada. O casaco azul-noite abaixo é a versão anterior.
+> Direção nova do usuário (2026-12-18): ele foi enterrado de **roupa social** e acha a espada ao sair da cova. O casaco azul-noite descrito mais abaixo é a versão anterior.
+
+## Visual atual no jogo
+
+Sprite próprio, desenhado por `ferramentas/desenhar_pajau.py` (não usa mais o Martial Hero):
+
+- Terno preto, camisa branca, gravata vermelha, calça e sapato social. Cabelo prateado longo, simulado no código.
+- Sem a espada ele é só o homem enterrado. Ao pegá-la surgem a bainha na cintura e a faixa vermelha no pescoço.
+- Espada: lâmina larga de fio gelado, um veio de luz que corre por ela, furo com aro dourado, guarda em losango com pedra violeta e fita vermelha no cabo.
+- Nos golpes, o braço da espada é desenhado pelo jogo (`desenhaBraco`), para a mão acompanhar a lâmina. Braço erguido passa por trás da cabeça.
+- `Ajoelha` é a pose de dor, com a mão na cabeça.
 
 Conceito aprovado no protótipo v4.
 

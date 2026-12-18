@@ -31,7 +31,7 @@ function desenhaUlt(cx){if(!ultAtiva())return;const[mx,my]=ancora('m'),x=mx-cx;
     luz(x,my,16+k*26,'#5a5cff',.5+.15*Math.sin(ult.t*22));lamina(x,my,pj.f>0?-.12:Math.PI+.12,5+k*9);}
   else if(ult.fase==='saque'){const k=outCubic(ult.t/.32);lamina(x,my,lerp(pj.f>0?-.12:Math.PI+.12,ult.ang,k),14+k*44);luz(x+Math.cos(ult.ang)*k*50,my+Math.sin(ult.ang)*k*50,18,'#9fc0ff',.9);}
   for(const c of ult.cortes){if(ult.fase==='fim')continue;const t=c.t*c.k;riscoFino(c.x-cx,c.y,c.a,t,3,'#f4f7ff','#6a5ce0');}
-  if(ult.fase==='corte'||ult.fase==='pausa'){const[a,b]=centro(),c=ult.cortes[ult.cortes.length-1];lamina(a-cx+pj.f*8,b+2,c.a,56);}}
+  if(ult.fase==='corte'||ult.fase==='pausa'){const c=ult.cortes[ult.cortes.length-1],o=ancora('o'),h=desenhaBraco(o[0]-cx,o[1],o[0]-cx+Math.cos(c.a)*17,o[1]+Math.sin(c.a)*17);lamina(h[0],h[1],c.a,58);}}
 // Fecha a ult: a tela inteira se parte ao longo da mira e volta.
 const[cvR,qR]=novo(W,H);
 function desenhaRacha(cx,cy=0){if(ult.racha<=0)return;const k=ult.racha/.3,v=Math.sin(k*Math.PI)*7;qR.drawImage(buf,0,0);const a=ult.ang,ux=Math.cos(a),uy=Math.sin(a),px=(ult.ini[0]+ult.fim[0])/2-cx,py=-cy+chao(ult.ini[0])-24-(ult.ini[1]+ult.fim[1])/2,L=700;

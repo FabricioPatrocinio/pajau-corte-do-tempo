@@ -29,13 +29,15 @@ Shift voltou da V10; Q (defesa) e S (descer) são novos. Os tempos e níveis da 
 | `principal.js` | ordem do laço, câmera, reinício | câmera em `atualiza()` |
 | `sprites-dados.js` | **gerado**, não editar | `ferramentas/gerar_sprites.py` |
 
+O desenho do Pajau (poses, roupa, cores) está em `ferramentas/desenhar_pajau.py`. Depois de mexer, rode `python3 ferramentas/gerar_sprites.py`.
+
 São scripts clássicos que compartilham o escopo global, na ordem do `index.html`. Módulos ES não abrem com duplo clique (`file://`). Cuidado com comentário `//` no meio das linhas longas: ele engole o resto do código.
 
 ## Decisões desta etapa
 
 - **480×270 em vez de 320×180.** Na V12 o sprite era reduzido a 0,69× e perdia pixels. Agora ele entra em 1:1, Pajau ocupa cerca de 1/5 da altura (a régua aprovada) e 1080p é escala 4 exata.
 - **Regra de valor do cenário:** longe é claro e enevoado, perto é quase preto. Elementos novos devem seguir isso para não disputar atenção com a luta.
-- **Pajau:** sprites do Martial Hero repintados por script, com cabeça própria, cabelo simulado, casaco azul-noite e cachecol. O borrão branco original foi removido; a lâmina e o arco são desenhados no código.
+- **Pajau:** sprite próprio de terno, montado por um esqueleto com articulações em `desenhar_pajau.py`. Cabelo, braço do golpe, lâmina e arco são desenhados no código.
 - **Cangaceiro sombra:** mesma base do Martial Hero, em silhueta com chapéu de couro.
 - **Ataque inimigo:** sempre tem aviso (olhos vermelhos), e só um inimigo ataca por vez.
 - **Ult:** os cortes ficam suspensos no tempo parado; corpos e tela só se partem quando a espada volta à bainha. Ela acerta todos os inimigos atravessados. Isso é **proposta**: a pergunta em `04-ult.md` ainda depende do usuário.
@@ -65,8 +67,7 @@ Verificado em 2026-12-18, no Chrome: abertura, espada, escalada e salto entre á
 ## Próximos passos sugeridos, em ordem
 
 1. Feedback do usuário: janelas do Instante e do brilho, dificuldade, ritmo das falas. O violeta com três extensões limpa a igreja inteira; avaliar se é recompensa justa.
-2. **Personagem próprio:** hoje é o Martial Hero repintado com terno, camisa e gravata. A silhueta ainda é de samurai (saia larga). Falta desenhar um sprite com calça social e paletó, com as mesmas animações e âncoras, e uma espada com a identidade de `02-personagem.md`.
-3. Primeiro chefe na Boca do Tempo e bioma subterrâneo.
-4. Vozes gravadas para as falas (hoje só texto) e guitarra original.
-5. Quicada na parede da V10, controle, amanhecer como evento da história.
-6. Ideia guardada no histórico (`b09a0c6`): lagos de pântano com reflexo da lua.
+2. Primeiro chefe na Boca do Tempo e bioma subterrâneo.
+3. Vozes gravadas para as falas (hoje só texto) e guitarra original.
+4. Quicada na parede da V10, controle, amanhecer como evento da história.
+5. Ideia guardada no histórico (`b09a0c6`): lagos de pântano com reflexo da lua.

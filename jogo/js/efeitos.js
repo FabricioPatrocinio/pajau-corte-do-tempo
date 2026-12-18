@@ -21,11 +21,18 @@ function desenhaArco(o,cx){const k=1-o.l/o.L,cab=outCubic(k/.42),cau=smooth((k-.
   for(let y=-M;y<=M;y++)for(let x=-M;x<=M;x++){const u=(x*cs+y*sn)/o.rx,v=(-x*sn+y*cs)/o.ry,d2=u*u+v*v;if(d2>1||d2<.12)continue;
     const t=((((Math.atan2(v,u)-o.a0)*vai)%TAU+TAU)%TAU)/span;if(t>cab||t<cau)continue;const q=(t-cau)/vao,e=o.e*Math.pow(q,.8)*(q>.93?(1-q)/.07*.6+.4:1)*(1-k*.45),d=1-Math.sqrt(d2);if(d>e)continue;
     const z=d/e+(1-q)*.35,w=z+(dither(x+128,y+128)-.5)*.3;if(w>1.12)continue;g.fillStyle=o.cor[w<.3?0:w<.56?1:w<.84?2:3];g.fillRect(bx+x*o.f,by+y,1,1);}}
-// Lâmina longa do Pajau: fio claro, dorso escuro, guarda dourada. ~1,3x a altura dele.
+// Espada do Pajau: lâmina larga de fio gelado, veio aceso, furo com aro dourado, guarda em losango com pedra violeta e fita.
+// sombra=true desenha a lâmina simples dos inimigos.
 function lamina(x,y,a,L,al=1,sombra=false){const c=Math.cos(a),s=Math.sin(a),nx=-s,ny=c,lado=c<0?-1:1;if(L<3)return;g.globalAlpha=al;
-  for(let i=0;i<=L;i++){const t=i/L,cv=Math.sin(t*Math.PI*.9)*L*.045*-lado,e=t>.9?(1-t)*10:1,px=x+c*i+nx*cv,py=y+s*i+ny*cv;
-    for(const[o,cor]of sombra?[[1.5,'#1c162d'],[.5,'#6b5a9c'],[-.5,'#b98af0']]:[[1.6,'#2b3558'],[.7,'#8ea3cc'],[-.2,'#dfe8fa'],[-1,'#ffffff']])if(e>.5||Math.abs(o)<.8)R(g,px+nx*o*lado*e,py+ny*o*lado*e,1,1,cor);}
-  for(let i=-3;i<=3;i++)R(g,x+nx*i+c,y+ny*i+s,1,1,sombra?'#6b5a9c':'#e2bd6c');linha(g,x-c*7,y-s*7,x-c,y-s,sombra?'#2a2140':'#8f1433',2);g.globalAlpha=1;}
+  const P=(i,o,cor,l=1)=>R(g,x+c*i+nx*o*lado,y+s*i+ny*o*lado,l,l,cor),curva=i=>-Math.sin(i/L*Math.PI*.9)*L*.05;
+  if(sombra){for(let i=0;i<=L;i++){const v=curva(i);P(i,v+1.5,'#1c162d');P(i,v+.5,'#6b5a9c');P(i,v-.5,'#b98af0');}for(let i=-3;i<=3;i++)P(1,i,'#6b5a9c');g.globalAlpha=1;return;}
+  for(let i=2;i<=L;i+=.8){const t=i/L,v=curva(i),e=t>.84?(1-t)/.16:1,m=2.5*e;
+    for(let o=-m;o<=m;o+=.8){const k=o/2.5;P(i,v+o,k<-.62?'#ffffff':k<-.2?'#cfe6ff':k<.3?'#8fa6d4':'#26315a');}
+    if(t>.2&&t<.8&&((i+amb.t*26)%L)<L*.3)P(i,v+.4,'#8fe9ff');}                                   // veio que corre pela lâmina
+  const f=8;for(let k=0;k<10;k++){const q=k/10*TAU;P(f+Math.cos(q)*2.1,curva(f)+Math.sin(q)*2.1,'#e2bd6c');}P(f,curva(f),'#1a0f2e',2);
+  for(let o=-4;o<=4;o++){const w=1.8*(1-Math.abs(o)/5);P(1-w,o,'#8a6427');P(1,o,'#e2bd6c');P(1+w,o,'#fff0b8');}P(1,0,'#b48aff',2);
+  for(let i=1;i<=10;i++){P(-i,-.5,i%3===0?'#e2bd6c':'#b3202f');P(-i,.6,i%3===0?'#8a6427':'#3a1226');}P(-11,0,'#e2bd6c',2);
+  for(let i=0;i<11;i++){const px=x-c*11-lado*i*.75,py=y-s*11+i*.7+Math.sin(amb.t*6-i*.6)*1.6;R(g,px,py,2,1,i%4===3?'#8f1433':'#e0283f');}g.globalAlpha=1;}
 function riscoFino(x,y,a,t,larg,c0,c1){const c=Math.cos(a),s=Math.sin(a);for(let i=-t;i<=t;i++){const e=larg*(1-Math.abs(i)/t);R(g,x+c*i-e/2,y+s*i-e/2,Math.max(1,e),Math.max(1,e),c1);}for(let i=-t*.8;i<=t*.8;i++)R(g,x+c*i,y+s*i,1,1,c0);}
 function desenhaEfeitosTras(cx){for(const e of fx.ecos){const k=e.l/e.L;g.globalAlpha=k*.5;desenhaQuadro('pajauEco',e.anim,e.q,e.x-cx,e.y,e.f);g.globalAlpha=1;}}
 function desenhaEfeitos(cx){
@@ -35,7 +42,7 @@ function desenhaEfeitos(cx){
   for(const m of fx.marcas){const k=m.l/m.L;riscoFino(m.x-cx,m.y,m.a,m.t*(1.25-k*.25),4*k,'#ffffff','#a98cf0');}}
 
 // Quadros dos sprites gerados. Colunas/linhas seguem ferramentas/gerar_sprites.py.
-const LINHAS={Idle:0,Run:1,Jump:2,Fall:3,Attack1:4,Attack2:5,'Take Hit':6,Death:7},LINLOBO={Run:0,Attack:1,Barking:2};
+const LINHAS={Idle:0,Run:1,Jump:2,Fall:3,Attack1:4,Attack2:5,'Take Hit':6,Death:7,Ajoelha:8},LINLOBO={Run:0,Attack:1,Barking:2};
 const tinta={};
 function tingida(n,cor){const k=n+cor;if(!tinta[k]){const i=imgs[n];if(!i.complete||!i.naturalWidth)return i;const[c,q]=novo(i.width,i.height);q.drawImage(i,0,0);q.globalCompositeOperation='source-in';R(q,0,0,i.width,i.height,cor);tinta[k]=c;}return tinta[k];}
 function desenhaQuadro(n,anim,q,x,y,f,ctx=g,branco=null){const lobo=n==='lobo',w=lobo?112:100,h=lobo?64:72,pe=lobo?63:70,img=n==='pajau'&&!hist.espada?imgs['pajau-sem']:n==='pajauEco'?tingida('pajau','#5a5fd0'):branco?tingida(n,branco):imgs[n];
