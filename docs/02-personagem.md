@@ -8,6 +8,7 @@ Sprite próprio, desenhado por `ferramentas/desenhar_pajau.py` (não usa mais o 
 
 - Magro e pálido: terno, calça e gravata pretos, camisa branca por dentro. Cabelo prateado longo, simulado no código.
 - **Regra de cor: no Pajau, vermelho é só o pano dela** (a amada). Nada mais nele usa vermelho.
+- O pano estava na lápide e vai até ele na abertura (`hist.pano`).
 - Abas do paletó, barra da camisa e pano são tecido simulado, com peso e vento (`PANOS` em `pajau.js`).
 - Espada: lâmina larga de fio gelado, um veio de luz que corre por ela, furo com aro dourado, guarda em losango com pedra violeta e fita escura no cabo.
 - Nos golpes, o braço da espada é desenhado pelo jogo (`desenhaBraco`), para a mão acompanhar a lâmina. Braço erguido passa por trás da cabeça.

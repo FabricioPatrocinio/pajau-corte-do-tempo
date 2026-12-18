@@ -28,6 +28,7 @@ Object.assign(sfx,{
   // trovão: f perto de 1 estala antes de roncar; longe só ronca
   trovao:f=>{if(f>.8)chiado(.16,.4*f,'highpass',2600,700);chiado(2.6,.5*f,'lowpass',260+f*260,45,.04);chiado(1.5,.35*f,'lowpass',150,50,.5);tom('sine',58,26,1.6,.4*f,.03);},
   terra:()=>{chiado(2.4,.55,'lowpass',90,420);tom('sine',34,62,2.2,.4);for(let i=0;i<6;i++)chiado(.07,.3,'bandpass',rand(500,1200),240,.2+i*rand(.22,.36));},
+  vento:()=>{chiado(1.5,.3,'bandpass',300,1500);chiado(1.2,.16,'bandpass',1800,600,.4);},
   pulso:()=>{tom('sine',64,36,.16,.5);tom('sine',58,32,.2,.4,.2);tom('sine',1320,1290,.9,.018,.05);},
   fruto:()=>[660,880,1320].forEach((f,i)=>tom('triangle',f,f,.2,.09,i*.06)),papel:()=>{chiado(.18,.16,'highpass',2600,5200);tom('triangle',990,1180,.3,.06,.08);},
   sino:()=>[196,392,466,588,784].forEach((f,i)=>tom('sine',f,f*.995,3.2-i*.45,.13-i*.018))});

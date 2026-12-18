@@ -85,12 +85,12 @@ const PANOS=[
   {id:'aba',a:'q',dx:-1,dy:-1,n:8,seg:2.5,l:[3,6],peso:400,vento:80,c:PANO_PRETO},
   {id:'dela',a:'p',dx:-2,dy:1,n:12,seg:2.5,l:[4,3],peso:95,vento:250,c:PANO_DELA},
   {id:'dela',a:'p',dx:-2.5,dy:2,n:8,seg:2.4,l:[3,2],peso:130,vento:210,c:PANO_DELA}];
-const temPano=()=>hist.espada;
+const temPano=()=>hist.pano;
 function passoPanos(dt){if(dt<=0)return;if(!pj.panos)pj.panos=PANOS.map(()=>[]);
   PANOS.forEach((P,k)=>{const c=pj.panos[k],b=ancora(P.a),bx=b[0]+P.dx*pj.f,by=b[1]+P.dy;
     if(!c.length||Math.abs(c[0].x-bx)>50||Math.abs(c[0].y-by)>50){c.length=0;for(let i=0;i<P.n;i++){const x=bx-pj.f*i*P.seg*.5,y=by+i*P.seg*.8;c.push({x,y,ax:x,ay:y});}}
     c[0].x=bx;c[0].y=by;const ar=Math.pow(.05,dt*(P.peso<200?1.3:2)),t=amb.t;
-    for(let i=1;i<P.n;i++){const p=c[i],vx=(p.x-p.ax)*ar,vy=(p.y-p.ay)*ar,rajada=.65+.35*Math.sin(t*1.1)+.5*Math.sin(t*5.3-i*.75+k*2);p.ax=p.x;p.ay=p.y;p.x+=vx-(P.vento*rajada*pj.f*.8+P.vento*.2)*dt*dt;p.y+=vy+(P.peso+Math.sin(t*6.1-i*.9+k)*P.vento*.5)*dt*dt;}
+    for(let i=1;i<P.n;i++){const p=c[i],chama=P.id==='dela'&&passagemAberta()&&pj.x>TX-520?-520:P.vento,vx=(p.x-p.ax)*ar,vy=(p.y-p.ay)*ar,rajada=.65+.35*Math.sin(t*1.1)+.5*Math.sin(t*5.3-i*.75+k*2);p.ax=p.x;p.ay=p.y;p.x+=vx-(chama<0?chama*rajada:chama*rajada*pj.f*.8+chama*.2)*dt*dt;      /* perto da Boca aberta o pano puxa para lá */p.y+=vy+(P.peso+Math.sin(t*6.1-i*.9+k)*P.vento*.5)*dt*dt;}
     for(let n=0;n<3;n++)for(let i=1;i<P.n;i++){const a=c[i-1],p=c[i],dx=p.x-a.x,dy=p.y-a.y,d=Math.hypot(dx,dy)||1,e=(d-P.seg)/d;if(i===1){p.x-=dx*e;p.y-=dy*e;}else{a.x+=dx*e*.3;a.y+=dy*e*.3;p.x-=dx*e*.7;p.y-=dy*e*.7;}}
     for(let i=1;i<P.n;i++){const p=c[i],y=peY()-1;if(pj.z>=0&&p.y>y){p.y=y;p.ax=lerp(p.ax,p.x,.5);}if(P.id!=='dela'&&(p.x-bx)*pj.f>3)p.x=bx+3*pj.f;}});}      // a aba nunca passa para a frente do corpo
 function desenhaPanos(cx,id){if(!pj.panos)return;PANOS.forEach((P,k)=>{if(P.id!==id)return;const c=pj.panos[k];

@@ -8,7 +8,7 @@ function novoJogo(){limpa();povoa();comecaHistoria();cam.x=0;cam.y=0;}
 aoApertar.push(c=>{if(!jogo.comecou&&prontos===totalImg&&c!=='KeyF'&&c!=='KeyM'){jogo.comecou=true;novoJogo();for(const k in fila)fila[k]=0;setTimeout(()=>{for(const k in fila)fila[k]=0;},0);}
   if(c==='KeyF'){document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();}if(c==='KeyT'&&jogo.comecou)novoJogo();else if(hist.cena==='cova'&&hist.t>.6)hist.t=Math.max(hist.t,COVA.fim);});
 function atualiza(dt){jogo.t+=dt;clarao.t=Math.max(0,clarao.t-dt);fx.treme=Math.max(0,fx.treme-dt*16);passoHud(dt);
-  if(!jogo.comecou){passoAmbiente(dt);escolheQuadro();pj.clk+=dt;passoCabelo(dt);passoPanos(dt);cam.x=20-Math.cos(jogo.t*.12)*20;hist.espada=true;return;}
+  if(!jogo.comecou){passoAmbiente(dt);escolheQuadro();pj.clk+=dt;passoCabelo(dt);passoPanos(dt);cam.x=20-Math.cos(jogo.t*.12)*20;hist.espada=hist.pano=true;return;}
   if(fx.para>0){fx.para-=dt;return;}                                        // hit-stop: tudo segura por alguns quadros
   if(fx.lento>0){fx.lento-=dt;dt*=.3;}
   if(!ultAtiva()){passoHistoria(dt);passoVioleta(dt);passoFrutos(dt);passoAmbiente(dt);passoSom(dt);passoHeroi(dt);passoInimigos(dt);}
