@@ -4,6 +4,8 @@
 
 Criar um trecho pequeno e explorável do sertão noturno que dê contexto ao combate. É um protótipo visual em HTML/Canvas; não define a engine final nem exige construir o mapa inteiro.
 
+Primeira implementação para avaliação: `prototipos/v12-mapa-sertao.html`. Ela combina o combate da V11 com uma nova camada de cenário e mantém V10 e V11 intactas. Ainda precisa de teste jogável e feedback visual.
+
 ## Fontes existentes
 
 - `prototipos/v10-pixel-mini.html`: referência de câmera, terreno, carnaúbas, capim, céu, ciclo de tempo e coleta. Preservar como está.
