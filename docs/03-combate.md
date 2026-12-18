@@ -22,6 +22,17 @@
 - Ao sacar, sai uma energia da bainha/lâmina (efeito a definir: faísca, onda roxa, rastro).
 - Lâmina reduzida para 0,95 (bainha acompanha) para o braço alcançar o saque de forma realista.
 
+## Timing dos golpes
+
+O timing do combo do protótipo v5 precisa melhorar. Regras para os próximos:
+
+- Cada golpe em 3 partes: preparação curta e legível, impacto rápido, recuperação.
+- Golpe rápido (Q / Quadrado): preparação mínima, recuperação curta, encadeia fácil.
+- Golpe forte (E / Triângulo): preparação mais longa (dá pra ler e defender), impacto pesado.
+- Hit-stop: uma pausa de alguns quadros no impacto pra dar peso.
+- Janela de encadeamento: apertar de novo perto do fim do golpe emenda o próximo, sem esperar a animação acabar.
+- O próximo golpe do combo só sai se o botão for apertado; sem apertar, ele volta à guarda.
+
 ## Ataques com a espada embainhada
 
 - Com a espada ainda na bainha, o Pajau luta usando a espada embainhada como bastão: golpes de impacto, leves e de alcance longo.
