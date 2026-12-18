@@ -19,7 +19,14 @@ Referência de sensação: jogos de luta em arena 3D estilo anime (como o de Ble
 
 ## Movimento
 
+Ritmo: mais rápido e animado que o Onimusha (que é parado demais), sem virar exagero. Nem cansativo, nem entediante.
+
+- Resposta imediata: acelera e freia rápido, sem deslizar; virar de direção na hora.
+- Corrida como padrão (sem precisar segurar botão), em torno de 7 m/s para um personagem de ~1,8 m (valor inicial).
+- Dash curto e rápido (~4 m em 0,2 s) com invencibilidade breve e recuperação curta; serve pra esquiva e pra fechar distância.
+- Cancelar o fim dos golpes com dash, pra não ficar preso em animação longa.
 - Quicar na parede: correr até a parede, quicar e sair em outra direção.
+- Valores iniciais, a ajustar jogando.
 
 ## Personagens
 
