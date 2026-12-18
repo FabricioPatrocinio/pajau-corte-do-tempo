@@ -21,7 +21,7 @@ function fechaMenu(){menu.tela=null;limpaFila();silencio(false);}
 function voltaMenu(){if(menu.tela==='controles')abreMenu(menu.volta,menu.de);else if(menu.tela==='pausa')fechaMenu();}
 function comeca(f){fechaMenu();jogo.comecou=true;f();limpaFila();}
 function recomecaCapitulo(){hist.cap===2?continuaCap2():novoJogo();}
-function vaiAoTitulo(){silencio(false);novoJogo();jogo.comecou=false;jogo.t=0;Object.assign(hist,{cena:'nada',trava:false,fim:0});Object.assign(pj,{x:110,est:'livre',t:0});hud.ajuda=0;abreMenu('titulo');limpaFila();}
+function vaiAoTitulo(){silencio(false);novoJogo();jogo.comecou=false;jogo.t=0;Object.assign(hist,{cena:'nada',trava:false,fim:0});Object.assign(pj,{x:110,est:'livre',t:0});hud.ajuda=0;poente.k=0;pj.lama=0;clima.chuva=1;abreMenu('titulo');limpaFila();}
 function alternaMusica(){aoApertar.forEach(f=>f('KeyM'));if(pausado())som.musica.pause();}
 function escolhe(){const o=TELAS[menu.tela]()[menu.i];if(!o||menu.t<.12)return;toca('lanca',.35,1.1);o[1]();}
 function anda(d){const n=TELAS[menu.tela]().length;if(n<2)return;menu.i=(menu.i+d+n)%n;menu.mouse=false;toca('saque',.14,1.7);}

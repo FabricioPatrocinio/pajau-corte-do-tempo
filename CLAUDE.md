@@ -12,10 +12,12 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - **Escala real:** 1 m = 29 px (`METRO` em `jogo/js/construcoes.js`). Toda construção, árvore ou objeto novo segue essa régua.
 - Um commit por implementação, documentado, para poder regredir.
 - História e roteiro em `docs/13-historia.md`: a base é do usuário, as falas são proposta.
+- **Caderno de ideias da história em `docs/13-historia.md`:** o usuário conta aos poucos. Anote lá na hora, com data, e separe o que é dele do que é proposta.
 - **Decisões de história:** o início lento é intencional, não acelerar. A amada é "a Menina Esquecida": ninguém lembra o nome dela, nunca dê um nome. O pano tem sangue, provavelmente dela: nunca confirmar. Guardado para o capítulo 3, não adiantar: o pano era branco. As pessoas sabem pouco e só dão pistas soltas (`docs/13-historia.md`).
 - **Visual novo do Pajau já está no jogo** (`docs/14-conceito-pajau.md`): magro, terno preto, sem capa, pano dela na bainha. Aguarda retorno do usuário.
 - **Direção (usuário, 2026-12-18):** menos referência regional, mais cinematográfico. Cada fase tem um céu próprio (`ceus.js`); vermelho-sangue é do capítulo final.
 - **Feito em 2026-12-18, aguarda retorno:** estágios do R, espadas negras e finalizações (`fome.js`, `docs/04-ult.md`); guardar a espada, aura e revide contra ataque de longe (`guardar.js`, `cratera.js`, `revide.js`, `docs/12`).
+- **Abertura ao pôr do sol** (cena do usuário, `abertura.js` + `poente.js`): lenta, melódica, o jogador arrasta o Pajau. Não encurtar. Pular pede dois toques. O céu dourado é só dela; vermelho-sangue continua reservado.
 - **Chefes são pesados, lentos e cinematográficos** (pedido do usuário): use `jogo/js/peso.js` em todo chefe novo. O usuário gostou muito da vibração; manter e caprichar.
 - **História pé no chão:** demônios iniciaram o fim do mundo e pouco se sabe. Capítulos se ligam por névoa (`bruma.js`), nunca por portal.
 - **Morte de chefe é execução com interrogatório** (`juizo.js`): espadas negras o prendem no ar, ele mente, Pajau vai embora e elas terminam. Todo chefe novo precisa de falas em `INTERROGA` e `SUPLICA`.

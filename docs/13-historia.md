@@ -17,9 +17,27 @@
 - **Pé no chão (2026-12-18):** sem viagem. São demônios que começaram um fim do mundo, e muita coisa ainda não se sabe. Passagem entre lugares é névoa, nunca portal.
 - **Chefes são demônios:** quando falam, dizem besteira e mentira. Nada do que dizem confirma a história, nem o que parece verdade.
 
+## Caderno de ideias (o usuário vai contando aos poucos; juntar tudo no final)
+
+Regra: anotar aqui o que ele disser, com a data, separando o que é dele do que é proposta nossa. Nada daqui entra no jogo antes da hora.
+
+**Do usuário, 2026-12-18**
+
+- **O nascimento:** Pajau emerge do sepulcro **ao pôr do sol**, de forma deplorável, se arrastando e melado de lama, como quem nasce. Sente um aroma e em seguida vê a espada: a fiel amiga, **a única em quem ele confia**, porque emergiu do caos e ainda não sabe o porquê. Cena melódica, calma, emocionada. É uma história que ele tem na cabeça há muitos anos.
+- **O começo do fim:** Pajau não sabe, mas **tudo indica que tudo começou depois que ele morreu**. Guerras e destruição; o mundo virou um caos; monstros emergiram das trevas para **acabar com toda carne humana**.
+- **Robôs com IA**, com poderes sinistros, como raios e lasers. Também fazem parte desse fim do mundo.
+- **Como contar:** com calma e emoção, descobrindo pouco a pouco. Feito para muita gente jogar.
+
+**Perguntas em aberto (propostas do Claude, decidir com o usuário)**
+
+- A morte dele foi a causa ou só coincidiu? "Tudo indica" é mais forte que uma resposta: cada pessoa pode contar uma data que bate com o enterro, sem ninguém ligar os pontos.
+- Datas: o velho diz que o enterrou há **três dias**, mas os relatos na estrada já vão até o **dia 9**. Ou um dos dois muda, ou a diferença vira pista (o tempo parou, como o sol). Hoje está sem explicação.
+- Os robôs: máquinas de guerra dos homens que passaram a caçar gente, ou coisa dos demônios? De que lado estão? Um primeiro sinal leve, antes de aparecerem, pode ser uma carcaça metálica queimada na estrada ou um feixe de luz reto demais no horizonte.
+- O sol parado na beira do mundo termina de cair quando Pajau arranca a espada (proposta já no jogo, ligada à cena do pôr do sol). Combina com a acusação do Luzeiro: "Cortou a lua e esqueceu".
+
 ## Capítulo 1 implementado (falas e detalhes são proposta do Claude, ajustar com o usuário)
 
-1. **Cova sem dono:** chuva leve, neblina e raios. O chão se abre, ele sai da cova de terno e cai de joelhos: "Dói. Mas não é no corpo." A lápide tem o nome dele. Um pano vermelho está preso nela; o vento o leva até o pescoço dele. "Esse pano... ainda tem o cheiro de alguém." Ao pegar a espada, três raios descem.
+1. **Cova sem dono (`abertura.js`, `poente.js`):** tela preta, coração, "O sol parou na beira do mundo. Ninguém ficou para ver." Pôr do sol no cemitério, corvos na lápide, a pá de quem o enterrou. Uma mão sai da lama, depois a outra; ele se puxa para fora e cai: "...Ar." **O jogador segura a direção e o arrasta** até uma poça, onde ele vê o próprio reflexo: "Esse rosto... De quem é?" Um cheiro passa: "Esse cheiro..." O pano dela se solta da lápide, voa por cima dele e se enrola no cabo da espada: "Você." Ele levanta, manca até lá e se apoia nela: "Você ficou." Ao arrancá-la, três raios descem, o sol termina de cair e a chuva começa a lavar a lama. "O que estou fazendo aqui?"
 2. **Carnaubal:** treino com espantalhos, árvores para escalar, dicas que somem ao serem cumpridas.
 3. **Casa de taipa:** uma voz atrás da porta avisa que as bestas seguem a luz e que todos correram para a igreja.
 4. **Igreja do Último Sino:** primeira luta, com barreira de sombras. Depois, um senhor velho (decisão do usuário) reconhece o rosto: "Eu mesmo te enterrei, três dias atrás." Ele viu uma moça desconhecida no enterro, levando um pano: "Mas não era assim." Ele não explica. Ninguém a viu depois.
