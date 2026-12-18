@@ -41,7 +41,7 @@ function riscoFino(x,y,a,t,larg,c0,c1){const c=Math.cos(a),s=Math.sin(a);for(let
 const fatia=novo(100,72);
 function desenhaSumico(e,cx){const k=1-e.l/e.L,a=e.volta?1-k:k,q=fatia[1];q.clearRect(0,0,100,72);desenhaQuadro('pajauEco',e.anim,e.q,50,70,e.f,q);g.globalAlpha=e.volta?.85:(1-k)*.95;
   for(let y=0;y<72;y+=2){const s=.35+dither(y,e.x|0)*1.5,d=Math.round(e.f*(e.volta?-1:1)*a*a*s*34),h=a>.65&&dither(y>>1,3)<(a-.5)?0:2;if(h)g.drawImage(fatia[0],0,y,100,h,Math.round(e.x-cx)-50+d,Math.round(e.y)-70+y,100,h);}g.globalAlpha=1;}
-function desenhaRastro(r,cx){const x0=r.x-cx,x1=(r.ref?r.ref.x:r.x1)-cx,y1=r.ref?chao(r.ref.x)-r.ref.z-28:r.y1,k=r.l/r.L,n=Math.ceil(Math.abs(x1-x0));for(const[o,c]of[[-13,'#5a3fd0'],[0,'#ffffff'],[1,'#8fb4ff'],[9,'#5a3fd0']])for(let i=0;i<=n;i++){const t=i/(n||1);if(t<1-k*1.25&&o)continue;if(t<(1-k)*.9)continue;R(g,lerp(x0,x1,t),lerp(r.y,y1,t)+o*k,1,1,c);}}
+function desenhaRastro(r,cx){const x0=r.x-cx,x1=(r.ref?r.ref.x:r.x1)-cx,y1=r.ref?chao(r.ref.x)-r.ref.z-28:r.y1,k=r.l/r.L,n=Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(y1-r.y))),pe=Math.abs(y1-r.y)>Math.abs(x1-x0);for(const[o,c]of[[-13,'#5a3fd0'],[0,'#ffffff'],[1,'#8fb4ff'],[9,'#5a3fd0']])for(let i=0;i<=n;i++){const t=i/(n||1);if(t<1-k*1.25&&o)continue;if(t<(1-k)*.9)continue;R(g,lerp(x0,x1,t)+(pe?o*k*.7:0),lerp(r.y,y1,t)+(pe?0:o*k),1,1,c);}}
 function desenhaEfeitosTras(cx){for(const r of fx.rastros)desenhaRastro(r,cx);for(const e of fx.sumicos)desenhaSumico(e,cx);for(const e of fx.ecos){const k=e.l/e.L;g.globalAlpha=k*.5;desenhaQuadro('pajauEco',e.anim,e.q,e.x-cx,e.y,e.f);g.globalAlpha=1;}}
 function desenhaEfeitos(cx){
   for(const o of fx.arcos)desenhaArco(o,cx);

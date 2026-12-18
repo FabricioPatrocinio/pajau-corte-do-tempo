@@ -61,6 +61,8 @@ São scripts clássicos que compartilham o escopo global, na ordem do `index.htm
 
 Pedido do usuário: dash como o do Vergil. Pajau some, cruza 104 px em 0,12 s sem ser atingido, atravessa inimigos e surge adiante. Recarga de 0,45 s; um uso no ar por salto; também cancela o fim de um golpe. Só existe depois de pegar a espada. Distância e tempos em `TELE`; sons `some` e `surge` em `som.js`; a silhueta que se desfaz em fatias está em `efeitos.js` (`desenhaSumico`).
 
+**Para cima (W/↑ + Shift, ou cima + círculo):** surge sobre o inimigo mais perto (até 185 px), paira 0,42 s e o bicho perde o golpe que preparava. Sem inimigo, sobe 92 px. Acertar no ar devolve o teleporte, para emendar. **Para trás do inimigo:** recuo de 78 px sem virar as costas. Tudo em `TELE` e `preparaTele()`.
+
 ## Golpes de habilidade
 
 - **Corte do Instante:** clicar no ataque quando o golpe inimigo está chegando (do fim do aviso até 0,24 s do ataque). Dano 6, atravessa o inimigo, câmera lenta e som de aço exclusivo. Só vale clique isolado: martelar o botão não ativa.
