@@ -74,9 +74,9 @@ function passoCap2(dt){hist.entra=Math.max(0,hist.entra-dt);while(hist.marco<MAR
   vig.feV=lerp(vig.feV,vig.fe,1-Math.pow(.1,dt));vig.golpe=Math.max(0,vig.golpe-dt);passoLamentos(dt);
   if(vig.est==='nada'&&pj.x>C2.porta-70&&apoiado()&&pj.est==='livre'&&!emLuta()){Object.assign(hist,{cena:'porta',trava:true,t:0});vig.est='fala';pj.vx=0;pj.f=1;legendas.length=0;balao=null;lamentos.length=0;sfx.bateu();
     diz(EU,'TEM ALGUÉM AÍ? EU PROCURO UMA MOÇA.',2.8);diz(PADRE,'NÃO VOU ABRIR. ELES IMITAM VOZ DE GENTE.',3.2);diz(EU,'ENTÃO NÃO ABRE. ELES ESTÃO CHEGANDO.',2.8);diz(EU,'EU SEGURO AQUI FORA.',2.2);return;}
-  if(!naVigia())return;vig.t+=dt;
+  if(!naVigia()||tempoParado())return;vig.t+=dt;
   for(let i=vig.fila.length-1;i>=0;i--){const[t,tipo,l]=vig.fila[i];if(vig.t<t+1.4)continue;vig.fila.splice(i,1);const e=nasce(tipo,C2.porta+l*rand(8,20));e.x=clamp(pj.x+l*(W/2+50),CAP1+250,MUNDO-70);e.vigia=true;e.f=-l;inimigos.push(e);}
-  if(vig.est==='luta'&&!vig.fila.length&&!inimigos.some(e=>e.vigia&&vivo(e))){lamentos.length=0;vig.onda++;vig.t=0;if(vig.onda>=ONDAS.length)comecaAmem();else{vig.est='pausa';vig.fe=Math.min(10,vig.fe+2);diz(...[[GENTE,'PAROU. SERÁ QUE ACABOU?',3],[CRIANCA,'PADRE, TEM UM HOMEM LUTANDO LÁ FORA.',3.4]][vig.onda-1]);}}
+  if(vig.est==='luta'&&pj.est!=='guarda'&&!vig.fila.length&&!inimigos.some(e=>e.vigia&&vivo(e))){lamentos.length=0;vig.onda++;vig.t=0;if(vig.onda>=ONDAS.length)comecaAmem();else{vig.est='pausa';vig.fe=Math.min(10,vig.fe+2);diz(...[[GENTE,'PAROU. SERÁ QUE ACABOU?',3],[CRIANCA,'PADRE, TEM UM HOMEM LUTANDO LÁ FORA.',3.4]][vig.onda-1]);}}
   if(vig.est==='pausa'&&vig.t>4.6&&!legendas.length)comecaOnda();
   if(vig.fe<=0&&pj.hp>0){vig.fe=0;legendas.length=0;grito('AS VELAS APAGARAM','#8fb0ac');pj.hp=0;pj.est='morto';pj.t=0;conta.mortes++;sfx.apaga();}}
 // besta que chega na porta sem ninguém no caminho bate nela, e velas se apagam lá dentro

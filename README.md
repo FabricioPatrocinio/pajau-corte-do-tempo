@@ -37,6 +37,7 @@ Se ele não responder, confira se está pareado no sistema, clique na janela do 
 | Descer de plataforma | S | Para baixo | Para baixo |
 | Combo de espada | J ou clique esquerdo | X | □ |
 | Saques à distância | K ou clique direito | Y | △ |
+| Corte final | K com o monstro ferido | Y | △ |
 | Teleporte | L ou Shift | B ou RB | ○ ou R1 |
 | Surgir em cima do inimigo | W + L ou W + Shift | Cima + B | Cima + ○ |
 | Defender | Q | LB ou LT | L1 ou L2 |

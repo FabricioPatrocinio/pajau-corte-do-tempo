@@ -1,33 +1,30 @@
 // Guardar a espada: o prazer de terminar. Duas animações (pedido do usuário):
 // seca  = fecha o combo se ele ficar parado; qualquer ação interrompe.
-// calma = opcional, ao limpar a área: saca, sacode, gira, desliza devagar, para... e encaixa.
+// calma e curta = o fim do corte final (bainha.js): sacode, gira, desliza devagar, para... e o clique parte os monstros.
 'use strict';
 // A frase dele (usuário): matar a besta é livrá-la do tormento de viver fazendo o mal. É a primeira da partida e a que mais volta; as outras só variam o mesmo sentido.
 const PAZ=['DESCANSA. TU TAMBÉM.','ACABOU O TEU TORMENTO.','PRONTO. NÃO PRECISA MAIS FAZER O MAL.','DESCANSA. JÁ PASSOU.'],paz={ultima:-1};
 function fraseDaPaz(){let i=0;if(paz.ultima===0&&Math.random()<.65||paz.ultima>0&&Math.random()<.15)do i=1+(Math.random()*(PAZ.length-1)|0);while(i===paz.ultima);paz.ultima=i;return PAZ[i];}
-const GUA={seca:{gira:.17,entra:.22,clique:.44,fim:.56},calma:{saca:.2,sacode:.46,gira:1.12,entra:1.24,para:2.16,clique:2.5,fim:3.05},convite:6,raio:340,boca:16};
-const gua={modo:'',t:0,de:0,foi:0,convite:0,luta:0,veu:0};
+const GUA={seca:{gira:.17,entra:.22,clique:.44,fim:.56},calma:{saca:.2,sacode:.46,gira:1.12,entra:1.24,para:2.3,clique:2.72,fim:3.3},curta:{saca:0,sacode:.12,gira:.4,entra:.46,para:.86,clique:1,fim:1.25},raio:340,boca:16};
+const gua={modo:'',t:0,de:0,foi:0,veu:0};
 const haPerigo=()=>inimigos.some(e=>vivo(e)&&e.tipo!=='boneco'&&Math.abs(e.x-pj.x)<GUA.raio)||naArena()||lamentos.length>0;
-function comecaGuarda(modo,de=.6){Object.assign(gua,{modo,t:0,de,foi:0});pj.est='guarda';pj.t=0;pj.combo=-1;for(const k in fila)fila[k]=0;if(modo==='calma'){gua.convite=0;pj.vx=0;}}
+function comecaGuarda(modo,de=.6){Object.assign(gua,{modo,t:0,de,foi:0});pj.est='guarda';pj.t=0;pj.combo=-1;for(const k in fila)fila[k]=0;if(modo!=='seca')pj.vx=0;}
 // fim de combo: parado, guarda com gesto; andando, só o encaixe
 function terminaCombo(ang){if(!eixo()&&apoiado()&&!hist.trava&&pj.hp>0)comecaGuarda('seca',ang);else encaixa(.6);}
-function passoGuarda(dt){const perigo=haPerigo();if(perigo)gua.luta=1.2;else gua.luta=Math.max(0,gua.luta-dt);gua.convite=perigo||hist.trava?0:Math.max(0,gua.convite-dt);
-  gua.veu=clamp(gua.veu+(pj.est==='guarda'&&gua.modo==='calma'&&gua.t<GUA.calma.clique?dt*2.4:-dt*3.5),0,1);
-  if(pj.est!=='guarda')return;const C=GUA[gua.modo],calma=gua.modo==='calma';gua.t+=dt;const t=gua.t,uma=(n,q,f)=>{if(gua.foi<n&&t>=q){gua.foi=n;f();}};
+function passoGuarda(dt){gua.veu=clamp(gua.veu+(pj.est==='guarda'&&gua.modo==='calma'&&gua.t<GUA.calma.clique?dt*2.4:-dt*3.5),0,1);
+  if(pj.est!=='guarda')return;const C=GUA[gua.modo],calma=gua.modo!=='seca',lenta=gua.modo==='calma';gua.t+=dt;const t=gua.t,uma=(n,q,f)=>{if(gua.foi<n&&t>=q){gua.foi=n;f();}};
   pj.vx*=Math.pow(.0005,dt);
-  if(eixo()||fila.golpe>0||fila.esquiva>0||fila.pulo>0||fila.defesa>0||(fila.lamina>0&&(!calma||perigo))||!apoiado()){if(gua.foi<9)encaixa(.5);pj.est='livre';return;}
+  if(!bai.fase&&(eixo()||fila.golpe>0||fila.esquiva>0||fila.pulo>0||fila.defesa>0||fila.lamina>0||!apoiado())){if(gua.foi<9)encaixa(.5);pj.est='livre';return;}
   if(calma){fila.lamina=0;
     uma(1,0,()=>{sfx.sacaCalma();for(let i=0;i<8;i++)solta(...ancora('s'),pj.f*rand(20,90),rand(-60,0),rand(.15,.4),ROXO_A,{risco:1});});
     uma(2,C.saca+.1,()=>{toca('golpe',.4,.8);const[x,y]=pontaGuarda();for(let i=0;i<16;i++)solta(x,y,pj.f*rand(40,210),rand(-50,60),rand(.3,.7),['#4a2a66','#1c1030','#08060e'],{g:420,s:2});sopraCapim(pj.x+pj.f*40,60,pj.f*4);});
-    uma(3,C.sacode+.08,()=>toca('corre',.22,.75));uma(4,C.gira+.04,()=>sfx.desliza(.95,1));
+    uma(3,C.sacode+.08,()=>toca('corre',.22,.75));uma(4,C.gira+.04,()=>sfx.desliza(C.para-C.gira,1));if(lenta)uma(5,C.clique-1.25,()=>fala(fraseDaPaz()));
     if(t>C.entra&&t<C.para&&Math.random()<dt*40)solta(...ancora('s'),rand(-14,14),rand(-46,-12),rand(.2,.5),ROXO_A,{g:-10});
-    uma(9,C.clique,()=>{encaixa(1.5,true);pj.guarda=4;ganhaFome('calma',6);somaEstilo(40);fx.ondas.push({x:pj.x,y:chao(pj.x),r:150,l:1,L:1,c:'#c9a6ff'});sopraCapim(pj.x,260,9);sopraCapim(pj.x-60,200,-9);fx.treme=Math.max(fx.treme,1.6);fala(fraseDaPaz());});}
+    uma(9,C.clique,()=>{parteTodos();encaixa(lenta?1.5:1.1,lenta);if(!lenta)return;pj.guarda=4;fx.ondas.push({x:pj.x,y:chao(pj.x),r:150,l:1,L:1,c:'#c9a6ff'});sopraCapim(pj.x,260,9);sopraCapim(pj.x-60,200,-9);});}
   else{uma(1,C.gira,()=>sfx.desliza(.2,.6));uma(9,C.clique,()=>encaixa(.9));}
   if(t>=C.fim)pj.est='livre';}
-// matou o último por perto: abre o convite
-function talvezConvida(){if(!haPerigo()&&!naVigia()&&!hist.trava)gua.convite=GUA.convite;}
 function pontaGuarda(){const l=laminaGuarda();return l?[l.m[0]+Math.cos(l.e)*l.L*pj.f,l.m[1]+Math.sin(l.e)*l.L]:ancora('s');}
-function laminaGuarda(){const C=GUA[gua.modo],t=gua.t,f=pj.f,y=peY(),an=IAI.bainha,[bx,by]=bocaBainha(),calma=gua.modo==='calma';if(t>=C.clique)return null;
+function laminaGuarda(){const C=GUA[gua.modo],t=gua.t,f=pj.f,y=peY(),an=IAI.bainha,[bx,by]=bocaBainha(),calma=gua.modo!=='seca';if(t>=C.clique)return null;
   const mao=e=>[pj.x+f*(8+Math.cos(e)*12),y-32+Math.sin(e)*13],junto=d=>[bx-f*Math.cos(an)*d,by-Math.sin(an)*d],para=(a,b,k)=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k)];
   let ini=gua.de,t0=0;
   if(calma){if(t<C.saca){const k=outCubic(t/C.saca),e=lerp(an,5.5,k);return{e,m:para(junto(6),mao(e),k),L:lerp(8,LAMINA,k)};}        // sai de baixo para cima
@@ -36,10 +33,9 @@ function laminaGuarda(){const C=GUA[gua.modo],t=gua.t,f=pj.f,y=peY(),an=IAI.bain
   if(t<C.gira){const k=smooth((t-t0)/(C.gira-t0)),e=lerp(ini,calma?an+(ini>TAU?0:TAU):an,k);return{e,m:para(mao(e),junto(GUA.boca),smooth((k-.45)/.55)),L:LAMINA};}
   if(t<C.entra)return{e:an,m:junto(GUA.boca),L:lerp(LAMINA,GUA.boca,(t-C.gira)/(C.entra-C.gira))};
   const fim=calma?C.para:C.clique,resto=calma?5:0,k=clamp((t-C.entra)/(fim-C.entra),0,1),d=lerp(GUA.boca,resto,calma?smooth(k):k*k);return{e:an,m:junto(d),L:Math.max(3,d)};}
-function desenhaGuarda(cx){if(pj.est==='guarda'&&gua.modo==='calma'){const C=GUA.calma,t=gua.t,[x,y]=ancora('s');if(t>C.entra&&t<C.clique){const k=t<C.para?.35+.2*Math.sin(t*20):.2;luz(x-cx,y,16,'#b48aff',k);riscoFino(x-cx,y,0,4,1,'#ffffff','#c9b4ff');}
+function desenhaGuarda(cx){if(pj.est==='guarda'&&gua.modo!=='seca'){const C=GUA[gua.modo],t=gua.t,[x,y]=ancora('s');if(t>C.entra&&t<C.clique){const k=t<C.para?.35+.2*Math.sin(t*20):.2;luz(x-cx,y,16,'#b48aff',k);riscoFino(x-cx,y,0,4,1,'#ffffff','#c9b4ff');}
     if(t>=C.clique){const k=clamp((t-C.clique)/.4,0,1);luz(x-cx,y,60*(1-k),'#e6d4ff',1-k);riscoFino(x-cx,y,-.12*pj.f,90*outCubic(k),2.4*(1-k),'#ffffff','#b48aff');}}}
-function desenhaGuardaTela(){if(gua.veu>0){const h=Math.round(20*smooth(gua.veu));R(g,0,0,W,h,'#030206');R(g,0,H-h,W,h,'#030206');}
-  if(gua.convite>0&&pj.est==='livre'&&!legendas.length&&gua.veu<=0){g.globalAlpha=Math.min(1,gua.convite,(GUA.convite-gua.convite)*2);textoS(g,(pad.ativo?botao(3):'K OU BOTÃO DIREITO')+'   GUARDAR COM CALMA',W/2,H-30,'#f0e4ff',1,.5);g.globalAlpha=1;}}
+function desenhaGuardaTela(){if(gua.veu>0){const h=Math.round(20*smooth(gua.veu));R(g,0,0,W,h,'#030206');R(g,0,H-h,W,h,'#030206');}}
 // ---------- som: aço, madeira e uma sala que responde ----------
 function sala(){const c=som.ctx;if(som.sala)return som.sala;const n=c.sampleRate*2.2|0,b=c.createBuffer(2,n,c.sampleRate);for(let k=0;k<2;k++){const d=b.getChannelData(k);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.6);}const v=c.createConvolver(),q=c.createGain();v.buffer=b;q.gain.value=.5;v.connect(q);q.connect(som.mestre);return som.sala=v;}
 const temSom=()=>som.ctx&&som.ligado;

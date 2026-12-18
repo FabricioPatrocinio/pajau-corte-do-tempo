@@ -16,11 +16,11 @@ function fere(e,{dano=1,dir=1,ang=0,kb=90,sobe=0,forca=1,mudo=false,para=.055}={
   if(aparaPorta(e,dir,forca,ang))return false;e.hp-=dano;if(e.tipo!=='boneco'&&!mudo)ganhaFome(golpeAtual());e.branco=.06;e.barra=2.4;e.ang=ang;const y=meioY(e);impacto(e.x,y,dir>0?ang:Math.PI-ang,forca);
   if(!mudo)toca('impacto',.75);sfx.peso();bate(para,1.5+forca,dir);somaEstilo(10+forca*6);
   if(e.tipo==='boneco'){bateEspantalho(e,dir);return true;}
-  if(e.hp<=0){e.est='morto';e.t=0;if(!ultAtiva())talvezConvida();e.vx=dir*30;e.dir=dir;toca('divide',.8);bate(ultAtiva()?0:para+.06,4,dir);somaEstilo(18);}
+  if(e.hp<=0){e.est='morto';e.t=0;e.vx=dir*30;e.dir=dir;toca('divide',.8);bate(ultAtiva()?0:para+.06,4,dir);somaEstilo(18);}
   else{const firme=e.tipo==='cangaceiro'&&e.est==='aviso'&&e.t>.38&&forca<2;          // golpe leve tarde demais não cancela o cangaceiro
     e.vx=dir*kb;if(sobe){e.vz=sobe;e.z=Math.max(e.z,.1);}if(!firme){e.est='dor';e.t=0;}}
   return true;}
-function passoInimigos(dt){
+function passoInimigos(dt){if(tempoParado()){for(const e of inimigos)e.branco=Math.max(0,e.branco-dt);return;}                 // no corte final o mundo segura a respiração
   const ocupado=inimigos.some(e=>e.est==='aviso'||e.est==='ataca');let vez=!ocupado;
   for(const e of inimigos){const T=e.T;e.t+=dt;e.branco=Math.max(0,e.branco-dt);e.barra=Math.max(0,e.barra-dt);if(e.tipo==='boneco'||e.marca)continue;if(e.T.chefe){passoChefe(e,dt);continue;}
     if(e.est==='morto'){e.x+=e.vx*dt;e.vx*=Math.pow(.05,dt);if(e.t<.9&&Math.random()<dt*70)solta(e.x+rand(-T.corpo,T.corpo),chao(e.x)-rand(T.alt*2),rand(-14,14),rand(-50,-12),rand(.5,1.1),['#6a4fa6','#33254f','#100b1c'],{g:-20,s:rand()<.5?3:2,onda:14});
@@ -47,7 +47,7 @@ function quadroInimigo(e){if(e.tipo==='lobo'){if(e.est==='aviso')return['Barking
 const[cvE,qE]=novo(160,120);
 const T0=e=>e.T.corpo*.8;
 function desenhaInimigos(cx){for(const e of inimigos){if(e.x<cx-90||e.x>cx+W+90)continue;const x=e.x-cx,y=Math.round(chao(e.x)-e.z);if(e.tipo==='boneco'){desenhaBoneco(e,x,y);continue;}if(e.T.chefe){desenhaChefe(e,cx);continue;}const[an,q]=quadroInimigo(e);
-  if(e.est==='morto'&&!ultAtiva()){const TF=e.final?1.5:.95;if(e.t>TF)continue;const k=e.t/TF,a=e.dir>0?e.ang:Math.PI-e.ang,ux=Math.cos(a),uy=Math.sin(a),s=outCubic(k)*11;      // corpo partido pelo corte
+  if(e.est==='morto'&&!ultAtiva()){const TF=e.final||e.partido?1.5:.95;if(e.t>TF)continue;const k=e.t/TF,a=e.dir>0?e.ang:Math.PI-e.ang,ux=Math.cos(a),uy=Math.sin(a),s=e.partido?smooth(k*1.15)*24:outCubic(k)*11;      // corpo partido pelo corte
     qE.clearRect(0,0,160,120);if(CORPO[e.tipo])CORPO[e.tipo](qE,e,80,100,e.t<.06?'#ffffff':null);else desenhaQuadro(e.tipo,an,q,80,100,e.f,qE,e.t<.06?'#ffffff':null);if(e.final){desenhaFinal(e,x,y,k);continue;}const px=80,py=100-e.T.alt;
     for(const l of[-1,1]){g.save();g.translate(Math.round(x-80-uy*l*s+ux*l*s*.5),Math.round(y-100+ux*l*s+uy*l*s*.5+(l>0?0:k*k*8)));g.beginPath();g.moveTo(px-ux*200,py-uy*200);g.lineTo(px+ux*200,py+uy*200);g.lineTo(px+ux*200-uy*l*200,py+uy*200+ux*l*200);g.lineTo(px-ux*200-uy*l*200,py-uy*200+ux*l*200);g.closePath();g.clip();g.globalAlpha=1-smooth((k-.35)/.65);g.drawImage(cvE,0,0);g.restore();}continue;}
   const treme=e.branco>0||e.medo>0&&e.est==='livre'?(Math.random()<.5?-1:1):0;R(g,x-e.T.corpo*.8,chao(e.x)+1,e.T.corpo*1.6,2,'#0b0711');

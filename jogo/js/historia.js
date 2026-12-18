@@ -82,7 +82,7 @@ function passoHistoria(dt){hist.t+=dt;hist.aviso=Math.max(0,hist.aviso-dt);hist.
     else if(pj.x>ESPADA+44){pj.x=ESPADA+44;if(!hist.aviso){hist.aviso=4;fala('A ESPADA. NÃO VOU SEM ELA.');}}}
   passoGatilhos();
   if(viu('besta')&&!hist.igreja){if(pj.x>BARREIRA-14){pj.x=BARREIRA-14;if(!hist.aviso){hist.aviso=5;fala('AS SOMBRAS FECHARAM O CAMINHO.');}}
-    if(hist.luta&&!restam(2000,BARREIRA)){hist.igreja=true;sfx.estoura();sfx.sino();Object.assign(hist,{cena:'velho',trava:true,t:0});pj.est='livre';pj.vx=0;legendas.length=0;balao=null;
+    if(hist.luta&&pj.est!=='guarda'&&!restam(2000,BARREIRA)){hist.igreja=true;sfx.estoura();sfx.sino();Object.assign(hist,{cena:'velho',trava:true,t:0});pj.est='livre';pj.vx=0;legendas.length=0;balao=null;
       diz(VELHO,'NÃO CHEGA PERTO DA PORTA.',2.4);diz(EU,'JÁ MATEI TODOS.',2);diz(VELHO,'EU CONHEÇO VOCÊ. EU TE ENTERREI FAZ TRÊS SEMANAS.',3.8);diz(EU,'TRÊS SEMANAS?',1.8);
       diz(VELHO,'NO DIA SEGUINTE O CÉU FICOU ASSIM. DEPOIS ELES CHEGARAM.',4);diz(EU,'QUEM DEIXOU ESSE PANO NA MINHA COVA?',2.8);diz(VELHO,'UMA MOÇA. FOI A ÚLTIMA A IR EMBORA DO ENTERRO.',3.6);
       diz(EU,'QUEM É ELA?',1.8);diz(VELHO,'NÃO SEI. ELA SEGUIU POR ESSA ESTRADA.',3.2);diz(VELHO,'VOCÊ ERA UM BOM RAPAZ. AGORA EU SÓ VEJO ÓDIO.',3.6);}}
@@ -107,5 +107,5 @@ function desenhaHistoriaTela(cx,cy){const e=LB/visao.vw;                        
   if(gritos.length){const q=gritos[0],k=outCubic(q.t/.18);g.globalAlpha=Math.min(1,(1.5-q.t)*3);textoS(g,q.texto,W/2,62,q.c,k<1?3:2,.5);const w=larg(q.texto,2)/2+18;riscoFino(W/2,78,0,w*k,1,'#ffffff',q.c);g.globalAlpha=1;}
   if(hist.ganho){const q=hist.ganho;g.globalAlpha=clamp(Math.min(q.t*4,(3-q.t)*2),0,1);textoS(g,q.texto,W/2,86,'#f4f0ff',1,.5);g.globalAlpha=1;}
   if(legendas.length&&!conversaEspera()&&!(hist.falou>0)){const l=legendas[0],ls=quebra(l.texto,54),y=H-13-ls.length*14;g.globalAlpha=Math.min(1,l.t*5,(l.dur-l.t)*5)*.86;R(g,0,y-14,W,ls.length*14+27,'#05030a');g.globalAlpha=Math.min(1,l.t*5,(l.dur-l.t)*5);textoS(g,l.quem,W/2,y-10,l.quem===EU?'#9fc0ff':'#ffb45e',1,.5);let n=l.t*40|0;ls.forEach((s,i)=>{textoS(g,s.slice(0,Math.max(0,n)),W/2-larg(s,2)/2,y+3+i*14,'#f4f0ff',2);n-=s.length;});g.globalAlpha=1;}
-  else if(hist.dica&&!hist.trava){const w=larg(hist.dica)+18,y=H-27;g.globalAlpha=.8;R(g,W/2-w/2,y-5,w,15,'#07050d');g.globalAlpha=1;R(g,W/2-w/2,y-5,1,15,'#8f7dff');R(g,W/2+w/2,y-5,1,15,'#8f7dff');texto(g,hist.dica,W/2,y,'#efe8ff',1,.5);}
+  else if(hist.dica&&!hist.trava&&!bai.fase){const w=larg(hist.dica)+18,y=H-27;g.globalAlpha=.8;R(g,W/2-w/2,y-5,w,15,'#07050d');g.globalAlpha=1;R(g,W/2-w/2,y-5,1,15,'#8f7dff');R(g,W/2+w/2,y-5,1,15,'#8f7dff');texto(g,hist.dica,W/2,y,'#efe8ff',1,.5);}
   if(hist.cena==='fim')desenhaFimCapitulo();}
