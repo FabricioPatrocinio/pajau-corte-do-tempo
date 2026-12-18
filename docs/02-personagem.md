@@ -7,7 +7,7 @@ Conceito aprovado no protótipo v4.
 - Cachecol vermelho com duas pontas soltas.
 - Ombreira em placas sobrepostas no ombro esquerdo (dourada, escura e vermelha), no lugar da ombreira redonda.
 - Visual mais sombrio (referência de clima: chamas negras de anime, sem copiar personagem).
-- Cabelo prateado penteado para trás, com mechas claras na franja; sem pontas para cima na frente; olhos azul-glacial.
+- Cabelo prateado longo, penteado para trás e caindo atrás do ombro até a cintura, com mechas claras na franja e pontas separadas; sem pontas para cima na frente. Rosto legível de perfil, olho azul-glacial visível e expressão séria.
 - Energia escura com borda azul-violeta saindo da mão da espada e da bainha: fraca com a espada guardada, cresce no saque e na ult, e congela junto com o tempo.
 - Paleta atual: azul-noite (casaco), prata (cabelo e lâmina), azul-glacial (olhos e energia), vermelho (cachecol/forro) e dourado discreto (detalhes).
 - A combinação usa contrastes frios de prata e azul com identidade própria do Pajau; o cachecol vermelho continua como marca visual.

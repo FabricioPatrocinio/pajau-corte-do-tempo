@@ -168,6 +168,11 @@ const BODY=[ // 14 x 16: cabelo prateado, casaco azul-noite, detalhes próprios 
 '..dd.....dd...',
 '..bb.....bb...'];
 function sprite(rows,x,y,flip){const w=rows[0].length;rows.forEach((row,j)=>{for(let i=0;i<w;i++){const c=row[i];if(c==='.')continue;R(x+(flip?w-1-i:i),y+j,1,1,PAL[c]);}});}
+function drawLongHair(x,y,flip){const patch=(lx,ly,w,h,c)=>R(flip?x+14-lx-w:x+lx,y+ly,w,h,c);
+// Mechas prateadas caem atrás do ombro até a cintura, com pontas separadas.
+patch(-2,5,5,4,'#aab8cd');patch(-3,8,5,3,'#aab8cd');patch(-2,10,4,3,'#aab8cd');patch(0,12,3,3,'#aab8cd');
+patch(-2,6,1,4,'#f0f1ec');patch(-3,9,1,2,'#7185a8');patch(0,10,1,3,'#f0f1ec');patch(2,12,1,2,'#7185a8');}
+function drawFace(x,y,dir){const eye=x+dir*4;R(eye-dir,y+3,2,1,'#7185a8');R(eye-dir,y+4,1,1,'#91d3f1');R(eye,y+4,1,1,'#10121b');R(x+dir*3,y+5,1,1,'#b87969');R(x+dir*2,y+5,1,1,'#75404a');}
 
 // ---------- estado ----------
 let HP=1,HPD=1,GUARD=4,ULTM=1;
@@ -291,7 +296,7 @@ const legs=!P.ground&&ult<0?[[-2,-1],[2,-2]]:run?[[[-3,0],[2,0]],[[-1,0],[1,-1]]
 const hipY=by+13;[[legs[0],-1],[legs[1],1]].forEach(([l,s])=>{const fx=x+(fl?-l[0]:l[0]),fy=y+l[1];line(x+s,hipY,fx,fy-2,s>0?'#2d2447':'#1e1832',2);R(fx-1+(fl?-1:0),fy-2,3,2,'#0e0b14');});
 // bainha (atrás) e espada
 const sh=[x-f*1,y-7+Math.round(crouch)],sa=fl?Math.PI-SHEATH:SHEATH,swordEndX=sh[0]+Math.cos(sa)*30,swordEndY=sh[1]+Math.sin(sa)*30,sNx=-Math.sin(sa),sNy=Math.cos(sa);line(sh[0],sh[1],swordEndX,swordEndY,'#101a31',3);line(sh[0]+sNx,sh[1]+sNy,swordEndX+sNx,swordEndY+sNy,'#7185a8',1);line(sh[0]-sNx*4,sh[1]-sNy*4,sh[0]+sNx*4,sh[1]+sNy*4,'#c9a55e',1);R(swordEndX,swordEndY,2,2,'#d6deea');
-sprite(BODY,bx,by,fl);
+drawLongHair(bx,by,fl);sprite(BODY,bx,by,fl);drawFace(x,by,fl?-1:1);
 if(playerHurtCd>58&&P.frame%6<3){R(bx-1,by+2,1,10,'#e84958');R(bx+12,by+2,1,10,'#e84958');}
 if(pickupPulse>0){g.globalAlpha=pickupPulse/24*0.65;const rr=7+(24-pickupPulse)*0.22;for(let i=0;i<8;i++){const a=i*Math.PI/4;R(x+Math.cos(a)*rr,y-9+Math.sin(a)*rr,1,1,pickupPulseColor);}g.globalAlpha=1;}
 const hand=[x+f*3,by+8];
