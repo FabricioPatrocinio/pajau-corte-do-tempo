@@ -6,13 +6,14 @@ Este é o ponto de entrada para qualquer pessoa ou assistente que vá trabalhar 
 
 - O repositório contém protótipos HTML independentes. A V10 (`prototipos/v10-pixel-mini.html`) é o protótipo 2D jogável mais recente listado no README.
 - A V10 usa Canvas 2D em resolução interna de 320×180, com movimento, mapa, câmera, ult, ciclo de céu e um primeiro teste de combate.
+- O mapa jogável agora tem 240 colunas (três vezes a extensão original), com duas áreas novas de plataformas e vales; a área inicial foi mantida e a borda direita virou passagem contínua.
 - As 48 estrelas têm posições reproduzíveis e cintilam; nuvens passam e o céu percorre noite, amanhecer e dia em um ciclo de 180 segundos.
 - O cenário inclui carnaúbas estilizadas em pixel art e tufos de capim seco com balanço leve, sem colisão.
-- As carnaúbas agora têm troncos e copas maiores em leque, com cachos de coquinhos; frutos coletáveis no chão recuperam vida ou mana.
+- Carnaúbas com cachos de coquinhos e frutos coletáveis aparecem ao longo das três áreas; os frutos recuperam vida ou mana.
 - A sombra causa dano ao encostar, permitindo testar os frutos de vida; usar R gasta mana, que o fruto roxo recupera. Os frutos reaparecem após 15 segundos.
 - As barras compactas de vida e mana têm o mesmo tamanho. Textura do chão, estrelas e capim foram reduzidos e as colinas usam contorno mais suave para diminuir o ruído visual.
 - Céu e fundo têm gradiente mais detalhado, nuvens em camadas e tons ligados ao amanhecer; lua, sol e estrelas têm halos em pixel art.
-- O botão esquerdo encadeia um combo de quatro cortes próximos; o direito dispara uma lâmina em rajada, mirando pelo cursor e deixando rastros lineares. Há uma sombra parada com quatro pontos de vida para testar os golpes.
+- O botão esquerdo encadeia um combo de quatro cortes próximos; o direito dispara uma lâmina em rajada, mirando pelo cursor e deixando rastros lineares. Há bonecos de treino distribuídos pelo mapa e uma sombra de combate na primeira área.
 - A ult no R mira na direção do cursor, escurece a cena e desenha um corte fino em forma de lâmina com alcance de 112 unidades e faixa de acerto estreita.
 - O README e `docs/01-visao.md` também descrevem um jogo 3D e apontam Godot 4 como destino. A relação entre esse plano e a linha atual do protótipo 2D ainda precisa ser decidida. Não presuma que uma dessas direções substituiu a outra.
 - Há issues no GitHub para documentar a V10, modularizar o jogo, separar câmera/viewport e planejar multiplayer. Consulte-as antes de iniciar trabalho relacionado.

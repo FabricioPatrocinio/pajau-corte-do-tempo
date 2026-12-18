@@ -15,6 +15,15 @@ O cenário deve trazer referências reconhecíveis do Piauí e do sertão, inclu
 - O capim seco é menos denso e balança levemente. O chão tem menos pontos de textura e as colinas têm contorno interpolado para reduzir o aspecto serrilhado.
 - Os frutos coletáveis são entidades de jogo; árvores e capim de fundo continuam sem colisão.
 
+## Extensão do cenário
+
+### Implementado na V10
+
+- O percurso passou de 80 para 240 colunas: a área original permanece no começo, seguida por duas áreas novas com plataformas elevadas, vales curtos e pontos de descanso.
+- A antiga parede no fim do mapa inicial foi removida para permitir seguir andando pelo cenário ampliado.
+- Carnaúbas, capim, frutos e bonecos de treino se distribuem também pelas áreas novas.
+- A câmera continua seguindo o Pajau; o mundo mais comprido dá espaço para explorar e testar o combate em movimento.
+
 ### Polimento do céu e do fundo implementado
 
 - O gradiente do céu agora tem mais faixas de cor interpoladas e um brilho quente no horizonte durante o amanhecer.

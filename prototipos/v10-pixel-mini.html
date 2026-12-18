@@ -58,6 +58,14 @@ const MAP=[
 '22222222222222222222...22222222222222211222222222222221122222222....222222222222',
 '11111111111111111111...11111111111111111111111111111111111111111....111111111111',
 '11111111111111111111222111111111111111111111111111111111111111111222211111111111'];
+// Preserve the original opening area, then add two larger stretches for exploration.
+const START_WIDTH=MAP[0].length,EXTRA_WIDTH=START_WIDTH*2,extraRows=Array.from({length:MAP.length},()=>Array(EXTRA_WIDTH).fill('.'));
+for(let x=0;x<EXTRA_WIDTH;x++){extraRows[9][x]='1';extraRows[10][x]='1';extraRows[11][x]='1';if(x%29<3)extraRows[9][x]='2';}
+const ledgeLayouts=[[[6,8,5],[4,22,4],[5,42,5],[3,61,4]],[[5,7,5],[3,23,4],[6,37,6],[4,58,4],[5,73,5]]];
+for(let zone=0;zone<2;zone++){const offset=zone*START_WIDTH;ledgeLayouts[zone].forEach(([row,start,len])=>{for(let x=0;x<len;x++)extraRows[row][offset+start+x]='2';});for(const gap of [32,67])for(let x=gap;x<gap+3;x++){extraRows[9][offset+x]='.';extraRows[10][offset+x]='.';}}
+for(let row=0;row<MAP.length;row++)MAP[row]+=extraRows[row].join('');
+// The old right boundary becomes the doorway into the expanded map.
+for(const row of [7,8])MAP[row]=MAP[row].slice(0,-1)+'.';
 const T=16,MW=MAP[0].length*T;
 function tile(cx,cy){if(cy<0||cx<0||cx>=MAP[0].length)return cx<0||cx>=MAP[0].length?'1':'.';if(cy>=MAP.length)return '1';return MAP[cy][cx]||'.';}
 // ladrilhos gerados em código: chão de terra vermelha do sertão com capim seco
@@ -73,8 +81,8 @@ let skySeed=20261218;const skyRand=()=>{skySeed=(skySeed*16807)%2147483647;retur
 const stars=Array.from({length:48},()=>({x:Math.floor(skyRand()*VW),y:Math.floor(skyRand()*90),p:skyRand()*Math.PI*2,size:skyRand()<0.08?2:1}));
 const clouds=[{x:18,y:28,s:0.10,z:1.15,a:0.82},{x:151,y:44,s:0.07,z:0.72,a:0.55},{x:273,y:20,s:0.13,z:1.35,a:0.9},{x:365,y:37,s:0.09,z:0.9,a:0.7},{x:492,y:24,s:0.06,z:0.62,a:0.5},{x:615,y:48,s:0.11,z:1.05,a:0.78}];
 const hillsFar=[],hillsNear=[];for(let x=0;x<=MW;x+=8){hillsFar.push(Math.round(118-Math.sin(x*0.01)*10-Math.sin(x*0.033)*4));hillsNear.push(Math.round(132-Math.sin(x*0.017+2)*8-Math.sin(x*0.05)*3));}
-const palms=[60,150,290,420,560,700,830,980,1120].map((x,i)=>({x,h:54+(i%3)*8,f:i%2?0.35:0.5}));
-const cacti=[110,340,610,900,1180].map(x=>({x}));
+const palms=[];for(let x=60,i=0;x<MW-55;x+=128+(i%3)*19,i++)palms.push({x:x+((i*37)%25),h:54+(i%3)*8,f:i%2?0.35:0.5});
+const cacti=[];for(let x=110;x<MW-40;x+=230)cacti.push({x});
 function carnauba(px,base,h,col,sway){const tx=px+sway,ty=base-h;line(px,base,tx,ty,col,3);line(px+2,base,tx+2,ty,'#382c37',1);
 // Copa palmeada, com frondes abertas em leque e cachos de coquinhos escuros.
 for(let i=0;i<13;i++){const a=-Math.PI*0.96+i*(Math.PI*0.92/12),len=13+(i%3)*2,ex=tx+Math.cos(a)*len,ey=ty+Math.sin(a)*len;line(tx,ty,ex,ey,col,1);for(let t=0.38;t<0.9;t+=0.28){const fx=tx+(ex-tx)*t,fy=ty+(ey-ty)*t,side=(i<6?-1:1)*(2+(i%2));line(fx,fy,fx+side,fy-2,'#21192c',1);}}
@@ -107,7 +115,7 @@ palms.filter(p=>p.f===0.5).forEach(p=>carnauba(p.x-cx*0.5,150-cy*0.5,p.h+8,'#211
 cacti.forEach(c=>{const x=Math.round(c.x-cx*0.6),b=Math.round(156-cy*0.6);R(x,b-26,4,26,'#100818');R(x-5,b-16,5,3,'#100818');R(x-5,b-22,3,8,'#100818');R(x+4,b-12,5,3,'#100818');R(x+6,b-18,3,8,'#100818');});}
 
 // ---------- bonecos de treino ----------
-let dummies=[200,470,640,760,1060,1200].map(x=>({x,y:0,cut:0,top:null}));
+let dummies=[200,470,640,760,1060,1200,1450,1770,2140,2500,2860,3280,3600].map(x=>({x,y:0,cut:0,top:null}));
 dummies.forEach(d=>{let cx=Math.floor(d.x/T);for(let cy=0;cy<MAP.length;cy++)if(tile(cx,cy)!=='.'){d.y=cy*T;break;}});
 function drawDummy(d,cx,cy){const x=Math.round(d.x-cx),y=Math.round(d.y-cy);
 const body=(yoff,clipTop,clipBot)=>{for(const [dx,dy,w,h,c] of [[0,-22,2,22,'#5a3b2a'],[-4,-17,10,2,'#5a3b2a'],[-2,-14,6,9,'#b59a5a'],[-1,-21,4,4,'#c7ad6c'],[-2,-12,6,1,'#7a5f34'],[-2,-8,6,1,'#7a5f34']]){const top=dy,bot=dy+h;const t0=Math.max(top,clipTop),b0=Math.min(bot,clipBot);if(b0>t0)R(x+dx,y+yoff+t0,w,b0-t0,c);}};
@@ -116,7 +124,9 @@ const shadow={x:178,y:0,hp:4,maxHp:4,hit:0,down:0};
 for(let cy=0;cy<MAP.length;cy++)if(tile(Math.floor(shadow.x/T),cy)!=='.'){shadow.y=cy*T;break;}
 function surfaceAt(wx){const col=Math.floor(wx/T);for(let row=0;row<MAP.length;row++)if(tile(col,row)!=='.')return row*T;return MAP.length*T;}
 let playerHurtCd=0,pickupPulse=0,pickupPulseColor='#e0b570';
-const fruitPickups=[{x:86,type:'life'},{x:238,type:'mana'},{x:408,type:'life'},{x:570,type:'mana'},{x:746,type:'life'},{x:936,type:'mana'},{x:1110,type:'life'}].map((f,i)=>({...f,y:surfaceAt(f.x)-5,phase:i*1.7,active:true,wait:0}));
+const fruitSpecs=[{x:86,type:'life'},{x:238,type:'mana'},{x:408,type:'life'},{x:570,type:'mana'},{x:746,type:'life'},{x:936,type:'mana'},{x:1110,type:'life'}];
+for(let x=1320,i=0;x<MW-35;x+=148,i++)fruitSpecs.push({x,type:i%2?'mana':'life'});
+const fruitPickups=fruitSpecs.map((f,i)=>({...f,y:surfaceAt(f.x)-5,phase:i*1.7,active:true,wait:0}));
 function drawFruitPickup(f,cx,cy,tw){if(!f.active)return;const x=Math.round(f.x-cx),y=Math.round(f.y+Math.sin(tw*2+f.phase)-cy),accent=f.type==='life'?'#d47b54':'#a88be0';R(x-1,y-7,2,3,'#73534b');R(x-4,y-4,2,2,'#251e24');R(x-2,y-5,3,3,'#39272c');R(x+1,y-4,3,3,'#30232a');R(x-1,y-2,3,3,'#211a20');R(x-3,y-3,1,1,accent);R(x+2,y-3,1,1,accent);}
 function hurtShadow(){if(shadow.down>0)return;shadow.hp--;shadow.hit=8;addStyle(5);sfx('click');if(shadow.hp<=0){shadow.down=150;addStyle(18);}}
 function insideUltRange(x,y){const dx=x-P.x,dy=y-(P.y-10),along=dx*Math.cos(ultAngle)+dy*Math.sin(ultAngle),side=Math.abs(-dx*Math.sin(ultAngle)+dy*Math.cos(ultAngle));return along>=0&&along<=ULT_RANGE&&side<=ULT_WIDTH;}
