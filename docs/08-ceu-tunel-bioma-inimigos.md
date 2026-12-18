@@ -41,18 +41,18 @@ Próxima implementação proposta: validar um trecho curto — perceber a mudan�
 
 ## Combate e controles com mouse
 
-### Intenção relatada
+### Direção confirmada
 
-Combinar ataque de perto e rajadas de poder à distância. A interpretação inicial dos controles é botão esquerdo para o ataque próximo e botão direito para o ataque à distância; confirmar com o usuário antes de tratar o mapeamento como fechado.
+Combinar ataque de perto e rajadas de poder à distância. O botão esquerdo é o ataque próximo, o direito dispara à distância, e R ativa a ultimate mirando na direção do cursor.
 
 ### Decisões a testar
 
 - Se os ataques também terão entradas no teclado ou controle.
 - Alcance, velocidade, custo e recuperação de cada ataque.
 - Se a rajada pode ser repetida, carregada ou limitada por energia/cooldown.
-- Como o jogador mira e como a rajada interage com inimigos e cenário.
+- Como a rajada interage com inimigos e cenário.
 
-A V10 atual não implementa ataques de mouse nem inimigos. Começar com um ataque próximo e uma rajada simples permite testar resposta e legibilidade antes de adicionar combos ou recursos avançados.
+A V10 recebe esses controles em um recorte simples para testar resposta e legibilidade antes de adicionar combos ou recursos avançados.
 
 ### Primeiro teste implementado na V10
 
@@ -60,6 +60,7 @@ A V10 atual não implementa ataques de mouse nem inimigos. Começar com um ataqu
 - Botão direito: rajada roxa apontada pelo cursor, com intervalo entre disparos e colisão com o cenário.
 - Inimigo de teste: sombra de silhueta escura e olhos roxos, com três pontos de vida e reaparecimento após ser derrotada.
 - O inimigo fica parado neste primeiro recorte; a etapa valida controle, alcance, leitura do acerto e feedback visual antes de adicionar comportamento de combate.
+- A ultimate em R captura a direção do cursor ao ser ativada. Seu corte e sua área de acerto percorrem uma faixa de até 112 unidades, com largura de 11 unidades para cada lado da linha de mira.
 
 ## Inimigos de sombra
 
