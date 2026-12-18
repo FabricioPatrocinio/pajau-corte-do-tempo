@@ -21,6 +21,7 @@ Abra no navegador:
 - [prototipos/v5-combo-ult-espada.html](prototipos/v5-combo-ult-espada.html): personagem, combo de 3 golpes, ult com congelamento de tela e close na espada.
 - [prototipos/v6-saque-ik.html](prototipos/v6-saque-ik.html): braços articulados, saque e guarda da espada, câmera lenta.
 - [prototipos/v7-movimento.html](prototipos/v7-movimento.html): movimentação numa arena: corrida, pulo, dash e quique na parede. Teclado, controle ou toque.
+- [prototipos/v8-conceito-2d.html](prototipos/v8-conceito-2d.html): conceito 2D em silhueta com luz de recorte, noite de lua no sertão (carnaúbas e mandacarus), chamas negras e a ult completa com som e boneco de treino partido ao meio.
 
 Próximo passo: projeto Godot 4.
 
