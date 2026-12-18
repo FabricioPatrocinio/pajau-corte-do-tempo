@@ -54,11 +54,14 @@ def punho(f, x, y, a):
     c, s = math.cos(a), math.sin(a)
     for i in range(1, 12): f.px(x+c*i, y+s*i, H('5b4a5c') if i % 2 else H('1c151f')); f.px(x+c*i, y+s*i+1, H('0d0a10'))
     for d in (-2, -1, 0, 1, 2): f.px(x-s*d, y+c*d, H('8d8a94') if abs(d) < 2 else H('55525e'))
-def lamina(f, x, y, a):
+def lamina(f, x, y, a, n=None):
     c, s = math.cos(a), math.sin(a); punho(f, x, y, a+math.pi)
-    for i in range(1, LAM+1):
-        k = curva(i, LAM)*(1 if c >= 0 else -1); X, Y = x+c*i-s*k, y+s*i+c*k
-        f.px(X, Y+1, H('0b0c14')) if i < LAM-3 else None; f.px(X, Y, H('eef2ff') if i > LAM-12 else H('b4bfda'))
+    N = LAM if n is None else n; pts = []
+    for i in range(1, N+1):
+        k = (curva(i, LAM) if n is None else 0)*(1 if c >= 0 else -1); pts.append((x+c*i-s*k, y+s*i+c*k))
+    lado = (1, 0) if abs(s) > .7 else (0, 1)                    # o dorso escuro fica sempre ao lado do fio
+    for X, Y in pts[:max(0, N-3)]: f.px(X+lado[0], Y+lado[1], H('0b0c14'))
+    for i, (X, Y) in enumerate(pts): f.px(X, Y, H('eef2ff') if i > N-12 else H('b4bfda'))
 
 def corpo(P):
     f = Fig(); hx, hy = P['hip']; ln = P.get('inc', .04); ux, uy, fx, fy = math.sin(ln), -math.cos(ln), math.cos(ln), math.sin(ln)
@@ -92,7 +95,7 @@ def corpo(P):
     if cena == 'solta' and not P.get('l_frente'): lamina(f, *m1, P['esp'])
     cot, mao = ik(q(16, -2), m1, 9.2, 9, P.get('cot', 1)); f.osso(q(16.6, -2.2), cot, 1.9, 1.4, PRETO); f.osso(cot, mao, 1.4, 1, PRETO); d = math.atan2(mao[1]-cot[1], mao[0]-cot[0])
     f.px(mao[0]-math.cos(d)*.5, mao[1]-math.sin(d)*.5, H('c9ccd8'))
-    if cena == 'solta' and P.get('l_frente'): lamina(f, *mao, P['esp'])
+    if cena == 'solta' and P.get('l_frente'): lamina(f, *mao, P['esp'], P.get('n'))
     if pano == 'mao':
         f.osso((mao[0]-math.cos(d)*5, mao[1]-math.sin(d)*5), mao, 1.5, 1.5, VER, False); v = P.get('vento', 2.2); f.pano(mao[0]-2, mao[1], v, 18, w); f.pano(mao[0]-3, mao[1]+1, v-.2, 12, w+1.2)
     for X, Y, t in ((0, 0, 2), (1, 0, 3), (0, 1, 1), (1, 1, 2), (2, 0, 3)): f.px(mao[0]+math.cos(d)*1.2+X-.5, mao[1]+math.sin(d)*1.2+Y-.5, PEL[t])
@@ -121,7 +124,7 @@ def luz(im, x, y, r, cor, f=1.):
 def poe(im, fig, x, y, esp=1, alfa=1., cor=None):
     s = imagem(fig, esp, cor)
     if alfa < 1: s.putalpha(s.getchannel('A').point(lambda v: int(v*alfa)))
-    im.paste(s, (x-75, y-100), s)
+    im.paste(s, (round(x)-75, round(y)-100), s)
 def quadro(nome, lin, col): return Image.open(f'assets/gerados/{nome}.png').convert('RGBA').crop((col*100, lin*72, col*100+100, lin*72+72))
 def bicho(im, s, x, y, esp=-1):
     if esp < 0: s = s.transpose(Image.FLIP_LEFT_RIGHT)

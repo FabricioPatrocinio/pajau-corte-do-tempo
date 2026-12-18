@@ -50,3 +50,33 @@ Imagem: [pajau-conceitos-2.png](conceitos/pajau-conceitos-2.png). Continua fora 
 | Luzeiro | todas as espadas do céu, como a noite devolvendo a queda dele |
 
 Ordem sugerida: sprite novo (parado, correr, golpes), recuo, avanço, finalizações. Uma fatia por commit. Conferir em `04-ult.md` e `03-combate.md` antes de mudar o R.
+
+## A espada sempre guardada (pedido do usuário, 2026-12-18)
+
+Animação de estudo: [pajau-embainhar.gif](conceitos/pajau-embainhar.gif), feita por `ferramentas/conceito_embainhar.py`.
+
+**Ideia do usuário:** como o Vergil, Pajau avança, corta e guarda a espada. Ela é poderosa demais e pode ferir inocentes, então fica sempre na bainha.
+
+**Tempos da animação:** avanço em 0,1 s; lâmina solta, inimigo parado; a espada gira e acha a boca da bainha; entra devagar (0,8 s); para com 6 px para fora (0,4 s); fecha seco. **O corte só acontece no encaixe.** No jogo, o golpe comum usa a versão curta (cerca de 0,25 s, cancelável por esquiva e defesa); a versão inteira fica para fim de luta e finalização.
+
+**Proposta do Claude para a história:** perto de gente, o botão de ataque não saca. Ele só segura o cabo, e a mão treme.
+
+## Ultimate por estágios (pedido do usuário; números são proposta)
+
+O estágio sobe com combos e acertos sem sofrer dano. Nome provisório do medidor: **Fome da espada**.
+
+| Estágio | Pontos | O que o R faz |
+|---|---|---|
+| 1. Quieta | 0 | 2 cortes |
+| 2. Inquieta | 8 | 4 cortes |
+| 3. Acordada | 18 | 6 cortes |
+| 4. Faminta | 30 | finalização própria do monstro |
+
+- **Sobe:** acerto +1; golpe diferente do anterior +1 extra; encaixe no ritmo +2; defesa perfeita ou Corte do Instante +3.
+- **Cai:** levar dano derruba um estágio, sem zerar. Longe de luta, desce devagar.
+- **Gasta:** soltar o R volta ao estágio 1.
+- **Segurar o R** percorre os estágios já conquistados; soltar antes usa menos.
+- **Lascas da lua** continuam valendo: são o teto. Sem lasca, o teto é o estágio 1, como hoje. O estágio 4 abre ao vencer o Luzeiro.
+- **Como aparece:** na própria espada, não só em número. A bainha treme, depois vaza luz violeta, depois raios; a música acompanha.
+
+Isto substitui a escolha de nível só pelo tempo de carga (`04-ult.md`) **quando for implementado e aprovado**. Pontos de código: `nivelCarga()` em `ult.js`, `somaEstilo()` em `hud.js`, dano em `pajau.js`, `IAI` em `iaido.js`.
