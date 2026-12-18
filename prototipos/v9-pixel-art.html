@@ -186,7 +186,7 @@ flashA=Math.max(0,flashA-dt*2.5);splitT=Math.max(0,splitT-dt);
 if(!frozen)FL.forEach(f=>{f.life-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx+=Math.sin(tw*9+f.y*0.05)*20*s*dt;});for(let i=FL.length-1;i>=0;i--)if(FL[i].life<=0)FL.splice(i,1);}
 function frame(now){requestAnimationFrame(frame);const dt=Math.max(0.001,Math.min(0.05,(now-last)/1000));last=now;update(dt);
 drawWorld(wx,tw);ctx.clearRect(0,0,W,H);ctx.drawImage(wc,0,0,W,H);
-if(tint>0){const r=tint*Math.hypot(W,H);ctx.save();ctx.beginPath();ctx.arc(rootX,H/2,r,0,7);ctx.clip();ctx.globalCompositeOperation='color';ctx.fillStyle='#4b2fa8';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='multiply';ctx.fillStyle='#8f86b8';ctx.fillRect(0,0,W,H);ctx.restore();
+if(tint>0){const r=tint*Math.hypot(W,H);ctx.save();ctx.beginPath();ctx.arc(rootX,H/2,r,0,7);ctx.clip();ctx.globalCompositeOperation='saturation';ctx.fillStyle='#808080';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='multiply';ctx.fillStyle='#2a2636';ctx.fillRect(0,0,W,H);ctx.restore();
 ctx.save();ctx.strokeStyle='rgba(190,170,255,'+(0.6*(1-tint))+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(rootX,H/2,r,0,7);ctx.stroke();ctx.restore();}
 const st=pose();px.setTransform(1/PX,0,0,1/PX,0,0);px.clearRect(0,0,W,H);const info=drawChar(px,st,tc);
 if(!frozen){const rate=mode==='ult'&&ut>2.9&&ut<3.3?40:mode==='ult'&&ut<0.45?10:3;for(let i=0;i<rate;i++){if(Math.random()<0.5)flame(info.hx+rnd(-6,6)*s,info.hy+rnd(-6,6)*s,rate>8);else flame(info.Ms[0]+rnd(-8,8)*s,info.Ms[1]+rnd(-4,4)*s,rate>8);}}
