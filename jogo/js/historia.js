@@ -26,8 +26,9 @@ const GATILHOS=[
   ['lua',3060,()=>diz(EU,'A LUA... TEM UM CORTE. EU CONHEÇO ESSE CORTE.')]];
 const viu=id=>hist.visto.has(id),emLuta=()=>inimigos.some(e=>e.tipo!=='boneco'&&vivo(e)&&Math.abs(e.x-pj.x)<210);
 function passoGatilhos(){if(hist.cena!=='livre')return;
+  const b=GATILHOS.find(q=>q[0]==='besta');                                // urgente: vem antes de tudo e corta a conversa
+  if(!viu('besta')&&pj.x>=b[1]){for(const q of GATILHOS){hist.visto.add(q[0]);if(q===b)break;}legendas.length=0;balao=null;b[2]();return;}
   for(const[id,x,f]of GATILHOS){if(viu(id)||pj.x<x)continue;
-    if(id==='besta'){for(const q of GATILHOS){hist.visto.add(q[0]);if(q[0]===id)break;}legendas.length=0;balao=null;f();return;}     // urgente: corta a conversa
     if(pj.x>x+420&&id!=='casa'){hist.visto.add(id);continue;}                                                                       // ficou para trás
     if(legendas.length||balao||emLuta())return;hist.visto.add(id);f();return;}}
 // [x inicial, x final, id, texto, condição]
