@@ -6,7 +6,7 @@ const ROXO=['#ffffff','#e3b8ff','#a44dff','#4a1a8f'];
 let selo=null;
 function abreSelo(x,y,n=0,ang=0,cruz=false){selo={x,y,n,ang,cruz,t:0,s:rand(99)|0,explodiu:false};sfx.selo(n);if(n===2||Math.random()<.3)fala(sorte(FALAS_V[n]));}
 function passoVioleta(dt){if(!selo)return;const s=selo,V=VIOLETA[s.n];s.t+=dt;
-  for(const e of inimigos)if(vivo(e)&&e.tipo!=='boneco'&&Math.abs(e.x-s.x)<V.r+e.T.corpo*.5&&Math.abs(meioY(e)-s.y)<V.r){e.est='dor';e.t=0;e.vx=(s.x-e.x)*1.5;}          // presos no tempo
+  for(const e of inimigos)if(vivo(e)&&e.tipo!=='boneco'&&!e.T.chefe&&Math.abs(e.x-s.x)<V.r+e.T.corpo*.5&&Math.abs(meioY(e)-s.y)<V.r){e.est='dor';e.t=0;e.vx=(s.x-e.x)*1.5;}          // presos no tempo
   if(!s.explodiu&&s.t>=.12){s.explodiu=true;let n=0;for(const e of inimigos)if(vivo(e)&&Math.abs(e.x-s.x)<V.r+e.T.corpo*.6&&Math.abs(meioY(e)-s.y)<V.r+e.T.alt){fere(e,{dano:V.dano,dir:e.x>=s.x?1:-1,ang:rand(-.9,.9),kb:s.n===2?200:0,forca:1.4+s.n*.8,para:.05+s.n*.03,mudo:n>0});n++;}
     toca('divide',.6+s.n*.12,1.2-s.n*.15);fx.treme=Math.max(fx.treme,3+s.n*2);for(let i=0;i<8+s.n*7;i++){const a=rand(TAU),v=rand(60,260+s.n*70);solta(s.x,s.y,Math.cos(a)*v,Math.sin(a)*v,rand(.2,.55),ROXO,{a:.93,risco:1});}fx.ondas.push({x:s.x,y:s.y,r:V.r*1.35,l:.35,L:.35,c:'#c98aff',ach:1});if(s.n===2){fx.lento=.25;grito('CORTE VIOLETA','#d9a0ff');}}
   if(s.t>V.dura)selo=null;}

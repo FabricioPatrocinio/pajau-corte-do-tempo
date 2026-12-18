@@ -17,7 +17,7 @@ const brilhoRaio=()=>{const q=clima.raio;return q?q.f*Math.max(Math.exp(-q.t*13)
 function passoClima(dt){const alvo=jogo.comecou?forcaChuva(pj.x):1;clima.chuva=lerp(clima.chuva,alvo,1-Math.pow(.3,dt));
   if(clima.raio&&(clima.raio.t+=dt)>.9)clima.raio=null;
   for(let i=clima.trovoes.length-1;i>=0;i--){const q=clima.trovoes[i];if((q.t-=dt)<=0){sfx.trovao(q.f,q.p);clima.trovoes.splice(i,1);}}
-  if(hist.cena!=='cova'&&hist.cena!=='pega'&&(clima.prox-=dt)<=0&&(horaDeSilencio()||(clima.espera+=dt)>7)){clima.espera=0;clima.prox=rand(CLIMA.raioMin,CLIMA.raioMax)/Math.max(.35,clima.chuva);raioNoCeu();}}
+  if((hist.cena==='livre'||!jogo.comecou)&&(clima.prox-=dt)<=0&&(horaDeSilencio()||(clima.espera+=dt)>7)){clima.espera=0;clima.prox=rand(CLIMA.raioMin,CLIMA.raioMax)/Math.max(.35,clima.chuva);raioNoCeu();}}
 // no céu, atrás das silhuetas: elas aparecem recortadas no clarão
 function desenhaRaioCeu(cy){const b=brilhoRaio();if(b<.02)return;const q=clima.raio,s=-cy*.05;g.globalCompositeOperation='lighter';g.globalAlpha=b*.4;R(g,0,0,W,H,'#6d6ad0');g.globalAlpha=1;g.globalCompositeOperation='source-over';luz(q.x,60+s,130,'#6a6cff',b*.7);
   if(b>.1){for(const[a,c,d,e]of q.r)linha(g,a,c+s,d,e+s,b>.4?'#b9b4ff':'#6f62c8');for(const[a,c,d,e]of q.p)linha(g,a-1,c+s,d-1,e+s,'#7f6cf0',3);for(const[a,c,d,e]of q.p)linha(g,a,c+s,d,e+s,b>.25?'#ffffff':'#c9c4ff');}}

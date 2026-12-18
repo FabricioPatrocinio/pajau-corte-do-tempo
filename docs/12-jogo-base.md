@@ -27,6 +27,7 @@ Shift voltou da V10; Q (defesa) e S (descer) são novos. Os tempos e níveis da 
 | `iaido.js` | botão direito: combo de saques, ondas, bainha | `IAI` (tempos) e `SAQUES` (cortes) |
 | `violeta.js` | selo que a onda abre ao acertar | dano, raio e duração em `VIOLETA` |
 | `terreno.js` | árvores, pedras, igreja, plataformas, frutos, relatos | `ARVORES`, `PEDRAS`, `FRUTOS` |
+| `chefe.js` | Luzeiro: queda, luta, morte, cratera | `QUEDA` (tempos da cena), `GL` (golpes), `POSE` |
 | `amuletos.js` | espantalhos, roçados, amuletos | `ESPANTALHOS`, `ROCADOS`, `AMULETO` |
 | `historia.js` | cenas, falas, dicas, legendas | `GATILHOS`, `DICAS` |
 | `som.js` | arquivos e síntese | objeto `sfx` |
@@ -72,6 +73,18 @@ Pedido do usuário: espantalhos raros, sempre perto de plantação, que dão amu
 - **Lasca da lua:** +2 cortes na ult. O R começa com 2 cortes e chega a 6 com duas lascas.
 - O que foi pego continua depois da morte; só T (reiniciar) zera.
 - Para pôr outro: uma linha em `ESPANTALHOS` e um roçado em `ROCADOS`.
+
+## Primeiro boss: Luzeiro
+
+Cai do céu como cometa (ideia do usuário). Nome, visual e falas são proposta: um cangaceiro caído, de chapéu de meia-lua com estrela acesa, sorriso branco e espadas em brasa.
+
+- **Onde:** Lajedo da Queda, entre a estrada e a Boca (x de 3500 a 3940). O mapa cresceu para 4150. Só começa com a estrada limpa.
+- **Golpes:** varrida e estocada (brilho vermelho: aceitam defesa perfeita e Corte do Instante), espadas que voam (Q na hora devolve; um corte derruba) e, na fase 2, cometa com fogo rente ao chão (pular ou teleportar).
+- **Postura:** linha fina sob a vida. Cheia, ele cai tonto por 2,3 s e recebe 1,5 vez o dano.
+- **Fase 2:** com metade da vida. Varrida dupla, mais espadas, menos pausa.
+- **Morreu?** Volta direto para a luta, sem ver a cena de novo. A cena só pode ser pulada depois de vista uma vez.
+- **Ao vencer:** patuá de vida, e a Boca do Tempo abre.
+- **Para outro boss:** siga o contrato `T.chefe`; `fereChefe`, `passoChefe` e `desenhaChefe` são chamados por `inimigos.js`.
 
 ## Clima e abertura
 
@@ -140,8 +153,8 @@ Verificado em 2026-12-18, no Chrome: abertura, espada, escalada e salto entre á
 ## Próximos passos sugeridos, em ordem
 
 1. Feedback do usuário: janelas do Instante e do brilho, dificuldade, ritmo das falas. O violeta com três extensões limpa a igreja inteira; avaliar se é recompensa justa.
-2. Primeiro chefe, caindo do céu como cometa (cena em [13-historia.md](13-historia.md)), e bioma subterrâneo. O trovão e o eco de `tempestade.js` servem para a queda.
-   - Ajuste pequeno ligado a isso: a conversa da igreja continua na tela se o jogador correr até a Boca.
+2. Ajustar a dificuldade do Luzeiro com o retorno do usuário; depois, bioma subterrâneo.
+   - Ajuste pequeno: a conversa da igreja continua na tela se o jogador correr até a Boca.
 3. Vozes gravadas para as falas (hoje só texto) e guitarra original.
 4. Quicada na parede da V10, controle, amanhecer como evento da história.
 5. Ideia guardada no histórico (`b09a0c6`): lagos de pântano com reflexo da lua.

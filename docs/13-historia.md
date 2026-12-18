@@ -18,7 +18,7 @@
 1. **Cova sem dono:** chuva leve, neblina e raios. O chão se abre, ele sai da cova de terno e cai de joelhos: "Dói. Mas não é no corpo." A lápide tem o nome dele. Um pano vermelho está preso nela; o vento o leva até o pescoço dele. "Esse pano... ainda tem o cheiro de alguém." Ao pegar a espada, três raios descem.
 2. **Carnaubal:** treino com espantalhos, árvores para escalar, dicas que somem ao serem cumpridas.
 3. **Casa de taipa:** uma voz atrás da porta avisa que as bestas seguem a luz e que todos correram para a igreja.
-4. **Igreja do Último Sino:** primeira luta, com barreira de sombras. Depois, a voz reconhece o rosto: "Eu mesma te enterrei, três dias atrás." Ela reconhece o pano: "Então ela foi te ver. Antes de sumir."
+4. **Igreja do Último Sino:** primeira luta, com barreira de sombras. Depois, um senhor velho (decisão do usuário) reconhece o rosto: "Eu mesmo te enterrei, três dias atrás." Ele reconhece o pano: "Então ela foi te ver. Antes de sumir."
 5. **Estrada da Fuga:** pertences largados, mais bestas. Ele reconhece o corte na lua.
 6. **Boca do Tempo:** abre quando a estrada fica limpa. O pano muda de lado e puxa para dentro. Do outro lado, alguém chama o nome dele.
 
@@ -37,7 +37,7 @@ Quatro relatos de fugitivos ficam em lugares altos. O último diz: "Vi um homem 
 | Capítulo 2 | O nome dela |
 | Capítulo 3 | Por que ela sumiu, e se foi ela quem o acordou |
 
-## Chegada dos chefes (ideia do usuário; roteiro abaixo é proposta, ainda não implementado)
+## Chegada dos chefes (ideia do usuário; implementado com o Luzeiro em `chefe.js`, falas são proposta)
 
 Cerca de 9 s, com qualquer tecla pulando depois da primeira vez:
 
@@ -57,7 +57,7 @@ Ligação com a história: os chefes podem cair **do corte na lua**. Cada queda 
 Foi o próprio Pajau quem cortou a lua e parou a noite, antes de morrer. A espada guarda o que ele esqueceu. As bestas saem da fenda que o corte abriu. A dúvida que move o jogo: ele é a salvação ou a causa?
 
 - **Capítulo 2 (subterrâneo):** quem chama do outro lado? Primeiro chefe, usando defesa perfeita e Corte do Instante.
-- **Capítulo 3:** a mulher da igreja sabe como ele morreu.
+- **Capítulo 3:** o velho da igreja sabe como ele morreu.
 - **Final possível:** desfazer o corte traz o amanhecer, mas ele volta à cova.
 
 O código está em `jogo/js/historia.js`: `GATILHOS`, `DICAS` e `passoHistoria()`. Relatos e frutos ficam em `terreno.js`.

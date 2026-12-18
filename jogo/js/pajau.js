@@ -50,7 +50,7 @@ function passoHeroi(dt){
   else if(z0>0){pj.z+=c1-c0;let pousou=false;if(pj.vz<=0&&!pj.desce)for(const p of PLAT){const h=c1-p.y;if(pj.x>=p.x0-3&&pj.x<=p.x1+3&&z0+c1-c0>=h-1&&pj.z<=h){pj.piso=p;pj.z=h;pousou=true;break;}}
     if(pj.z<=0){pj.z=0;pousou=true;}if(pousou){pj.vz=0;sfx.pouso();poeira(pj.x,peY(),7);sopraCapim(pj.x,pj.piso?0:30,2);}}
   if(apoiado())pj.arEsq=true;
-  if(pj.est!=='esquiva'&&pj.est!=='morto')for(const e of inimigos){if(!vivo(e)||e.tipo==='boneco'||Math.abs(e.z-pj.z)>34)continue;const d=e.x-pj.x,m=e.T.corpo+12;if(Math.abs(d)<m){const s=d<0?-1:1,s2=(m-Math.abs(d))*Math.min(1,dt*16);pj.x=clamp(pj.x-s*s2*.6,22,MUNDO-60);e.x+=s*s2*.4;}}   // corpos se empurram; só a esquiva atravessa
+  if(pj.est!=='esquiva'&&pj.est!=='morto')for(const e of inimigos){if(!vivo(e)||e.tipo==='boneco'||Math.abs(e.z-pj.z)>34||(e.T.chefe&&(e.est==='ataca'||hist.cena==='queda')))continue;const d=e.x-pj.x,m=e.T.corpo+12;if(Math.abs(d)<m){const s=d<0?-1:1,s2=(m-Math.abs(d))*Math.min(1,dt*16);pj.x=clamp(pj.x-s*s2*.6,22,MUNDO-60);e.x+=s*s2*.4;}}   // corpos se empurram; só a esquiva atravessa
   if(Math.abs(pj.vx)>40&&apoiado()&&pj.est==='livre'){pj.passo+=Math.abs(pj.vx)*dt;if(pj.passo>33){pj.passo=0;sfx.passo();poeira(pj.x-pj.f*4,peY(),2,pj.f);sopraCapim(pj.x,16,pj.f*2.5);}}
   for(let i=laminas.length-1;i>=0;i--){const l=laminas[i];l.r.push([l.x,l.y]);if(l.r.length>9)l.r.shift();l.x+=l.vx*dt;l.y+=l.vy*dt;l.l-=dt;let fim=l.l<=0;
     for(const e of inimigos)if(!fim&&vivo(e)&&Math.abs(l.x-e.x)<e.T.corpo+6&&Math.abs(l.y-meioY(e))<e.T.alt+6){acertaOnda(l,e);fim=true;}

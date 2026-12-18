@@ -1,7 +1,7 @@
 // Base: tela, utilitários, entrada e fonte em pixel. Tudo em script clássico para abrir com duplo clique.
 'use strict';
 const LB=480,AB=270;let W=LB,H=AB;                         // tela base e vista atual do mundo (ver visao.js)
-const CHAO=218,MUNDO=3600,TOPO=270,TX=MUNDO-82;   // TOPO = céu extra para escalar; TX = túnel
+const CHAO=218,MUNDO=4150,TOPO=270,TX=MUNDO-82;   // TOPO = céu extra para escalar; TX = túnel
 // 1080p = escala 4 exata
 const tela=document.getElementById('jogo'),saida=tela.getContext('2d',{alpha:false});
 const buf=document.createElement('canvas');buf.width=W;buf.height=H;
