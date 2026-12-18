@@ -70,27 +70,27 @@ function posaSerafim(e,dt){let P=POSE.livreA,v=.0008;const A=e.mira,[c,s]=bracoA
   else if(e.puxa>0||e.recuo>0||e.est==='ataca'){const k=e.puxa;P={qx:-3*k,qy:-37,inc:2-3*k,m1x:c*30,m1y:-61+s*30,a:0,m2x:c*(e.recuo>0?-20:16-30*k),m2y:-61+s*(e.recuo>0?-20:16-30*k),p1x:13,p1y:0,p2x:-13,p2y:0};v=1e-8;}
   misturaPose(e,P,v,dt);}
 Object.assign(POSE,{livreA:{qx:0,qy:-40,inc:1,m1x:17,m1y:-43,a:1,m2x:-9,m2y:-36,p1x:5,p1y:-1,p2x:-6,p2y:1},plana:{qx:0,qy:-42,inc:0,m1x:24,m1y:-50,a:1,m2x:-24,m2y:-50,p1x:3,p1y:5,p2x:-3,p2y:8},voaA:{qx:0,qy:-38,inc:12,m1x:18,m1y:-40,a:1,m2x:-16,m2y:-52,p1x:-10,p1y:-8,p2x:-20,p2y:-12}});
-// ---------- a descida: sem estrondo. Ele vem devagar, e é isso que assusta ----------
-const DS={pluma:1.4,luz:6.4,desce:7.4,pousa:15.4,arma:21,tiro:24.2,corta:24.62,fim:26.6},desc={t:0};
-function comecaDescida(){Object.assign(hist,{cena:'desce',t:0,trava:true,chefe:'queda',silencio:true});chefe.feitos.clear();legendas.length=0;balao=null;pj.vx=0;desc.t=0;b3.pluma={x:pj.x-26,y:-40};if(chefe.viu)hist.t=DS.arma-.2;}
-function passoDescida(dt){const t=desc.t=hist.t,x=ARENA.cai,uma=(id,q,f)=>{if(t>=q&&!chefe.feitos.has(id)){chefe.feitos.add(id);f();}},e=chefe.e;if(pj.est!=='livre'&&pj.est!=='pose'&&t<DS.tiro)pj.est='livre';pj.vx=0;
-  uma('a',.3,()=>{calaAgua();if(mus.bus&&som.musicaOn)coro(83,som.ctx.currentTime+.4,6,.02);});uma('a2',1,()=>diz(MENINO,'MÃE... OS PASSARINHOS PARARAM.',2.8));
-  const p=b3.pluma;if(p){const n=AGUAS[2].n;if(p.y<n){p.y=Math.min(n,p.y+dt*44);p.x+=Math.sin(t*2.2)*dt*26;}else if(!p.foi){p.foi=1;ondaNaAgua(p.x,1.4);som2.gota();fala('UMA PENA.');}}
-  uma('b',DS.luz,()=>{sfx.metal(47,6,.3);if(mus.bus&&som.musicaOn)for(const[m,d]of[[59,0],[66,.8],[71,1.6],[78,2.6],[83,3.8]])coro(m,som.ctx.currentTime+.2+d,7.4-d,.028);vibra([0,.1,.3,1.4]);});
-  if(t>DS.desce&&!chefe.e)nasceSerafim(x,330);if(e&&t<DS.pousa+.1){const k=clamp((t-DS.desce)/(DS.pousa-DS.desce),0,1);e.z=330*Math.pow(1-k,1.6);e.f=-1;e.est='livre';if(Math.random()<dt*5)solta(e.x+rand(-40,40),meioY(e)+rand(-30,30),rand(-8,8),rand(6,20),rand(1.5,3),PLUMA,{onda:26,s:rand()<.3?2:1});}
-  uma('c',9.2,()=>{diz(ANTIGO,'É UM ANJO. DEUS LEMBROU DA GENTE.',3);diz(LAVA,'AJOELHA, MENINO. AJOELHA.',2.4);});
-  uma('d',DS.pousa,()=>{ondaNaAgua(x,3);ondaNaAgua(x-20,2);sfx.abalo(.35);sfx.metal(35,4,.4);vibra([0,.4,.2,.3]);fx.treme=3;});
-  uma('e',16.4,()=>{diz(MENINA,'POR QUE ELE TÁ COM OS OLHOS TAMPADOS?',2.8);});
-  if(e&&t>DS.arma-.3)e.f=-1;if(e&&t>DS.arma&&t<DS.tiro){e.est='aviso';e.g='salva';const[ox,oy]=ombro(e);e.mira=Math.atan2(chao(10162)-18-oy,10162-ox);e.puxa=smooth((t-DS.arma)/2.4);if(legendas.length<1)uma('f2',DS.arma+1.5,()=>diz(EU,'ELE TÁ MIRANDO NELA.',1.6));}
-  uma('f',DS.arma,()=>{legendas.length=0;tom('sawtooth',70,150,3,.06);sfx.coracao();});uma('f1',DS.arma+1.6,()=>sfx.coracao());
-  uma('g',DS.tiro,()=>{legendas.length=0;const a=e.mira,[ox,oy]=ombro(e);flechas.push({x:ox+Math.cos(a)*26,y:oy+Math.sin(a)*26,a,v:560,t:0,est:'cena',r:[]});e.puxa=0;e.recuo=.2;toca('corre',.7,.9);sfx.abalo(.35);const x0=pj.x;if(Math.abs(pj.x-10196)>14){some();pj.x=10196;pj.est='pose';pj.t=0;for(let i=0;i<9;i++)fx.ecos.push({x:lerp(x0,10196,i/9),y:peY(),f:-1,anim:'Run',q:i%8,l:.14+i*.04,L:.5});}pj.f=1;sfx.surge();povo.est='foge';povo.t=0;fx.lento=1.1;});
-  for(const f of flechas)if(f.est==='cena'){f.r.push([f.x,f.y]);if(f.r.length>9)f.r.shift();f.x+=Math.cos(f.a)*f.v*dt;f.y+=Math.sin(f.a)*f.v*dt;if(f.x<pj.x+26){f.est='cai';f.t=0;f.vx=90;f.vy=-240;pj.est='pose';pj.t=0;arco({ref:pj,f:1,dx:8,dy:-28,rx:64,ry:40,rot:-.3,a0:-2.2,a1:1.3,e:.42,L:.3});aco(660,.08,1.8);sfx.instante();bate(.18,6,1);vibra([0,1,.9,.2]);Object.assign(clarao,{t:.36,x:pj.x+26,y:peY()-28,a:-.5});for(let i=0;i<30;i++)solta(pj.x+26,peY()-28,rand(-260,260),rand(-240,80),rand(.2,.6),['#ffffff','#ffe9a8','#8fb4ff'],{g:260,risco:1});}}
+// ---------- a paz que não dura: a flecha chega antes dele, no meio de uma frase (pedido do usuário) ----------
+const DS={corte:1.35,tiro:40,cai:41.25,pousa:41.8,fala:42.9},desc={t:0};      // até tiro, a cena é só conversa; corte = quanto da última frase ela consegue dizer
+const FRASE_CORTADA='SENTA UM POUCO, MOÇO. AQUI ELES NUNCA VÊM, AQUI É O ÚNICO LUGAR QUE';
+function comecaDescida(){Object.assign(hist,{cena:'desce',t:0,trava:true,chefe:'queda'});chefe.feitos.clear();legendas.length=0;balao=null;pj.vx=0;desc.t=0;if(chefe.viu)comecaTiro();else{diz(EU,'A MOÇA DESSE PANO. TU VIU?',2.6);diz(LAVA,'PASSOU UMA, FAZ DIAS. SOZINHA. COM PRESSA.',3.2);diz(EU,'EU TAMBÉM TINHA PRESSA.',2.4);diz(LAVA,FRASE_CORTADA,9);}}
+function comecaTiro(){const x=pj.x+430,y=peY()-250,a=Math.atan2(peY()-24-y,pj.x-x);hist.t=desc.t=DS.tiro;hist.silencio=true;legendas.length=0;balao=null;calaAgua();pj.f=1;flechas.length=0;flechas.push({x,y,a,v:980,t:0,est:'cena',r:[]});toca('corre',.8,.8);sfx.corteAr();
+  if(mus.bus&&som.musicaOn){const t=som.ctx.currentTime;mus.ate=0;mus.bus.gain.setTargetAtTime(0,t,.02);mus.bus.gain.setTargetAtTime(.8,t+2.2,.3);}}
+function passoDescida(dt){const x=ARENA.cai,uma=(id,q,f)=>{if(hist.t>=q&&!chefe.feitos.has(id)){chefe.feitos.add(id);f();}};pj.vx=0;
+  if(desc.t<DS.tiro){hist.t=desc.t=Math.min(hist.t,DS.tiro-1);pj.est='livre';pj.f=POVO[0].X<pj.x?-1:1;if(!legendas.length||(legendas[0].texto===FRASE_CORTADA&&legendas[0].t>DS.corte))comecaTiro();return;}
+  const t=desc.t=hist.t;
+  for(const f of flechas)if(f.est==='cena'){f.r.push([f.x,f.y]);if(f.r.length>9)f.r.shift();f.x+=Math.cos(f.a)*f.v*dt;f.y+=Math.sin(f.a)*f.v*dt;if(f.x<pj.x+26){f.est='cai';f.t=0;f.vx=90;f.vy=-240;pj.est='pose';pj.t=0;pj.f=1;povo.est='foge';povo.t=0;fx.lento=.9;arco({ref:pj,f:1,dx:8,dy:-28,rx:64,ry:40,rot:-.3,a0:-2.2,a1:1.3,e:.42,L:.3});aco(660,.08,1.8);sfx.instante();bate(.2,9,1);vibra([0,1,1,.28]);Object.assign(clarao,{t:.36,x:pj.x+26,y:peY()-28,a:f.a});for(let i=0;i<30;i++)solta(pj.x+26,peY()-28,rand(-260,260),rand(-240,80),rand(.2,.6),['#ffffff','#ffe9a8','#8fb4ff'],{g:260,risco:1});}}
+  uma('p',DS.tiro+.8,()=>fala('NEM UM MINUTO.'));
+  // ele cai do céu de uma vez, sem anúncio
+  if(t>DS.cai&&!chefe.e){nasceSerafim(x,460);toca('corre',.7,.6);}const e=chefe.e;if(e&&t<DS.pousa){e.z=460*(1-Math.pow(clamp((t-DS.cai)/(DS.pousa-DS.cai),0,1),2));e.f=-1;e.est='livre';solta(e.x+rand(-26,26),meioY(e)-rand(10,60),rand(-20,20),rand(-40,20),rand(.6,1.6),PLUMA,{onda:22,s:2});}
+  if(e)uma('d',DS.pousa,()=>{e.z=0;for(let i=0;i<4;i++)ondaNaAgua(x+(i-1.5)*24,3);sfx.abalo(1);sfx.trovao(.8,0,.1);raioNoCeu(true,true);sfx.metal(35,4.6,.7);vibra([0,1,1,.45],[.5,.6,.4,.35],[.95,.25,.15,.4]);fx.treme=14;fx.ondas.push({x,y:chao(x)-6,r:190,l:.8,L:.8,c:'#ffffff'});
+    for(let i=0;i<80;i++)solta(x+rand(-30,30),chao(x)-4,rand(-230,230),rand(-420,-90),rand(.5,1.2),GOTA,{g:640,s:i%3?1:2});for(let i=0;i<40;i++)solta(x+rand(-20,20),chao(x)-rand(10,80),rand(-160,160),rand(-120,20),rand(1.2,2.8),PLUMA,{a:.95,onda:22,s:i%3?1:2});});
   if(e)e.recuo=Math.max(0,(e.recuo||0)-dt);
-  uma('h',DS.tiro+1.1,()=>{if(e)e.est='livre';diz(EU,'CORRE TODO MUNDO PRA TRÁS DA ÁGUA!',2.2);diz(SERAFIM,'EU SÓ ACERTO QUEM MERECE.',2.6);diz(EU,'ELA É UMA CRIANÇA.',2);diz(SERAFIM,'POR ISSO EU NÃO OLHO.',2.8);});
+  uma('h',DS.fala,()=>{diz(EU,'CORRE PRA TRÁS DA ÁGUA!',1.8);diz(SERAFIM,'EU SÓ ACERTO QUEM MERECE.',2.6);diz(EU,'ELA SÓ VEIO LAVAR ROUPA.',2.2);diz(SERAFIM,'POR ISSO EU NÃO OLHO.',2.8);});
   passoFlechas2(dt);if(e)posaSerafim(e,dt);if(chefe.feitos.has('h')&&!legendas.length){flechas.length=0;comecaSerafim();}}
 function passoFlechas2(dt){for(let i=flechas.length-1;i>=0;i--){const f=flechas[i];if(f.est!=='cai')continue;f.vy+=620*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.a+=dt*14;if(f.y>chao(f.x)-3)flechas.splice(i,1);}}
 // já viu a cena? um toque pula direto para a luta
-aoApertar.push(c=>{if(hist.cena!=='desce'||['KeyF','KeyM'].includes(c)||!chefe.viu||hist.t<DS.arma||legendas.length)return;vib.fila.length=0;fx.lento=0;if(!chefe.e)nasceSerafim();flechas.length=0;comecaSerafim();});
+aoApertar.push(c=>{if(hist.cena!=='desce'||['KeyF','KeyM'].includes(c)||!chefe.viu||hist.t<DS.pousa||legendas.length)return;vib.fila.length=0;fx.lento=0;if(!chefe.e)nasceSerafim();flechas.length=0;comecaSerafim();});
 INTERROGA.serafim=[[EU,'QUEM TE MANDOU?',2],[SERAFIM,'NINGUÉM MANDA MAIS. O CÉU ESVAZIOU.',3],[EU,'MENTIRA.',1.5],[SERAFIM,'ELA ESTAVA DE BRANCO. ESPERANDO POR TI.',3.2],[SERAFIM,'E TU NÃO FOI PORQUE JÁ SABIA.',3],[EU,'SABIA DO QUÊ?',1.8],[SERAFIM,'QUE O FIM ERA TEU CONVIDADO.',3.2],[EU,'VOCÊ FALA DEMAIS PRA QUEM NÃO VIU NADA.',2.8]];
 SUPLICA.serafim=[[SERAFIM,'ESPERA! EU VI O ROSTO DELA!',2.6],[EU,'COM OS OLHOS TAMPADOS?',2.2]];
 // ---------- desenho ----------
@@ -129,7 +129,5 @@ function desenhaSerafim(e,cx){if(e.est==='morto')return;const p=e.p,f=e.f,t=amb.
 // contagem da salva: um risco por flecha; aceso = repelida
 function desenhaSerafimFrente(cx,cy){if(hist.cap!==3)return;for(const f of flechas)desenhaFlecha(f,cx);const e=chefe.e,t=amb.t;
   for(const m of salva1.marcas){const x=m.x-cx,y=chao(m.x),k=1-m.t/m.L,r=lerp(24,9,k);g.globalAlpha=.4+.6*k;for(let i=0;i<30;i++){const a=i/30*TAU;R(g,x+Math.cos(a)*r,y-9+Math.sin(a)*r*.26,2,1,k>.7?'#ffffff':'#c8452f');}for(let j=0;j<220;j+=10)if(k>.55)R(g,x,y-10-j,1,5,'#ffffff');g.globalAlpha=1;}
-  const p=b3.pluma;if(p&&hist.cena==='desce'){const x=p.x-cx,a=Math.sin(t*2.2)*.6;for(let i=-6;i<=6;i++)R(g,x+Math.cos(a)*i,p.y-3+Math.sin(a)*i,2,Math.abs(i)<4?2:1,i>3?'#c3cbe0':'#ffffff');luz(x,p.y-3,14,'#ffffff',.4);}
-  if(hist.cena==='desce'&&desc.t>DS.luz&&desc.t<DS.arma){const k=smooth((desc.t-DS.luz)/2)*(1-smooth((desc.t-DS.pousa-1)/3)),x=ARENA.cai-cx;g.globalCompositeOperation='lighter';for(let i=0;i<5;i++){g.globalAlpha=.07*k;g.fillStyle='#f4f6ff';g.beginPath();g.moveTo(x-16-i*5,-cy);g.lineTo(x+16+i*5,-cy);g.lineTo(x+40+i*13,H-cy);g.lineTo(x-40-i*13,H-cy);g.fill();}g.globalAlpha=1;g.globalCompositeOperation='source-over';}
   if(!e||hist.chefe!=='luta'||e.g==='chuva'||!['aviso','ataca'].includes(e.est))return;const n=salva1.n,y=chao(e.x)-e.z-104;for(let i=0;i<n;i++){const x=e.x-cx+(i-(n-1)/2)*9,ok=i<salva1.rep,foi=i<salva1.foi;R(g,x-2,y-1,5,11,'#0c1018');R(g,x-1,y,3,9,ok?'#9fe8ff':!salva1.ok?'#4a3a44':foi?'#ffe9a8':'#8d94a8');if(ok)luz(x,y+4,10,'#9fe8ff',.7);}}
 function desenhaHudSerafim(){const e=chefe.e;if(!e||hist.chefe!=='luta'||e.est!=='tonto')return;const k=1-e.t/SF.aberto;R(g,W/2-40,40,80,2,'#1a2430');R(g,W/2-40,40,80*clamp(k,0,1),2,'#9fe8ff');}
