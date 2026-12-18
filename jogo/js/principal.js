@@ -12,7 +12,7 @@ function atualiza(dt){jogo.t+=dt;clarao.t=Math.max(0,clarao.t-dt);fx.treme=Math.
   if(fx.para>0){fx.para-=dt;return;}                                        // hit-stop: tudo segura por alguns quadros
   if(fx.lento>0){fx.lento-=dt;dt*=.3;}
   if(!ultAtiva()){passoHistoria(dt);passoVioleta(dt);passoFrutos(dt);passoAmbiente(dt);passoSom(dt);passoHeroi(dt);passoInimigos(dt);}
-  somChuva(ultAtiva()?0:clima.chuva);passoUlt(dt);passoCabelo(dt);passoPanos(dt);passoEfeitos(dt);
+  somTempestade(dt,clima.chuva,ultAtiva());passoUlt(dt);passoCabelo(dt);passoPanos(dt);passoEfeitos(dt);
   const folga=ultAtiva()?0:pj.f*26+(pj.est==='esquiva'?16*pj.f:pj.vx*.12);cam.x=lerp(cam.x,clamp(pj.x-W/2+folga,0,MUNDO-W),1-Math.pow(ultAtiva()?.004:.06,dt));cam.y=lerp(cam.y,clamp(peY()-H*(pj.piso||pj.z<=0?.49:.385),AB-H-TOPO+6,AB-H),1-Math.pow(.05,dt));passoVisao(dt);}
 function desenha(){const tr=fx.treme,cx=clamp(Math.round(cam.x+(tr>.4?(Math.random()-.5)*tr+fx.dir*tr*.3:0)),0,MUNDO-W),vy=Math.round(cam.y),cy=(tr>.4?Math.round((Math.random()-.5)*tr*.7):0)-vy;
   const vw=W,vh=H;palco(ceuQ,LB,AB);desenhaCeu(cx,vy+vh-AB);palco(G,vw,vh);g.drawImage(ceuB,0,0,W,H);desenhaCamadas(cx,vy);desenhaNeblina(cx,vy,2);g.save();g.translate(0,cy);desenhaPlano(cx);desenhaFenda(cx);if(ult.escuro>.4)desenhaCapim(cx);g.restore();desenhaChuvaLonge(cx,vy);desenhaNeblina(cx,vy,0);desenhaVeu();

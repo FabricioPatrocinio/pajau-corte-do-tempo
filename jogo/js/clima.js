@@ -2,19 +2,22 @@
 // Tudo anda com amb.t, então a chuva e os raios param no ar durante a ult.
 'use strict';
 const CLIMA={forte:760,some:1480,raioMin:5,raioMax:14,gotas:64};          // chuva cheia até "forte"; acaba em "some", antes da casa
-const clima={chuva:1,prox:4,raio:null,trovoes:[]};
+const clima={chuva:1,prox:4,espera:0,raio:null,trovoes:[]};
 const forcaChuva=x=>1-smooth((x-CLIMA.forte)/(CLIMA.some-CLIMA.forte));
 const acaso=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v);};
 
-// Raio desenhado uma vez: tronco quebrado com ramos. Sorteia lugar, distância e desenho.
-function raioNoCeu(perto=false){const x0=rand(50,W-50),fim=rand(150,196),p=[],r=[];let x=x0,y=-6;
+// Raio desenhado uma vez: tronco quebrado com ramos. Uma distância só decide brilho, atraso e força do trovão.
+// perto = cai em cima dele; mudo = quem chamou toca o próprio trovão.
+function raioNoCeu(perto=false,mudo=false){const x0=rand(50,W-50),fim=rand(150,196),p=[],r=[];let x=x0,y=-6;
   while(y<fim){const nx=x+rand(-11,11),ny=y+rand(5,13);p.push([x,y,nx,ny]);if(Math.random()<.2&&y>20){let a=nx,b=ny;const s=Math.random()<.5?-1:1;for(let i=0,n=2+rand(5)|0;i<n;i++){const c=a+s*rand(3,12),d=b+rand(3,10);r.push([a,b,c,d]);a=c;b=d;}}x=nx;y=ny;}
-  clima.raio={t:0,p,r,x:x0,f:perto?1:rand(.55,.95)};clima.trovoes.push({t:perto?.25:rand(.6,1.9),f:perto?1:rand(.35,.75)});}
+  const longe=perto?0:clamp(rand(.12,.8)+(1-clima.chuva)*.35,0,1);clima.raio={t:0,p,r,x:x0,f:1-longe*.5};if(!mudo)clima.trovoes.push({t:perto?.16:TROVAO.atraso+longe*TROVAO.porLonge,f:1-longe*.72,p:x0/W*2-1});}
+// hora certa: raio ao acaso espera a fala, a lembrança e o tema dela terminarem (no máximo 7 s)
+const horaDeSilencio=()=>!legendas.length&&!balao&&!(som.ctx&&som.ctx.currentTime<mus.ate);
 const brilhoRaio=()=>{const q=clima.raio;return q?q.f*Math.max(Math.exp(-q.t*13),q.t>.12?.75*Math.exp(-(q.t-.12)*7):0):0;};      // dois pulsos curtos
 function passoClima(dt){const alvo=jogo.comecou?forcaChuva(pj.x):1;clima.chuva=lerp(clima.chuva,alvo,1-Math.pow(.3,dt));
   if(clima.raio&&(clima.raio.t+=dt)>.9)clima.raio=null;
-  for(let i=clima.trovoes.length-1;i>=0;i--){const q=clima.trovoes[i];if((q.t-=dt)<=0){sfx.trovao(q.f);clima.trovoes.splice(i,1);}}
-  if(hist.cena!=='cova'&&(clima.prox-=dt)<=0){clima.prox=rand(CLIMA.raioMin,CLIMA.raioMax)/Math.max(.35,clima.chuva);raioNoCeu();}}
+  for(let i=clima.trovoes.length-1;i>=0;i--){const q=clima.trovoes[i];if((q.t-=dt)<=0){sfx.trovao(q.f,q.p);clima.trovoes.splice(i,1);}}
+  if(hist.cena!=='cova'&&hist.cena!=='pega'&&(clima.prox-=dt)<=0&&(horaDeSilencio()||(clima.espera+=dt)>7)){clima.espera=0;clima.prox=rand(CLIMA.raioMin,CLIMA.raioMax)/Math.max(.35,clima.chuva);raioNoCeu();}}
 // no céu, atrás das silhuetas: elas aparecem recortadas no clarão
 function desenhaRaioCeu(cy){const b=brilhoRaio();if(b<.02)return;const q=clima.raio,s=-cy*.05;g.globalCompositeOperation='lighter';g.globalAlpha=b*.4;R(g,0,0,W,H,'#6d6ad0');g.globalAlpha=1;g.globalCompositeOperation='source-over';luz(q.x,60+s,130,'#6a6cff',b*.7);
   if(b>.1){for(const[a,c,d,e]of q.r)linha(g,a,c+s,d,e+s,b>.4?'#b9b4ff':'#6f62c8');for(const[a,c,d,e]of q.p)linha(g,a-1,c+s,d-1,e+s,'#7f6cf0',3);for(const[a,c,d,e]of q.p)linha(g,a,c+s,d,e+s,b>.25?'#ffffff':'#c9c4ff');}}

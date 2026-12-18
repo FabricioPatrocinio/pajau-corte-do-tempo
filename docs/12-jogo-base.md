@@ -29,6 +29,7 @@ Shift voltou da V10; Q (defesa) e S (descer) são novos. Os tempos e níveis da 
 | `terreno.js` | árvores, pedras, igreja, plataformas, frutos, relatos | `ARVORES`, `PEDRAS`, `FRUTOS` |
 | `historia.js` | cenas, falas, dicas, legendas | `GATILHOS`, `DICAS` |
 | `som.js` | arquivos e síntese | objeto `sfx` |
+| `tempestade.js` | som do trovão com eco e da chuva | tabelas `TROVAO` e `CHUVA` |
 | `musica.js` | trilha que reage à cena, tema dela | `TEMA`, `ACORDES`, `cenaMusical()` |
 | `hud.js` | barras, estilo, lugares, título | `LUGARES`, `PATENTES` |
 | `visao.js` | recuo da câmera no alto, vulto de vermelho | `NIVEIS`, `LARGOS` |
@@ -66,6 +67,16 @@ Pedido do usuário: dash como o do Vergil. Pajau some, cruza 104 px em 0,12 s se
 - Chuva leve e neblina no cemitério e no carnaubal; a chuva some antes da casa de taipa. A neblina fica mais densa nos lugares listados em `BRUMAS`. Raios a cada 5 a 14 s, ao acaso, com trovão atrasado. Tudo depende de `amb.t`: na ult, as gotas param no ar.
 - Abertura em `COVA` (`historia.js`), 12 s, qualquer tecla pula: raio, terra rachando, ele sobe da fenda, cai de joelhos com a dor, levanta.
 - `GATILHOS` usa nomes (`casa`, `besta`...). Uma fala espera a anterior e não dispara em luta.
+
+## Som da tempestade
+
+Pedido do usuário: barulho de raio e de chuva, no momento certo e ecoando.
+
+- **Distância manda em tudo.** Em `raioNoCeu`, um só sorteio define o brilho do raio, o atraso e a força do trovão. Perto, estala e ronca logo; longe, demora até 3,4 s e só ronca. O som vem do lado em que o raio caiu.
+- **Eco:** quatro voltas, como som batendo em serras, cada uma mais fraca e mais escura.
+- **Hora certa:** raio ao acaso espera falas, lembranças e o tema dela terminarem, por até 7 s. Os raios da história (cova, espada, vulto) não esperam.
+- **Chuva:** leito grave, corpo e fio agudo, mais pingos soltos. Segue a chuva da tela e engrossa por alguns segundos depois de um raio perto.
+- **Ult:** a chuva cala e o eco fica abafado. O som volta quando o tempo volta.
 
 ## Visão do alto
 
@@ -118,7 +129,8 @@ Verificado em 2026-12-18, no Chrome: abertura, espada, escalada e salto entre á
 ## Próximos passos sugeridos, em ordem
 
 1. Feedback do usuário: janelas do Instante e do brilho, dificuldade, ritmo das falas. O violeta com três extensões limpa a igreja inteira; avaliar se é recompensa justa.
-2. Primeiro chefe na Boca do Tempo e bioma subterrâneo.
+2. Primeiro chefe, caindo do céu como cometa (cena em [13-historia.md](13-historia.md)), e bioma subterrâneo. O trovão e o eco de `tempestade.js` servem para a queda.
+   - Ajuste pequeno ligado a isso: a conversa da igreja continua na tela se o jogador correr até a Boca.
 3. Vozes gravadas para as falas (hoje só texto) e guitarra original.
 4. Quicada na parede da V10, controle, amanhecer como evento da história.
 5. Ideia guardada no histórico (`b09a0c6`): lagos de pântano com reflexo da lua.
