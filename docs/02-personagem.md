@@ -19,7 +19,7 @@ Conceito aprovado no protótipo v4.
 - Furo circular na lâmina, perto da guarda, com diâmetro proporcional à largura da lâmina (cerca de 55%) e aro dourado.
 - Furo também na bainha, alinhado com o furo da lâmina quando a espada está guardada.
 - Proporção exata: bainha com o mesmo comprimento e a mesma curva da lâmina.
-- Direção de escala no protótipo: Pajau esguio diante de uma espada de quase duas vezes a altura do sprite. A lâmina mistura o perfil limpo e veloz de uma katana com a massa e presença de um montante; os detalhes próprios do Pajau mantêm sua identidade.
+- Direção de escala aprovada para a próxima fatia: Pajau ocupa cerca de 1/5 da altura da tela e a espada empunhada mede cerca de 1,4× a altura visível do personagem. A lâmina mistura o perfil limpo e veloz de uma katana com a massa e presença de um montante; os detalhes próprios do Pajau mantêm sua identidade. Medir a silhueta visível, sem contar margens transparentes do sprite.
 - Bainha na cintura esquerda, ponta para trás.
 
 ## Próximo passo

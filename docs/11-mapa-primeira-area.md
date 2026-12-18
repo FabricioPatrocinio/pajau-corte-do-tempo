@@ -24,6 +24,10 @@ Criar um trecho pequeno e explorável do sertão noturno que dê contexto ao com
 ## Direção visual
 
 - Pixel art com agrupamentos de pixels e silhuetas claras; textura econômica no solo.
+- **Régua aprovada:** resolução lógica de 320×180 para a nova fatia, como na V10. Ampliar a tela sem suavização para manter os pixels nítidos; adaptar os sprites da V11 pelos pixels realmente visíveis, não pelo tamanho das folhas e margens transparentes.
+- Usar células de 16×16 como grade técnica para posicionamento e colisões, sem contornar cada tile nem deixar o terreno com aparência de caixas repetidas.
+- Pajau deve ocupar por volta de 1/5 da altura visível da tela (cerca de 36 px na resolução lógica). A espada, quando empunhada, mede por volta de 1,4× a altura visível do personagem (cerca de 50 px).
+- Na área de combate, o piso deve ocupar aproximadamente o quinto inferior da tela; a linha do terreno pode variar de forma suave, sem plataformas grossas dominando a composição.
 - Separar planos por escala, contraste e paleta: fundo suave, elementos de jogo legíveis em primeiro plano.
 - Piauí e sertão noturno como identidade: carnaúba reconhecível, capim seco e formas de pedra adequadas, sem virar cenário genérico de floresta medieval.
 - A espada e o personagem devem continuar sendo o foco. Vegetação não cruza o sprite durante a ação.
