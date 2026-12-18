@@ -6,6 +6,7 @@ Para sessões com o Claude, consulte também o [CLAUDE.md](../CLAUDE.md), que re
 
 ## Estado atual
 
+- **A versão jogável atual é `jogo/index.html`**, descrita em [12-jogo-base.md](12-jogo-base.md). Ela usa 480×270 e substitui a V12 como base de evolução. Os itens abaixo descrevem os protótipos de referência.
 - A V10 (`prototipos/v10-pixel-mini.html`) segue intacta como referência jogável. A V11 (`prototipos/v11-personagem-sombra.html`) inicia um teste visual separado com os dois packs escolhidos. As versões V5–V9 foram removidas da pasta ativa; continuam recuperáveis no histórico do Git.
 - A V10 usa Canvas 2D em resolução interna de 320×180, com movimento, mapa, câmera, ult, ciclo de céu e um primeiro teste de combate.
 - O mapa jogável agora tem 240 colunas (três vezes a extensão original), com duas áreas novas de plataformas e vales; a área inicial foi mantida e a borda direita virou passagem contínua.

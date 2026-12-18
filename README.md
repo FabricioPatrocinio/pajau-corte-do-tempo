@@ -19,8 +19,13 @@ Comece por [Contexto compartilhado](docs/00-contexto-compartilhado.md) para ente
 9. [Referências de personagem e inimigo](docs/09-personagem-inimigo-assets.md)
 10. [Plano da primeira fatia jogável](docs/10-plano-primeira-fatia.md)
 11. [Plano da primeira área do mapa](docs/11-mapa-primeira-area.md)
+12. [Base do jogo: arquivos, decisões e próximos passos](docs/12-jogo-base.md)
 
-## Protótipo jogável de referência
+## Jogar
+
+Abra [jogo/index.html](jogo/index.html) no navegador. É a versão atual.
+
+## Protótipos de referência
 
 Abra no navegador:
 

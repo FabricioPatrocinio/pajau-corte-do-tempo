@@ -4,10 +4,14 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 
 ## Estado agora
 
-- A fatia jogável atual é `prototipos/v12-mapa-sertao.html`. Preserve V10 e V11 como referências paralelas; não apague nem substitua versões sem pedido explícito.
-- O mapa V12 tem cinco telas, câmera lateral, cenário de sertão noturno, carnaúbas, túnel ao fundo, pulo, combate com mouse, sons e música opcional.
-- O commit mais recente é `de548b0` (`Add charged multi-pass ultimate to V12`). A ultimate ainda aguarda validação jogando no navegador.
-- Issue de playtest: [#8 — Validar ultimate carregável da V12 no gameplay](https://github.com/FabricioPatrocinio/pajau-corte-do-tempo/issues/8). Use o checklist da issue para registrar o feedback do jogador.
+- **A versão jogável atual é `jogo/index.html`.** Leia `docs/12-jogo-base.md`: mapa dos arquivos, decisões, como testar e próximos passos. Evolua essa base.
+- V10, V11 e V12 em `prototipos/` são referências; não apague nem altere sem pedido explícito.
+- Sprites em `assets/gerados/` saem de `python3 ferramentas/gerar_sprites.py`; não edite à mão.
+- Antes de entregar, rode `ferramentas/foto.mjs`, olhe as fotos e confirme que não há erros de JS.
+- Cada etapa termina com contexto atualizado, commit e push, para não ficar meio trabalho quando os tokens acabarem.
+- `assets/inspiracoes/` (arte de terceiros) e `assets/audio/sword-swing-samsterbirdies.mp3` estão fora do Git de propósito; só versionar se o usuário pedir.
+- **Git pendente:** `origin/main` tem o commit `b09a0c6` (V10 com lagos de pântano e golpe com a bainha), ausente no `main` local e em conflito com `prototipos/v10-pixel-mini.html`. O trabalho foi enviado na branch `jogo-base`. Não force o push; o usuário decide qual V10 fica.
+- Issue da ultimate: [#8](https://github.com/FabricioPatrocinio/pajau-corte-do-tempo/issues/8). Falta o feedback do jogador.
 
 ## Ultimate V12: decisão e implementação
 
@@ -21,17 +25,16 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 
 ## Próxima sessão de trabalho
 
-1. Pedir ao usuário para jogar a V12 e observar: duração da carga, clareza dos níveis, direção do movimento em mira diagonal, leitura de ida/volta, sensação do hit-stop e retorno ao ponto inicial.
-2. Ajustar a ultimate a partir desse feedback. Não mudar controles ou duração dos níveis sem registrar a decisão nos documentos.
-3. Conferir também se os ataques esquerdo/direito ficam suficientemente separados e se o pulo funciona no navegador.
-4. Continuar em fatias pequenas, deixar cada resultado pronto para o usuário validar e registrar mudanças em `docs/03-combate.md`, `docs/04-ult.md` e `docs/00-contexto-compartilhado.md`.
+1. Pedir ao usuário para jogar `jogo/index.html` e colher feedback de ritmo, peso, dificuldade e ult.
+2. Ajustar pelas tabelas `GOLPES` e `TIPOS`, sem mudar controles ou níveis da ult sem registrar a decisão.
+3. Seguir a lista de próximos passos de `docs/12-jogo-base.md`, uma fatia por vez.
 
 ## Direção do projeto e colaboração
 
 - O usuário está alternando entre Codex e Claude e quer que ambos compartilhem este repositório como fonte de contexto, reduzindo repetição e custo.
 - Prefira alterações pequenas, reversíveis e fáceis de testar; preserve arquivos e assets do usuário que já existam no workspace.
 - Após concluir uma fatia, faça commit e push para `origin/main`, conforme pedido do usuário, e anote o hash/estado no contexto quando isso ajudar a próxima sessão.
-- Não afirme que a jogabilidade foi validada sem executar e observar o jogo. Até agora, as alterações recentes não foram testadas no navegador.
+- Não afirme que a jogabilidade foi validada sem executar e observar o jogo. O que já foi verificado está em `docs/12-jogo-base.md`.
 - O usuário valoriza arte e detalhes, mas quer implementar uma coisa de cada vez para poder jogar e dar feedback.
 
 ## Ideias a considerar depois do teste
