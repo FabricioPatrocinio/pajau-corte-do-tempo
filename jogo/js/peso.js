@@ -25,6 +25,7 @@ sfx.abalo=(f=1,at=0)=>{const b=saidaPesada();if(!b)return;const c=som.ctx,t=c.cu
 function metal(m,t,dur,vol,dest,brilho=900){const c=som.ctx,q=c.createBiquadFilter(),n=c.createGain();q.type='lowpass';q.Q.value=1.4;q.frequency.setValueAtTime(90,t);q.frequency.exponentialRampToValueAtTime(brilho,t+dur*.16);q.frequency.exponentialRampToValueAtTime(110,t+dur);envelope(n,t,Math.min(.12,dur*.1),vol,dur*1.15);q.connect(n);n.connect(dest);
   for(const[k,d,v]of[[0,-11,1],[0,9,1],[-12,0,1.1],[7,5,.4]]){const o=c.createOscillator(),g1=c.createGain();o.type='sawtooth';o.frequency.value=hz(m+k);o.detune.value=d;g1.gain.value=v*.4;o.connect(g1);g1.connect(q);o.start(t);o.stop(t+dur*1.2);}}
 sfx.metal=(m=35,dur=2.6,vol=.5,at=0)=>{const b=saidaPesada();if(b)metal(m,som.ctx.currentTime+at,dur,vol,b);};
+sfx.corteAr=()=>{chiado(.14,.09,'bandpass',rand(1800,3200),700);};
 sfx.coracao=()=>{sfx.abalo(.16);sfx.abalo(.11,.21);};
 // tambor grande da luta: pele funda e batida de madeira
 function tambao(t,v){const c=som.ctx,o=c.createOscillator(),n=c.createGain(),s=c.createBufferSource(),q=c.createBiquadFilter(),m=c.createGain();o.frequency.setValueAtTime(118,t);o.frequency.exponentialRampToValueAtTime(44,t+.11);o.frequency.exponentialRampToValueAtTime(31,t+.8);envelope(n,t,.004,v,.95);o.connect(n);n.connect(mus.bus);o.start(t);o.stop(t+1);

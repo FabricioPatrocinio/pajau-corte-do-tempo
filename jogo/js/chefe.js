@@ -55,11 +55,7 @@ function viraChefe(e){chefe.fase=2;chefe.postura=0;Object.assign(e,{est:'vira',t
   if(Math.abs(pj.x-e.x)<110&&!ultAtiva()){pj.vx=Math.sign(pj.x-e.x||1)*260;}for(let i=0;i<60;i++){const a=rand(TAU),v=rand(60,320);solta(e.x,meioY(e),Math.cos(a)*v,Math.sin(a)*v,rand(.3,1),BRASA,{a:.95,risco:1});}}
 function morreChefe(e,dir){hist.chefe='morre';Object.assign(e,{hp:0,est:'cai',t:0,vx:0,z:0,vz:0});chefe.fogos.length=0;hist.cena='apaga';hist.t=0;hist.trava=true;chefe.feitos.clear();for(const s of chefe.espadas){s.est='apaga';s.t=0;}
   toca('divide',.9);sfx.instante();sfx.abalo(.95,.1);sfx.metal(35,5,.6,.4);vibra([0,1,1,.6],[.8,.5,.3,.35],[1.4,.3,.15,.3],[2,.15,0,.3]);paraRonco();fx.lento=2.2;fx.para=.22;fx.treme=12;Object.assign(clarao,{t:.42,x:e.x,y:meioY(e),a:dir>0?-.3:.3});somaEstilo(80);}
-function passoApaga(dt){const e=chefe.e,t=hist.t,uma=(id,q,f)=>{if(t>=q&&!chefe.feitos.has(id)){chefe.feitos.add(id);f();}};if(!ultAtiva()&&pj.hp>0&&pj.est!=='livre'&&t>.6)pj.est='livre';if(apoiado())pj.f=e.x>=pj.x?1:-1;
-  uma('m1',1.2,()=>{diz(LUZEIRO,'VOCÊ CORTA... IGUAL CORTOU A LUA.',3);diz(EU,'FUI EU?',2);diz(LUZEIRO,'PERGUNTA DE QUEM É O SANGUE NESSE PANO.',3.2);});
-  if(Math.random()<dt*26)solta(e.x+rand(-12,12),chao(e.x)-rand(50),rand(-6,6),rand(-60,-20),rand(.8,1.8),BRASA,{g:-14,onda:10,s:2});
-  if(chefe.feitos.has('m1')&&!legendas.length)uma('m2',0,()=>{e.est='morto';e.t=0;hist.chefe='vencido';hist.cena='livre';hist.trava=false;sfx.apaga();sfx.abalo(.4);vibra([0,.5,.4,.3],[.4,.3,.3,.4],[.9,.12,.2,.5]);fx.treme=5;fx.ondas.push({x:e.x,y:meioY(e),r:90,l:.8,L:.8,c:'#ffd68c',ach:1});
-    for(let i=0;i<170;i++)solta(e.x+rand(-15,15),chao(e.x)-rand(78),rand(-26,26),rand(-150,-16),rand(1,3),BRASA,{g:-26,a:.985,onda:22,s:rand()<.4?2:1});soltaAmuleto(e.x,'patua',40);});}
+const passoApaga=dt=>passoJuizo(dt);      // a execução fica em juizo.js
 
 // ---------- luta ----------
 const meta=(e,g)=>{e.g=g;e.est='aviso';e.t=0;e.bateu=false;e.travou=false;Object.assign(e.T,{aviso:GL[g].aviso,ativo:GL[g].ativo,rec:GL[g].rec});chefe.ultimo=g;GL[g].corpo?sfx.aviso():sfx.acende(1);};
@@ -110,6 +106,7 @@ function passoEspadas(dt){const e=chefe.e;if(!e)return;for(const s of chefe.espa
 // ---------- corpo: esqueleto com poses que se misturam ----------
 // qx,qy quadril · inc inclinação do tronco · m1 mão da espada · a ângulo da espada · m2 outra mão · p1,p2 pés. Tudo olhando para a direita.
 const POSE={
+  cruz:{qx:0,qy:-38,inc:1,m1x:32,m1y:-78,a:1.5,m2x:-32,m2y:-78,p1x:10,p1y:2,p2x:-10,p2y:2},
   livre:{qx:0,qy:-36,inc:4,m1x:17,m1y:-28,a:1.25,m2x:-13,m2y:-30,p1x:9,p1y:0,p2x:-10,p2y:0},
   ajoelha:{qx:-2,qy:-20,inc:9,m1x:17,m1y:-19,a:1.5,m2x:9,m2y:-4,p1x:11,p1y:0,p2x:-17,p2y:0},
   varreA:{qx:-5,qy:-34,inc:-5,m1x:-23,m1y:-60,a:-2.4,m2x:17,m2y:-44,p1x:15,p1y:0,p2x:-14,p2y:0},
@@ -122,7 +119,7 @@ const POSE={
   encolhe:{qx:0,qy:-19,inc:11,m1x:-14,m1y:-22,a:2.6,m2x:20,m2y:-12,p1x:12,p1y:0,p2x:-13,p2y:0},
   cai:{qx:0,qy:-38,inc:12,m1x:15,m1y:-12,a:1.5,m2x:-24,m2y:-72,p1x:5,p1y:-6,p2x:-12,p2y:-14}};
 function passoPose(e,dt){let P=POSE.livre,v=.0006;const A=e.est==='aviso',K=e.est==='ataca';
-  if(hist.cena==='queda')P=hist.t<QUEDA.levanta?POSE.ajoelha:POSE.livre;else if(e.est==='cai'||e.est==='tonto')P=POSE.ajoelha;else if(e.est==='vira')P=POSE.chama;
+  if(hist.cena==='queda')P=hist.t<QUEDA.levanta?POSE.ajoelha:POSE.livre;else if(e.est==='preso'||cerco.on)P=POSE.cruz;else if(e.est==='cai'||e.est==='tonto')P=POSE.ajoelha;else if(e.est==='vira')P=POSE.chama;
   else if(A||K){P=e.g==='varrida'?(e.dupla?(A?POSE.voltaA:POSE.voltaB):A?POSE.varreA:POSE.varreB):e.g==='estocada'?(A?POSE.furaA:POSE.furaB):e.g==='espadas'?POSE.chama:e.z>0||K?POSE.cai:POSE.encolhe;if(K)v=1e-12;}
   else if(e.est==='rec')P=e.g==='varrida'?(e.dupla?POSE.voltaB:POSE.varreB):e.g==='estocada'?POSE.furaB:e.g==='cometa'?POSE.ajoelha:POSE.livre;
   const k=1-Math.pow(v,dt),p=e.p;for(const n in P){let d=P[n]-p[n];if(n==='a')d=Math.atan2(Math.sin(d),Math.cos(d));p[n]+=d*k;}
@@ -133,7 +130,7 @@ function osso(x0,y0,x1,y1,e0,e1,T,lado=-1){const L=Math.hypot(x1-x0,y1-y0)||1,nx
 function espadaBrasa(x,y,a,L=46,calor=1){const c=Math.cos(a),s=Math.sin(a);for(let i=-9;i<=L;i+=.8){const t=i/L,m=i<0?1.1:i<3?4.6-i:2.5*(t>.8?(1-t)/.2:1)+.2;for(let o=-m;o<=m;o+=.8){const q=t*calor+Math.sin(amb.t*9+i*.5)*.05,cor=i<0?'#2a1216':q<.3?'#140a10':q<.48?'#5a1f1a':q<.68?'#c9502a':q<.88?'#ff9a45':'#ffe9b0';R(g,x+c*i-s*o,y+s*i+c*o,1,1,Math.abs(o)<.5&&t>.1&&t<.55?'#ff8a3d':cor);}}}
 function desenhaSorriso(x,y,f,k=1){for(let i=-5;i<=5;i++){const h=2.6-Math.abs(i)*.42;R(g,x+i*f*.9+f,y-Math.abs(i)*.55,1,Math.max(1,h*k),'#ffffff');}for(const i of[-3,-1,1,3])R(g,x+i*f*.9+f,y-Math.abs(i)*.55,1,1,'#d9c2b0');}
 function desenhaChefe(e,cx){if(e.est==='morto')return;const p=e.p,f=e.f,X=e.x-cx,Y=chao(e.x)-e.z,t=amb.t,cena=hist.cena==='queda';
-  const treme=e.branco>0?(Math.random()<.5?-1:1):e.est==='tonto'?Math.sin(t*30)*.6:0,qx=X+p.qx*f+treme,qy=Y+p.qy+(e.est==='livre'?Math.sin(t*2.4)*1:0),ox=qx+p.inc*f,oy=qy-25,hx=ox+p.inc*.5*f,hy=oy-11;
+  const treme=e.branco>0?(Math.random()<.5?-1:1):e.est==='tonto'||e.pavor?Math.sin(t*34)*(e.pavor?1.5:.6):0,qx=X+p.qx*f+treme,qy=Y+p.qy+(e.est==='livre'?Math.sin(t*2.4)*1:0),ox=qx+p.inc*f,oy=qy-25,hx=ox+p.inc*.5*f,hy=oy-11;
   const vis=cena?smooth((hist.t-QUEDA.levanta+.5)/.9):1;if(e.z>0||!cena)R(g,X-15,chao(e.x)+1,30*clamp(1-e.z/300,.2,1),2,'#0b0711');
   if(vis<.05){luz(hx,hy+3,14,'#ffd9b0',.3*smooth((hist.t-QUEDA.sorri)/.4));if(hist.t>QUEDA.sorri)desenhaSorriso(hx,hy+3,f,smooth((hist.t-QUEDA.sorri)/.5));return;}
   const T=e.branco>0?['#ffd68c','#ffe9c0','#ffffff','#ffffff']:chefe.fase===2?['#12070a','#2b1114','#7a2a1a','#ff9a45']:TL_,ap=e.est==='cai'?.55:1;
@@ -154,7 +151,7 @@ function desenhaChefe(e,cx){if(e.est==='morto')return;const p=e.p,f=e.f,X=e.x-cx
   // chapéu de couro em meia-lua, com a estrela acesa
   const ch=(x,y)=>{for(let i=-14;i<=14;i++){const h=Math.sqrt(1-(i/14.5)**2)*13;R(g,x+i,y-h,1,h+Math.abs(i)*.13,Math.abs(i)>12?T[3]:T[1]);R(g,x+i,y-h,1,1.6,T[3]);if(i%4===0)R(g,x+i*.82,y-h*.78,1,1,'#ffb45e');}R(g,x-14,y,29,2,T[2]);};ch(Math.round(hx),Math.round(hy-4));
   const ex=Math.round(hx),ey=Math.round(hy-10),br=e.est==='aviso'?e.t/e.T.aviso:e.est==='vira'?1:.25+.1*Math.sin(t*5);for(const[a,b]of[[0,0],[1,0],[-1,0],[0,-1],[0,1],[0,-2],[2,0],[-2,0],[-1,2],[1,2]])R(g,ex+a,ey+b,1,1,'#fff0c8');
-  braco(p.m1x,p.m1y,5,true);g.globalAlpha=1;
+  braco(p.m1x,p.m1y,5,e.est!=='preso'&&hist.chefe!=='morre');g.globalAlpha=1;
   const defende=GL[e.g].corpo,cor=defende?'#ff2f5c':'#ffb45e';luz(ex,ey,10+br*16,e.est==='aviso'?cor:'#ffb45e',(.5+br*.5)*ap*vis);
   if(e.est==='aviso'&&br>.45){const r=(br-.45)*34;R(g,ex-r,ey,r*2,1,defende?'#ff9fb5':'#ffe9b0');R(g,ex,ey-r*.6,1,r*1.2,defende?'#ff9fb5':'#ffe9b0');}
   if(e.est==='aviso'&&e.g==='estocada')for(let i=20;i<270;i+=7){const q=(i+t*180%7);if(q/270<br*1.3)R(g,X+f*q,Y-38,3,1,i%2?'#ff6f8f':'#7a2a3a');}
@@ -163,7 +160,7 @@ function desenhaChefeTras(cx){if(!chefe.e)return;for(const s of chefe.espadas){i
     if(s.est==='mira'&&s.t>0){const k=s.t/.5;for(let i=12;i<420;i+=8)if((i/420)<k*1.4&&s.y+Math.sin(s.a)*i<chao(s.x+Math.cos(s.a)*i))R(g,x+Math.cos(s.a)*i,s.y+Math.sin(s.a)*i,2,1,k>.7?'#ffe9b0':'#a8431f');}
     if(voa)for(let i=0;i<24;i++){g.globalAlpha=(1-i/24)*.6;R(g,x-Math.cos(s.a)*i*2.2,s.y-Math.sin(s.a)*i*2.2,2,2,s.est==='rebate'?'#9fc0ff':'#ff8a3d');}g.globalAlpha=s.est==='apaga'?clamp(1.6-s.t*.6,0,1):1;
     espadaBrasa(x-Math.cos(s.a)*13,s.y-Math.sin(s.a)*13,s.a,30,s.est==='apaga'?.3:1.1);g.globalAlpha=1;if(s.est!=='apaga')luz(x,s.y,20,'#ff8a3d',voa?.7:.35);}}
-function desenhaChefeFrente(cx,cy){const t=amb.t,e=chefe.e;desenhaLascas(cx,cy);
+function desenhaChefeFrente(cx,cy){const t=amb.t,e=chefe.e;desenhaCerco(cx,true);desenhaJuizo(cx,true);desenhaLascas(cx,cy);
   for(const q of chefe.fogos){const x=q.x-cx,y=chao(q.x);luz(x,y-6,24,'#ff8a3d',.7);for(let i=-7;i<=7;i++){const h=(1-Math.abs(i)/8)*17*(.75+.25*Math.sin(t*24+i*1.7));R(g,x+i,y-h,1,h,'#c9502a');R(g,x+i,y-h*.65,1,h*.65,'#ff9a45');R(g,x+i,y-h*.3,1,h*.3,'#ffe9b0');}}
   if(e&&hist.chefe==='luta'&&e.g==='cometa'&&e.est==='ataca'&&e.z>0){const k=clamp(e.t/.94,0,1),x=chefe.alvoX-cx,y=chao(chefe.alvoX),r=lerp(46,30,k);luz(x,y,r*1.4,'#ff8a3d',.3+k*.5);for(let i=0;i<40;i++){const a=i/40*TAU+t*2;if(i%4<2)R(g,x+Math.cos(a)*r,y+Math.sin(a)*r*.16,2,1,k>.65?'#ffe9b0':'#ff8a3d');}if(k>.65)for(let j=0;j<250;j+=9)R(g,x,y-j,1,4,'#a8431f');if(e.t>.94)for(let i=0;i<60;i++)R(g,x-i*.1+rand(-3,3),y-e.z-40-i*4,Math.max(1,8-i*.12),5,i<14?'#ffe9b0':i<34?'#ff9a45':'#8a2f1c');}
   if(naArena()&&hist.cena!=='queda')for(const X of[ARENA.a-8,ARENA.b+8]){const x=X-cx;if(x<-40||x>W+40)continue;luz(x,chao(X)-14,44,'#c9502a',.5);for(let i=-9;i<=9;i++){const h=(1-Math.abs(i)/10)*(34+10*Math.sin(t*5+X))*(.7+.3*Math.sin(t*13+i*2.1));R(g,x+i,chao(X)-h,1,h,'#7a2a1e');R(g,x+i,chao(X)-h*.6,1,h*.6,'#c9602c');R(g,x+i,chao(X)-h*.28,1,h*.28,'#ffb45e');}}
@@ -179,7 +176,7 @@ function desenhaEstrela(cx){if(hist.cena!=='queda')return;const q=hist.t,Q=QUEDA
   luz(x,y,18+k*18+m*46,'#ff9a45',.9*k);const r=k*7+m*20+Math.sin(amb.t*17)*1.5;for(let i=-r;i<=r;i++){const w=Math.max(1,(1-Math.abs(i)/r)*(1+m*4));R(g,x+i,y-w/2,1,w,'#fff0c8');R(g,x-w/2,y+i*.8,w,1,'#fff0c8');}for(let j=-2-m*4;j<=2+m*4;j++)R(g,x-(2+m*4-Math.abs(j)),y+j,(2+m*4-Math.abs(j))*2+1,1,'#ffffff');}
 function desenhaBarraChefe(){const e=chefe.e;if(!e||!['luta','morre'].includes(hist.chefe))return;const l=190,x=W/2-l/2+18,y=20;chefe.hpL=lerp(chefe.hpL,Math.max(0,e.hp)/e.T.hp,.06);textoS(g,LUZEIRO,x,y-9,'#ffd68c');R(g,x-1,y-1,l+2,6,'#07050d');R(g,x,y,l,4,'#2a1a1c');R(g,x,y,l*chefe.hpL,4,'#8a5a3a');const v=l*Math.max(0,e.hp)/e.T.hp;R(g,x,y,v,4,chefe.fase===2?'#ff8a3d':'#d9702f');R(g,x,y,v,1,'#ffd68c');R(g,x+l/2,y,1,4,'#07050d');
   R(g,x,y+7,l,1,'#241c30');R(g,x,y+7,l*clamp(e.est==='tonto'?1-e.t/2.3:chefe.postura/100,0,1),1,e.est==='tonto'?'#ffffff':'#ffe9b0');
-  if(chefe.titulo<3.2&&!legendas.length&&!gritos.length){const a=clamp(Math.min(chefe.titulo*3,(3.2-chefe.titulo)*1.5),0,1);g.globalAlpha=a;textoS(g,LUZEIRO,W/2,78,'#fff0c8',5,.5);riscoFino(W/2,112,0,120*outCubic(chefe.titulo),1.4,'#ffffff','#ff8a3d');textoS(g,'O PRIMEIRO QUE CAIU',W/2,120,'#ffb45e',1,.5);g.globalAlpha=1;}}
+  if(chefe.titulo<3.2&&hist.chefe==='luta'&&!legendas.length&&!gritos.length){const a=clamp(Math.min(chefe.titulo*3,(3.2-chefe.titulo)*1.5),0,1);g.globalAlpha=a;textoS(g,LUZEIRO,W/2,78,'#fff0c8',5,.5);riscoFino(W/2,112,0,120*outCubic(chefe.titulo),1.4,'#ffffff','#ff8a3d');textoS(g,'O PRIMEIRO QUE CAIU',W/2,120,'#ffb45e',1,.5);g.globalAlpha=1;}}
 // câmera: na queda mostra os dois; na luta fica entre eles sem perder o Pajau
 function focoChefe(){if(hist.cena==='queda')return lerp(pj.x,ARENA.cai,hist.t<QUEDA.mexe?.2:.5);if(!naArena()||!chefe.e||ultAtiva())return null;return clamp(lerp(pj.x,chefe.e.x,.42),pj.x-W/2+70,pj.x+W/2-70);}
 Object.assign(sfx,{

@@ -204,6 +204,14 @@ Pedido do usuário: som mais pesado contra chefes, cenas mais lentas e cinematog
 
 Decisão do usuário: nada de portal. A estrada some na névoa, Pajau entra andando e sai em outra parte do mapa. Código em `bruma.js`: `desenhaBanco` (barranco de névoa no fim do cap. 1 e começo do cap. 2), `entraNaBruma(dir)` (cena de saída, usada também no fim do cap. 2). Os dois túneis de pedra e a luz roxa da Boca do Tempo saíram. Todo capítulo novo deve começar e terminar assim.
 
+## Chefes: cerco e execução (2026-12-18)
+
+Código em `juizo.js`; todo chefe novo reutiliza.
+
+- **Cerco (R no chefe, estágio 2 em diante):** as espadas negras (5, 8 ou 12) erguem o chefe, circulam cada vez mais rápido e entram uma a uma, com explosão no fim. Tempos em `CERCO`.
+- **Execução:** ao zerar a vida, quatro espadas prendem mãos e pés e o levantam. Pajau pergunta, ele mente (`INTERROGA`, por tipo de chefe; a resposta "MENTIRA." torce as lâminas). Dez espadas passam a circular, ele treme e implora (`SUPLICA`), Pajau vira as costas e anda. O encaixe da bainha é a sentença. Cerca de 35 s; qualquer botão de ação adianta cada fala.
+- Para testar: rode com o controle desligado no teste (`navigator.getGamepads=()=>[]`), senão o Chrome headless lê o controle do usuário.
+
 ## Próximos passos sugeridos, em ordem
 
 1. Feedback do usuário: janelas do Instante e do brilho, dificuldade, ritmo das falas. O violeta com três extensões limpa a igreja inteira; avaliar se é recompensa justa.
