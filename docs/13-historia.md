@@ -31,10 +31,12 @@ Quatro relatos de fugitivos ficam em lugares altos. O último diz: "Vi um homem 
 **Definido pelo usuário:** uma estrada até uma igreja de bairro, onde todos se escondem achando que a fé vai salvá-los. **Proposta do Claude:** nomes, falas, vigília e final.
 
 1. **Estrada:** postes sem luz, um pau de arara largado, a ponte, a rua com cruzes de giz nas portas. A cada trecho, sinais de quem fugiu.
-2. **Capela de Santa Luzia:** dentro, cantam. Padre Inácio não abre a porta. Uma menina é a única que percebe quem está lutando do lado de fora.
+2. **Capela de Santa Luzia:** dentro, cantam. Padre Inácio não abre a porta. Uma criança é a única que percebe quem está lutando do lado de fora.
 3. **A vigília:** três noites segurando a porta. As velas são a fé deles; a cada batida, uma se apaga.
-4. **A porta abre:** a menina e o padre discordam sobre quem os salvou. O nome da amada aparece: **Dalva**.
+4. **A porta abre:** a criança e o padre discordam sobre quem os salvou. A amada passou por ali e disse o próprio nome, mas a criança, o padre e Pajau não conseguem lembrar. Ela é chamada de **a Menina Esquecida**.
 5. **Final:** as estrelas começam a cair. "Não era uma. Eram todas." O Luzeiro foi só o primeiro.
+
+**Decisões do usuário (2026-12-18):** a amada não tem nome revelado. Nem Pajau nem o povo da igreja lembram; use "a Menina Esquecida". O começo do jogo fica lento de propósito, para a pessoa ler e se prender à história: não acelerar nem adiantar a primeira luta. *Proposta do Claude:* o nome some da cabeça de quem o ouve; o motivo fica para o capítulo 3.
 
 ## Pistas sobre a amada (proposta, soltar devagar)
 
@@ -44,7 +46,7 @@ Quatro relatos de fugitivos ficam em lugares altos. O último diz: "Vi um homem 
 | Topo das árvores | Alguém de vermelho na pedra distante, que some no relâmpago |
 | Igreja | Uma mulher visitou o túmulo e depois sumiu |
 | Boca do Tempo | O pano puxa para dentro: ela passou por ali |
-| Capítulo 2 | O nome dela: Dalva (proposta) |
+| Capítulo 2 | Ela disse o nome na capela, e ninguém consegue guardá-lo: é a Menina Esquecida |
 | Capítulo 3 | Por que ela sumiu, e se foi ela quem o acordou |
 
 ## Chegada dos chefes (ideia do usuário; implementado com o Luzeiro em `chefe.js`, falas são proposta)
