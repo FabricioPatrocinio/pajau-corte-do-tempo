@@ -118,8 +118,9 @@ function desenhaNo(cx){const p=noPano(),x=Math.round(p[0]-cx),y=Math.round(p[1])
 // Braço da espada: nos quadros de golpe ele é desenhado aqui, para a mão acompanhar a lâmina de verdade.
 function desenhaBraco(ox,oy,mx,my){const dx=mx-ox,dy=my-oy,d=Math.min(18.5,Math.hypot(dx,dy))||1,a=Math.atan2(dy,dx),k=Math.acos(clamp(d/19,-1,1))*pj.f,cxx=ox+Math.cos(a+k)*9.5,cyy=oy+Math.sin(a+k)*9.5,X=ox+Math.cos(a)*d,Y=oy+Math.sin(a)*d;
   const t=(x0,y0,x1,y1,e,c)=>{const n=Math.ceil(Math.hypot(x1-x0,y1-y0))*1.4;for(let i=0;i<=n;i++)R(g,lerp(x0,x1,i/n)-e/2,lerp(y0,y1,i/n)-e/2,e,e,c);};
-  t(ox,oy,cxx,cyy,3.4,'#0b0b11');t(cxx,cyy,X,Y,2.6,'#0f0f16');t(ox,oy-1.3,cxx,cyy-1.3,1,'#59617f');t(cxx,cyy-1,X,Y-1,1,'#59617f');
-  R(g,X-1,Y-1,2,2,'#c9ccd8');const b=Math.atan2(Y-cyy,X-cxx);R(g,X+Math.cos(b)*2-1,Y+Math.sin(b)*2-1,3,2,'#d8cbca');R(g,X+Math.cos(b)*2-1,Y+Math.sin(b)*2+1,2,1,'#80707a');return[X+Math.cos(b)*2,Y+Math.sin(b)*2];}
+  const rx=lerp(cxx,X,.45),ry=lerp(cyy,Y,.45);t(ox,oy,cxx,cyy,3.1,'#0b0b11');t(cxx,cyy,X,Y,1.9,'#a0949c');t(cxx,cyy+.8,X,Y+.8,1,'#6f6370');t(cxx,cyy,rx,ry,2.6,'#0f0f16');t(ox,oy-1.3,cxx,cyy-1.3,1,'#59617f');t(cxx,cyy-1,rx,ry-1,1,'#59617f');
+  R(g,rx,ry+1,1,3,'#1b1d28');R(g,lerp(cxx,X,.56),lerp(cyy,Y,.56)+1,1,2,'#0f0f16');R(g,lerp(ox,cxx,.5),lerp(oy,cyy,.5),2,1,'#6c7085');      // manga rasgada: o resto do braço é pele e osso
+  const b=Math.atan2(Y-cyy,X-cxx);R(g,X+Math.cos(b)*2-1,Y+Math.sin(b)*2-1,3,2,'#d8cbca');R(g,X+Math.cos(b)*2-1,Y+Math.sin(b)*2+1,2,1,'#80707a');return[X+Math.cos(b)*2,Y+Math.sin(b)*2];}
 function desenhaHeroi(cx){const x=pj.x-cx,y=chao(pj.x)-pj.z,k=pj.piso?.8:clamp(1-pj.z/90,.3,1);if((pj.est==='cova'&&pj.z<=-55)||pj.est==='esquiva'||ult.some)return;if(pj.z>=0)R(g,x-13*k,pj.piso?y+1:chao(pj.x)+1,26*k,2,'#0b0711');
   if(pj.imune>0&&pj.esqCd<=0&&pj.hp>0&&!ultAtiva()&&(amb.t*18|0)%2)g.globalAlpha=.45;
   const m=ancora('m');let esp=null;                                       // espada: na mão só durante o golpe; parada, fica na bainha

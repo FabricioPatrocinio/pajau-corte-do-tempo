@@ -14,7 +14,8 @@ def h(s): return (int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16), 255)
 PRETO = [h(c) for c in ('08080c', '0f0f16', '1b1d28', '59617f')]
 FUNDO = [h(c) for c in ('050508', '09090e', '10111a', '232738')]
 SAPATO = [h(c) for c in ('050507', '0b0b10', '171821', '8d96b0')]
-PELE = [h(c) for c in ('4a3f48', '80707a', 'b0a1a6', 'd8cbca')]          # pálido: ele esteve enterrado
+PELE = [h(c) for c in ('3a3140', '6f6370', 'a0949c', 'cfc5c6')]          # cinza e seca: três semanas enterrado
+TERRA = [h(c) for c in ('2a1d1c', '43302a', '5e4638')]                       # terra que não saiu do pano
 CAMISA, CAMISA_S = h('c9ccd8'), h('6c7085')
 CABECA = [       # cabeça pequena (1/7 da altura); cabelo liso para trás, mecha sobre o olho, queixo marcado
     '...3444...',
@@ -22,9 +23,9 @@ CABECA = [       # cabeça pequena (1/7 da altura); cabelo liso para trás, mech
     '2334454555',
     '233444s45.',
     '23343q5@s.',
-    '22343ps5S.',
-    '2233.pssS.',
-    '1223.qpSs.',
+    '22343qq5S.',      # olho fundo
+    '2233.pSqS.',      # maçã do rosto saltada, bochecha vazia
+    '1223.qpqs.',
     '.123..qs..',
 ]
 COR = {'1': h('4c5570'), '2': h('76819c'), '3': h('a5b0c6'), '4': h('cfd7e6'), '5': h('f1f4fa'), 's': PELE[2], 'S': PELE[3], 'p': PELE[1], 'q': PELE[0], '@': h('9fe4ff')}
@@ -92,15 +93,26 @@ def desenha(P, espada=True):
     for dx, dy in ((1, 0), (1, 1), (2, 1)): T.px(mao[0]+dx, mao[1]+dy, PELE[1])
     for pe, des, tons in ((P['pes'][1 if P.get('troca') else 0], 1, FUNDO), (P['pes'][0 if P.get('troca') else 1], -.8, PRETO)):
         qd = (hip[0]+des, hip[1]); jo, to = ik(qd, (pe[0]-1, pe[1]-2.5), 12.8, 12.8, -1); g = pe[2] if len(pe) > 2 else 0
-        T.osso(qd, jo, 2.4, 1.7, tons); T.osso(jo, to, 1.7, 1.2, tons); cg, sg = math.cos(g), math.sin(g); r = lambda X, Y: (to[0]+cg*X-sg*Y, to[1]+sg*X+cg*Y)
+        T.osso(qd, jo, 2.2, 1.5, tons); T.osso(jo, to, 1.5, 1.1, tons); e = lambda a, b, t, o=0: (a[0]+(b[0]-a[0])*t+o, a[1]+(b[1]-a[1])*t)
+        if tons is PRETO:                                                     # joelho rasgado, com a pele aparecendo
+            for X, Y, t in ((0, -1, 1), (1, -1, 2), (0, 0, 2), (1, 0, 3), (-1, 0, 0), (0, 1, 1), (1, 1, 0)): T.px(jo[0]+X, jo[1]+Y, PELE[t])
+            T.px(*e(qd, jo, .45, 1), TERRA[1]); T.px(*e(qd, jo, .55), TERRA[2]); T.px(*e(jo, to, .3, -1), TERRA[1])
+        for X, n in ((-2, 2), (0, 1), (2, 3)):                                # barra da calça em fiapos
+            for k in range(n): T.px(to[0]+X-k*.4, to[1]-1+k, tons[2 if X > 0 else 1])
+        T.px(*e(jo, to, .8, 1), PELE[1]); T.px(*e(jo, to, .72), TERRA[1]); cg, sg = math.cos(g), math.sin(g); r = lambda X, Y: (to[0]+cg*X-sg*Y, to[1]+sg*X+cg*Y)
         T.poli([r(-1.6, .4), r(1.6, .4), r(5.6, 2.1), r(5.6, 2.9), r(-1.6, 2.9)], SAPATO, False); T.px(*r(4, 1.6), SAPATO[3])
     if espada and P.get('bainha', True) and P.get('cabo', True):
         for i in range(1, 12): T.px(s0[0]-c*i, s0[1]-s*i, h('5b4a5c') if i % 2 else h('1c151f')); T.px(s0[0]-c*i, s0[1]-s*i+1, h('0d0a10'))
         for d in (-2, -1, 0, 1, 2): T.px(s0[0]-s*d, s0[1]+c*d, h('8d8a94') if abs(d) < 2 else h('55525e'))
-    # paletó justo: ombro firme, cintura bem fina, barra curta
-    T.poli([q(18, -2.2), q(18.2, 2), q(16.6, 4.2), q(11, 3.1), q(6.5, 1.5), q(-2.6, 2.6), q(-2.2, -2.8), q(6.5, -1.7), q(11, -2.8), q(16.6, -4.2)], PRETO)
+    # paletó justo e gasto: ombro firme, cintura seca, barra rasgada em tiras
+    for fr, n, tom in ((-3.4, 7, 1), (-2, 4, 0), (-.6, 8, 1), (1, 5, 2), (2.6, 7, 2)):
+        for k in range(n): T.px(*q(-2-k, fr-k*(.16+ln*.5)+math.sin(k*.8+fr+P.get('onda', 0))*.5), PRETO[tom] if k < n-1 else FUNDO[2])
+    T.poli([q(18, -2.2), q(18.2, 2), q(16.6, 4.2), q(11, 2.8), q(6.5, .9), q(-2.6, 2.3), q(-2.2, -2.6), q(6.5, -1.5), q(11, -2.6), q(16.6, -4.2)], PRETO)
     for i in range(5): T.px(*q(18-i, 2.3-i*.12), CAMISA if i < 4 else CAMISA_S)
-    T.linha(q(17.5, .6), q(9, 1.1), PRETO[3]); T.linha(q(9, 1.1), q(-2, .9), PRETO[0]); T.px(*q(8, 1.2), h('a4adc6'))
+    T.linha(q(17.5, .6), q(9, 1.1), PRETO[3]); T.linha(q(9, 1.1), q(-2, .9), PRETO[0]); 
+    for alt, fr, cr in ((13, 1.9, CAMISA), (12, 1.5, CAMISA), (12, 2.4, CAMISA_S), (11, 1.9, PELE[2]), (10, 1.5, CAMISA_S), (9, 1.2, PELE[0])): T.px(*q(alt, fr), cr)      # peito aberto: camisa e osso
+    for alt, fr in ((14, -2.6), (13, -2), (12, -1.4)): T.px(*q(alt, fr), CAMISA_S)                                                              # talho nas costas
+    for alt, fr, t in ((15.5, -3, 2), (16.4, -2.2, 1), (5, -.6, 1), (3, .6, 2), (2, -.4, 1), (0, 1, 1)): T.px(*q(alt, fr), TERRA[t])
     cx, cy = q(18, 1.1); cx += cab*1.5; cy += abs(cab)*1.2; T.osso(q(16.8, .3), (cx, cy-1), 1.1, 1.1, PELE, False)
     X0, Y0 = round(cx)-5, round(cy)-9
     for j, r in enumerate(CABECA):
@@ -108,7 +120,10 @@ def desenha(P, espada=True):
             if k != '.': T.px(X0+i, Y0+j, COR[k])
     m1 = P.get('mao', (hip[0]+5, hip[1]+1))
     if P.get('braco', True):
-        cot, mao = ik(ombro_p, m1, 9.2, 9.2, P.get('cot', 1)); T.osso(ombro_p, cot, 1.9, 1.4, PRETO); T.osso(cot, mao, 1.4, 1, PRETO)
+        cot, mao = ik(ombro_p, m1, 9.2, 9.2, P.get('cot', 1)); T.osso(ombro_p, cot, 1.7, 1.2, PRETO); T.osso(cot, mao, 1, .8, PELE); e = lambda a, b, t, o=0: (a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t+o)
+        T.osso(cot, e(cot, mao, .42), 1.4, 1.3, PRETO)
+        for t, o, cr in ((.5, 1, PRETO[1]), (.58, 1.6, PRETO[2]), (.5, -1, PRETO[3]), (.3, 0, CAMISA_S), (.36, .6, PELE[2])): T.px(*e(cot, mao, t, o), cr)
+        T.px(*e(ombro_p, cot, .5, 0), CAMISA_S); T.px(*e(ombro_p, cot, .6, .6), TERRA[2])
         d = math.atan2(mao[1]-cot[1], mao[0]-cot[0]); T.px(mao[0]-math.cos(d)*.5, mao[1]-math.sin(d)*.5, CAMISA)
         for X, Y, t in ((0, 0, 2), (1, 0, 3), (0, 1, 1), (1, 1, 2), (2, 0, 3)): T.px(mao[0]+math.cos(d)*1.2+X-.5, mao[1]+math.sin(d)*1.2+Y-.5, PELE[t])
         m1 = mao
