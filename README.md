@@ -6,7 +6,7 @@ Jogo de ação 2D em pixel art, com espada, escuridão e sertão. Roda direto no
 
 ## A história
 
-O sol desceu e não voltou. Um homem sai da própria cova, de terno, sem lembrar quem era. Na lápide está o nome dele: Pajau. Preso nela, um pano vermelho com o cheiro de alguém que ele não consegue lembrar.
+O sol desceu e não voltou. Um homem sai da própria cova, de terno, sem lembrar quem era. Na lápide está o nome dele: Pajau. Preso nela, um pano vermelho com o cheiro de alguém que ele não consegue lembrar, e uma mancha que não é de terra.
 
 As bestas tomaram a estrada, o povo se escondeu nas igrejas e a lua tem um corte no meio.
 

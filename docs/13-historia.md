@@ -8,6 +8,7 @@
 - Núcleo: apocalipse. O mundo está um caos, e as pessoas se escondem e fogem das bestas.
 - Ele acorda para o caos, atormentado por não saber. Sente uma dor que é a falta de quem amou e da vida normal que tinha. Aos poucos, não sabe o que se tornou.
 - **O pano vermelho é da amada dele.** Antes de sumir, ela visitava o túmulo e deixou o pano lá. Ele descobre isso aos poucos, ao longo do jogo.
+- **O pano tem sangue, provavelmente dela (2026-12-18).** Fica em aberto, para prender a pessoa à história. Algumas pessoas sabem da moça, mas pouco, e nunca o nome. **Regra para novas falas:** cada um conta só o que viu; ninguém conclui nem confirma de quem é o sangue, o que houve com ela ou se está viva.
 - Pegar a espada chama raios.
 - **Os chefes caem do céu como cometas**, em cenas bem cinematográficas.
 - **Espantalhos guardam amuletos** que aumentam a vida ou os cortes da ult. As lascas da lua são proposta: pedaços que caíram quando ela foi cortada.
@@ -18,7 +19,7 @@
 1. **Cova sem dono:** chuva leve, neblina e raios. O chão se abre, ele sai da cova de terno e cai de joelhos: "Dói. Mas não é no corpo." A lápide tem o nome dele. Um pano vermelho está preso nela; o vento o leva até o pescoço dele. "Esse pano... ainda tem o cheiro de alguém." Ao pegar a espada, três raios descem.
 2. **Carnaubal:** treino com espantalhos, árvores para escalar, dicas que somem ao serem cumpridas.
 3. **Casa de taipa:** uma voz atrás da porta avisa que as bestas seguem a luz e que todos correram para a igreja.
-4. **Igreja do Último Sino:** primeira luta, com barreira de sombras. Depois, um senhor velho (decisão do usuário) reconhece o rosto: "Eu mesmo te enterrei, três dias atrás." Ele reconhece o pano: "Então ela foi te ver. Antes de sumir."
+4. **Igreja do Último Sino:** primeira luta, com barreira de sombras. Depois, um senhor velho (decisão do usuário) reconhece o rosto: "Eu mesmo te enterrei, três dias atrás." Ele viu uma moça desconhecida no enterro, com um pano parecido, sem a mancha. Ninguém a viu depois.
 5. **Estrada da Fuga:** pertences largados, mais bestas. Ele reconhece o corte na lua.
 6. **Boca do Tempo:** abre quando a estrada fica limpa. O pano muda de lado e puxa para dentro. Do outro lado, alguém chama o nome dele.
 
@@ -33,7 +34,7 @@ Quatro relatos de fugitivos ficam em lugares altos. O último diz: "Vi um homem 
 1. **Estrada:** postes sem luz, um pau de arara largado, a ponte, a rua com cruzes de giz nas portas. A cada trecho, sinais de quem fugiu.
 2. **Capela de Santa Luzia:** dentro, cantam. Padre Inácio não abre a porta. Uma criança é a única que percebe quem está lutando do lado de fora.
 3. **A vigília:** três noites segurando a porta. As velas são a fé deles; a cada batida, uma se apaga.
-4. **A porta abre:** a criança e o padre discordam sobre quem os salvou. A amada passou por ali e disse o próprio nome, mas a criança, o padre e Pajau não conseguem lembrar. Ela é chamada de **a Menina Esquecida**.
+4. **A porta abre:** a criança e o padre discordam sobre quem os salvou. Uma moça passou por ali, com sangue na manga, e disse o próprio nome, mas a criança, o padre e Pajau não conseguem lembrar. Ela é chamada de **a Menina Esquecida**.
 5. **Final:** as estrelas começam a cair. "Não era uma. Eram todas." O Luzeiro foi só o primeiro.
 
 **Decisões do usuário (2026-12-18):** a amada não tem nome revelado. Nem Pajau nem o povo da igreja lembram; use "a Menina Esquecida". O começo do jogo fica lento de propósito, para a pessoa ler e se prender à história: não acelerar nem adiantar a primeira luta. *Proposta do Claude:* o nome some da cabeça de quem o ouve; o motivo fica para o capítulo 3.
@@ -44,10 +45,12 @@ Quatro relatos de fugitivos ficam em lugares altos. O último diz: "Vi um homem 
 |---|---|
 | Cova | O pano tem um cheiro que ele conhece, sem saber de quem |
 | Topo das árvores | Alguém de vermelho na pedra distante, que some no relâmpago |
-| Igreja | Uma mulher visitou o túmulo e depois sumiu |
-| Boca do Tempo | O pano puxa para dentro: ela passou por ali |
-| Capítulo 2 | Ela disse o nome na capela, e ninguém consegue guardá-lo: é a Menina Esquecida |
-| Capítulo 3 | Por que ela sumiu, e se foi ela quem o acordou |
+| Carnaubal | O pano tem uma mancha que não é de terra |
+| Igreja | Uma moça que ninguém conhecia estava no enterro; o pano dela não tinha a mancha |
+| Luzeiro | "Pergunta de quem é o sangue nesse pano." Primeira vez que alguém diz sangue |
+| Boca do Tempo | O pano puxa para dentro, sem explicação |
+| Capítulo 2 | Uma moça passou com sangue na manga, talvez nem dela. Disse o nome na capela, e ninguém consegue guardá-lo: é a Menina Esquecida |
+| Capítulo 3 | Nova pista sobre o sumiço, sem fechar a pergunta |
 
 ## Chegada dos chefes (ideia do usuário; implementado com o Luzeiro em `chefe.js`, falas são proposta)
 

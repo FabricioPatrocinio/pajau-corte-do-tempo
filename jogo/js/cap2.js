@@ -58,7 +58,7 @@ GATILHOS.push(
   ['c2mao',6110,()=>doi('EU SABIA REZAR. ALGUÉM ME ENSINOU SEGURANDO MINHA MÃO.')],
   ['c2car',6300,()=>{sfx.pranto();diz(EU,'ESSE CHORO NÃO É DE GENTE.');}],
   ['c2giz',6905,()=>diz(EU,'TODA PORTA COM UMA CRUZ DE GIZ. E NINGUÉM DENTRO.')],
-  ['c2canto',7640,()=>{diz(EU,'TÃO CANTANDO.');doi('ESSA MÚSICA... ELA CANTAVA ESSA MÚSICA.');}]);
+  ['c2canto',7640,()=>{diz(EU,'TÃO CANTANDO.');doi('ESSA MÚSICA... ALGUÉM CANTAVA ISSO PRA MIM.');}]);
 DICAS.push([5540,6020,'costas','O TELEPORTE ATRAVESSA O INIMIGO: ATAQUE PELAS COSTAS'],[6320,6760,'lamento','CORTE O LAMENTO NO AR, OU DEFENDA NA HORA E ELE VOLTA']);
 const vig={est:'nada',onda:0,fe:10,feV:10,t:0,fila:[],porta:0,golpe:0,estrelas:0};
 const ONDAS=[[[0,'lobo',-1],[.6,'lobo',1],[2.2,'lobo',-1],[4,'cangaceiro',1]],[[0,'penitente',-1],[1,'carpideira',1],[3,'lobo',-1],[4.5,'penitente',1],[7,'lobo',1]],[[0,'cangaceiro',-1],[.4,'cangaceiro',1],[3,'carpideira',-1],[4,'penitente',1],[7,'carpideira',1],[8,'penitente',-1],[10,'lobo',-1],[10.5,'lobo',1]]];
@@ -87,7 +87,7 @@ function passoCenas2(dt){const t=hist.t,uma=(id,q,f)=>{if(t>=q&&!hist.visto.has(
   if(hist.cena==='porta'){if(!legendas.length){hist.cena='livre';hist.trava=false;vig.onda=0;comecaOnda();}return true;}
   if(hist.cena==='amem'){if(pj.est!=='morto'&&apoiado()&&pj.est!=='livre'&&t>.5)pj.est='livre';const alvo=C2.porta-74;if(t>.8&&t<6&&Math.abs(pj.x-alvo)>5&&!ultAtiva()){const s=Math.sign(alvo-pj.x);pj.x+=s*Math.min(110*dt,Math.abs(alvo-pj.x));pj.vx=s*60;pj.f=s;}else if(t>.8){pj.vx=0;pj.f=1;}
     vig.porta=smooth((t-3)/1.8);uma('am1',3,()=>{sfx.range();vig.fe=10;});
-    uma('am2',5,()=>{diz(PADRE,'PAROU. DEUS OUVIU A GENTE.',2.8);diz(CRIANCA,'NÃO FOI DEUS, PADRE. FOI ELE.',2.8);diz(PADRE,'E QUEM TU ACHA QUE MANDOU ELE, CRIANÇA?',3.4);diz(CRIANCA,'A MOÇA DO PANO VERMELHO DISSE QUE TU VINHA.',3.4);diz(EU,'QUE MOÇA?',1.8);diz(CRIANCA,'ELA DISSE O NOME. EU REPETI PRA NÃO ESQUECER.',3.4);diz(EU,'E QUAL ERA?',1.8);diz(CRIANCA,'...ESQUECI.',2.4);diz(PADRE,'EU TAMBÉM OUVI. ESSE NOME NÃO FICA EM NINGUÉM.',3.6);});
+    uma('am2',5,()=>{diz(PADRE,'PAROU. DEUS OUVIU A GENTE.',2.8);diz(CRIANCA,'NÃO FOI DEUS, PADRE. FOI ELE.',2.8);diz(PADRE,'E QUEM TU ACHA QUE MANDOU ELE, CRIANÇA?',3.4);diz(CRIANCA,'UMA MOÇA PASSOU AQUI. DISSE QUE TU VINHA.',3.4);diz(EU,'QUE MOÇA?',1.8);diz(CRIANCA,'NÃO SEI. TINHA SANGUE NA MANGA DELA.',3);diz(PADRE,'SE ERA DELA, ELA NÃO DISSE.',2.8);diz(CRIANCA,'ELA DISSE O NOME. EU REPETI PRA NÃO ESQUECER.',3.4);diz(EU,'E QUAL ERA?',1.8);diz(CRIANCA,'...ESQUECI.',2.4);diz(PADRE,'EU TAMBÉM OUVI. ESSE NOME NÃO FICA EM NINGUÉM.',3.6);});
     if(hist.visto.has('am2')&&!legendas.length)uma('am3',0,()=>{hist.t=20;hist.pontada=1.5;sfx.pulso();lembra();fala('NEM EM MIM.');hist.nome=3.5;});
     uma('am4',24,()=>{diz(EU,'ELA FOI PRA ONDE?',2);diz(CRIANCA,'PRA ONDE AS ESTRELAS TÃO CAINDO.',3.4);});
     if(hist.visto.has('am4')&&!legendas.length)uma('am5',0,()=>{hist.t=40;hist.cena='estrelas';vig.estrelas=.01;sfx.cometa();});return true;}

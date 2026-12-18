@@ -14,6 +14,7 @@ const GATILHOS=[
   ['nome',ESPADA+60,()=>fala('POR QUE TEM O MEU NOME NAQUELA PEDRA?')],
   ['cafe',500,()=>doi('LEMBRO DO CHEIRO DE CAFÉ. NÃO LEMBRO DE QUEM FAZIA.')],
   ['arvore',760,()=>diz(EU,'ESSAS ÁRVORES... DÁ PRA VER LONGE LÁ DE CIMA.')],
+  ['mancha',960,()=>fala('TEM UMA MANCHA NESSE PANO. NÃO É TERRA.')],
   ['falta',1180,()=>doi('NÃO SINTO FRIO. NEM FOME. SÓ FALTA.')],
   ['luz',1460,()=>diz(EU,'LUZ. TEM ALGUÉM VIVO.')],
   ['casa',1555,()=>{diz(VOZ,'VAI EMBORA! ELES SEGUEM A LUZ!');diz(EU,'ELES QUEM?');diz(VOZ,'AS BESTAS. O MUNDO ACABOU, MOÇO.');diz(VOZ,'QUEM SOBROU CORREU PRA IGREJA.');}],
@@ -63,7 +64,7 @@ function desenhaPega(cx){if(hist.cena!=='pega')return;const[X,y]=pontaEspada(),x
 // O pano que ela deixou: preso na lápide, o vento o leva até a mão dele.
 function desenhaPanoDela(cx){if(hist.pano)return;const t=amb.t,C=COVA,k=hist.cena==='cova'?smooth((hist.t-C.pano)/(C.preso-C.pano)):0,lx=TUMULO-30,ly=chao(TUMULO)-30,p=noPano(),x0=lerp(lx,p[0],k)+Math.sin(k*Math.PI)*-16-cx,y0=lerp(ly,p[1],k)-Math.sin(k*Math.PI)*34;
   luz(x0,y0+6,16,'#e0283f',.35);for(let i=0;i<24;i++){const u=i/23,v=lerp(.25,.95,k),x=x0+(k>0?-1:-.35)*i*v*1.1-Math.sin(t*3-i*.35)*u*3,y=y0+i*lerp(.85,.25,k)+Math.sin(t*(4+k*6)-i*.45)*u*(2+k*4);R(g,x-1,y-1,5,5,'#06070f');}
-  for(let i=0;i<24;i++){const u=i/23,v=lerp(.25,.95,k),x=x0+(k>0?-1:-.35)*i*v*1.1-Math.sin(t*3-i*.35)*u*3,y=y0+i*lerp(.85,.25,k)+Math.sin(t*(4+k*6)-i*.45)*u*(2+k*4),d=Math.sin(i*.6-t*5);R(g,x,y,3,3,d>.3?PANO_DELA[2]:PANO_DELA[1]);R(g,x,y,2,1,d>.6?PANO_DELA[3]:PANO_DELA[2]);}
+  for(let i=0;i<24;i++){const u=i/23,v=lerp(.25,.95,k),x=x0+(k>0?-1:-.35)*i*v*1.1-Math.sin(t*3-i*.35)*u*3,y=y0+i*lerp(.85,.25,k)+Math.sin(t*(4+k*6)-i*.45)*u*(2+k*4),d=Math.sin(i*.6-t*5);const m=naMancha(u,i%3/3);R(g,x,y,3,3,m?MANCHA[0]:d>.3?PANO_DELA[2]:PANO_DELA[1]);R(g,x,y,2,1,m?MANCHA[1]:d>.6?PANO_DELA[3]:PANO_DELA[2]);}
   if(!k){R(g,x0-5,y0-1,10,3,PANO_DELA[1]);R(g,x0-5,y0-1,10,1,PANO_DELA[2]);}}
 // moldura escura que aperta e solta com a dor
 function desenhaPontada(){if(hist.pontada<=0||!jogo.comecou)return;const k=hist.pontada/1.5,b=k*(.55+.45*Math.sin(k*18));g.globalAlpha=clamp(b,0,1);g.drawImage(amb.vinheta,0,0);g.drawImage(amb.vinheta,0,0);g.globalAlpha=1;}
@@ -83,9 +84,9 @@ function passoHistoria(dt){hist.t+=dt;hist.aviso=Math.max(0,hist.aviso-dt);hist.
     else if(pj.x>ESPADA+44){pj.x=ESPADA+44;if(!hist.aviso){hist.aviso=4;fala('AQUELE BRILHO... NÃO POSSO DEIXAR.');}}}
   passoGatilhos();
   if(viu('besta')&&!hist.igreja){if(pj.x>BARREIRA-14){pj.x=BARREIRA-14;if(!hist.aviso){hist.aviso=5;fala('AS SOMBRAS FECHARAM O CAMINHO.');}}
-    if(hist.luta&&!restam(2000,BARREIRA)){hist.igreja=true;sfx.estoura();sfx.sino();diz(VELHO,'PAROU... VOCÊ MATOU ELES?');diz(VELHO,'ESPERA, MEU FILHO. EU CONHEÇO ESSE ROSTO.');diz(VELHO,'EU MESMO TE ENTERREI, TRÊS DIAS ATRÁS.',4);diz(EU,'ENTÃO QUEM FOI QUE ME ACORDOU?');diz(VELHO,'ESSE PANO NO TEU PESCOÇO... ONDE VOCÊ ACHOU?');diz(EU,'TAVA NA MINHA PEDRA.');diz(VELHO,'ENTÃO ELA FOI TE VER. ANTES DE SUMIR.',4);diz(VELHO,'ELES SAEM DE UM BURACO NO FIM DA ESTRADA. A BOCA DO TEMPO.',4.5);}}
+    if(hist.luta&&!restam(2000,BARREIRA)){hist.igreja=true;sfx.estoura();sfx.sino();diz(VELHO,'PAROU... VOCÊ MATOU ELES?');diz(VELHO,'ESPERA, MEU FILHO. EU CONHEÇO ESSE ROSTO.');diz(VELHO,'EU MESMO TE ENTERREI, TRÊS DIAS ATRÁS.',4);diz(EU,'ENTÃO QUEM FOI QUE ME ACORDOU?');diz(VELHO,'ESSE PANO NA TUA BAINHA... ONDE VOCÊ ACHOU?');diz(EU,'TAVA NA MINHA PEDRA.');diz(VELHO,'TINHA UMA MOÇA NO TEU ENTERRO. FICOU LONGE, NÃO FALOU COM NINGUÉM.',4.5);diz(VELHO,'O PANO ERA PARECIDO. MAS NÃO TINHA ESSA MANCHA.',4);diz(EU,'QUEM ERA ELA?',1.8);diz(VELHO,'NINGUÉM AQUI SABE. E NINGUÉM VIU DEPOIS.',3.6);diz(VELHO,'ELES SAEM DE UM BURACO NO FIM DA ESTRADA. A BOCA DO TEMPO.',4.5);}}
   for(const r of RELATOS){if(hist.lidos.has(r[0]))continue;if(Math.abs(pj.x-r[0])<15&&Math.abs(pj.z-r[1])<26){hist.lidos.add(r[0]);sfx.papel();diz('RELATO '+hist.lidos.size+'/'+RELATOS.length,r[2],4.5);somaEstilo(20);}}
-  if(hist.cap===1&&passagemAberta()){if(!hist.visto.has('p')){hist.visto.add('p');sfx.parar();sfx.sino();diz(EU,'A BOCA ABRIU.');diz(EU,'O PANO DELA... TÁ PUXANDO PRA LÁ.');}if(Math.abs(pj.x-TX)<10&&pj.z<=0){hist.cena='fim';hist.trava=true;hist.fim=0;pj.vx=0;sfx.estoura();fechaCapitulo();}}
+  if(hist.cap===1&&passagemAberta()){if(!hist.visto.has('p')){hist.visto.add('p');sfx.parar();sfx.sino();diz(EU,'A BOCA ABRIU.');diz(EU,'O PANO... TÁ PUXANDO PRA LÁ.');}if(Math.abs(pj.x-TX)<10&&pj.z<=0){hist.cena='fim';hist.trava=true;hist.fim=0;pj.vx=0;sfx.estoura();fechaCapitulo();}}
   if(hist.cena==='livre'&&viu('sino')&&!hist.igreja){hist.sino-=dt;if(hist.sino<0){hist.sino=11;sfx.sino();}}
   if(Math.abs(pj.vx)>60&&hist.t>3)feito('anda');if(!pj.piso&&pj.z>20)feito('pulo');if(pj.piso&&pj.z>70)feito('sobe');if(pj.est==='esquiva')feito('esquiva');if(pj.combo===3)feito('combo');if(ult.fase==='corte')feito('ult');if(pj.contra>0)feito('defesa');if(clarao.t>0)feito('instante');
   hist.dica=null;for(const d of DICAS)if(pj.x>=d[0]&&pj.x<d[1]&&!hist.feitos.has(d[2])){hist.dica=textoDica(d);break;}}

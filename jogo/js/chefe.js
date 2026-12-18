@@ -53,7 +53,7 @@ function viraChefe(e){chefe.fase=2;chefe.postura=0;Object.assign(e,{est:'vira',t
 function morreChefe(e,dir){hist.chefe='morre';Object.assign(e,{hp:0,est:'cai',t:0,vx:0,z:0,vz:0});chefe.fogos.length=0;hist.cena='apaga';hist.t=0;hist.trava=true;chefe.feitos.clear();for(const s of chefe.espadas){s.est='apaga';s.t=0;}
   toca('divide',.9);sfx.instante();fx.lento=.9;fx.treme=9;Object.assign(clarao,{t:.42,x:e.x,y:meioY(e),a:dir>0?-.3:.3});somaEstilo(80);}
 function passoApaga(dt){const e=chefe.e,t=hist.t,uma=(id,q,f)=>{if(t>=q&&!chefe.feitos.has(id)){chefe.feitos.add(id);f();}};if(!ultAtiva()&&pj.hp>0&&pj.est!=='livre'&&t>.6)pj.est='livre';if(apoiado())pj.f=e.x>=pj.x?1:-1;
-  uma('m1',1.2,()=>{diz(LUZEIRO,'VOCÊ CORTA... IGUAL CORTOU A LUA.',3);diz(EU,'FUI EU?',2);diz(LUZEIRO,'PERGUNTA PRA DONA DESSE PANO.',3.2);});
+  uma('m1',1.2,()=>{diz(LUZEIRO,'VOCÊ CORTA... IGUAL CORTOU A LUA.',3);diz(EU,'FUI EU?',2);diz(LUZEIRO,'PERGUNTA DE QUEM É O SANGUE NESSE PANO.',3.2);});
   if(Math.random()<dt*26)solta(e.x+rand(-12,12),chao(e.x)-rand(50),rand(-6,6),rand(-60,-20),rand(.8,1.8),BRASA,{g:-14,onda:10,s:2});
   if(chefe.feitos.has('m1')&&!legendas.length)uma('m2',0,()=>{e.est='morto';e.t=0;hist.chefe='vencido';hist.cena='livre';hist.trava=false;sfx.apaga();fx.treme=5;fx.ondas.push({x:e.x,y:meioY(e),r:90,l:.8,L:.8,c:'#ffd68c',ach:1});
     for(let i=0;i<170;i++)solta(e.x+rand(-15,15),chao(e.x)-rand(78),rand(-26,26),rand(-150,-16),rand(1,3),BRASA,{g:-26,a:.985,onda:22,s:rand()<.4?2:1});soltaAmuleto(e.x,'patua',40);});}

@@ -99,6 +99,8 @@ const noPano=()=>ancora(hist.espada?'b':'m');
 const PANOS=[
   {id:'dela',dx:0,dy:0,n:11,seg:2.2,l:[2.6,1.6],peso:105,vento:230,c:PANO_DELA},
   {id:'dela',dx:-.5,dy:1,n:7,seg:2.1,l:[2,1.2],peso:140,vento:190,c:PANO_DELA}];
+// Mancha seca no pano: sangue, talvez dela. O jogo nunca confirma de quem é (decisão do usuário).
+const MANCHA=['#2a0409','#4a0a12'],naMancha=(u,q)=>Math.abs(u-.5+Math.sin(q*7)*.05)<.17||Math.abs(u-.8)<.04&&q>.3;
 const temPano=()=>hist.pano;
 function passoPanos(dt){if(dt<=0)return;if(!pj.panos)pj.panos=PANOS.map(()=>[]);
   PANOS.forEach((P,k)=>{const c=pj.panos[k],b=noPano(),bx=b[0]+P.dx*pj.f,by=b[1]+P.dy;
@@ -110,7 +112,7 @@ function passoPanos(dt){if(dt<=0)return;if(!pj.panos)pj.panos=PANOS.map(()=>[]);
 function desenhaPanos(cx,id){if(!pj.panos)return;PANOS.forEach((P,k)=>{if(P.id!==id)return;const c=pj.panos[k];
   for(let passe=0;passe<2;passe++)for(let i=1;i<c.length;i++){const a=c[i-1],p=c[i],dx=p.x-a.x,dy=p.y-a.y,d=Math.hypot(dx,dy)||1,n=Math.ceil(d*1.3);let nx=-dy/d,ny=dx/d;if(ny>0||(ny===0&&nx<0)){nx=-nx;ny=-ny;}
     for(let j=0;j<n;j++){const u=(i-1+j/n)/(c.length-1),L=lerp(P.l[0],P.l[1],u),x=lerp(a.x,p.x,j/n)-cx,y=lerp(a.y,p.y,j/n);if(!passe)continue;
-      const dobra=Math.sin(u*9-amb.t*5+k);for(let o=-L/2;o<=L/2;o+=.9){const q=o/L+.5;R(g,x+nx*o,y+ny*o,1,1,P.c[q>.84?3:q+dobra*.18>.5?2:q>.14?1:0]);}}}});}
+      const dobra=Math.sin(u*9-amb.t*5+k);for(let o=-L/2;o<=L/2;o+=.9){const q=o/L+.5;R(g,x+nx*o,y+ny*o,1,1,naMancha(u,q)?MANCHA[q>.6?1:0]:P.c[q>.84?3:q+dobra*.18>.5?2:q>.14?1:0]);}}}});}
 function desenhaNo(cx){const p=noPano(),x=Math.round(p[0]-cx),y=Math.round(p[1]);if(hist.espada)for(const[a,c]of[[-1,1],[0,2],[1,3]])R(g,x+a*pj.f,y-1-(a===0?1:0),1,4,PANO_DELA[c]);else{R(g,x-2,y-2,4,1,PANO_DELA[3]);R(g,x-2,y-1,4,2,PANO_DELA[2]);R(g,x-1,y+1,3,1,PANO_DELA[1]);}}
 // Braço da espada: nos quadros de golpe ele é desenhado aqui, para a mão acompanhar a lâmina de verdade.
 function desenhaBraco(ox,oy,mx,my){const dx=mx-ox,dy=my-oy,d=Math.min(18.5,Math.hypot(dx,dy))||1,a=Math.atan2(dy,dx),k=Math.acos(clamp(d/19,-1,1))*pj.f,cxx=ox+Math.cos(a+k)*9.5,cyy=oy+Math.sin(a+k)*9.5,X=ox+Math.cos(a)*d,Y=oy+Math.sin(a)*d;
