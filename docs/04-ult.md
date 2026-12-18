@@ -4,25 +4,34 @@ Inspirada na sensação do corte que para a tela, com identidade própria.
 
 Sensação do corte: limpo, preciso e elegante, na pegada dos cortes do Vergil (DMC), sem copiar golpes, poses ou efeitos específicos dele.
 
-A ult começa com a espada embainhada: o corte é o próprio saque, e o risco atravessa a tela bem no meio, na horizontal. A V10 mantém uma implementação jogável simplificada para servir de referência.
+A ult começa com a espada embainhada. A implementação simplificada da V10 serve apenas de referência; a sequência abaixo é a direção nova para validar no protótipo.
 
-## Sequência
+## Sequência proposta para o próximo protótipo
 
-1. O personagem ergue a espada (pose de ult).
-2. O tempo congela: inimigos e também pessoas ao redor (aliados, NPCs) ficam travados no lugar.
-3. Uma energia enche o ambiente, como uma onda que cobre todos os personagens e a sala (não é água literal, é energia preenchendo o espaço).
-4. A cor de todo o ecossistema muda: cenário e personagens assumem outra paleta enquanto o tempo está parado.
-5. O personagem dá um corte fino em forma de lâmina, orientado pela mira e limitado pelo alcance.
-6. A cena escura retorna à paleta normal, o tempo volta e o dano aparece. Evitar um clarão branco que esconda o desenho do corte.
+1. **Preparação curta:** Pajau leva a mão à bainha e saca a espada; o cenário escurece e o som/pose deixam claro que a ult começou.
+2. **Primeira passagem:** seguindo a direção capturada do cursor e dentro do alcance, ele atravessa o alvo com um corte fino. O movimento deve ler como deslocamento rápido do personagem, não como teleporte sem causa.
+3. **Pausa de impacto:** atrás do inimigo, a ação segura por poucos quadros. O corte aparece no corpo do inimigo e a imagem pode se separar em duas partes pela linha do golpe.
+4. **Corte de retorno:** Pajau cruza de volta para o lado de onde partiu com um segundo corte, concluindo a combinação e recuperando uma pose firme com a espada.
+5. **Confirmação:** uma segunda pausa curta deixa o impacto assentar; então voltam a cor e o ritmo normais. Evitar clarão branco ou um feixe grosso que esconda os personagens.
+
+### Regras de leitura e controle
+
+- R continua ativando a ult e o cursor define a direção. Capturar a mira no início para a sequência não girar de forma inesperada.
+- Priorizar um inimigo alinhado à mira e dentro do alcance. Sem alvo válido, executar a sequência na direção da mira sem reposicionamento mágico.
+- O escurecimento deve manter a silhueta de Pajau, do inimigo e da lâmina visíveis.
+- As pausas são hit-stop curto nos impactos; não congelar a animação inteira da ult. O jogador deve enxergar saque, ida, retorno e conclusão.
+- Bloquear movimento e outros ataques durante a animação. Respeitar chão e paredes para evitar atravessar obstáculos.
+- O dano e a derrota devem acompanhar os dois cortes e a divisão visual, sem deixar pedaços cobrindo o cenário por muito tempo.
+- Validar primeiro duração, direção e legibilidade. Cor, energia ambiente e detalhes de câmera podem ser refinados depois.
 
 ## Ideias técnicas
 
-- Congelamento: pausar a animação e a física dos outros personagens (time scale local), mantendo o personagem e os efeitos ativos.
-- Preenchimento de energia: shader de pós-processamento com uma frente de onda que se espalha a partir do personagem e troca a paleta por onde passa.
-- Troca de cor: color grading / LUT trocado durante a ult.
-- Corte na tela: lâmina 2D estreita e pontuda que cresce ao longo da linha de mira, com borda metálica e contorno escuro; não desenhar como um feixe grosso ou clarão.
+- Fazer primeiro com animações, deslocamento e efeitos simples do Canvas; não exigir shader ou sistema de pós-processamento.
+- Manter a lâmina 2D estreita e pontuda, com borda metálica e contorno escuro.
+- Congelar brevemente os quadros no momento de cada acerto para reforçar o impacto.
 
 ## Em aberto
 
 - Qual cor a energia deixa o mundo (roxo do personagem? outra cor exclusiva da ult?).
 - Aliados ficam travados ou ganham algum efeito?
+- A ult deve acertar apenas o alvo principal ou também inimigos atravessados no caminho?
