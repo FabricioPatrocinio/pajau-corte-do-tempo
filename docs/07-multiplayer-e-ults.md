@@ -24,9 +24,22 @@ Com vários jogadores, congelar o tempo toda hora quebraria o ritmo. Proposta in
 - Quem está dentro de uma área de tempo parado fica imune a outro congelamento até sair.
 - Aliados congelados junto com inimigos (já previsto na ult do Pajau).
 
+## Primeiro modo: duelo 1x1
+
+Decisão: o jogo é versus. Começamos pelo duelo um contra um, justo para os dois lados. Modos com mais jogadores vêm depois.
+
+- Arena fechada com paredes e pilares (para quicar e se esconder), melhor de 3 rounds.
+- Barra de vida e barra de energia para cada jogador.
+- Recuperação justa: levar golpe enche mais a barra de energia do que acertar, então quem está perdendo chega antes na ult.
+- Toda ação forte tem resposta:
+  - Saque (congelada de 0,5 s): só pega o adversário se ele estiver perto; de longe, só tira a espada.
+  - Ult de tempo: tem um início visível (a pose antes do corte); um dash bem na hora escapa da congelada.
+  - Dash: invencível no começo, mas vulnerável na recuperação, então dash à toa é punido.
+- O dano dentro de uma congelada tem limite, para a ult não decidir o round sozinha.
+
 ## Em aberto
 
-- Modo: versus, coop contra inimigos, ou os dois.
+- Modo com mais jogadores: arena livre, duplas ou coop contra inimigos.
 - Número de jogadores por partida.
 - Online, local (mesma tela) ou os dois.
 - Valores de recarga da ult e da trava global.
