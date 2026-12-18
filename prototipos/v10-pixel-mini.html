@@ -96,6 +96,14 @@ dummies.forEach(d=>{let cx=Math.floor(d.x/T);for(let cy=0;cy<MAP.length;cy++)if(
 function drawDummy(d,cx,cy){const x=Math.round(d.x-cx),y=Math.round(d.y-cy);
 const body=(yoff,clipTop,clipBot)=>{for(const [dx,dy,w,h,c] of [[0,-22,2,22,'#5a3b2a'],[-4,-17,10,2,'#5a3b2a'],[-2,-14,6,9,'#b59a5a'],[-1,-21,4,4,'#c7ad6c'],[-2,-12,6,1,'#7a5f34'],[-2,-8,6,1,'#7a5f34']]){const top=dy,bot=dy+h;const t0=Math.max(top,clipTop),b0=Math.min(bot,clipBot);if(b0>t0)R(x+dx,y+yoff+t0,w,b0-t0,c);}};
 if(!d.top)body(0,-99,99);else{body(0,-d.top.cutY,99);const t=d.top;g.save();R(0,0,0,0,'#000');const tx=Math.round(t.x-cx),ty=Math.round(t.y-cy);g.translate(tx-x,ty-y);body(0,-99,-d.top.cutY);g.restore();}}
+const shadow={x:178,y:0,hp:3,maxHp:3,hit:0,down:0};
+for(let cy=0;cy<MAP.length;cy++)if(tile(Math.floor(shadow.x/T),cy)!=='.'){shadow.y=cy*T;break;}
+function hurtShadow(){if(shadow.down>0)return;shadow.hp--;shadow.hit=8;addStyle(5);sfx('click');if(shadow.hp<=0){shadow.down=150;addStyle(18);}}
+function drawShadow(cx,cy){if(shadow.down>0)return;const x=Math.round(shadow.x-cx),y=Math.round(shadow.y-cy),col=shadow.hit>0?'#6654a0':'#090711';
+// Silhueta volutosa com olhos roxos para facilitar a leitura do estado do inimigo.
+R(x-3,y-17,6,4,col);R(x-5,y-13,10,9,col);R(x-4,y-4,3,4,col);R(x+1,y-4,3,4,col);
+R(x-2,y-14,1,1,'#c6aaff');R(x+2,y-14,1,1,'#c6aaff');
+R(x-7,y-22,14,2,'#241b38');R(x-7,y-22,Math.max(0,Math.round(14*shadow.hp/shadow.maxHp)),2,'#bd78ff');}
 
 // ---------- Pajau: sprite pequeno feito pixel a pixel ----------
 const PAL={h:'#15111c',w:'#e8e6f2',s:'#e2b48e',e:'#b9a8ff',r:'#c0262e',k:'#2d2447',d:'#1e1832',g:'#d9a441',b:'#0e0b14',l:'#3c3260'};
@@ -120,6 +128,7 @@ function sprite(rows,x,y,flip){const w=rows[0].length;rows.forEach((row,j)=>{for
 let HP=1,HPD=1,GUARD=4,ULTM=1;
 const P={x:40,y:100,vx:0,vy:0,w:6,h:18,face:1,ground:false,air:0,wall:0,wallN:0,dash:0,dashCd:0,frame:0,step:0};
 const cam={x:0,y:0};const scarf=Array.from({length:6},()=>({x:0,y:0}));
+let melee=0,meleeCd=0,blastCd=0;const blasts=[];
 const keys={};let jumpQ=false,dashQ=false,ultQ=false;
 addEventListener('keydown',e=>{A();if(e.repeat)return;keys[e.code]=true;if(['ArrowUp','KeyW','Space'].includes(e.code)){jumpQ=true;e.preventDefault();}if(['ShiftLeft','ShiftRight','KeyK'].includes(e.code))dashQ=true;if(['KeyR','Enter','KeyL'].includes(e.code))ultQ=true;if(e.code==='KeyM'){soundOn=!soundOn;}});
 addEventListener('keyup',e=>keys[e.code]=false);
@@ -130,6 +139,9 @@ document.getElementById('tJ').addEventListener('touchstart',e=>{e.preventDefault
 document.getElementById('tD').addEventListener('touchstart',e=>{e.preventDefault();A();dashQ=true;},{passive:false});
 document.getElementById('tU').addEventListener('touchstart',e=>{e.preventDefault();A();ultQ=true;},{passive:false});
 let padPrev=[];
+function pointerWorld(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*VW/r.width+cam.x,y:(e.clientY-r.top)*VH/r.height+cam.y};}
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('mousedown',e=>{if(e.button!==0&&e.button!==2)return;e.preventDefault();if(ult>=0)return;A();const aim=pointerWorld(e);P.face=aim.x>=P.x?1:-1;if(e.button===0){if(meleeCd<=0){melee=12;meleeCd=18;sfx('whoosh');}}else if(blastCd<=0){const dx=aim.x-(P.x+P.face*5),dy=aim.y-(P.y-10),len=Math.hypot(dx,dy)||1;blasts.push({x:P.x+P.face*5,y:P.y-10,vx:dx/len*4,vy:dy/len*4,life:60});blastCd=28;sfx('hum');}});
 function solid(px,py){return tile(Math.floor(px/T),Math.floor(py/T))!=='.';}
 function collideX(){const top=P.y-P.h+1,bot=P.y-1;if(P.vx>0){const ex=P.x+P.w/2;if(solid(ex,top)||solid(ex,bot)||solid(ex,P.y-P.h/2)){P.x=Math.floor(ex/T)*T-P.w/2-0.01;return 1;}}else if(P.vx<0){const ex=P.x-P.w/2;if(solid(ex,top)||solid(ex,bot)||solid(ex,P.y-P.h/2)){P.x=(Math.floor(ex/T)+1)*T+P.w/2+0.01;return -1;}}return 0;}
 function collideY(){const l=P.x-P.w/2+0.5,r=P.x+P.w/2-0.5;if(P.vy>=0){if(solid(l,P.y)||solid(r,P.y)){P.y=Math.floor(P.y/T)*T;P.vy=0;return 1;}}else{const ty=P.y-P.h;if(solid(l,ty)||solid(r,ty)){P.y=(Math.floor(ty/T)+1)*T+P.h;P.vy=0;return -1;}}return 0;}
@@ -154,7 +166,7 @@ if(f===140){flash=4;shake=14;addStyle(160);const chestY=P.y-12;dummies.forEach(d
 if(f>175)ult=-1;}
 
 // ---------- laço principal (60 passos por segundo, física de quadro como no seu jogo) ----------
-let acc=0,last=performance.now();setTimeout(()=>{const h=document.getElementById('hud');h.style.transition='opacity 1s';h.style.opacity=0;},7000);
+let acc=0,last=performance.now();
 function update(){tw+=frozen?0:1/60;
 const gp=navigator.getGamepads?navigator.getGamepads()[0]:null;let gx=0;if(gp){gx=Math.abs(gp.axes[0])>0.25?gp.axes[0]:0;const b=gp.buttons.map(b=>b.pressed);if(b[0]&&!padPrev[0])jumpQ=true;if((b[1]&&!padPrev[1])||(b[5]&&!padPrev[5]))dashQ=true;if((b[3]&&!padPrev[3])||(b[7]&&!padPrev[7]))ultQ=true;padPrev=b;}
 if(ultQ&&ult<0&&P.ground&&ULTM>=1){ult=0;ULTM=0;}ultQ=false;if(ult<0){GUARD=Math.min(4,GUARD+1/70);ULTM=Math.min(1,ULTM+1/600);}HPD+=(HP-HPD)*0.05;
@@ -170,6 +182,9 @@ P.y+=P.vy;const hy=collideY();P.ground=hy===1;if(P.ground){P.air=0;P.airDashed=f
 if(P.y>MAP.length*T+60){P.x=40;P.y=100;P.vy=0;}
 if(P.ground&&Math.abs(P.vx)>0.6&&!locked){P.step+=Math.abs(P.vx);if(P.step>14){P.step=0;sfx('step');}}
 P.frame++;if(!frozen){STYLE=Math.max(0,STYLE-0.25);if(styleShow>0&&STYLE<20)styleShow--;}
+if(!frozen){if(meleeCd>0)meleeCd--;if(blastCd>0)blastCd--;if(melee>0){melee--;if(melee===7&&shadow.down===0&&Math.abs(shadow.y-P.y)<24&&(shadow.x-P.x)*P.face>0&&Math.abs(shadow.x-P.x)<27)hurtShadow();}
+if(shadow.hit>0)shadow.hit--;if(shadow.down>0){shadow.down--;if(shadow.down===0)shadow.hp=shadow.maxHp;}
+for(let i=blasts.length-1;i>=0;i--){const b=blasts[i];b.x+=b.vx;b.y+=b.vy;b.life--;if(shadow.down===0&&Math.hypot(b.x-shadow.x,b.y-(shadow.y-10))<9){hurtShadow();blasts.splice(i,1);continue;}if(b.life<=0||solid(b.x,b.y))blasts.splice(i,1);}}
 if(ult>=0)stepUlt();else{frozen=false;tint=Math.max(0,tint-0.08);cutP=Math.max(0,cutP-0.15);crouch=0;}
 const tx=P.x-VW/2,ty=(ult>=0?P.y-12-VH/2:P.y-VH*0.62);cam.x+=(tx-cam.x)/(ult>=0?6:20);cam.y+=(ty-cam.y)/(ult>=0?6:20);cam.x=Math.max(0,Math.min(MW-VW,cam.x));
 if(!frozen){dummies.forEach(d=>{if(d.top){d.top.x+=d.top.vx;d.top.y+=d.top.vy;d.top.vy+=0.2;if(d.top.y>d.y+200){d.top=null;}}});
@@ -203,6 +218,8 @@ drawBack(cx,cy,tw);
 const c0=Math.floor(cx/T),c1=Math.floor((cx+VW)/T)+1,r0=Math.floor(cy/T),r1=Math.floor((cy+VH)/T)+1;
 for(let ty=r0;ty<=r1;ty++)for(let tx=c0;tx<=c1;tx++){const t=tile(tx,ty);if(t==='.')continue;const above=tile(tx,ty-1)==='.';g.drawImage(above?tTop:tDirt,tx*T-cx,ty*T-cy);}
 dummies.forEach(d=>drawDummy(d,cx,cy));
+drawShadow(cx,cy);
+blasts.forEach(b=>{const x=Math.round(b.x-cx),y=Math.round(b.y-cy);R(x-2,y-1,5,3,'#7148ca');R(x-1,y-2,3,5,'#b99aff');R(x,y-1,1,2,'#f1eaff');});
 if(tint>0){const im=g.getImageData(0,0,VW,VH),d=im.data,px=P.x-cx,py=P.y-12-cy,rad=tint*360;for(let y=0;y<VH;y++)for(let x=0;x<VW;x++){if((x-px)*(x-px)+(y-py)*(y-py)>rad*rad)continue;const i=(y*VW+x)*4,l=d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11;d[i]=l*0.2+5;d[i+1]=l*0.18+3;d[i+2]=l*0.28+9;}g.putImageData(im,0,0);}
 // Pajau
 const x=Math.round(P.x-cx),y=Math.round(P.y-cy),f=P.face,fl=f<0;
@@ -221,7 +238,7 @@ flames.forEach(fm=>{const k=fm.l/40;R(fm.x-cx,fm.y-cy,k>0.5?2:1,k>0.5?2:1,'#1a10
 if(cutP>0){const yy=Math.round(P.y-12-cy),half=Math.round(cutP*VW);const x0=Math.round(P.x-cx+f*14);R(x0-half,yy,half*2,1,'#ffffff');R(x0-half,yy-1,half*2,1,'#b9a8ff');R(x0-half,yy+1,half*2,1,'#b9a8ff');}
 if(flash>0)R(0,0,VW,VH,flash>2?'#ffffff':'#d6ccff');
 drawHUD();
-if(P.frame===1)document.getElementById('hud').innerHTML='PAJAU · CORTE DO TEMPO · v10 pixel<br>←→/AD mover · ↑/W/Espaço pular · Shift dash (gasta 1 de guarda) · R ult (lua cheia) · M som '+(soundOn?'ligado':'desligado')+'<br>No ar, encostado na parede: pulo = quique · céu: noite ao amanhecer';}
+if(P.frame===1)document.getElementById('hud').innerHTML='PAJAU · V10 · TESTE DE COMBATE<br>←→/AD mover · ↑/W/Espaço pular · Shift dash · R ult · M som<br>Mouse esquerdo: golpe perto · mouse direito: rajada · aponte para escolher direção<br>No ar, encostado na parede: pulo = quique · inimigo-sombra: 3 acertos';}
 function loop(now){requestAnimationFrame(loop);acc+=Math.min(100,now-last);last=now;while(acc>=1000/60){update();acc-=1000/60;}render();}
 for(let i=0;i<scarf.length;i++){scarf[i].x=P.x;scarf[i].y=P.y-13;}
 requestAnimationFrame(loop);

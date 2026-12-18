@@ -54,6 +54,13 @@ Combinar ataque de perto e rajadas de poder à distância. A interpretação ini
 
 A V10 atual não implementa ataques de mouse nem inimigos. Começar com um ataque próximo e uma rajada simples permite testar resposta e legibilidade antes de adicionar combos ou recursos avançados.
 
+### Primeiro teste implementado na V10
+
+- Botão esquerdo: golpe próximo na direção do cursor, com alcance curto e tempo de recuperação.
+- Botão direito: rajada roxa apontada pelo cursor, com intervalo entre disparos e colisão com o cenário.
+- Inimigo de teste: sombra de silhueta escura e olhos roxos, com três pontos de vida e reaparecimento após ser derrotada.
+- O inimigo fica parado neste primeiro recorte; a etapa valida controle, alcance, leitura do acerto e feedback visual antes de adicionar comportamento de combate.
+
 ## Inimigos de sombra
 
 ### Direção visual
