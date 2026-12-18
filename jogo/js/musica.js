@@ -21,7 +21,7 @@ function tambor(t,v=.5){const c=som.ctx,o=c.createOscillator(),n=c.createGain();
 // toca o tema a partir do começo, n notas; devolve a duração
 function tocaTema(n,t,tempo=.82,vol=.17,inteiro=false){let p=t;TEMA.slice(0,n).forEach(([m,d],i)=>{piano(m,p,vol);if(inteiro)cello(m-12,p,d*tempo*.9,.035);if(i%4===0){const a=ACORDES[(i/4|0)%4];cello(a[0],p,tempo*3.4,.045);piano(a[1],p+.05,vol*.4);piano(a[2],p+tempo*.5,vol*.35);}p+=d*tempo;});mus.ate=p+.8;return p-t;}
 function lembra(){if(!mus.bus)return;mus.trecho=Math.min(TEMA.length-1,mus.trecho+(mus.trecho?2:4));const t=som.ctx.currentTime+.25;if(t>mus.ate)tocaTema(mus.trecho,t);}
-function cenaMusical(){if(!jogo.comecou)return'titulo';if(hist.cena==='fim')return'fim';if(hist.cena==='cova')return'cova';if(hist.cena==='queda'||hist.cena==='apaga')return'queda';if(ultAtiva())return'ult';if(hist.cena==='estrelas')return'queda';if(hist.cena==='amem'||hist.cena==='porta')return'canto';if(hist.cena==='desce')return desc.t<DS.tiro?'brejo':'fim';if(hist.cena==='lava')return'brejo';if(pj.hp<=0)return'morte';if(hist.chefe==='luta')return'chefe';
+function cenaMusical(){if(!jogo.comecou)return'titulo';if(hist.cena==='fim')return'fim';if(hist.cena==='cova')return'cova';if(hist.cena==='queda'||hist.cena==='apaga')return'queda';if(ultAtiva())return'ult';if(hist.cena==='estrelas')return'queda';if(hist.cena==='amem'||hist.cena==='porta')return'canto';if(hist.cena==='desce')return desc.t<DS.tiro?'brejo':'fim';if(hist.cena==='lava')return'brejo';if(hist.cena==='cabra')return'fim';if(pj.hp<=0)return'morte';if(hist.chefe==='luta')return'chefe';
   if(mus.briga)return'luta';if(mus.calma>0)return'alivio';if(hist.cena==='velho'||(mus.tenso>0&&!naVigia()))return'tensao';if(hist.cap===2&&pj.x>ONDE_CANTA)return'canto';if(colosso.lamento>0)return'lamento';if(hist.cap===3)return pj.x<C3.estrada+150?'brejo':'vazio';return visao.k>.3?'alto':'anda';}
 // quem manda na música: começa a briga, percebe que todos caíram, e desconfia de lugar novo
 function passoClimaMusical(dt){mus.tenso=Math.max(0,mus.tenso-dt);mus.calma=Math.max(0,mus.calma-dt);if(!hist.espada||hist.cena!=='livre'||pj.hp<=0||naArena()){mus.briga=false;mus.alvos.clear();return;}
@@ -44,6 +44,7 @@ function passoMusica(dt){if(!som.iniciado)return;const c=som.ctx;passoClimaMusic
   while(mus.t<agora+.25){const t=mus.t,i=mus.passo++;
     if(cena==='chefe'&&hist.cap===3)mus.t+=musicaSerafim(t,i);
     else if(cena==='vazio')mus.t+=musicaVazio(t,i);
+    else if(cena==='chefe'&&hist.cap===2)mus.t+=musicaCabra(t,i);
     else if(cena==='chefe'){const M=MAR*(chefe.fase===2?.94:1.22);musicaChefe(t,i,M);mus.t+=M;}
     else if(cena==='luta'){const comp=(i/16|0)%4,a=ACORDES[comp],k=i%8,f=estilo.r;cello([a[0],a[0],a[0]+7,a[0],a[0]+12,a[0],a[0]+7,a[0]+3][k],t,MAR*.55,.1);if(i%16===0)metal(a[0]-12,t,MAR*14,.1,mus.bus,700);
       if(k===0||k===3||k===6)tambao(t,k?.34:.6);if(f>=1&&k%2)voz('triangle',hz(a[2]+12+(k>4?3:0)),t,MAR*.4,.03,{corte:1800,fim:.08});if(f>=2&&k===0)coro(a[2]+12,t,MAR*7,.022);if(hist.cap===2&&naVigia()&&i%8===0){const[m,d]=TEMA[(i/8|0)%TEMA.length];coro(m-12,t,MAR*7,.05*vig.feV/10);}if(f>=3&&i%16===0){let p=t;for(const[m,d]of TEMA.slice(comp*4%12,comp*4%12+4)){cello(m,p,d*MAR*2.6,.05);p+=d*MAR*3.2;}}      // o tema dela entra quando ele luta bem

@@ -67,7 +67,7 @@ Se ele não responder, confira se está pareado no sistema, clique na janela do 
 ![Pajau diante da capela de Santa Luzia, com velas acesas nas janelas](docs/imagens/capela.png)
 
 - **Capítulo 1:** do cemitério à igreja e à estrada, com o primeiro boss.
-- **Capítulo 2, Quem Reza:** a estrada até a capela onde o povo se esconde, e três ataques seguidos contra a porta.
+- **Capítulo 2, Quem Reza:** a estrada até a capela onde o povo se esconde, e três ataques seguidos contra a porta. Depois deles vem a Cabriola, que chama pelo nome.
 - **Capítulo 3, Água Clara:** um minuto de paz numa cachoeira, o arqueiro que não olha quem mata e uma cidade tomada.
 - Progresso salvo no próprio navegador e nota no fim de cada capítulo.
 

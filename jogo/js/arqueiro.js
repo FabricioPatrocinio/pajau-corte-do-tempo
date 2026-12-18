@@ -9,7 +9,7 @@ Object.assign(ARENAS,{3:{a:10010,b:10720,gatilho:1e9,cai:10440}});
 const PLUMA=['#ffffff','#e4e8f2','#a9b2c8','#5d667e'],flechas=[],salva1={n:0,foi:0,rep:0,ok:false,prox:0,marcas:[]};
 const ombro=e=>[e.x+e.p.inc*e.f,chao(e.x)-e.z+e.p.qy-23];
 function nasceSerafim(x=ARENA.cai,z=0){const i=inimigos.findIndex(e=>e.tipo==='serafim');if(i>=0)inimigos.splice(i,1);const e=chefe.e=nasce('serafim',x);e.T={...TIPOS.serafim};e.g='salva';e.p={...POSE.cruz};e.z=z;e.mira=Math.PI;e.fuga=1;e.puxa=0;inimigos.push(e);Object.assign(chefe,{fase:1,postura:0,ultimo:'',hpL:1});chefe.espadas.length=chefe.fogos.length=flechas.length=0;return e;}
-function comecaSerafim(de=1.1){hist.chefe='luta';hist.cena='livre';hist.trava=false;hist.silencio=true;chefe.viu=true;chefe.titulo=0;povo.est='dentro';for(const p of POVO){p.ve=0;p.X=C3.queda;}if(!chefe.e||!inimigos.includes(chefe.e))nasceSerafim();Object.assign(chefe.e,{est:'livre',t:0,esp:de,z:0,f:-1});hist.feitos.delete('repele');}
+function comecaSerafim(de=1.1){hist.chefe='luta';hist.cena='livre';hist.trava=false;hist.silencio=true;chefe.viu=hist.cap;chefe.titulo=0;povo.est='dentro';for(const p of POVO){p.ve=0;p.X=C3.queda;}if(!chefe.e||!inimigos.includes(chefe.e))nasceSerafim();Object.assign(chefe.e,{est:'livre',t:0,esp:de,z:0,f:-1});hist.feitos.delete('repele');}
 function voltaAoSerafim(){nasceSerafim();comecaSerafim(1.6);}
 // ---------- flechas ----------
 function atira(e,forte=false){const[ox,oy]=ombro(e),a=Math.atan2(peY()-26-oy,pj.x-ox);e.mira=a;e.f=pj.x<e.x?-1:1;flechas.push({x:ox+Math.cos(a)*26,y:oy+Math.sin(a)*26,a,v:forte?SF.forte:SF.vel,t:0,est:'voa',forte,r:[]});e.puxa=0;e.recuo=.16;
@@ -74,7 +74,7 @@ Object.assign(POSE,{livreA:{qx:0,qy:-40,inc:1,m1x:17,m1y:-43,a:1,m2x:-9,m2y:-36,
 // ---------- a paz que não dura: a flecha chega antes dele, no meio de uma frase (pedido do usuário) ----------
 const DS={corte:1.35,tiro:40,cai:41.25,pousa:41.8,fala:42.9},desc={t:0};      // até tiro, a cena é só conversa; corte = quanto da última frase ela consegue dizer
 const FRASE_CORTADA='SENTA UM POUCO. AQUI É SEGURO, NUNCA APARECEU NENHUM';
-function comecaDescida(){Object.assign(hist,{cena:'desce',t:0,trava:true,chefe:'queda'});chefe.feitos.clear();legendas.length=0;balao=null;pj.vx=0;desc.t=0;if(chefe.viu)comecaTiro();else{diz(EU,'ELA PASSOU POR AQUI?',2.2);diz(LAVA,'PASSOU, FAZ DIAS. SOZINHA. IA PRA CIDADE.',3.4);diz(LAVA,FRASE_CORTADA,9);}}
+function comecaDescida(){Object.assign(hist,{cena:'desce',t:0,trava:true,chefe:'queda'});chefe.feitos.clear();legendas.length=0;balao=null;pj.vx=0;desc.t=0;if(jaViu())comecaTiro();else{diz(EU,'ELA PASSOU POR AQUI?',2.2);diz(LAVA,'PASSOU, FAZ DIAS. SOZINHA. IA PRA CIDADE.',3.4);diz(LAVA,FRASE_CORTADA,9);}}
 function comecaTiro(){const x=pj.x+430,y=peY()-250,a=Math.atan2(peY()-24-y,pj.x-x);hist.t=desc.t=DS.tiro;hist.silencio=true;legendas.length=0;balao=null;calaAgua();pj.f=1;flechas.length=0;flechas.push({x,y,a,v:980,t:0,est:'cena',r:[]});toca('corre',.8,.8);sfx.corteAr();
   if(mus.bus&&som.musicaOn){const t=som.ctx.currentTime;mus.ate=0;mus.bus.gain.setTargetAtTime(0,t,.02);mus.bus.gain.setTargetAtTime(.8,t+2.2,.3);}}
 function passoDescida(dt){const x=ARENA.cai,uma=(id,q,f)=>{if(hist.t>=q&&!chefe.feitos.has(id)){chefe.feitos.add(id);f();}};pj.vx=0;
@@ -91,7 +91,7 @@ function passoDescida(dt){const x=ARENA.cai,uma=(id,q,f)=>{if(hist.t>=q&&!chefe.
   passoFlechas2(dt);if(e)posaSerafim(e,dt);if(chefe.feitos.has('h')&&!legendas.length){flechas.length=0;comecaSerafim();}}
 function passoFlechas2(dt){for(let i=flechas.length-1;i>=0;i--){const f=flechas[i];if(f.est!=='cai')continue;f.vy+=620*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.a+=dt*14;if(f.y>chao(f.x)-3)flechas.splice(i,1);}}
 // já viu a cena? um toque pula direto para a luta
-aoApertar.push(c=>{if(hist.cena!=='desce'||['KeyF','KeyM'].includes(c)||!chefe.viu||hist.t<DS.pousa||legendas.length)return;vib.fila.length=0;fx.lento=0;if(!chefe.e)nasceSerafim();flechas.length=0;comecaSerafim();});
+aoApertar.push(c=>{if(hist.cena!=='desce'||['KeyF','KeyM'].includes(c)||!jaViu()||hist.t<DS.pousa||legendas.length)return;vib.fila.length=0;fx.lento=0;if(!chefe.e)nasceSerafim();flechas.length=0;comecaSerafim();});
 INTERROGA.serafim=[[EU,'QUEM MANDOU VOCÊ?',2],[SERAFIM,'FOI DEUS. EU SOU UM ANJO.',2.6],[EU,'MENTIRA.',1.5],[SERAFIM,'VOCÊ VAI PRA CIDADE. NÃO FOMOS NÓS QUE QUEIMAMOS AQUILO.',4],[EU,'ENTÃO QUEM FOI?',2],[SERAFIM,'ALGUMA COISA QUE OS HOMENS FIZERAM.',3]];
 SUPLICA.serafim=[[SERAFIM,'ESPERA! EU POSSO TE GUIAR!',2.4],[EU,'VOCÊ ATIROU NELA.',2]];
 // ---------- desenho ----------

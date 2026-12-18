@@ -45,6 +45,7 @@ Pedido do usuário: chamas intensas e coisas que caem **sobre ele ou sobre os in
 | `cap2.js` | capítulo 2: mapa, capela, vigília, cenas finais | `ONDAS`, `C2`, `MARCOS`, `bateNaPorta()` |
 | `brejo.js` | cenário do capítulo 3: brejo, buritis, cachoeira, reflexo, som de água | `C3` (posições), `AGUAS`, `DEGRAUS` |
 | `cap3.js` | capítulo 3: povo, banho, pano branco, estrada, cidade | `POVO`, `passoCenas3()`, `MARCOS3` |
+| `cabriola.js` | Cabriola, chefe do capítulo 2: cena da voz, luta, vultos, música | `CB` (língua, vozes, abertura), `EC` (tempos da cena), `CHAMA` |
 | `arqueiro.js` | Serafim, o arqueiro vendado: descida, flechas, luta | `SF` (ritmo, abertura, fuga), `DS` (tempos da cena) |
 | `colosso.js` | trilha dos gigantes: caçada, virada, lamento, vazio | `COLOSSO` (tempos), `VIRADA`, `LAMENTO` |
 | `progresso.js` | salvamento, nota do capítulo, menu do título | `resultado()`, `CHAVE` |
@@ -132,6 +133,20 @@ Os dois capítulos ficam no mesmo mapa: o 1 vai até `CAP1` (4150) e o 2 daí at
 **Progresso:** salva em `localStorage`. Recomeçar o capítulo 2 restaura vida e cortes do início dele, para o amuleto não somar sem fim. As notas são DE PÉ, BRABO, ARRETADO e LENDA.
 
 **Medido com robô:** estrada em cerca de 1 min; vigília em 1 min, sem mortes, com 10, 7 e 4 velas ao longo dos ataques. O robô reage mais rápido que uma pessoa: a dificuldade humana ainda precisa de retorno.
+
+## Chefe do capítulo 2: Cabriola (`cabriola.js`, 2026-12-18)
+
+Pedido do usuário: chupa-cabra ou monstro da cultura nordestina, misturado, nada literal. Mistura o chupa-cabra (a língua) com a Cabra Cabriola (imita vozes para abrirem a porta).
+
+- **Entrada:** acabou a terceira onda, `comecaVoz()` abre a cena `cabra`. Ela está em cima da capela, fala com a voz dos outros e salta. Depois da primeira vez, morrer volta direto à luta (`voltaACabriola`), nunca às ondas.
+- **Garra** (brilho vermelho): defesa perfeita e Corte do Instante valem. Na fase 2 vem dupla.
+- **Bote:** salto com marca no chão. Na fase 2 levanta duas ondas de terra (pular) e pode repetir.
+- **Língua:** linha vermelha avisa. Se acerta, tira vida e cura `CB.bebe`. Cortar no ar ou defender na hora corta a língua e a deixa aberta por `CB.tonto` s; ela fica `CB.cresce` s sem usar.
+- **Vozes (fase 2):** escurece e três vultos chamam. O verdadeiro tem casco, papo aceso e chocalho (som para o lado dele). Acertar abre a guarda; errar traz um bote.
+- **Fase 2** com metade da vida. Ela pula para trás para abrir distância.
+- **Chefe novo daqui em diante:** registre em `CHEFOES` (nome, sub, passo, posa, fere, desenha, aparou, sangue), em `ARENAS`, `VIRADAS`, `INTERROGA` e `SUPLICA`.
+- `chefe.viu` agora guarda o número do capítulo (`jaViu()`). Antes, quem vencia o Luzeiro perdia a conversa antes do Serafim.
+- Verificado com robô em passos fixos: das ondas até a capela, as quatro formas de ataque, R, volta após a morte. Uma luta do robô dura cerca de 40 s. Som e dificuldade ainda não foram julgados por uma pessoa.
 
 ## Capítulo 3: ÁGUA CLARA (2026-12-18)
 

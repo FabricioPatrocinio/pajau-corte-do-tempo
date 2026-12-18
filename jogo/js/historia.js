@@ -27,7 +27,7 @@ const GATILHOS=[
   ['lua',3060,()=>diz(EU,'A LUA ESTÁ CORTADA.')]];
 // Conversa e luta não se misturam (pedido do usuário): com besta em cima a fala espera, e volta do começo da frase quando a luta acaba.
 const conversaEspera=()=>legendas.length>0&&hist.cena==='livre'&&emLuta();
-const CENA_DE_FALA=['besta','velho','porta','amem','lava','desce'],emConversa=()=>CENA_DE_FALA.includes(hist.cena);
+const CENA_DE_FALA=['besta','velho','porta','cabra','amem','lava','desce'],emConversa=()=>CENA_DE_FALA.includes(hist.cena);
 const viu=id=>hist.visto.has(id),emLuta=()=>inimigos.some(e=>e.tipo!=='boneco'&&vivo(e)&&Math.abs(e.x-pj.x)<210);
 function passoGatilhos(){if(hist.cena!=='livre')return;
   const b=GATILHOS.find(q=>q[0]==='besta');                                // urgente: vem antes de tudo e corta a conversa
@@ -72,7 +72,7 @@ function passoHistoria(dt){hist.t+=dt;hist.aviso=Math.max(0,hist.aviso-dt);hist.
   if(hist.cena==='besta'&&hist.t>2){hist.cena='livre';hist.trava=false;hist.luta=true;}
   if(hist.cena==='pega'){if(!hist.espada){if(hist.t>=0)arranca();return;}passoPega();if(hist.t>2.5){hist.cena='livre';hist.trava=false;pj.est='livre';fala('O QUE ESTOU FAZENDO AQUI?');}return;}
   if(hist.cena==='fim'){hist.fim+=dt;return;}if(hist.cena==='bruma'){passoNaBruma(dt);return;}passoConta(dt);hist.nome=Math.max(0,hist.nome-dt);
-  if(hist.cap===2){if(passoCenas2(dt))return;passoCap2(dt);if(hist.cena!=='livre')return;}
+  if(hist.cap===2&&hist.cena!=='apaga'){if(passoCenas2(dt))return;passoCap2(dt);if(hist.cena!=='livre')return;}
   if(hist.cap===3&&hist.cena!=='apaga'){if(passoCenas3(dt))return;passoCap3(dt);if(hist.cena!=='livre')return;}
   if(hist.cena==='queda'){passoQueda(dt);return;}if(hist.cena==='apaga'){passoPose(chefe.e,dt);passoEspadas(dt);passoApaga(dt);return;}
   if(naArena())pj.x=clamp(pj.x,ARENA.a,ARENA.b);
@@ -90,7 +90,7 @@ function passoHistoria(dt){hist.t+=dt;hist.aviso=Math.max(0,hist.aviso-dt);hist.
   if(hist.cap===1&&passagemAberta()){if(!hist.visto.has('p')){hist.visto.add('p');sfx.parar();sfx.sino();diz(EU,'ELA SEGUIU POR ESSA ESTRADA. EU VOU ATRÁS.');}if(pj.x>BRUMA.entra&&pj.z<=0&&!legendas.length)entraNaBruma(1);}
   if(hist.cena==='livre'&&viu('sino')&&!hist.igreja){hist.sino-=dt;if(hist.sino<0){hist.sino=11;sfx.sino();}}
   if(Math.abs(pj.vx)>60&&hist.t>3)feito('anda');if(!pj.piso&&pj.z>20)feito('pulo');if(pj.piso&&pj.z>70)feito('sobe');if(pj.est==='esquiva')feito('esquiva');if(pj.combo===3)feito('combo');if(ult.fase==='corte')feito('ult');if(pj.contra>0)feito('defesa');if(clarao.t>0)feito('instante');
-  hist.dica=null;for(const d of DICAS)if(pj.x>=d[0]&&pj.x<d[1]&&!hist.feitos.has(d[2])){hist.dica=textoDica(d);break;}}
+  hist.dica=null;for(const d of DICAS)if(pj.x>=d[0]&&pj.x<d[1]&&!hist.feitos.has(d[2])&&(!d[4]||d[4]())){hist.dica=textoDica(d);break;}}
 function desenhaHistoriaMundo(cx){const t=amb.t;desenhaPanoDela(cx);desenhaPega(cx);
   if(!hist.espada){const x=ESPADA-cx,y=chao(ESPADA);const bri=hist.cap===1?.12+.88*smooth((ab.voo-.9)*10):1;luz(x,y-30,40+Math.sin(t*2)*4,'#4a6cff',.55*bri);lamina(x,y-56,Math.PI/2,58);const k=(t*.6)%1;riscoFino(x,y-45+k*42,0,5*(1-k),1,'#ffffff','#9fc0ff');if(bri>.9&&Math.random()<.12)solta(ESPADA+rand(-9,9),y-rand(50),0,rand(-26,-8),rand(.6,1.1),['#dfe8ff','#7d6cff','#2b2560'],{});}
   for(const r of RELATOS){if(hist.lidos.has(r[0]))continue;const x=r[0]-cx,y=chao(r[0])-r[1]-9+Math.sin(t*2+r[0])*1.5;if(x<-20||x>W+20)continue;luz(x,y,15,'#ffb45e',.6);R(g,x-4,y-5,8,9,'#e8dcc4');R(g,x-4,y-5,8,1,'#fff6de');for(const j of[-2,0,2])R(g,x-3,y+j,5,1,'#8a6f5c');}

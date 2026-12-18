@@ -24,6 +24,6 @@ const LAMENTO=[[71,3],[73,1],[74,4],[69,3],[66,1],[67,4],[66,2],[64,2],[61,3],[6
 function comecaLamento(){colosso.lamento=COLOSSO.lamento;if(!mus.bus||!som.musicaOn)return;let t=som.ctx.currentTime+.8,n=0;const T=.74;mus.ate=t+30*T;for(const[m,d]of LAMENTO){coro(m,t,d*T*1.05,.062);voz('sine',hz(m+12),t,d*T,.018,{at:.3,corte:4000,vib:16,fim:.4});if(n%2===0)cordas([35,43,38,42,40,35][n/2|0],t,d*T*2,.09,800);t+=d*T;n++;}}
 function musicaSerafim(t,i){const aberto=chefe.e?.est==='tonto',F2=chefe.fase===2,M=aberto?COLOSSO.vira:F2?COLOSSO.caca2:COLOSSO.caca;aberto?musicaVirada(t,i,M):musicaCaca(t,i,M,F2);return M;}
 // troca na hora em que a guarda abre ou fecha, sem esperar o compasso acabar
-function passoColosso(dt){colosso.lamento=Math.max(0,colosso.lamento-dt);const m=hist.cap===3&&hist.chefe==='luta'?(chefe.e?.est==='tonto'?'vira':'caca'):'';if(m===colosso.modo)return;if(m==='vira')colosso.vez++;colosso.modo=m;if(m&&som.ctx){mus.passo=0;mus.t=som.ctx.currentTime+.03;}}
+function passoColosso(dt){colosso.lamento=Math.max(0,colosso.lamento-dt);const m=hist.cap>=2&&hist.chefe==='luta'?(chefe.e?.est==='tonto'?'vira':'caca'):'';if(m===colosso.modo)return;if(m==='vira')colosso.vez++;colosso.modo=m;if(m&&som.ctx){mus.passo=0;mus.t=som.ctx.currentTime+.03;}}
 // estrada e cidade: vento, e de longe em longe uma corda sozinha
 function musicaVazio(t,i){const a=[[47,66],[43,62],[40,59],[45,61]][i%4];cordas(a[0],t,6,.075,650);if(i%2)voz('sine',hz(a[1]+12),t+2.2,3.4,.035,{at:1.2,corte:3000,vib:12,fim:.8});else coro(a[1],t+1.5,4.5,.03);return COLOSSO.vazio;}

@@ -52,7 +52,7 @@ Regra: anotar aqui o que ele disser, com a data, separando o que é dele do que 
 - **Menos legenda.** Se a fala não dá informação nem muda a cena, sai.
 - **Português simples.** Sem inventar linguajar do Piauí. Todos dizem "você"; o único "tu" é a frase do Pajau, "Descansa. Tu também."
 - **Anjos caídos e monstros não falam da mulher.** No máximo, um deles dá pista sobre a cidade que vem a seguir (feito com o Serafim).
-- **Cada fase tem um chefe diferente.** O capítulo 2 ainda não tem o dele: só a vigília.
+- **Cada fase tem um chefe diferente.** Capítulo 1, Luzeiro; capítulo 2, Cabriola; capítulo 3, Serafim.
 - *Regra de trabalho do Claude:* cada conversa responde uma pergunta e abre outra. Pajau não repete nem ecoa a fala do outro.
 
 ## A linha da história (revisão de 2026-12-18; falas são proposta, ajustar com o usuário)
@@ -68,6 +68,12 @@ Pergunta central: **quem é a moça que deixou o pano, e para onde ela foi?**
 | Serafim | Não foram os monstros que queimaram a cidade, foi coisa feita por homens (prepara os robôs) | O que os homens fizeram? |
 
 **Continua valendo:** ela é a Menina Esquecida e nunca tem nome; ninguém confirma de quem é o sangue; antes do capítulo 3 ninguém diz que o pano era branco; o começo é lento de propósito.
+
+## Cabriola, chefe do capítulo 2 (2026-12-18)
+
+- **Do usuário:** um chupa-cabra ou monstro da cultura nordestina, misturado com monstro, sem ser literal demais.
+- **Proposta:** ela imita a voz de quem a pessoa conhece para que abram a porta. É a voz que chamou "PAJAU..." no começo do capítulo e o motivo de o padre não abrir ("eles imitam voz de gente"). Tenta a irmã morta do padre, depois a voz do próprio Pajau.
+- **No interrogatório:** chamou "pra ver se morto responde"; as vozes são "de quem me abriu a porta". Mente que nunca matou ninguém. Não fala da noiva.
 
 ## Cenas de cada capítulo
 
