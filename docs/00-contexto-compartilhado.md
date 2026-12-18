@@ -20,6 +20,7 @@ Este é o ponto de entrada para qualquer pessoa ou assistente que vá trabalhar 
 - A V10 gera efeitos de lâmina e um ambiente sonoro suave com Web Audio; M alterna o som. O ambiente não tem melodia e serve como placeholder até a faixa de guitarra do usuário.
 - O README e `docs/01-visao.md` também descrevem um jogo 3D e apontam Godot 4 como destino. A relação entre esse plano e a linha atual do protótipo 2D ainda precisa ser decidida. Não presuma que uma dessas direções substituiu a outra.
 - Há issues no GitHub para documentar a V10, modularizar o jogo, separar câmera/viewport e planejar multiplayer. Consulte-as antes de iniciar trabalho relacionado.
+- Para o primeiro teste visual, o usuário aprovou avaliar o pack gratuito Martial Hero como referência temporária do protagonista e Shadow Monster como referência de inimigo. As fontes, licenças e limites estão em [09-personagem-inimigo-assets.md](09-personagem-inimigo-assets.md). O Pajau final continua seguindo o conceito de `docs/02-personagem.md`.
 
 ## Como manter o contexto útil
 
@@ -39,3 +40,4 @@ Este é o ponto de entrada para qualquer pessoa ou assistente que vá trabalhar 
 - Mecânicas e controles: [06-mecanicas-e-controles.md](06-mecanicas-e-controles.md)
 - Multiplayer: [07-multiplayer-e-ults.md](07-multiplayer-e-ults.md)
 - Céu, transição, bioma e inimigos: [08-ceu-tunel-bioma-inimigos.md](08-ceu-tunel-bioma-inimigos.md)
+- Referências de assets de personagem e inimigo: [09-personagem-inimigo-assets.md](09-personagem-inimigo-assets.md)
