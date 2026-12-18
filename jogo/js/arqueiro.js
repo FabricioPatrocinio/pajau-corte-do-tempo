@@ -17,7 +17,7 @@ function atira(e,forte=false){const[ox,oy]=ombro(e),a=Math.atan2(peY()-26-oy,pj.
 function repeliu(f,e,devolve){salva1.rep++;f.est=devolve?'volta':'cai';f.t=0;f.vx=-Math.cos(f.a)*rand(60,150);f.vy=-rand(150,260);const n=[0,3,5,7,10,12][Math.min(5,salva1.rep-1)];aco(440*Math.pow(2,n/12),.05,1.1);sfx.bloqueia();bate(f.forte?.14:.05,f.forte?6:2.4,pj.f);somaEstilo(12);ganhaFome('flecha',1);vibra([0,.3+salva1.rep*.08,.6,.07]);
   for(let i=0;i<12;i++)solta(f.x,f.y,rand(-190,190),rand(-190,60),rand(.15,.4),['#ffffff','#ffe9a8','#8fb4ff'],{g:260,risco:1});fx.ondas.push({x:f.x,y:f.y,r:26,l:.25,L:.25,c:'#ffffff',ach:1});
   if(salva1.ok&&salva1.rep>=salva1.n){salva1.ok=false;surgeAtras(e);}}
-function passoFlechas(dt){const e=chefe.e;for(let i=flechas.length-1;i>=0;i--){const f=flechas[i];f.t+=dt;
+function passoFlechas(dt){const e=chefe.e;for(let i=flechas.length-1;i>=0;i--){const f=flechas[i];if(!f)continue;f.t+=dt;      // surgeAtras esvazia a lista no meio do laço
   if(f.est==='voa'){f.r.push([f.x,f.y]);if(f.r.length>9)f.r.shift();f.x+=Math.cos(f.a)*f.v*dt;f.y+=Math.sin(f.a)*f.v*dt;if(Math.random()<dt*40)solta(f.x,f.y,rand(-10,10),rand(-10,10),.4,PLUMA,{});const s=Math.cos(f.a)<0?-1:1,dx=Math.abs(f.x-pj.x),dy=Math.abs(f.y-peY()+26);
     if(pj.hp>0&&!f.foi&&!f.chuva){if(dx<SF.corta&&dy<40&&cortando(s))repeliu(f,e,f.forte);
       else if(dx<13&&dy<31&&pj.est!=='esquiva'){const de=pj.est==='defesa',frente=s*pj.f<0;
