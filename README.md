@@ -18,6 +18,7 @@ Comece por [Contexto compartilhado](docs/00-contexto-compartilhado.md) para ente
 8. [Ciclo do céu, túnel, bioma e inimigos](docs/08-ceu-tunel-bioma-inimigos.md)
 9. [Referências de personagem e inimigo](docs/09-personagem-inimigo-assets.md)
 10. [Plano da primeira fatia jogável](docs/10-plano-primeira-fatia.md)
+11. [Plano da primeira área do mapa](docs/11-mapa-primeira-area.md)
 
 ## Protótipo jogável de referência
 

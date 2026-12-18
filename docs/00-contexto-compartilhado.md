@@ -19,6 +19,7 @@ Este é o ponto de entrada para qualquer pessoa ou assistente que vá trabalhar 
 - A ult no R mira na direção do cursor, escurece a cena e desenha um corte fino em forma de lâmina com alcance de 112 unidades e faixa de acerto estreita.
 - A V10 gera efeitos de lâmina e um ambiente sonoro suave com Web Audio; M alterna o som. O ambiente não tem melodia e serve como placeholder até a faixa de guitarra do usuário.
 - O primeiro teste de reconstrução é a V11: uma cena 2D em HTML com Pajau e um inimigo sombra, usando cenário provisório. Godot 4 continua como destino previamente cogitado, mas a escolha de engine e a direção final entre 2D e 3D seguem abertas. Veja [10-plano-primeira-fatia.md](10-plano-primeira-fatia.md).
+- Próxima fatia visual proposta: criar a primeira área do mapa num novo protótipo, combinando o cenário da V10 com os sprites e combate da V11. Escopo e critérios em [11-mapa-primeira-area.md](11-mapa-primeira-area.md); preservar V10 e V11.
 - Há issues no GitHub para documentar a V10, modularizar o jogo, separar câmera/viewport e planejar multiplayer. Consulte-as antes de iniciar trabalho relacionado.
 - O usuário aprovou usar o Martial Hero e o Shadow Monster no primeiro teste. Os arquivos CC0 estão em `assets/personagens/martial-hero/` e `assets/inimigos/shadow-monster/`; fontes e limites em [09-personagem-inimigo-assets.md](09-personagem-inimigo-assets.md). A V11 usa as animações originais e mantém o Pajau final de acordo com `docs/02-personagem.md`.
 
@@ -42,3 +43,4 @@ Este é o ponto de entrada para qualquer pessoa ou assistente que vá trabalhar 
 - Céu, transição, bioma e inimigos: [08-ceu-tunel-bioma-inimigos.md](08-ceu-tunel-bioma-inimigos.md)
 - Referências de assets de personagem e inimigo: [09-personagem-inimigo-assets.md](09-personagem-inimigo-assets.md)
 - Plano para iniciar a reconstrução: [10-plano-primeira-fatia.md](10-plano-primeira-fatia.md)
+- Plano da primeira área do mapa: [11-mapa-primeira-area.md](11-mapa-primeira-area.md)
