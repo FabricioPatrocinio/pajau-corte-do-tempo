@@ -22,6 +22,12 @@
 - Ao sacar, sai uma energia da bainha/lâmina (efeito a definir: faísca, onda roxa, rastro).
 - Lâmina reduzida para 0,95 (bainha acompanha) para o braço alcançar o saque de forma realista.
 
+## Ataques com a espada embainhada
+
+- Com a espada ainda na bainha, o Pajau luta usando a espada embainhada como bastão: golpes de impacto, leves e de alcance longo.
+- É o estado padrão da luta: bate com a bainha, e só saca (Triângulo) quando quer o golpe cortante e a congelada.
+- Ideia: esses golpes enchem a barra de energia e preparam o saque e a ult.
+
 ## Defesa e contra-ataque
 
 A defesa é parte central do duelo (diferente de jogos de pura habilidade como LoL): defender bem recompensa, errar o tempo pune.
