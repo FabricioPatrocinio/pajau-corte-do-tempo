@@ -54,3 +54,4 @@ Verificado em 2026-12-18: combo, golpe aéreo, lâmina, ult nível 3 e diagonal,
 4. Túnel abrindo após vencer as sombras, com um chefe na Boca do Tempo.
 5. Plataformas e quicada na parede da V10, quando houver relevo com colisão.
 6. Amanhecer da V10 como evento de progressão; controle; guitarra original do usuário.
+7. Ideia guardada no histórico (`b09a0c6`): lagos de pântano com reflexo da lua, juncos e vaga-lumes.

@@ -10,7 +10,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - Antes de entregar, rode `ferramentas/foto.mjs`, olhe as fotos e confirme que não há erros de JS.
 - Cada etapa termina com contexto atualizado, commit e push, para não ficar meio trabalho quando os tokens acabarem.
 - `assets/inspiracoes/` (arte de terceiros) e `assets/audio/sword-swing-samsterbirdies.mp3` estão fora do Git de propósito; só versionar se o usuário pedir.
-- **Git pendente:** `origin/main` tem o commit `b09a0c6` (V10 com lagos de pântano e golpe com a bainha), ausente no `main` local e em conflito com `prototipos/v10-pixel-mini.html`. O trabalho foi enviado na branch `jogo-base`. Não force o push; o usuário decide qual V10 fica.
+- A V10 válida é a local (decisão do usuário em 2026-12-18). A variante do commit `b09a0c6`, com lagos de pântano e golpe com a bainha, ficou só no histórico do Git.
 - Issue da ultimate: [#8](https://github.com/FabricioPatrocinio/pajau-corte-do-tempo/issues/8). Falta o feedback do jogador.
 
 ## Ultimate V12: decisão e implementação
