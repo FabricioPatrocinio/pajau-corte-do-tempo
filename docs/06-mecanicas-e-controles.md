@@ -8,6 +8,7 @@ Referência de sensação: jogos de luta em arena 3D estilo anime (como o de Ble
 - Triângulo: saca a espada e fica pronto pro confronto.
 - O saque em si para o tempo por um instante (congelada curta), mais fraca e mais curta que a ult.
 - O saque tem cooldown. Cada personagem tem um cooldown padrão próprio.
+- Valores iniciais (ajustar jogando): congelada de 0,5 s e cooldown de 8 s.
 - Ao sacar, sai uma energia (efeito a definir).
 
 ## Ults
@@ -36,6 +37,5 @@ Referência de sensação: jogos de luta em arena 3D estilo anime (como o de Ble
 
 ## Em aberto
 
-- Duração da congelada do saque e valor do cooldown.
 - O que acontece se guardar e sacar de novo durante a luta.
 - Mapeamento completo do controle e do teclado.
