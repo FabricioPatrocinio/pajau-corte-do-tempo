@@ -20,7 +20,7 @@ function passoIaido(dt){iai.brilho=Math.max(0,iai.brilho-dt);
   if(iai.foi<2&&iai.t>=I.saca+I.corta+I.segura){iai.foi=2;sfx.desliza();}
   if(iai.foi<3&&iai.t>=I.clique){iai.foi=3;encaixa(S.final?1:.8);if(S.final){iai.nivel=0;iai.i=-1;iai.janela=0;iai.cd=I.recarga;pj.est='livre';return;}}
   if(iai.t>=I.clique){if(iai.quer)iniciaIaido();else if(iai.t>I.clique+I.ritmo){pj.est='livre';iai.janela=I.espera;}}}
-const bocaBainha=()=>{const q=ancora('q');return[q[0]+pj.f*6,q[1]+1];};
+const bocaBainha=()=>{return ancora('s');};
 // clac: faísca na boca da bainha. Também fecha o combo do botão esquerdo.
 function encaixa(f=1){iai.brilho=.16*f;sfx.encaixa(f);const[x,y]=bocaBainha();for(let i=0;i<7*f;i++)solta(x,y,pj.f*rand(10,90),rand(-70,20),rand(.12,.3),['#ffffff','#e2bd6c','#8a5cff'],{g:200,risco:1});}
 function lancaOnda(S){const x=pj.x+pj.f*14,y=peY()-28;let dx=rato.x+cam.x-x,dy=rato.y+cam.y-y;if(dx*pj.f<12)dx=12*pj.f;const a=Math.atan2(clamp(dy,-Math.abs(dx)*1.6,Math.abs(dx)*1.6),dx),v=S.final?560:500;

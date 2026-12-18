@@ -11,28 +11,24 @@ from PIL import Image
 CW, CH, PE = 100, 72, 70
 def h(s): return (int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16), 255)
 # tons: sombra, base, meia-luz, fio de lua
-PALETO = [h(c) for c in ('0b0a14', '1a1828', '383358', '9088c0')]
-PALETO_F = [h(c) for c in ('08070f', '110f1c', '221f36', '454068')]
-CALCA = [h(c) for c in ('08080e', '12111b', '25223a', '6a648f')]
-CALCA_F = [h(c) for c in ('07080c', '0c0d13', '14161e', '242838')]
-SAPATO = [h(c) for c in ('07070b', '0e0f15', '1c1d27', '8d93ad')]
-PELE, PELE_S = h('d3c3c8'), h('7f6a7c')          # pálido: ele esteve enterrado
-CAMISA, CAMISA_S = h('eef1fa'), h('a9b1cc')
-GRAVATA, GRAVATA_S = h('171923'), h('0a0b11')       # preta: no Pajau, vermelho é só o pano dela (desenhado no jogo)
-CABECA = [       # cabelo curto jogado para trás, uma mecha solta na testa; rosto encovado
-    '...wwww.....',
-    '.wwhhwhhw...',
-    'wwhhwhhhhw..',
-    '.whhhhwhhhw.',
-    'whhwhhhhlsh.',
-    '.lhhhhllssh.',
-    'wlhhhlok@ks.',
-    '.llhllsoks..',
-    '..llhsooss..',
-    '....lsoss...',
-    '.....sss....',
+PRETO = [h(c) for c in ('08080c', '0f0f16', '1b1d28', '59617f')]
+FUNDO = [h(c) for c in ('050508', '09090e', '10111a', '232738')]
+SAPATO = [h(c) for c in ('050507', '0b0b10', '171821', '8d96b0')]
+PELE = [h(c) for c in ('4a3f48', '80707a', 'b0a1a6', 'd8cbca')]          # pálido: ele esteve enterrado
+CAMISA, CAMISA_S = h('c9ccd8'), h('6c7085')
+CABECA = [       # cabeça pequena (1/7 da altura); cabelo liso para trás, mecha sobre o olho, queixo marcado
+    '...3444...',
+    '.2344555..',
+    '2334454555',
+    '233444s45.',
+    '23343q5@s.',
+    '22343ps5S.',
+    '2233.pssS.',
+    '1223.qpSs.',
+    '.123..qs..',
 ]
-COR = {'h': h('b9c8e4'), 'w': h('f6f8ff'), 'l': h('7f93bd'), 's': PELE, 'o': h('8d7486'), 'k': h('5d4a60'), '@': h('7fe0ff')}
+COR = {'1': h('4c5570'), '2': h('76819c'), '3': h('a5b0c6'), '4': h('cfd7e6'), '5': h('f1f4fa'), 's': PELE[2], 'S': PELE[3], 'p': PELE[1], 'q': PELE[0], '@': h('9fe4ff')}
+BAINHA = 45      # mesmo comprimento da lâmina (LAMINA, em jogo/js/efeitos.js)
 CONTORNO = h('06070f')
 
 def ik(a, b, l1, l2, lado):
@@ -64,60 +60,61 @@ class Tela:
             for a, b in zip(xs[::2], xs[1::2]):
                 for x in range(math.ceil(a-.5), math.floor(b+.5)+1): s.px(x, y, cor(x, y, (x-a)/max(1, b-a)))
 
+    def poli(s, pts, tons, fio=True):
+        """Forma em ângulo com um fio de luz na borda da frente. É o que faz o Pajau parecer adulto: nada de contorno nem de ponta redonda."""
+        ys = [p[1] for p in pts]
+        for y in range(math.floor(min(ys)), math.ceil(max(ys))+1):
+            xs = sorted(x0+(y+.01-y0)*(x1-x0)/(y1-y0) for (x0, y0), (x1, y1) in zip(pts, pts[1:]+pts[:1]) if (y0 <= y+.01) != (y1 <= y+.01))
+            for a, b in zip(xs[::2], xs[1::2]):
+                A, B = math.ceil(a-.5), math.floor(b+.5)
+                for x in range(A, B+1):
+                    t = (x-A)/max(1, B-A); s.p[(x, y)] = tons[3] if fio and x == B and B-A > 1 else tons[2] if t > .7 else tons[1] if t > .3 else tons[0]
+    def osso(s, a, b, la, lb, tons, fio=True):
+        d = math.hypot(b[0]-a[0], b[1]-a[1]) or 1; n = (-(b[1]-a[1])/d, (b[0]-a[0])/d)
+        s.poli([(a[0]+n[0]*la, a[1]+n[1]*la), (b[0]+n[0]*lb, b[1]+n[1]*lb), (b[0]-n[0]*lb, b[1]-n[1]*lb), (a[0]-n[0]*la, a[1]-n[1]*la)], tons, fio)
+    def linha(s, a, b, c):
+        n = int(max(abs(b[0]-a[0]), abs(b[1]-a[1])))+1
+        for i in range(n+1): s.px(a[0]+(b[0]-a[0])*i/n, a[1]+(b[1]-a[1])*i/n, c)
+
 def desenha(P, espada=True):
-    T = Tela(); hip = P['hip']; ln = P.get('inc', .05); cab = P.get('cab', 0)
+    """Novo Pajau (docs/14-conceito-pajau.md): magro, terno preto justo, sem capa. Conceito aprovado pelo usuário."""
+    T = Tela(); hip = P['hip'][0], P['hip'][1]*1.07; ln = P.get('inc', .05); cab = P.get('cab', 0)
     ux, uy = math.sin(ln), -math.cos(ln); fx, fy = math.cos(ln), math.sin(ln)      # eixo do tronco e frente do peito
     q = lambda alt, fr: (hip[0]+ux*alt+fx*fr, hip[1]+uy*alt+fy*fr)
-    ombro_l, ombro_p = q(16.5, 2.4), q(16.5, -1.9)
-    # braço de trás
-    m2 = P.get('mao2', (hip[0]-3, hip[1]+2)); cot, mao = ik(ombro_l, m2, 9.5, 9.5, 1)
-    T.membro(ombro_l, cot, 1.7, 1.4, PALETO_F); T.membro(cot, mao, 1.4, 1.1, PALETO_F); T.px(*mao, CAMISA_S); T.membro(mao, (mao[0]+.8, mao[1]+1.4), 1.3, 1.2, [PELE_S]*4)
-    # as abas do paletó e a fralda da camisa são tecido simulado no jogo (passoPanos, em pajau.js)
-    # pernas: [pé de trás, pé da frente]
-    for pe, des, tons in ((P['pes'][1 if P.get('troca') else 0], 1.1, CALCA_F), (P['pes'][0 if P.get('troca') else 1], -.7, CALCA)):
-        quadril = (hip[0]+des, hip[1]); torn = (pe[0]-1, pe[1]-3.2); jo, torn = ik(quadril, torn, 11.8, 11.8, -1)
-        T.membro(quadril, jo, 2.3, 1.8, tons); T.membro(jo, torn, 1.8, 1.3, tons)
-        g = pe[2] if len(pe) > 2 else 0; bico = (torn[0]+5.2*math.cos(g), torn[1]+2+5.2*math.sin(g)); T.membro((torn[0]-.6, torn[1]+1.7), bico, 1.5, 1.0, SAPATO)
-    # bainha: sai do quadril para trás
-    if espada and P.get('bainha', True):
-        s0 = q(1.5, 3.5); an = P.get('an_b', 2.72); c, s = math.cos(an), math.sin(an)
-        for i in range(-1, 47):  # longa, como a lâmina
-            cv = math.sin(max(0, i)/46*math.pi)*-2; x, y = s0[0]+c*i, s0[1]+s*i+cv
-            T.px(x, y+1, h('08090f')); T.px(x, y, h('14172a')); T.px(x, y-1, h('5b6796') if i % 12 else h('d8b468'))
-        for d in (-1, 0, 1): T.px(s0[0]+c*46, s0[1]+s*46+d, h('d8b468'))
-        if P.get('cabo', True):
-            for i in range(1, 11): T.px(s0[0]-c*i, s0[1]-s*i, h('d8b468') if i in (1, 10) else h('14101c') if i % 2 else h('3a2a55')); T.px(s0[0]-c*i, s0[1]-s*i-1, h('6a5a9a') if i % 2 else h('2a2140'))
-            for d in (-3, -2, -1, 0, 1, 2): T.px(s0[0]-c*1.2-s*d, s0[1]-s*1.2+c*d, h('f0cf7c'))
-    # tronco: ombros largos, cintura marcada, saia curta do paletó
-    def tecido(x, y, t): return PALETO[3] if t > .9 else PALETO[2] if t > .52 else PALETO[1] if t > .16 else PALETO[0]
-    T.poligono([q(18.6, -3), q(18.8, 2.6), q(16.5, 4.2), q(9, 3), q(5, 2.1), q(-2.4, 3), q(-3, -3), q(5, -2), q(11, -2.9), q(16.5, -4.2)], tecido)
-    # camisa, lapela e gravata (que voa com o movimento)
-    for i in range(15):
-        a = 18-i; l = 2.7-i*.1
-        for j in range(5):
-            o = 4.1-j*.8-(max(0, i-8)*.14)
-            if 4.1-o <= l: T.px(*q(a, o), CAMISA if j < 2 else CAMISA_S)
-        T.px(*q(a, 3.6-l-max(0, i-8)*.14), PALETO[3] if i % 3 else PALETO[2])
-    vg = P.get('gravata', 0)
-    for i in range(10):
-        x, y = q(16.2-i, 2.6-i*.03); k = max(0, i-4); T.px(x-vg*k*.9, y-abs(vg)*k*.5, GRAVATA if i % 4 else GRAVATA_S)
-        if i > 6: T.px(x-vg*k*.9-1, y-abs(vg)*k*.5, GRAVATA_S)
-    # cabeça
-    cx, cy = q(19.5, .6); cx += cab*1.5; T.membro(q(17.5, .4), (cx, cy-1), 1.9, 1.8, [PELE_S]*4)
-    olho = (round(cx)+3, round(cy)-5+round(abs(cab)*1.2)); oy = olho[1]-6; ox = olho[0]-8
+    ombro_l, ombro_p = q(16, 2), q(16.4, -2)
+    s0 = q(1.5, 3.2); an = P.get('an_b', 2.72); c, s = math.cos(an), math.sin(an)
+    if espada and P.get('bainha', True):                                      # bainha: sai do quadril para trás
+        pts = [(round(s0[0]+c*i), round(s0[1]+s*i-math.sin(max(0, i)/BAINHA*math.pi)*1.6)) for i in range(-1, BAINHA+1)]
+        for x, y in pts: T.px(x, y+1, h('08080e')); T.px(x, y, h('151a2a'))
+        for i, (x, y) in enumerate(pts): T.px(x, y-1, h('222940') if i % 14 == 13 else h('66718f') if i < BAINHA-1 else h('9aa6c4'))
+    cot, mao = ik(ombro_l, P.get('mao2', (hip[0]-3, hip[1]+2)), 9.2, 9.2, 1)      # braço de trás
+    T.osso(ombro_l, cot, 1.5, 1.2, FUNDO); T.osso(cot, mao, 1.2, .9, FUNDO); T.px(*mao, CAMISA_S)
+    for dx, dy in ((1, 0), (1, 1), (2, 1)): T.px(mao[0]+dx, mao[1]+dy, PELE[1])
+    for pe, des, tons in ((P['pes'][1 if P.get('troca') else 0], 1, FUNDO), (P['pes'][0 if P.get('troca') else 1], -.8, PRETO)):
+        qd = (hip[0]+des, hip[1]); jo, to = ik(qd, (pe[0]-1, pe[1]-2.5), 12.8, 12.8, -1); g = pe[2] if len(pe) > 2 else 0
+        T.osso(qd, jo, 2.4, 1.7, tons); T.osso(jo, to, 1.7, 1.2, tons); cg, sg = math.cos(g), math.sin(g); r = lambda X, Y: (to[0]+cg*X-sg*Y, to[1]+sg*X+cg*Y)
+        T.poli([r(-1.6, .4), r(1.6, .4), r(5.6, 2.1), r(5.6, 2.9), r(-1.6, 2.9)], SAPATO, False); T.px(*r(4, 1.6), SAPATO[3])
+    if espada and P.get('bainha', True) and P.get('cabo', True):
+        for i in range(1, 12): T.px(s0[0]-c*i, s0[1]-s*i, h('5b4a5c') if i % 2 else h('1c151f')); T.px(s0[0]-c*i, s0[1]-s*i+1, h('0d0a10'))
+        for d in (-2, -1, 0, 1, 2): T.px(s0[0]-s*d, s0[1]+c*d, h('8d8a94') if abs(d) < 2 else h('55525e'))
+    # paletó justo: ombro firme, cintura bem fina, barra curta
+    T.poli([q(18, -2.2), q(18.2, 2), q(16.6, 4.2), q(11, 3.1), q(6.5, 1.5), q(-2.6, 2.6), q(-2.2, -2.8), q(6.5, -1.7), q(11, -2.8), q(16.6, -4.2)], PRETO)
+    for i in range(5): T.px(*q(18-i, 2.3-i*.12), CAMISA if i < 4 else CAMISA_S)
+    T.linha(q(17.5, .6), q(9, 1.1), PRETO[3]); T.linha(q(9, 1.1), q(-2, .9), PRETO[0]); T.px(*q(8, 1.2), h('a4adc6'))
+    cx, cy = q(18, 1.1); cx += cab*1.5; cy += abs(cab)*1.2; T.osso(q(16.8, .3), (cx, cy-1), 1.1, 1.1, PELE, False)
+    X0, Y0 = round(cx)-5, round(cy)-9
     for j, r in enumerate(CABECA):
-        for i, c in enumerate(r):
-            if c != '.': T.px(ox+i, oy+j, COR[c])
-    for i in range(5): T.px(*q(18+i, -2.2-i*.35), PALETO[3] if i == 4 else PALETO[2]); T.px(*q(18+i, -1.4-i*.2), PALETO[1])       # gola alta do sobretudo
-    # braço da espada
+        for i, k in enumerate(r):
+            if k != '.': T.px(X0+i, Y0+j, COR[k])
     m1 = P.get('mao', (hip[0]+5, hip[1]+1))
     if P.get('braco', True):
-        cot, mao = ik(ombro_p, m1, 9.5, 9.5, P.get('cot', 1)); T.membro(ombro_p, cot, 2, 1.7, PALETO); T.membro(cot, mao, 1.7, 1.2, PALETO)
-        d = math.atan2(mao[1]-cot[1], mao[0]-cot[0]); T.membro((mao[0]+math.cos(d)*.4, mao[1]+math.sin(d)*.4), (mao[0]+math.cos(d)*.8, mao[1]+math.sin(d)*.8), 1.6, 1.6, [CAMISA_S, CAMISA, CAMISA, CAMISA])
-        T.membro((mao[0]+math.cos(d)*2, mao[1]+math.sin(d)*2), (mao[0]+math.cos(d)*2.8, mao[1]+math.sin(d)*2.8), 1.5, 1.3, [PELE_S, PELE, PELE, PELE]); m1 = mao
-    img = pinta(T)
+        cot, mao = ik(ombro_p, m1, 9.2, 9.2, P.get('cot', 1)); T.osso(ombro_p, cot, 1.9, 1.4, PRETO); T.osso(cot, mao, 1.4, 1, PRETO)
+        d = math.atan2(mao[1]-cot[1], mao[0]-cot[0]); T.px(mao[0]-math.cos(d)*.5, mao[1]-math.sin(d)*.5, CAMISA)
+        for X, Y, t in ((0, 0, 2), (1, 0, 3), (0, 1, 1), (1, 1, 2), (2, 0, 3)): T.px(mao[0]+math.cos(d)*1.2+X-.5, mao[1]+math.sin(d)*1.2+Y-.5, PELE[t])
+        m1 = mao
     r = lambda v: [round(v[0]), round(v[1])]
-    return img, {'c': r(olho), 'm': r(m1), 'o': r(ombro_p), 'p': r((cx-.5, cy+1.5)), 'q': r(q(1.5, -2.4)), 'f': r(q(-1, 1.6))}
+    # c olho · m mão · o ombro · p pescoço · q quadril de trás · b nó do pano na bainha · s boca da bainha
+    return pinta(T, False), {'c': [X0+7, Y0+4], 'm': r(m1), 'o': r(ombro_p), 'p': r((cx-.5, cy+1)), 'q': r(q(1.5, -2.4)), 'b': r((s0[0]+c*10, s0[1]+s*10-1)), 's': r(s0)}
 
 # ---------- cangaceiro sombra: mesmo esqueleto, maior e mais largo que o Pajau ----------
 SB = [h(c) for c in ('07060d', '110d1a', '211a33', '6f5aa8')]
@@ -166,9 +163,9 @@ def cangaceiro(P):
         for j in range(-1, 2 if i < 22 else 1): T.px(x+nx*j, y+ny*j, h('2a1a2e') if i < 1 else h('c9b4f4') if j < 0 else h('6b5a9c') if j == 0 else h('3b3158'))
     return pinta(T), {'c': [round(ol[0]), round(ol[1])], 'm': [round(mao[0]), round(mao[1])]}
 
-def pinta(T):
+def pinta(T, contorno=True):
     img = Image.new('RGBA', (CW, CH)); p = img.load()
-    for cor, viz in ((CONTORNO, ((1, 0), (-1, 0), (0, 1), (0, -1))), (None, ((0, 0),))):
+    for cor, viz in (((CONTORNO, ((1, 0), (-1, 0), (0, 1), (0, -1))),) if contorno else ())+((None, ((0, 0),)),):
         for (x, y), c in T.p.items():
             for dx, dy in viz:
                 X, Y = x+dx+CW//2, y+dy+PE-1

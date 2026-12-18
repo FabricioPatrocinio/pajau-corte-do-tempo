@@ -60,8 +60,8 @@ function passoPega(){for(const q of PEGA)if(!q.foi&&hist.t>=q.t){q.foi=true;raio
   if(Math.random()<.5){const m=ancora('m'),[x,y]=pontaEspada(),k=rand();solta(lerp(m[0],x,k),lerp(m[1],y,k),rand(-40,40),rand(-50,20),rand(.1,.3),['#ffffff','#8fb4ff'],{risco:1});}}
 function desenhaPega(cx){if(hist.cena!=='pega')return;const[X,y]=pontaEspada(),x=X-cx,m=ancora('m');for(const q of PEGA){const k=(hist.t-q.t)/.2;if(k<0||k>1)continue;for(const[d,c]of[[2,'#5a3fd0'],[-2,'#5a3fd0'],[1,'#b9c4ff'],[0,'#ffffff']])raio(x+d*6+30,-TOPO,x+d*.5,y,c,16);luz(x,y,70,'#8f9cff',1-k);luz(x,y+30,120,'#4a3fc0',(1-k)*.8);}
   for(let i=0;i<2;i++)raio(m[0]-cx,m[1],x,y,i?'#8fb4ff':'#ffffff',8);luz(x,y+26,44,'#6f7dff',.5+.2*Math.sin(hist.t*50));}
-// O pano que ela deixou: preso na lápide, o vento o leva até o pescoço dele.
-function desenhaPanoDela(cx){if(hist.pano)return;const t=amb.t,C=COVA,k=hist.cena==='cova'?smooth((hist.t-C.pano)/(C.preso-C.pano)):0,lx=TUMULO-30,ly=chao(TUMULO)-30,p=ancora('p'),x0=lerp(lx,p[0],k)+Math.sin(k*Math.PI)*-16-cx,y0=lerp(ly,p[1],k)-Math.sin(k*Math.PI)*34;
+// O pano que ela deixou: preso na lápide, o vento o leva até a mão dele.
+function desenhaPanoDela(cx){if(hist.pano)return;const t=amb.t,C=COVA,k=hist.cena==='cova'?smooth((hist.t-C.pano)/(C.preso-C.pano)):0,lx=TUMULO-30,ly=chao(TUMULO)-30,p=noPano(),x0=lerp(lx,p[0],k)+Math.sin(k*Math.PI)*-16-cx,y0=lerp(ly,p[1],k)-Math.sin(k*Math.PI)*34;
   luz(x0,y0+6,16,'#e0283f',.35);for(let i=0;i<24;i++){const u=i/23,v=lerp(.25,.95,k),x=x0+(k>0?-1:-.35)*i*v*1.1-Math.sin(t*3-i*.35)*u*3,y=y0+i*lerp(.85,.25,k)+Math.sin(t*(4+k*6)-i*.45)*u*(2+k*4);R(g,x-1,y-1,5,5,'#06070f');}
   for(let i=0;i<24;i++){const u=i/23,v=lerp(.25,.95,k),x=x0+(k>0?-1:-.35)*i*v*1.1-Math.sin(t*3-i*.35)*u*3,y=y0+i*lerp(.85,.25,k)+Math.sin(t*(4+k*6)-i*.45)*u*(2+k*4),d=Math.sin(i*.6-t*5);R(g,x,y,3,3,d>.3?PANO_DELA[2]:PANO_DELA[1]);R(g,x,y,2,1,d>.6?PANO_DELA[3]:PANO_DELA[2]);}
   if(!k){R(g,x0-5,y0-1,10,3,PANO_DELA[1]);R(g,x0-5,y0-1,10,1,PANO_DELA[2]);}}
