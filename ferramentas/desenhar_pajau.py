@@ -11,9 +11,9 @@ from PIL import Image
 CW, CH, PE = 100, 72, 70
 def h(s): return (int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16), 255)
 # tons: sombra, base, meia-luz, fio de lua
-PALETO = [h(c) for c in ('0a0b12', '14161f', '262a38', '68708f')]
-PALETO_F = [h(c) for c in ('08090f', '0f1118', '191c27', '2f3448')]
-CALCA = [h(c) for c in ('08090e', '101219', '1e212d', '4b5270')]
+PALETO = [h(c) for c in ('0b0a14', '1a1828', '383358', '9088c0')]
+PALETO_F = [h(c) for c in ('08070f', '110f1c', '221f36', '454068')]
+CALCA = [h(c) for c in ('08080e', '12111b', '25223a', '6a648f')]
 CALCA_F = [h(c) for c in ('07080c', '0c0d13', '14161e', '242838')]
 SAPATO = [h(c) for c in ('07070b', '0e0f15', '1c1d27', '8d93ad')]
 PELE, PELE_S = h('d3c3c8'), h('7f6a7c')          # pálido: ele esteve enterrado
@@ -112,7 +112,7 @@ def desenha(P, espada=True):
     # braço da espada
     m1 = P.get('mao', (hip[0]+5, hip[1]+1))
     if P.get('braco', True):
-        cot, mao = ik(ombro_p, m1, 9.5, 9.5, P.get('cot', 1)); T.membro(ombro_p, cot, 1.9, 1.6, PALETO); T.membro(cot, mao, 1.6, 1.2, PALETO)
+        cot, mao = ik(ombro_p, m1, 9.5, 9.5, P.get('cot', 1)); T.membro(ombro_p, cot, 2, 1.7, PALETO); T.membro(cot, mao, 1.7, 1.2, PALETO)
         d = math.atan2(mao[1]-cot[1], mao[0]-cot[0]); T.membro((mao[0]+math.cos(d)*.4, mao[1]+math.sin(d)*.4), (mao[0]+math.cos(d)*.8, mao[1]+math.sin(d)*.8), 1.6, 1.6, [CAMISA_S, CAMISA, CAMISA, CAMISA])
         T.membro((mao[0]+math.cos(d)*2, mao[1]+math.sin(d)*2), (mao[0]+math.cos(d)*2.8, mao[1]+math.sin(d)*2.8), 1.5, 1.3, [PELE_S, PELE, PELE, PELE]); m1 = mao
     img = pinta(T)

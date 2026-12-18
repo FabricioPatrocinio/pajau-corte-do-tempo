@@ -25,7 +25,7 @@ const MAR=.31;                                                                  
 function passoMusica(dt){if(!som.iniciado)return;const c=som.ctx,cena=cenaMusical();
   const base={titulo:.16,cova:.015,anda:.15,alto:.05,luta:.05,ult:.02,morte:.02,fim:0}[cena]*(c&&c.currentTime<mus.ate?.22:1);mus.vol=lerp(mus.vol,hist.espada?base:Math.min(base,.04),1-Math.pow(.35,dt));som.musica.volume=clamp(mus.vol,0,1);
   if(!c||!mus.bus||!som.musicaOn)return;const agora=c.currentTime;mus.filtro.frequency.setTargetAtTime(cena==='ult'?240:cena==='morte'?500:9000,agora,.12);
-  if(cena!==mus.cena){if(cena==='fim')tocaTema(TEMA.length,agora+1.2,.95,.2,true);if(cena==='luta'||mus.cena==='luta')mus.passo=0;mus.cena=cena;mus.t=Math.max(mus.t,agora+.08);}
+  if(cena!==mus.cena){if(cena==='fim')tocaTema(TEMA.length,agora+1.2,.95,.2,true);if(cena==='luta'||mus.cena==='luta')mus.passo=0;mus.cena=cena;mus.t=agora+.08;}
   if(mus.t<agora-.5)mus.t=agora+.08;
   while(mus.t<agora+.25){const t=mus.t,i=mus.passo++;
     if(cena==='luta'){const comp=(i/16|0)%4,a=ACORDES[comp],k=i%8,f=estilo.r;cello([a[0],a[0],a[0]+7,a[0],a[0]+12,a[0],a[0]+7,a[0]+3][k],t,MAR*.55,.075);

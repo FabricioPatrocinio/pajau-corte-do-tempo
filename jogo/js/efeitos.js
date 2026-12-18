@@ -15,14 +15,14 @@ function passoEfeitos(dt){
   for(let i=fx.p.length-1;i>=0;i--){const p=fx.p[i];p.l-=dt;if(p.l<=0){fx.p.splice(i,1);continue;}const k=Math.pow(p.a,dt*60);p.vx*=k;p.vy=p.vy*k+p.g*dt;p.x+=p.vx*dt+(p.onda?Math.sin(p.l*7+p.f)*p.onda*dt:0);p.y+=p.vy*dt;}
   for(const n of['arcos','marcas','ecos','ondas','sumicos','rastros'])for(let i=fx[n].length-1;i>=0;i--){fx[n][i].l-=dt;if(fx[n][i].l<=0)fx[n].splice(i,1);}}
 
-// Corte: faixa de elipse com cabeça rápida e cauda que afina. Calculado por pixel, sem suavização.
+// Corte: faixa de elipse com cabeça rápida e cauda que afina. Calculado por pixel, forma chapada de borda dura, sem pontilhado.
 // a0→a1 em radianos olhando para a direita; f=-1 espelha. A elipse inclinada (rot) dá a profundidade do golpe.
 function arco(o){fx.arcos.push(Object.assign({rx:50,ry:34,rot:0,e:.42,L:.2,cor:CORTE,f:1},o,{l:o.L||.2}));}
 function desenhaArco(o,cx){const k=1-o.l/o.L,cab=outCubic(k/.42),cau=smooth((k-.22)/.78),vao=cab-cau;if(vao<=.01)return;
   const bx=Math.round((o.ref?o.ref.x+o.dx*o.f:o.x)-cx),by=Math.round(o.ref?chao(o.ref.x)-o.ref.z+o.dy:o.y),M=Math.ceil(Math.max(o.rx,o.ry))+1,cs=Math.cos(o.rot),sn=Math.sin(o.rot),vai=o.a1>o.a0?1:-1,span=Math.abs(o.a1-o.a0);
   for(let y=-M;y<=M;y++)for(let x=-M;x<=M;x++){const u=(x*cs+y*sn)/o.rx,v=(-x*sn+y*cs)/o.ry,d2=u*u+v*v;if(d2>1||d2<.12)continue;
     const t=((((Math.atan2(v,u)-o.a0)*vai)%TAU+TAU)%TAU)/span;if(t>cab||t<cau)continue;const q=(t-cau)/vao,e=o.e*.74*Math.pow(q,.8)*(q>.93?(1-q)/.07*.6+.4:1)*(1-k*.45),d=1-Math.sqrt(d2);if(d>e)continue;
-    const z=d/e+(1-q)*.3,w=z+(dither(x+128,y+128)-.5)*.12;if(w>1.12)continue;g.fillStyle=o.cor[w<.3?0:w<.56?1:w<.84?2:3];g.fillRect(bx+x*o.f,by+y,1,1);}}
+    const z=d/e+(1-q)*.3,w=z;if(w>1.12)continue;g.fillStyle=o.cor[w<.3?0:w<.56?1:w<.84?2:3];g.fillRect(bx+x*o.f,by+y,1,1);}}
 // Espada do Pajau: lâmina negra, longa e fina, só o fio brilha; veio violeta, furo com aro dourado, guarda em losango com pedra violeta e fita escura.
 // sombra=true desenha a lâmina simples dos inimigos.
 const LAMINA=66;                                  // comprimento da lâmina na mão

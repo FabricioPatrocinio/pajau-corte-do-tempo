@@ -78,11 +78,11 @@ function passoCabelo(dt){const c=ancora('c'),b=[c[0]-pj.f*7,c[1]];if(!pj.cabelo.
 function desenhaCabelo(cx){const c=pj.cabelo;for(const[cor,o,e]of[['#0a0c1c',0,2],['#7f93bd',0,0],['#b9c8e4',1,-1],['#f3f6ff',1,-3]])for(let i=1;i<c.length;i++)for(let k=0;k<3;k++){const x=lerp(c[i-1][0],c[i][0],k/3),y=lerp(c[i-1][1],c[i][1],k/3),l=(i<2?4:2)+e;if(l>0)R(g,x-cx-l/2+(e<0?o*pj.f:0),y-(e===2?.5:0),l,e===2?2:2,cor);}}
 // Tecido: correntes de pontos com inércia, peso e vento. a = âncora do sprite, n pontos de seg px, l = largura na base e na ponta.
 // O vermelho é só do pano dela: é o que o olho deve seguir na tela.
-const PANO_PRETO=['#05060b','#10121b','#1f2331','#545c7c'],PANO_DELA=['#4a0a1c','#a3162f','#e0283f','#ff6a72'],PANO_BRANCO=['#5b6079','#a9b1cc','#eef1fa','#ffffff'];
+const PANO_PRETO=['#0a0913','#181626','#3a3560','#8d84c2'],PANO_DELA=['#4a0a1c','#a3162f','#e0283f','#ff6a72'],PANO_BRANCO=['#5b6079','#a9b1cc','#eef1fa','#ffffff'];
 const PANOS=[
-  {id:'aba',a:'q',dx:1.5,dy:-1,n:9,seg:2.6,l:[3,7],peso:430,vento:60,c:PANO_PRETO},
+  {id:'aba',a:'q',dx:1.5,dy:-1,n:9,seg:2.7,l:[4,10],peso:330,vento:150,c:PANO_PRETO},
   {id:'camisa',a:'f',dx:-1,dy:1,n:4,seg:2,l:[4,3],peso:380,vento:50,c:PANO_BRANCO},
-  {id:'aba',a:'q',dx:-1,dy:-1,n:10,seg:2.5,l:[3,7],peso:400,vento:80,c:PANO_PRETO},
+  {id:'aba',a:'q',dx:-1,dy:-1,n:10,seg:2.7,l:[4,8],peso:290,vento:210,c:PANO_PRETO},
   {id:'dela',a:'p',dx:-2,dy:1,n:12,seg:2.5,l:[4,3],peso:95,vento:250,c:PANO_DELA},
   {id:'dela',a:'p',dx:-2.5,dy:2,n:8,seg:2.4,l:[3,2],peso:130,vento:210,c:PANO_DELA}];
 const temPano=()=>hist.pano;
@@ -101,7 +101,7 @@ function desenhaGola(cx){const p=ancora('p'),x=p[0]-cx,y=p[1];for(const[a,b,w,c]
 // Braço da espada: nos quadros de golpe ele é desenhado aqui, para a mão acompanhar a lâmina de verdade.
 function desenhaBraco(ox,oy,mx,my){const dx=mx-ox,dy=my-oy,d=Math.min(18.5,Math.hypot(dx,dy))||1,a=Math.atan2(dy,dx),k=Math.acos(clamp(d/19,-1,1))*pj.f,cxx=ox+Math.cos(a+k)*9.5,cyy=oy+Math.sin(a+k)*9.5,X=ox+Math.cos(a)*d,Y=oy+Math.sin(a)*d;
   const t=(x0,y0,x1,y1,e,c)=>{const n=Math.ceil(Math.hypot(x1-x0,y1-y0))*1.4;for(let i=0;i<=n;i++)R(g,lerp(x0,x1,i/n)-e/2,lerp(y0,y1,i/n)-e/2,e,e,c);};
-  t(ox,oy,cxx,cyy,5,'#06070f');t(cxx,cyy,X,Y,4.4,'#06070f');t(ox,oy,cxx,cyy,3.2,'#14161f');t(cxx,cyy,X,Y,2.6,'#14161f');t(ox,oy-1.2,cxx,cyy-1.2,1,'#68708f');t(cxx,cyy-.9,X,Y-.9,1,'#68708f');
+  t(ox,oy,cxx,cyy,5,'#06070f');t(cxx,cyy,X,Y,4.4,'#06070f');t(ox,oy,cxx,cyy,3.2,'#1a1828');t(cxx,cyy,X,Y,2.6,'#1a1828');t(ox,oy-1.2,cxx,cyy-1.2,1,'#9088c0');t(cxx,cyy-.9,X,Y-.9,1,'#9088c0');
   R(g,X-1.5,Y-1.5,3,3,'#eef1fa');const b=Math.atan2(Y-cyy,X-cxx);R(g,X+Math.cos(b)*2-1.5,Y+Math.sin(b)*2-1.5,3,3,'#dcc6c4');return[X+Math.cos(b)*2,Y+Math.sin(b)*2];}
 function desenhaHeroi(cx){const x=pj.x-cx,y=chao(pj.x)-pj.z,k=pj.piso?.8:clamp(1-pj.z/90,.3,1);if((pj.est==='cova'&&hist.t<COVA.sobe)||pj.est==='esquiva')return;if(pj.z>=0)R(g,x-13*k,pj.piso?y+1:chao(pj.x)+1,26*k,2,'#0b0711');
   if(pj.imune>0&&pj.esqCd<=0&&pj.hp>0&&!ultAtiva()&&(amb.t*18|0)%2)g.globalAlpha=.45;
