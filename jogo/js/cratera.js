@@ -1,6 +1,6 @@
 // A arena do Luzeiro: o buraco que a queda abriu, com bordas em fogo. E a aura rosa, defesa absoluta do Pajau.
 'use strict';
-const ROSA=['#fff0fa','#ffa6dc','#f0569f','#7a1f5e'];
+const ROSA=['#ffffff','#ffa0f4','#d63cff','#6a14b8'];
 const CRAT={x0:ARENA.a-96,x1:ARENA.b+96,alto:150,c:null,chamas:[]};
 // Altura da borda: sobe devagar por fora e cai em degrau quebrado para dentro da arena.
 function bordaCratera(x){const d=x<ARENA.cai?ARENA.a+14-x:x-(ARENA.b-14);if(d<0)return 0;const u=d/108;if(u>1)return 0;const base=u<.14?u/.14:1-(u-.14)/.86;return Math.max(0,Math.pow(base,.8)*(44+acaso(Math.floor(x/9))*26)+(acaso(x*1.7)-.5)*5*base);}
@@ -30,9 +30,12 @@ function sopraImpacto(){const x=pj.x,y=peY()-26;for(let i=0;i<90;i++){const l=i%
   for(let i=0;i<40;i++){const a=rand(Math.PI,TAU);solta(x+Math.cos(a)*30,y+Math.sin(a)*38,Math.cos(a)*rand(60,200),Math.sin(a)*rand(60,200),rand(.4,1),ROSA,{risco:1});}
   fx.ondas.push({x,y,r:74,l:.7,L:.7,c:'#ffa6dc',ach:1});}
 function passoAura(dt){if(!(pj.aura>0))return;pj.aura-=dt;if(Math.random()<dt*46*pj.auraF){const a=rand(TAU);solta(pj.x+Math.cos(a)*24,peY()-26+Math.sin(a)*32,rand(-10,10),rand(-70,-24),rand(.3,.7),ROSA,{g:-20});}}
-function desenhaAura(cx){if(!(pj.aura>0))return;const t=amb.t,k=Math.min(1,pj.aura*3.2,(pj.auraL-pj.aura)*9+.35),F=pj.auraF,x=pj.x-cx,y=peY()-26,rx=21+F*7+Math.sin(t*13),ry=30+F*7+Math.sin(t*11);
-  luz(x,y,rx*2.5,'#f0569f',.62*k*F);g.globalAlpha=k;
-  for(let i=0;i<120;i++){const a=i/120*TAU,c=Math.cos(a),s=Math.sin(a),n=Math.sin(a*5+t*9)+Math.sin(a*9-t*13),chama=Math.max(0,-s*.5+.5)*(5+n*3)*F,X=x+c*rx,Y=Math.min(peY()+1,y+s*ry);
-    R(g,X,Y-chama,1,chama+1,i%3?ROSA[3]:ROSA[2]);R(g,X,Y-chama*.35,1,chama*.35+1,ROSA[1]);if((i+(t*40|0))%11<3)R(g,X,Y,2,1,ROSA[0]);}
-  for(let j=0;j<3;j++){const v=((t*1.3+j/3)%1),Y=peY()-v*ry*1.9,w=rx*Math.sqrt(Math.max(0,1-((Y-y)/ry)**2));g.globalAlpha=k*(1-v)*.7;for(let i=-w;i<=w;i+=2)if(dither(i|0,j)<.6)R(g,x+i,Y+Math.sin(i*.2+t*6)*1.5,1,1,ROSA[1]);}      // anéis que sobem pelo corpo
-  g.globalAlpha=1;}
+// Esfera fechada em volta do corpo: nada entra. Pré-desenhada; em jogo só giram os brilhos.
+const ESFERA={R:37,c:null};
+function fazEsfera(){const r=ESFERA.R,[c,q]=novo(r*2+2,r*2+2);for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){const d=Math.hypot(x,y)/r;if(d>1)continue;const alto=Math.hypot(x+r*.36,y+r*.42)/r,p=dither(x+r,y+r);let cor=null,al=1;
+    if(d>.965)cor='#ffffff';else if(d>.9)cor='#ff9af4';else if(d>.83)cor='#d63cff';else{al=.05+.66*Math.pow(d,4.2);cor=d+p*.2>.72?'#b026ff':d+p*.2>.45?'#8a1cf0':'#6a14b8';}
+    if(alto<.2&&d<.9){cor='#ffd9fb';al=.34*(1-alto/.2)+.06;}q.globalAlpha=al;R(q,x+r,y+r,1,1,cor);}q.globalAlpha=1;ESFERA.c=c;}
+function desenhaAura(cx){if(!(pj.aura>0))return;if(!ESFERA.c)fazEsfera();const t=amb.t,k=Math.min(1,pj.aura*5,(pj.auraL-pj.aura)*14+.45),F=pj.auraF,r=Math.round(ESFERA.R*(.72+.28*F)*(1+Math.max(0,.12-(pj.auraL-pj.aura))*1.6)+Math.sin(t*16)*.8),x=Math.round(pj.x-cx),y=Math.round(peY()-26);
+  luz(x,y,r*2.2,'#c030ff',.38*k);g.globalAlpha=k;g.drawImage(ESFERA.c,x-r,y-r,r*2+1,r*2+1);
+  for(let m=0;m<3;m++)for(let i=0;i<26;i++){const a=t*(2.6+m)*(m%2?-1:1)+m*2.1+i*.035;R(g,x+Math.cos(a)*(r-1-m*4),y+Math.sin(a)*(r-1-m*4),i>18?2:1,i>18?2:1,m?ROSA[1]:ROSA[0]);}           // arcos de luz correndo na casca
+  for(let i=0;i<7;i++){const a=i/7*TAU+t*.7,e=(t*1.6+i/7)%1;g.globalAlpha=k*(1-e);R(g,x+Math.cos(a)*(r+e*15),y+Math.sin(a)*(r+e*15),2,2,ROSA[1]);}g.globalAlpha=1;}
