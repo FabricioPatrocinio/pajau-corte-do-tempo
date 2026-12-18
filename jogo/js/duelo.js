@@ -10,7 +10,7 @@ function emAtaque(e){return e.tipo!=='boneco'&&!(e.T.chefe&&!GL[e.g].corpo)&&((e
 const toqueVale=()=>toque.limpo&&jogo.t-toque.t<DUELO.validade&&pj.est==='golpe';
 function instante(e){const d=e.x>=pj.x?1:-1,x0=pj.x,y=chao(pj.x)-pj.z-25;toque.limpo=false;e.bateu=true;
   for(let i=0;i<7;i++)fx.ecos.push({x:lerp(x0,e.x+d*46,i/7),y:chao(pj.x)-pj.z,f:d,anim:'Attack1',q:4,l:.2+i*.05,L:.5});
-  pj.x=clamp(e.x+d*(e.T.corpo+30),22,MUNDO-60);pj.f=d;pj.est='pose';pj.t=0;pj.vx=d*60;pj.imune=Math.max(pj.imune,.8);for(const k in fila)fila[k]=0;
+  pj.x=clamp(e.x+d*(e.T.corpo+30),margem.a+22,margem.b-60);pj.f=d;pj.est='pose';pj.t=0;pj.vx=d*60;pj.imune=Math.max(pj.imune,.8);for(const k in fila)fila[k]=0;
   Object.assign(clarao,{t:.42,x:(x0+e.x)/2,y,a:d>0?-.1:.1});
   for(let i=0;i<34;i++){const a=rand(TAU),v=rand(90,420);solta(e.x-d*12,y,Math.cos(a)*v,Math.sin(a)*v,rand(.2,.6),['#ffffff','#ffe9a8','#ff9a45','#7a2a1e'],{g:240,a:.94,risco:1});}
   fx.ondas.push({x:e.x,y,r:70,l:.4,L:.4,c:'#ffe9a8',ach:1});sfx.instante();fere(e,{dano:6,dir:d,ang:-.1,kb:60,forca:3,para:.2,mudo:true});bate(.2,7,d);fx.lento=.5;somaEstilo(70);

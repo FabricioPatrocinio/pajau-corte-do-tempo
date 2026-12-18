@@ -31,6 +31,9 @@ Shift voltou da V10; Q (defesa) e S (descer) são novos. Os tempos e níveis da 
 | `terreno.js` | árvores, pedras, igreja, plataformas, frutos, relatos | `ARVORES`, `PEDRAS`, `FRUTOS` |
 | `controle.js` | controle Xbox e PlayStation, mira automática, vibração | `BOTOES` |
 | `chefe.js` | Luzeiro: queda, luta, morte, cratera | `QUEDA` (tempos da cena), `GL` (golpes), `POSE` |
+| `penitentes.js` | bestas do capítulo 2: penitente e carpideira, e os lamentos | `TIPOS.penitente`, `TIPOS.carpideira`, `aparaPorta()` |
+| `cap2.js` | capítulo 2: mapa, capela, vigília, cenas finais | `ONDAS`, `C2`, `MARCOS`, `bateNaPorta()` |
+| `progresso.js` | salvamento, nota do capítulo, menu do título | `resultado()`, `CHAVE` |
 | `amuletos.js` | espantalhos, roçados, amuletos | `ESPANTALHOS`, `ROCADOS`, `AMULETO` |
 | `historia.js` | cenas, falas, dicas, legendas | `GATILHOS`, `DICAS` |
 | `som.js` | arquivos e síntese | objeto `sfx` |
@@ -88,6 +91,20 @@ Cai do céu como cometa (ideia do usuário). Nome, visual e falas são proposta:
 - **Morreu?** Volta direto para a luta, sem ver a cena de novo. A cena só pode ser pulada depois de vista uma vez.
 - **Ao vencer:** patuá de vida, e a Boca do Tempo abre.
 - **Para outro boss:** siga o contrato `T.chefe`; `fereChefe`, `passoChefe` e `desenhaChefe` são chamados por `inimigos.js`.
+
+## Capítulo 2 e mundo único
+
+Os dois capítulos ficam no mesmo mapa: o 1 vai até `CAP1` (4150) e o 2 daí até `MUNDO` (8700). `hist.cap` diz qual está ativo e `margem={a,b}` limita herói e câmera. `comecaCap2()` prepara tudo; nos testes, use `e:comecaCap2()`.
+
+- **Paleta:** `GRADE` esfria o cenário por multiplicação, só onde há desenho (senão pinta o céu). As velas continuam quentes.
+- **Penitente:** carrega uma porta como escudo. Golpe de frente não passa; vale ir pelas costas (Shift), usar golpe forte ou a ult. Duas quebras destroem a porta.
+- **Carpideira:** flutua e solta lamentos teleguiados. Um corte derruba; a defesa perfeita devolve com 4 de dano.
+- **Vigília:** três noites em `ONDAS`. `vig.fe` são as 10 velas. Besta na porta, com Pajau a mais de 60 px, apaga uma vela a cada 1,8 s, e nunca duas em menos de 1,5 s. Sem velas, recomeça a noite com 6. Cada noite vencida devolve 2.
+- **Adro fechado:** `fechaAdro()` tira os inimigos deixados na estrada e limita a arena durante a vigília.
+
+**Progresso:** salva em `localStorage`. Recomeçar o capítulo 2 restaura vida e cortes do início dele, para o amuleto não somar sem fim. As notas são DE PÉ, BRABO, ARRETADO e LENDA.
+
+**Medido com robô:** estrada em cerca de 1 min; vigília em 1 min, sem mortes, com 10, 7 e 4 velas ao longo das noites. O robô reage mais rápido que uma pessoa: a dificuldade humana ainda precisa de retorno.
 
 ## Clima e abertura
 
@@ -156,7 +173,7 @@ Verificado em 2026-12-18, no Chrome: abertura, espada, escalada e salto entre á
 ## Próximos passos sugeridos, em ordem
 
 1. Feedback do usuário: janelas do Instante e do brilho, dificuldade, ritmo das falas. O violeta com três extensões limpa a igreja inteira; avaliar se é recompensa justa.
-2. Ajustar a dificuldade do Luzeiro com o retorno do usuário; depois, bioma subterrâneo.
+2. Ajustar a dificuldade do Luzeiro e da vigília com o retorno do usuário; depois, capítulo 3 e segundo boss.
    - Ajuste pequeno: a conversa da igreja continua na tela se o jogador correr até a Boca.
 3. Vozes gravadas para as falas (hoje só texto) e guitarra original.
 4. Quicada na parede da V10, controle, amanhecer como evento da história.

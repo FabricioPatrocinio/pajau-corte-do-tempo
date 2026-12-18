@@ -7,6 +7,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - **A versão jogável atual é `jogo/index.html`.** Leia `docs/12-jogo-base.md`: mapa dos arquivos, decisões, como testar e próximos passos. Evolua essa base.
 - Controle (Xbox e PlayStation) em `jogo/js/controle.js`; mapa em `docs/12-jogo-base.md`.
 - Controles novos desde a V12: Shift = teleporte, Q = defesa, S = descer, botão direito = combo de saques (iaidô). Detalhes em `docs/12-jogo-base.md`.
+- **Capítulo 2 pronto** (`cap2.js`, `penitentes.js`, `progresso.js`): estrada, capela e vigília. Leia "Capítulo 2 e mundo único" em `docs/12-jogo-base.md` antes de mexer em limites ou salvamento.
 - **Escala real:** 1 m = 29 px (`METRO` em `jogo/js/construcoes.js`). Toda construção, árvore ou objeto novo segue essa régua.
 - Um commit por implementação, documentado, para poder regredir.
 - História e roteiro em `docs/13-historia.md`: a base é do usuário, as falas são proposta.
@@ -34,7 +35,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 
 1. Pedir ao usuário para jogar `jogo/index.html` e colher feedback de ritmo, peso, dificuldade e ult.
 2. Ajustar pelas tabelas `GOLPES` e `TIPOS`, sem mudar controles ou níveis da ult sem registrar a decisão.
-3. O primeiro boss (Luzeiro, `jogo/js/chefe.js`) está pronto; falta retorno sobre dificuldade. Fatia seguinte sugerida: bioma subterrâneo.
+3. O primeiro boss (Luzeiro, `jogo/js/chefe.js`) está pronto; falta retorno sobre dificuldade. O capítulo 2 também aguarda retorno, principalmente a vigília. Fatia seguinte sugerida: capítulo 3 e segundo boss.
 4. Seguir a lista de próximos passos de `docs/12-jogo-base.md`, uma fatia por vez.
 
 ## Direção do projeto e colaboração

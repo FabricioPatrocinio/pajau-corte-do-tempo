@@ -1,8 +1,8 @@
 // Espantalhos guardam amuletos. Poucos, sempre no meio de um roçado: bater até desmanchar, pegar o que cai.
 // patua = mais uma vida. lasca = pedaço da lua cortada, mais dois cortes na ult (R começa com 2 e vai até 6).
 'use strict';
-const ROCADOS=[[618,745],[1428,1540],[2448,2556]];                            // milho seco: [x inicial, x final]
-const ESPANTALHOS=[[682,'patua'],[1484,'lasca'],[2502,'lasca']];                // [x, o que guarda]
+const ROCADOS=[[618,745],[1428,1540],[2448,2556],[4920,5040]];                            // milho seco: [x inicial, x final]
+const ESPANTALHOS=[[682,'patua'],[1484,'lasca'],[2502,'lasca'],[4982,'patua']];                // [x, o que guarda]
 const VIDA0=6,ULT_MAX=3;
 const amuletos=[];
 const AMULETO={

@@ -26,6 +26,16 @@
 
 Quatro relatos de fugitivos ficam em lugares altos. O último diz: "Vi um homem cortar a lua."
 
+## Capítulo 2 implementado: QUEM REZA
+
+**Definido pelo usuário:** uma estrada até uma igreja de bairro, onde todos se escondem achando que a fé vai salvá-los. **Proposta do Claude:** nomes, falas, vigília e final.
+
+1. **Estrada:** postes sem luz, um pau de arara largado, a ponte, a rua com cruzes de giz nas portas. A cada trecho, sinais de quem fugiu.
+2. **Capela de Santa Luzia:** dentro, cantam. Padre Inácio não abre a porta. Uma menina é a única que percebe quem está lutando do lado de fora.
+3. **A vigília:** três noites segurando a porta. As velas são a fé deles; a cada batida, uma se apaga.
+4. **A porta abre:** a menina e o padre discordam sobre quem os salvou. O nome da amada aparece: **Dalva**.
+5. **Final:** as estrelas começam a cair. "Não era uma. Eram todas." O Luzeiro foi só o primeiro.
+
 ## Pistas sobre a amada (proposta, soltar devagar)
 
 | Quando | O que ele descobre |
@@ -34,7 +44,7 @@ Quatro relatos de fugitivos ficam em lugares altos. O último diz: "Vi um homem 
 | Topo das árvores | Alguém de vermelho na pedra distante, que some no relâmpago |
 | Igreja | Uma mulher visitou o túmulo e depois sumiu |
 | Boca do Tempo | O pano puxa para dentro: ela passou por ali |
-| Capítulo 2 | O nome dela |
+| Capítulo 2 | O nome dela: Dalva (proposta) |
 | Capítulo 3 | Por que ela sumiu, e se foi ela quem o acordou |
 
 ## Chegada dos chefes (ideia do usuário; implementado com o Luzeiro em `chefe.js`, falas são proposta)
@@ -56,7 +66,7 @@ Ligação com a história: os chefes podem cair **do corte na lua**. Cada queda 
 
 Foi o próprio Pajau quem cortou a lua e parou a noite, antes de morrer. A espada guarda o que ele esqueceu. As bestas saem da fenda que o corte abriu. A dúvida que move o jogo: ele é a salvação ou a causa?
 
-- **Capítulo 2 (subterrâneo):** quem chama do outro lado? Primeiro chefe, usando defesa perfeita e Corte do Instante.
+- **Capítulo 2:** feito, acima. Substituiu a ideia de bioma subterrâneo, que fica guardada.
 - **Capítulo 3:** o velho da igreja sabe como ele morreu.
 - **Final possível:** desfazer o corte traz o amanhecer, mas ele volta à cova.
 

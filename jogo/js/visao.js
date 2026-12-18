@@ -2,12 +2,12 @@
 // W,H = tamanho da vista do mundo (muda). LB,AB = tela base 480x270 (céu, HUD e textos, que não encolhem).
 'use strict';
 const NIVEIS=[[150,960],[60,640],[-1e9,480]];                 // [altura mínima em px, largura da vista].
-const LARGOS=[[600,1400],[2010,2480],[3330,MUNDO]];           // no chão, lugares altos demais para a tela normal: carnaubal, igreja, lajedo e Boca
+const LARGOS=[[600,1400],[2010,2480],[3330,CAP1],[5140,5480],[6860,MUNDO]];           // no chão, lugares altos demais para a tela normal: carnaubal, igreja, lajedo e Boca
 // 640 e 960 dão escala exata em 1080p
 const visao={alvo:LB,w:LB,k:0,vw:LB};
 const[ceuB,ceuQ]=novo(LB,AB),[hudB,hudQ]=novo(LB,AB);
 function palco(q,w,h){g=q;W=w;H=h;}
-function medeVista(w){if(w===W)return;const h=w*AB/LB,k=w/W,fy=(peY()-cam.y)/H;cam.x=clamp(cam.x-(w-W)/2,0,MUNDO-w);cam.y-=(h-H)*fy;rato.x*=k;rato.y*=k;W=w;H=h;visao.vw=w;buf.width=w;buf.height=h;G.imageSmoothingEnabled=false;}
+function medeVista(w){if(w===W)return;const h=w*AB/LB,k=w/W,fy=(peY()-cam.y)/H;cam.x=clamp(cam.x-(w-W)/2,margem.a,margem.b-w);cam.y-=(h-H)*fy;rato.x*=k;rato.y*=k;W=w;H=h;visao.vw=w;buf.width=w;buf.height=h;G.imageSmoothingEnabled=false;}
 function passoVisao(dt){if(hist.cena==='queda')visao.alvo=hist.t>QUEDA.mexe&&hist.t<QUEDA.sorri-.5?960:640;else if(!ultAtiva()&&apoiado()&&hist.cena!=='cova'){const f=visao.alvo>LB?40:0,largo=LARGOS.some(([a,b])=>pj.x>a-f&&pj.x<b+f)?640:LB;visao.alvo=pj.piso?Math.max(largo,NIVEIS.find(n=>pj.z>=n[0])[1]):largo;}
   visao.w=lerp(visao.w,visao.alvo,1-Math.pow(.06,dt));if(Math.abs(visao.w-visao.alvo)<5)visao.w=visao.alvo;visao.k=(visao.w-LB)/LB;medeVista(Math.round(visao.w/16)*16);passoVulto(dt);}
 function zeraVisao(){visao.alvo=visao.w=LB;visao.k=0;medeVista(LB);Object.assign(vulto,{est:'espera',t:0});}

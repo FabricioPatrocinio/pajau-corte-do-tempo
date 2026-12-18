@@ -31,6 +31,8 @@ Para sessões com o Claude, consulte também o [CLAUDE.md](../CLAUDE.md), que re
 
 - **Estado em 2026-12-18:** a versão jogável é `jogo/index.html`, descrita em [12-jogo-base.md](12-jogo-base.md). Já tem abertura, personagem de terno, espada negra, teleporte, saques, música adaptativa, mapa em escala real e som de tempestade. A história está em [13-historia.md](13-historia.md). Os itens acima sobre V10 a V12 são histórico.
 
+- **Capítulo 2 (2026-12-18):** estrada, capela de Santa Luzia, vigília, duas bestas novas, salvamento e nota de capítulo. Veja [12-jogo-base.md](12-jogo-base.md) e [13-historia.md](13-historia.md).
+
 ## Como manter o contexto útil
 
 - Trate itens marcados como **proposta** ou **em aberto** como ideias, não como decisões aprovadas.

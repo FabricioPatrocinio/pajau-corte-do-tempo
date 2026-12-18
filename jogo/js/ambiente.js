@@ -109,7 +109,7 @@ cruzeiro(q,560-18,pe(542));desenhaTumulo(q,TUMULO);
   for(const[x,l,a]of[[770,17,12],[935,11,8],[1420,21,15],[1665,17,13],[1960,20,14],[3450,33,39],[3420,20,20],[3560,15,5],[3655,24,7],[3900,20,6],[3972,24,26]])pedra(q,x,pe(x),l,a,n);
   for(const x of[610,1990,2590,2990,3180])ossada(q,x,pe(x));
   for(const x of[2460,2760,3055,3472]){const b=pe(x);R(q,x,b-7,11,7,'#5c3d4b');R(q,x,b-7,11,1,'#a98a84');R(q,x+4,b-9,3,2,'#3a2a38');R(q,x+15,b-4,7,4,'#43324b');linha(q,x+24,b,x+31,b-5,'#7a5c4a');}             // trouxas largadas na fuga
-  tunel(q,TX,pe(TX),n);
+  tunel(q,TX,pe(TX),n);tunel(q,CAP1+214,pe(CAP1+214),n);mundoDois(q,pe,n,r);
   // solo
   for(let x=0;x<MUNDO;x++){const y0=Math.round(chao(x));for(let y=y0;y<H;y++){const p=y-y0,v=n(x/13,y/4.5),k=p/46+(v-.5)*.5+(dither(x,y)-.5)*.16;
       let cor=k<.1?'#4e3040':k<.3?'#3a2233':k<.55?'#281828':k<.8?'#1a101d':'#0e0914';
@@ -117,6 +117,8 @@ cruzeiro(q,560-18,pe(542));desenhaTumulo(q,TUMULO);
       R(q,x,y,1,1,cor);}}
   for(let i=0;i<450;i++){const x=r()*MUNDO|0,p=5+r()*30,y=pe(x)+p,l=2+r()*5|0;R(q,x,y,l,1,p<15?'#6a4b58':'#3a2735');R(q,x,y+1,l,1,'#170e1a');}
   for(let i=0;i<105;i++){let x=r()*MUNDO,y=pe(x)+2;for(let k=0;k<7+r()*9;k++){R(q,x,y,1,1,'#150c18');x+=(r()-.5)*3.4;y+=1;}}   // rachaduras do barro
+{const[m,k]=novo(MUNDO-CAP1-60,H+TOPO);k.drawImage(c,-CAP1-60,0);k.globalCompositeOperation='source-in';R(k,0,0,m.width,m.height,GRADE);q.globalCompositeOperation='multiply';q.drawImage(m,CAP1+60,-TOPO);q.globalCompositeOperation='source-over';}      // grade só onde há desenho, o céu fica livre
+  luzesDois(q,pe);
   return c;}
 function pedra(q,x,b,l,a,n){for(let i=-l;i<=l;i++){const k=1-Math.pow(Math.abs(i)/l,2.6),y0=b-a*k*(.8+n((x+i)/5,6)*.35);for(let y=Math.round(y0);y<b+2;y++){const v=n((x+i)/8,y/4);R(q,x+i,y,1,1,y<y0+1.4?'#8d7594':i>l*.2&&v>.55?'#57435f':v<.3?'#1d1523':v>.6?'#43324b':'#31243a');}}}
 function ossada(q,x,b){const o='#cbbfc4',s='#857487';R(q,x,b-4,7,4,o);R(q,x+6,b-3,4,2,o);R(q,x+2,b-3,2,2,'#150c18');R(q,x-2,b-6,3,1,o);R(q,x-4,b-9,2,4,o);R(q,x+5,b-6,3,1,o);R(q,x+7,b-9,1,3,s);for(let i=0;i<5;i++){linha(q,x-13-i*4,b,x-15-i*4,b-7+Math.abs(i-2),s);R(q,x-15-i*4,b-7+Math.abs(i-2),3,1,o);}}
@@ -142,13 +144,13 @@ function desenhaCeu(cx,cy=0){const t=amb.t,s0=f=>Math.round(-cy*f);g.drawImage(a
   const lx=LUA.x-cx*.018;g.drawImage(amb.lua,Math.round(lx-LUA.r-30),LUA.y-LUA.r-30+s0(.04));
   nuvem(amb.nuvemLonge,52,2.2,cx*.03);nuvem(amb.nuvemPerto,82,4.6,cx*.05);
   luz(lx,LUA.y+s0(.04),112,'#3a2a78',.24+.03*Math.sin(t*.4));
-  desenhaEstrela(cx);desenhaRaioCeu(cy);}
+  desenhaEstrela(cx);desenhaEstrelas2(cx);desenhaRaioCeu(cy);}
 function desenhaCamadas(cx,cy=0){const t=amb.t,oy=H-AB,s0=f=>Math.round(oy-(cy+oy)*f);
   const nev=[amb.nevoa1,amb.nevoa2,amb.nevoa3,amb.nevoa4];amb.camadas.forEach((c,i)=>{g.drawImage(c.c,-Math.round(cx*c.f),s0(c.f));
     if(i===1)for(const[x,f,e]of incendios){const X=x-cx*f;if(X<-80||X>W+80)continue;if(i===1&&x===610)desenhaVulto(cx,s0(f));luz(X,202+s0(f),54,'#c43a1e',.34*e+.07*Math.sin(t*5+x));luz(X,205+s0(f),18,'#ff9a45',.5+.14*Math.sin(t*9+x));for(let k=0;k<26;k++){const y=k*5+(t*7%5);g.globalAlpha=.3*(1-k/26);R(g,X+Math.sin(k*.35+t*.4)*k*.5+k*.7,198-y+s0(f),3+k*.5,4,'#1c1228');}g.globalAlpha=1;}      // vilas queimando no horizonte
     if(i===3)for(const p of fuga){const L=1900,x=((p.x-t*p.v)%L+L)%L+300-cx*c.f,y=211+s0(c.f),b=Math.abs(Math.sin(t*9+p.p));if(x<-20||x>W+20)continue;R(g,x,y-9-b,3,3,'#0e0918');R(g,x,y-6-b,3,4,'#0e0918');R(g,x+(b>.5?-1:2),y-2,1,2,'#0e0918');R(g,x+1,y-2,1,2,'#0e0918');if(p.o){R(g,x-2,y-10-b,1,3,'#ffd68c');luz(x-2,y-9-b,11,'#ff8a3d',.6);}}                       // gente fugindo com tochas
     for(let x=0;x<W;x+=LB)g.drawImage(nev[i],x,Math.round(Math.sin(t*.21+i*1.7)*2)+s0(c.f));});}
-function desenhaPlano(cx){g.drawImage(amb.mundo,cx,0,W,AB+TOPO,0,-TOPO,W,AB+TOPO);
-  const t=amb.t;for(const l of amb.luzes){if(l.x<cx-60||l.x>cx+W+60)continue;const f=.78+.12*Math.sin(t*7*l.f)+.1*Math.sin(t*13.7+l.f*9);luz(l.x-cx,l.y,l.r,l.c,f*.62);}}
+function desenhaPlano(cx){g.drawImage(amb.mundo,cx,0,W,AB+TOPO,0,-TOPO,W,AB+TOPO);}
+function desenhaLuzes(cx){const t=amb.t;for(const l of amb.luzes){if(l.x<cx-60||l.x>cx+W+60)continue;const f=.78+.12*Math.sin(t*7*l.f)+.1*Math.sin(t*13.7+l.f*9);luz(l.x-cx,l.y,l.r,l.c,f*.62);}}
 function desenhaCapim(cx){const t=amb.t,vento=Math.sin(t*.5)*.6+Math.sin(t*1.3)*.4;for(const c of amb.capim){if(c.x<cx-12||c.x>cx+W+12)continue;const y=Math.round(chao(c.x))+1;for(const l of c.l){const s=(Math.sin(t*1.7+l.f+c.x*.02)*.9+vento+c.e)*l.h*.11,x=c.x-cx+l.d;linha(g,x,y,x+s*.4,y-l.h*.55,'#4d3b40');linha(g,x+s*.4,y-l.h*.55,x+s,y-l.h,l.c);}}}
 function desenhaFrente(cx,cy=0){const oy=H-AB;g.drawImage(amb.frente,-Math.round(cx*1.3),H-50-Math.round((cy+oy)*1.3));}

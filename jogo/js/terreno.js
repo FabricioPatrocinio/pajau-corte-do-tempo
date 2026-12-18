@@ -9,6 +9,8 @@ const ARVORES=[
   {x:1090,h:300,g:[[-1,42,66],[1,82,84],[-1,122,92],[1,162,78],[-1,202,70]]},
   {x:1880,h:285,g:[[-1,42,70],[1,82,80],[-1,122,76],[1,162,70]]},
   {x:2640,h:340,seca:true,g:[[1,42,78],[-1,84,82],[1,126,90],[-1,168,80],[1,208,76],[-1,248,70]]},
+  {x:4700,h:300,g:[[1,42,78],[-1,84,70],[1,126,84],[-1,168,78],[1,208,66]]},
+  {x:5790,h:320,seca:true,g:[[-1,42,74],[1,84,84],[-1,126,80],[1,168,78],[-1,208,70]]},
   {x:3260,h:300,seca:true,g:[[-1,42,76],[1,82,78],[-1,124,84],[1,166,72]]}];
 // colunas de pedra: [x0, x1, altura acima do chão]
 const PEDRAS=[[560,600,30],[1225,1262,38],[2820,2862,40],[2896,2936,78],[2968,3030,116],[3072,3110,78]];
@@ -17,9 +19,13 @@ for(const a of ARVORES)for(const[l,h,c]of a.g){const y=Math.round(chao(a.x)-h);p
 for(const[a,b,h]of PEDRAS)piso(a,b,Math.round(chao((a+b)/2)-h));
 {const b=Math.round(chao(CASA+18))+1;piso(CASA+238,CASA+264,b-30);piso(CASA+172,CASA+234,b-69);piso(CASA+152,CASA+184,b-101);piso(CASA+34,CASA+138,b-126);}      // caixotes, puxadinho, beiral e cumeeira
 {const x=IGREJA,b=Math.round(chao(x+60))+2;piso(x-86,x-24,b-42);piso(x-64,x-2,b-84);piso(x-64,x-2,b-126);piso(x-64,x+86,b-168);piso(x+86,x+284,b-168);piso(x+105,x+259,b-210);piso(x-4,x+84,b-250);}   // carroça, andaime, cornija, cumeeira e sineira
-const FRUTOS=[[920,'vida',126],[800,'guarda',248],[1150,'vida',82],[1244,'guarda',38],[1650,'vida',126],[1930,'vida',82],[2300,'vida',210],[2136,'guarda',250],[2700,'vida',126],[3000,'vida',116],[2590,'guarda',248],[3200,'vida',124]];
+const CAMINHAO=5230,PONTE=[6330,6570,Math.round(chao(6330))-34];
+{const x=CAMINHAO,b=Math.round(chao(x+90))+1;piso(x-2,x+24,b-38);piso(x+22,x+62,b-64);piso(x+60,x+196,b-87);piso(PONTE[0],PONTE[1],PONTE[2]);}
+for(const[x,w,h]of[[6890,128,112],[7032,108,96],[7154,140,122],[7308,112,100],[7434,132,116],[7580,118,98]])piso(x-3,x+w+3,Math.round(chao(x+w/2))+3-h);
+for(const[x,h]of[[7018,30],[7146,34],[7294,30],[7424,34],[7568,32]]){piso(x-2,x+16,Math.round(chao(x))+1-h);piso(x-7,x+21,Math.round(chao(x))+1-h-37);}
+const FRUTOS=[[4760,'vida',126],[5360,'guarda',87],[5830,'vida',168],[6450,'vida',70],[7090,'vida',96],[7370,'guarda',100],[7640,'vida',98],[920,'vida',126],[800,'guarda',248],[1150,'vida',82],[1244,'guarda',38],[1650,'vida',126],[1930,'vida',82],[2300,'vida',210],[2136,'guarda',250],[2700,'vida',126],[3000,'vida',116],[2590,'guarda',248],[3200,'vida',124]];
 // relatos dos que fugiram, sempre no alto: recompensa de quem escala
-const RELATOS=[[826,248,'DIA 1. O SOL DESCEU E NÃO VOLTOU.'],[1690,126,'DIA 4. ELES SEGUEM A LUZ. APAGUEM TUDO.'],[2170,250,'DIA 9. O SINO CHAMA GENTE. E CHAMA ELES.'],[2612,248,'DIA 12. VI UM HOMEM CORTAR A LUA.']];
+const RELATOS=[[4660,168,'PROMESSA. SE O SOL VOLTAR, EU SUBO A SERRA DE JOELHOS.'],[5735,208,'ELES VIERAM COM AS PORTAS DAS NOSSAS CASAS.'],[7220,122,'A MOÇA DE VERMELHO PASSOU ONTEM. NÃO QUIS ENTRAR NA CAPELA.'],[826,248,'DIA 1. O SOL DESCEU E NÃO VOLTOU.'],[1690,126,'DIA 4. ELES SEGUEM A LUZ. APAGUEM TUDO.'],[2170,250,'DIA 9. O SINO CHAMA GENTE. E CHAMA ELES.'],[2612,248,'DIA 12. VI UM HOMEM CORTAR A LUA.']];
 // encosta frutos e relatos na plataforma mais próxima, para o relevo não deixá-los flutuando
 function assenta(x,z){let m=z,d=34;for(const p of PLAT)if(x>=p.x0-6&&x<=p.x1+6){const h=chao(x)-p.y;if(Math.abs(h-z)<d){d=Math.abs(h-z);m=h;}}return m;}
 for(const f of FRUTOS)f[2]=assenta(f[0],f[2]);for(const r of RELATOS)r[1]=assenta(r[0],r[1]);

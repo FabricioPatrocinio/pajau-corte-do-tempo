@@ -20,7 +20,8 @@ function passoControle(dt){pad.aviso=Math.max(0,pad.aviso-dt);const p=[...(navig
   const x=on(15)||ex>.35?1:on(14)||ex<-.35?-1:0;if(x)agora[x>0?'KeyD':'KeyA']=true;if(on(13)||(ey>.65&&Math.abs(ex)<.6))agora.KeyS=true;
   if(Object.keys(agora).length||Math.hypot(p.axes[2]||0,p.axes[3]||0)>.35){if(!pad.ativo)pad.ps=/054c|playstation|dualsense|dualshock|sony/i.test(p.id);pad.ativo=true;}
   if(pad.ativo)miraPad(p,x);
-  const anda=c=>c==='KeyD'||c==='KeyA';for(const c in agora)if(!pad.antes[c]){if(anda(c))teclas[c]=true;else if(c!=='KeyS'||jogo.comecou)apertaPad(c);}
+  if(!jogo.comecou&&(on(12)||ey<-.65))agora.KeyW=true;
+  const anda=c=>c==='KeyD'||c==='KeyA';for(const c in agora)if(!pad.antes[c]){if(anda(c))teclas[c]=true;else if(c!=='KeyS'||jogo.comecou||temMenu())apertaPad(c);}
   for(const c in pad.antes)if(!agora[c]){teclas[c]=false;aoSoltar.forEach(f=>f(c));}pad.antes=agora;
   pad.reinicia=on(8)?pad.reinicia+dt:0;if(pad.reinicia>1){pad.reinicia=-99;apertaPad('KeyT');teclas.KeyT=false;}                    // SELECT segurado 1 s: recomeça
   if(pad.ativo&&fx.treme>pad.treme+1.4){const f=clamp(fx.treme/12,.12,1);p.vibrationActuator?.playEffect?.('dual-rumble',{duration:80+f*220,strongMagnitude:f,weakMagnitude:f*.6})?.catch?.(()=>{});}pad.treme=fx.treme;}

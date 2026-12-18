@@ -14,7 +14,7 @@ const laminas=[],apoiado=()=>pj.z<=0||!!pj.piso,peY=()=>chao(pj.x)-pj.z;
 function iniciaGolpe(i){const contra=pj.contra>0&&i>=0;pj.golpe=contra?CONTRA:i<0?AEREO:GOLPES[i];if(contra){pj.contra=0;fx.lento=.2;grito('CONTRA-CORTE','#9fe8ff');sfx.perfeita();i=3;}pj.combo=i<0?-1:i;pj.est='golpe';pj.t=0;pj.bateu=false;pj.arcoFeito=false;fila.golpe=0;
   const ix=eixo();pj.f=ix||(rato.x+cam.x>=pj.x?1:-1);}
 const eixo=()=>hist.trava?0:(teclas.KeyD||teclas.ArrowRight?1:0)-(teclas.KeyA||teclas.ArrowLeft?1:0);
-function fereHeroi(dir,e=null){if(pj.hp<=0||ultAtiva()||pj.imune>0)return false;if(apara(dir,e))return true;pj.piso=null;pj.hp--;pj.imune=1;pj.est=pj.hp>0?'dor':'morto';pj.t=0;pj.vx=dir*150;pj.vz=90;pj.z=Math.max(pj.z,.1);estilo.v*=.4;
+function fereHeroi(dir,e=null){if(pj.hp<=0||ultAtiva()||pj.imune>0)return false;if(apara(dir,e))return true;pj.piso=null;pj.hp--;conta.golpes++;if(pj.hp<=0)conta.mortes++;pj.imune=1;pj.est=pj.hp>0?'dor':'morto';pj.t=0;pj.vx=dir*150;pj.vz=90;pj.z=Math.max(pj.z,.1);estilo.v*=.4;
   bate(.09,5,dir);sfx.dor();for(let i=0;i<12;i++)solta(pj.x,chao(pj.x)-pj.z-28,dir*rand(20,160),rand(-110,20),rand(.2,.5),['#ff8fa0','#e0283f','#5c0f22'],{g:380,risco:1});return true;}
 function acerta(gp){let n=0;const y=pj.z;for(const e of inimigos){const d=(e.x-pj.x)*pj.f;if(vivo(e)&&d>-16&&d<gp.alc+e.T.corpo*.6&&Math.abs(e.z-y)<54){if(toqueVale()&&emAtaque(e)){instante(e);return 1;}n+=fere(e,{dano:gp.dano,dir:pj.f,ang:gp.ang,kb:gp.kb,forca:gp.forca,sobe:gp.final?130:gp.nome==='saque'?50:0,para:gp.final?.11:.06})?1:0;}}return n;}
 function passoHeroi(dt){
@@ -45,12 +45,12 @@ function passoHeroi(dt){
     else if(pj.est==='livre'&&fila.golpe>0&&!laminas.length)iniciaGolpe(noChao?(pj.combo+1)%4:-1);}        // corte próximo espera a lâmina sumir (decisão da V12)
   const z0=pj.z,c0=chao(pj.x);
   if(!pj.piso&&pj.z>0){if(pj.vz>90&&!(teclas.Space||teclas.KeyW||teclas.ArrowUp)&&pj.est==='livre')pj.vz-=900*dt;pj.z+=pj.vz*dt;pj.vz-=900*dt*(pj.est==='golpe'?.6:1);}
-  pj.x=clamp(pj.x+pj.vx*dt,22,MUNDO-60);const c1=chao(pj.x);
+  pj.x=clamp(pj.x+pj.vx*dt,margem.a+22,margem.b-60);const c1=chao(pj.x);
   if(pj.piso){if(pj.x<pj.piso.x0-4||pj.x>pj.piso.x1+4){pj.piso=null;pj.vz=0;}pj.z=pj.piso?c1-pj.piso.y:z0+c1-c0;}
   else if(z0>0){pj.z+=c1-c0;let pousou=false;if(pj.vz<=0&&!pj.desce)for(const p of PLAT){const h=c1-p.y;if(pj.x>=p.x0-3&&pj.x<=p.x1+3&&z0+c1-c0>=h-1&&pj.z<=h){pj.piso=p;pj.z=h;pousou=true;break;}}
     if(pj.z<=0){pj.z=0;pousou=true;}if(pousou){pj.vz=0;sfx.pouso();poeira(pj.x,peY(),7);sopraCapim(pj.x,pj.piso?0:30,2);}}
   if(apoiado())pj.arEsq=true;
-  if(pj.est!=='esquiva'&&pj.est!=='morto')for(const e of inimigos){if(!vivo(e)||e.tipo==='boneco'||Math.abs(e.z-pj.z)>34||(e.T.chefe&&(e.est==='ataca'||hist.cena==='queda')))continue;const d=e.x-pj.x,m=e.T.corpo+12;if(Math.abs(d)<m){const s=d<0?-1:1,s2=(m-Math.abs(d))*Math.min(1,dt*16);pj.x=clamp(pj.x-s*s2*.6,22,MUNDO-60);e.x+=s*s2*.4;}}   // corpos se empurram; só a esquiva atravessa
+  if(pj.est!=='esquiva'&&pj.est!=='morto')for(const e of inimigos){if(!vivo(e)||e.tipo==='boneco'||Math.abs(e.z-pj.z)>34||(e.T.chefe&&(e.est==='ataca'||hist.cena==='queda')))continue;const d=e.x-pj.x,m=e.T.corpo+12;if(Math.abs(d)<m){const s=d<0?-1:1,s2=(m-Math.abs(d))*Math.min(1,dt*16);pj.x=clamp(pj.x-s*s2*.6,margem.a+22,margem.b-60);e.x+=s*s2*.4;}}   // corpos se empurram; só a esquiva atravessa
   if(Math.abs(pj.vx)>40&&apoiado()&&pj.est==='livre'){pj.passo+=Math.abs(pj.vx)*dt;if(pj.passo>33){pj.passo=0;sfx.passo();poeira(pj.x-pj.f*4,peY(),2,pj.f);sopraCapim(pj.x,16,pj.f*2.5);}}
   for(let i=laminas.length-1;i>=0;i--){const l=laminas[i];l.r.push([l.x,l.y]);if(l.r.length>9)l.r.shift();l.x+=l.vx*dt;l.y+=l.vy*dt;l.l-=dt;let fim=l.l<=0;
     for(const e of inimigos)if(!fim&&vivo(e)&&Math.abs(l.x-e.x)<e.T.corpo+6&&Math.abs(l.y-meioY(e))<e.T.alt+6){acertaOnda(l,e);fim=true;}
@@ -90,7 +90,7 @@ function passoPanos(dt){if(dt<=0)return;if(!pj.panos)pj.panos=PANOS.map(()=>[]);
   PANOS.forEach((P,k)=>{const c=pj.panos[k],b=ancora(P.a),bx=b[0]+P.dx*pj.f,by=b[1]+P.dy;
     if(!c.length||Math.abs(c[0].x-bx)>50||Math.abs(c[0].y-by)>50){c.length=0;for(let i=0;i<P.n;i++){const x=bx-pj.f*i*P.seg*.5,y=by+i*P.seg*.8;c.push({x,y,ax:x,ay:y});}}
     c[0].x=bx;c[0].y=by;const ar=Math.pow(.05,dt*(P.peso<200?1.3:2)),t=amb.t;
-    for(let i=1;i<P.n;i++){const p=c[i],chama=P.id==='dela'&&passagemAberta()&&pj.x>TX-520?-520:P.vento,vx=(p.x-p.ax)*ar,vy=(p.y-p.ay)*ar,rajada=.65+.35*Math.sin(t*1.1)+.5*Math.sin(t*5.3-i*.75+k*2);p.ax=p.x;p.ay=p.y;p.x+=vx-(chama<0?chama*rajada:chama*rajada*pj.f*.8+chama*.2)*dt*dt;      /* perto da Boca aberta o pano puxa para lá */p.y+=vy+(P.peso+Math.sin(t*6.1-i*.9+k)*P.vento*.5)*dt*dt;}
+    for(let i=1;i<P.n;i++){const p=c[i],chama=P.id==='dela'&&hist.cap===1&&passagemAberta()&&pj.x>TX-520?-520:P.vento,vx=(p.x-p.ax)*ar,vy=(p.y-p.ay)*ar,rajada=.65+.35*Math.sin(t*1.1)+.5*Math.sin(t*5.3-i*.75+k*2);p.ax=p.x;p.ay=p.y;p.x+=vx-(chama<0?chama*rajada:chama*rajada*pj.f*.8+chama*.2)*dt*dt;      /* perto da Boca aberta o pano puxa para lá */p.y+=vy+(P.peso+Math.sin(t*6.1-i*.9+k)*P.vento*.5)*dt*dt;}
     for(let n=0;n<3;n++)for(let i=1;i<P.n;i++){const a=c[i-1],p=c[i],dx=p.x-a.x,dy=p.y-a.y,d=Math.hypot(dx,dy)||1,e=(d-P.seg)/d;if(i===1){p.x-=dx*e;p.y-=dy*e;}else{a.x+=dx*e*.3;a.y+=dy*e*.3;p.x-=dx*e*.7;p.y-=dy*e*.7;}}
     for(let i=1;i<P.n;i++){const p=c[i],y=peY()-1;if(pj.z>=0&&p.y>y){p.y=y;p.ax=lerp(p.ax,p.x,.5);}if(P.id!=='dela'&&(p.x-bx)*pj.f>3)p.x=bx+3*pj.f;}});}      // a aba nunca passa para a frente do corpo
 function desenhaPanos(cx,id){if(!pj.panos)return;PANOS.forEach((P,k)=>{if(P.id!==id)return;const c=pj.panos[k];
