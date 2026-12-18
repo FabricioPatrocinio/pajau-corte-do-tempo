@@ -33,9 +33,14 @@
 
 ## Som no protótipo V10
 
-- Os efeitos de golpe são sintetizados localmente: corte próximo, golpe final, lâmina à distância, impacto e saque metálico têm timbres separados.
+- Os efeitos de golpe são sintetizados localmente: corte próximo, golpe final, lâmina arremessada, impacto dividido e saque metálico têm timbres mais fortes e separados.
 - Há uma camada ambiente baixa, sem melodia, para sustentar o cenário noturno. Ela é provisória e pode ser substituída pela música de guitarra do projeto.
 - A tecla M alterna todos os sons.
+
+## Lâmina arremessada na V10
+
+- O botão direito lança pelo ar um corte metálico apontado pelo cursor, com rastro e núcleo de lâmina claro.
+- No impacto, a sombra se separa em duas metades orientadas pelo corte e volta a se juntar. Um golpe fatal derrota o inimigo após a animação.
 
 ## Timing dos golpes
 

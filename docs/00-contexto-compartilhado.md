@@ -13,7 +13,7 @@ Este é o ponto de entrada para qualquer pessoa ou assistente que vá trabalhar 
 - A sombra causa dano ao encostar, permitindo testar os frutos de vida; usar R gasta mana, que o fruto roxo recupera. Os frutos reaparecem após 15 segundos.
 - O HUD usa barras finas e discretas de vida e mana, com o mesmo tamanho e rótulos curtos. Textura do chão, estrelas e capim foram reduzidos e as colinas usam contorno mais suave para diminuir o ruído visual.
 - Céu e fundo têm gradiente mais detalhado, nuvens em camadas e tons ligados ao amanhecer; lua, sol e estrelas têm halos em pixel art.
-- O botão esquerdo encadeia um combo de quatro cortes próximos; o direito dispara uma lâmina em rajada, mirando pelo cursor e deixando rastros lineares. Há bonecos de treino distribuídos pelo mapa e uma sombra de combate na primeira área.
+- O botão esquerdo encadeia quatro cortes próximos; o direito arremessa uma lâmina metálica pelo cursor, com rastros e som reforçado. Quando atinge a sombra, o corte divide o inimigo na orientação do golpe; um impacto fatal o derrota. Há bonecos de treino distribuídos pelo mapa.
 - Quicar na parede com pulo, ou bater nela durante o dash, inicia um avanço aéreo com corte próprio que pode acertar a sombra uma vez.
 - O sprite da V10 tem rosto de perfil, olho azul-glacial e cabelo prateado longo até a cintura, além do casaco azul-noite e cachecol vermelho. A espada cresceu para quase o dobro da altura do sprite, combinando lâmina elegante com presença de montante; a câmera enquadra o personagem mais abaixo para reduzir a área de chão visível.
 - A ult no R mira na direção do cursor, escurece a cena e desenha um corte fino em forma de lâmina com alcance de 112 unidades e faixa de acerto estreita.
