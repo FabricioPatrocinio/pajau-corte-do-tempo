@@ -26,6 +26,7 @@
 
 - Todo golpe gera reação no outro: recuo visível, atordoamento curto (hitstun) e som/efeito de impacto.
 - Pulo existe no duelo: serve pra esquivar, passar por cima de golpes baixos e atacar de cima.
+- Na V10, quicar na parede com pulo dispara um avanço aéreo com corte próprio; bater na parede durante o dash também emenda esse ataque. O golpe interrompe o combo atual, avança para longe da parede e pode acertar a sombra uma vez.
 - Colisão entre personagens: eles se empurram e não atravessam um ao outro.
 - Efeitos por golpe/poder: empurrão (joga o outro pra longe), lentidão ou só dano.
 - Pajau: foco em dano puro e alto, sem empurrão nem lentidão. Compensa com risco (golpes que exigem timing).

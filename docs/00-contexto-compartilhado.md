@@ -14,6 +14,7 @@ Este é o ponto de entrada para qualquer pessoa ou assistente que vá trabalhar 
 - O HUD usa barras finas e discretas de vida e mana, com o mesmo tamanho e rótulos curtos. Textura do chão, estrelas e capim foram reduzidos e as colinas usam contorno mais suave para diminuir o ruído visual.
 - Céu e fundo têm gradiente mais detalhado, nuvens em camadas e tons ligados ao amanhecer; lua, sol e estrelas têm halos em pixel art.
 - O botão esquerdo encadeia um combo de quatro cortes próximos; o direito dispara uma lâmina em rajada, mirando pelo cursor e deixando rastros lineares. Há bonecos de treino distribuídos pelo mapa e uma sombra de combate na primeira área.
+- Quicar na parede com pulo, ou bater nela durante o dash, inicia um avanço aéreo com corte próprio que pode acertar a sombra uma vez.
 - O sprite da V10 usa cabelo prateado, casaco azul-noite, detalhes azul-glacial e cachecol vermelho. A espada cresceu para quase o dobro da altura do sprite, combinando lâmina elegante com presença de montante; a câmera enquadra o personagem mais abaixo para reduzir a área de chão visível.
 - A ult no R mira na direção do cursor, escurece a cena e desenha um corte fino em forma de lâmina com alcance de 112 unidades e faixa de acerto estreita.
 - A V10 gera efeitos de lâmina e um ambiente sonoro suave com Web Audio; M alterna o som. O ambiente não tem melodia e serve como placeholder até a faixa de guitarra do usuário.
