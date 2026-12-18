@@ -11,7 +11,7 @@ Este é o ponto de entrada para qualquer pessoa ou assistente que vá trabalhar 
 - O cenário inclui carnaúbas estilizadas em pixel art e tufos de capim seco com balanço leve, sem colisão.
 - Carnaúbas com cachos de coquinhos e frutos coletáveis aparecem ao longo das três áreas; os frutos recuperam vida ou mana.
 - A sombra causa dano ao encostar, permitindo testar os frutos de vida; usar R gasta mana, que o fruto roxo recupera. Os frutos reaparecem após 15 segundos.
-- As barras compactas de vida e mana têm o mesmo tamanho. Textura do chão, estrelas e capim foram reduzidos e as colinas usam contorno mais suave para diminuir o ruído visual.
+- O HUD usa barras finas e discretas de vida e mana, com o mesmo tamanho e rótulos curtos. Textura do chão, estrelas e capim foram reduzidos e as colinas usam contorno mais suave para diminuir o ruído visual.
 - Céu e fundo têm gradiente mais detalhado, nuvens em camadas e tons ligados ao amanhecer; lua, sol e estrelas têm halos em pixel art.
 - O botão esquerdo encadeia um combo de quatro cortes próximos; o direito dispara uma lâmina em rajada, mirando pelo cursor e deixando rastros lineares. Há bonecos de treino distribuídos pelo mapa e uma sombra de combate na primeira área.
 - O sprite da V10 usa cabelo prateado, casaco azul-noite, detalhes azul-glacial e o cachecol vermelho; a katana longa tem aproximadamente a altura visível do personagem.
