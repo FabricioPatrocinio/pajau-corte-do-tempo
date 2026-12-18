@@ -4,6 +4,8 @@ Inspirada na sensação do corte que para a tela, com identidade própria.
 
 Sensação do corte: limpo, preciso e elegante, na pegada dos cortes do Vergil (DMC), sem copiar golpes, poses ou efeitos específicos dele.
 
+A ult começa com a espada embainhada: o corte é o próprio saque, e o risco atravessa a tela bem no meio, na horizontal. Protótipo: botão "Ult: Corte do Tempo" em `prototipos/v6-saque-ik.html`.
+
 ## Sequência
 
 1. O personagem ergue a espada (pose de ult).
