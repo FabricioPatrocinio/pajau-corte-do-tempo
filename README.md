@@ -1,0 +1,27 @@
+# Pajau: Corte do Tempo
+
+Jogo 3D de ação com espada, open source, feito em live no canal Pajau.
+
+O protagonista é o Pajau. Um corte dele congela o tempo. O estilo mistura a pegada de Final Fantasy, Devil May Cry, Onimusha e jogos de luta em arena de anime, mas o personagem, os nomes e o visual são 100% próprios.
+
+## Documentação
+
+1. [Visão geral](docs/01-visao.md)
+2. [Personagem](docs/02-personagem.md)
+3. [Combate e animação](docs/03-combate.md)
+4. [Ult: Corte do Tempo](docs/04-ult.md)
+5. [Ideias em aberto](docs/05-ideias-abertas.md)
+6. [Mecânicas centrais e controles](docs/06-mecanicas-e-controles.md)
+
+## Protótipos de conceito
+
+Abra no navegador:
+
+- [prototipos/v5-combo-ult-espada.html](prototipos/v5-combo-ult-espada.html): personagem, combo de 3 golpes, ult com congelamento de tela e close na espada.
+- [prototipos/v6-saque-ik.html](prototipos/v6-saque-ik.html): braços articulados, saque e guarda da espada, câmera lenta.
+
+Próximo passo: projeto Godot 4.
+
+## Licença
+
+Definir: MIT para o código, CC BY 4.0 para arte e textos.
