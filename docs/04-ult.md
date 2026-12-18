@@ -10,8 +10,8 @@ A ult começa com a espada embainhada. A implementação simplificada da V10 ser
 
 1. **Preparação curta:** Pajau leva a mão à bainha e saca a espada; o cenário escurece e o som/pose deixam claro que a ult começou.
 2. **Primeira passagem:** seguindo a direção capturada do cursor e dentro do alcance, ele atravessa o alvo com um corte fino. O movimento deve ler como deslocamento rápido do personagem, não como teleporte sem causa.
-3. **Pausa de impacto:** atrás do inimigo, a ação segura por poucos quadros. O corte aparece no corpo do inimigo e a imagem pode se separar em duas partes pela linha do golpe.
-4. **Corte de retorno:** Pajau cruza de volta para o lado de onde partiu com um segundo corte, concluindo a combinação e recuperando uma pose firme com a espada.
+3. **Pausa de impacto:** atrás do inimigo, a ação segura por poucos quadros. Um risco fino marca o primeiro corte no corpo do alvo.
+4. **Corte de retorno:** Pajau cruza de volta para o lado de onde partiu com um segundo corte. Esse golpe conclui a combinação e divide a sombra pela linha do corte; Pajau termina em pose firme com a espada.
 5. **Confirmação:** uma segunda pausa curta deixa o impacto assentar; então voltam a cor e o ritmo normais. Evitar clarão branco ou um feixe grosso que esconda os personagens.
 
 ### Regras de leitura e controle
