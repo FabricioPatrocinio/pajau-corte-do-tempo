@@ -8,7 +8,7 @@ function fala(t){balao={t:0,dur:1.1+t.length*.045,texto:t};}
 function grito(t,c){gritos.length=0;gritos.push({t:0,texto:t,c});}
 const EU='PAJAU',VOZ='VOZ ATRÁS DA PORTA';
 // dói(t): lembrança que escapa. A tela pulsa junto, porque a dor dele é essa.
-const doi=t=>{fala(t);hist.pontada=1.5;sfx.pulso();};
+const doi=t=>{fala(t);hist.pontada=1.5;sfx.pulso();lembra();};
 const GATILHOS=[
   ['pano',142,()=>doi('ESSE PANO... AINDA TEM O CHEIRO DE ALGUÉM.')],
   ['nome',ESPADA+60,()=>fala('POR QUE TEM O MEU NOME NAQUELA PEDRA?')],
@@ -38,7 +38,7 @@ const DICAS=[
   [820,960,'sobe','PULE DE GALHO EM GALHO.  S   DESCE'],[1200,1440,'esquiva','SHIFT   SUMIR E SURGIR ADIANTE'],[1620,1760,'ult','SEGURE  R  E SOLTE   CORTE DO TEMPO'],
   [1990,2200,'defesa','Q   DEFENDER NA HORA CERTA ABRE O CONTRA-ATAQUE'],[2120,2420,'instante','ATAQUE NO MESMO INSTANTE QUE ELES: CORTE DO INSTANTE']];
 const feito=id=>hist.feitos.add(id);
-function comecaHistoria(){Object.assign(hist,{cena:'cova',t:0,trava:true,espada:false,preto:1,luta:false,igreja:false,fim:0,aviso:0,abre:0,pontada:0,pano:false});clima.raio=null;clima.trovoes.length=0;clima.prox=9;clima.chuva=1;hist.visto.clear();hist.lidos.clear();hist.feitos.clear();legendas.length=0;balao=null;pj.x=TUMULO;pj.est='cova';pj.f=1;hud.lugar=0;hud.t=9;}
+function comecaHistoria(){Object.assign(hist,{cena:'cova',t:0,trava:true,espada:false,preto:1,luta:false,igreja:false,fim:0,aviso:0,abre:0,pontada:0,pano:false});clima.raio=null;clima.trovoes.length=0;clima.prox=9;clima.chuva=1;mus.trecho=0;hist.visto.clear();hist.lidos.clear();hist.feitos.clear();legendas.length=0;balao=null;pj.x=TUMULO;pj.est='cova';pj.f=1;hud.lugar=0;hud.t=9;}
 // Morreu? Volta ao último lugar seguro, com a história no ponto em que estava.
 function pontoDeVolta(){return!hist.espada?TUMULO:hist.igreja?2350:viu('besta')?1960:viu('casa')?1500:ESPADA+30;}
 const restam=(a,b)=>inimigos.some(e=>e.tipo!=='boneco'&&vivo(e)&&e.x0>a&&e.x0<b);

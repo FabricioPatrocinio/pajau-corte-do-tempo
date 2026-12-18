@@ -28,6 +28,7 @@ Shift voltou da V10; Q (defesa) e S (descer) são novos. Os tempos e níveis da 
 | `terreno.js` | árvores, pedras, igreja, plataformas, frutos, relatos | `ARVORES`, `PEDRAS`, `FRUTOS` |
 | `historia.js` | cenas, falas, dicas, legendas | `GATILHOS`, `DICAS` |
 | `som.js` | arquivos e síntese | objeto `sfx` |
+| `musica.js` | trilha que reage à cena, tema dela | `TEMA`, `ACORDES`, `cenaMusical()` |
 | `hud.js` | barras, estilo, lugares, título | `LUGARES`, `PATENTES` |
 | `visao.js` | recuo da câmera no alto, vulto de vermelho | `NIVEIS` |
 | `principal.js` | ordem do laço, câmera, reinício | câmera em `atualiza()` |
@@ -72,6 +73,15 @@ Ideia do usuário: em cima das árvores o campo de visão aumenta, para ajudar a
 - Em plataformas a partir de 70 px de altura a vista vai de 480 para 640 de largura; a partir de 116 px, para 960 (o dobro). No chão, volta. Céu, HUD e textos ficam na tela base (`LB`×`AB`); `W` e `H` são a vista atual.
 - **Primeiro mistério:** no topo das árvores do carnaubal dá para ver alguém de vermelho parado na pedra distante. Um relâmpago, e sumiu. Do chão não se vê.
 - Para criar outra pista do alto, use `visao.k` (0 no chão, 1 no topo) como transparência, igual a `desenhaVulto`.
+
+## Música
+
+Composta no código, em Si menor, o tom medido de `music-sertao.ogg`, que continua como base da caminhada.
+
+- **Tema dela (`TEMA`):** cada lembrança toca um trecho maior. Completo só no fim do capítulo.
+- **Luta:** violoncelo e tambor; mais estilo acrescenta camadas, e em BRABO ou acima o tema dela entra.
+- **Cova:** graves longos e piano esparso. **Alto das árvores:** coro leve. **Ult:** tudo abafado, como se o tempo parasse.
+- A guitarra original do usuário pode substituir qualquer camada.
 
 ## Terreno
 

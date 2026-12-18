@@ -2,12 +2,12 @@
 'use strict';
 const som={ligado:true,musicaOn:true,iniciado:false,banco:{},golpe:null,ctx:null};
 for(const[n,f]of Object.entries({golpe:'blade-swing',lanca:'blade-throw',impacto:'blade-impact',divide:'blade-split',saque:'sword-01-audione',corre:'sword-whizz-velcronator'})){const a=new Audio('../assets/audio/'+f+'.mp3');a.preload='auto';som.banco[n]=a;}
-som.musica=new Audio('../assets/audio/music-sertao.ogg');som.musica.loop=true;som.musica.volume=.16;
+som.musica=new Audio('../assets/audio/music-sertao.ogg');som.musica.loop=true;som.musica.volume=0;
 function iniciaSom(){if(som.iniciado)return;som.iniciado=true;if(som.musicaOn)som.musica.play().catch(()=>{});
   try{const c=som.ctx=new(window.AudioContext||window.webkitAudioContext)(),m=som.mestre=c.createGain();m.gain.value=.5;m.connect(c.destination);
     const b=som.ruido=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
     const v=c.createBufferSource(),f=c.createBiquadFilter(),gn=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();v.buffer=b;v.loop=true;f.type='lowpass';f.frequency.value=430;gn.gain.value=.05;lfo.frequency.value=.11;lg.gain.value=.028;lfo.connect(lg);lg.connect(gn.gain);v.connect(f);f.connect(gn);gn.connect(m);v.start();lfo.start();
-    const cs=c.createBufferSource(),cf=c.createBiquadFilter(),cg=som.chuva=c.createGain();cs.buffer=b;cs.loop=true;cs.playbackRate.value=1.3;cf.type='bandpass';cf.frequency.value=3400;cf.Q.value=.35;cg.gain.value=0;cs.connect(cf);cf.connect(cg);cg.connect(m);cs.start();}catch(_){som.ctx=null;}}
+    const cs=c.createBufferSource(),cf=c.createBiquadFilter(),cg=som.chuva=c.createGain();cs.buffer=b;cs.loop=true;cs.playbackRate.value=1.3;cf.type='bandpass';cf.frequency.value=3400;cf.Q.value=.35;cg.gain.value=0;cs.connect(cf);cf.connect(cg);cg.connect(m);cs.start();montaMusica();}catch(_){som.ctx=null;}}
 // Só um golpe de lâmina por vez (decisão da V12); impactos podem somar.
 function toca(n,vol=.7,vel=1){if(!som.iniciado||!som.ligado)return;const c=som.banco[n].cloneNode();c.volume=vol;c.playbackRate=vel*rand(.94,1.07);if(n==='golpe'||n==='lanca'||n==='corre'){if(som.golpe)som.golpe.pause();som.golpe=c;}c.play().catch(()=>{});}
 function tom(tipo,f0,f1,dur,pico,at=0){const c=som.ctx;if(!c||!som.ligado)return;const t=c.currentTime+at,o=c.createOscillator(),n=c.createGain();o.type=tipo;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);n.gain.setValueAtTime(.0001,t);n.gain.exponentialRampToValueAtTime(pico,t+.008);n.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(n);n.connect(som.mestre);o.start(t);o.stop(t+dur+.05);}
