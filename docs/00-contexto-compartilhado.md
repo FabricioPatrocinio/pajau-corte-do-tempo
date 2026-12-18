@@ -2,6 +2,8 @@
 
 Este é o ponto de entrada para qualquer pessoa ou assistente que vá trabalhar no projeto. Leia este arquivo e, antes de alterar código, consulte os documentos ligados ao sistema em questão.
 
+Para sessões com o Claude, consulte também o [CLAUDE.md](../CLAUDE.md), que resume o estado mais recente, a próxima validação e as regras de colaboração. Este arquivo e os documentos em `docs/` continuam sendo a referência compartilhada do projeto.
+
 ## Estado atual
 
 - A V10 (`prototipos/v10-pixel-mini.html`) segue intacta como referência jogável. A V11 (`prototipos/v11-personagem-sombra.html`) inicia um teste visual separado com os dois packs escolhidos. As versões V5–V9 foram removidas da pasta ativa; continuam recuperáveis no histórico do Git.
