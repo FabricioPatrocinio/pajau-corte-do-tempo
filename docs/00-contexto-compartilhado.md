@@ -4,7 +4,7 @@ Este é o ponto de entrada para qualquer pessoa ou assistente que vá trabalhar 
 
 ## Estado atual
 
-- A V10 (`prototipos/v10-pixel-mini.html`) é o protótipo 2D jogável de referência. As versões V5–V9 foram removidas da pasta ativa; continuam recuperáveis no histórico do Git.
+- A V10 (`prototipos/v10-pixel-mini.html`) segue intacta como referência jogável. A V11 (`prototipos/v11-personagem-sombra.html`) inicia um teste visual separado com os dois packs escolhidos. As versões V5–V9 foram removidas da pasta ativa; continuam recuperáveis no histórico do Git.
 - A V10 usa Canvas 2D em resolução interna de 320×180, com movimento, mapa, câmera, ult, ciclo de céu e um primeiro teste de combate.
 - O mapa jogável agora tem 240 colunas (três vezes a extensão original), com duas áreas novas de plataformas e vales; a área inicial foi mantida e a borda direita virou passagem contínua.
 - As 48 estrelas têm posições reproduzíveis; as maiores têm quatro pixels que apagam e reacendem alguns de cada vez, como pequenas brasas. O ciclo do céu dura 8 minutos: 3 de noite, 1 de amanhecer, 3 de dia e 1 de entardecer. As fases estáveis não misturam suas cores.
@@ -18,16 +18,16 @@ Este é o ponto de entrada para qualquer pessoa ou assistente que vá trabalhar 
 - O sprite da V10 tem rosto de perfil, olho azul-glacial e cabelo prateado longo até a cintura, além do casaco azul-noite e cachecol vermelho. A espada cresceu para quase o dobro da altura do sprite, combinando lâmina elegante com presença de montante; a câmera enquadra o personagem mais abaixo para reduzir a área de chão visível.
 - A ult no R mira na direção do cursor, escurece a cena e desenha um corte fino em forma de lâmina com alcance de 112 unidades e faixa de acerto estreita.
 - A V10 gera efeitos de lâmina e um ambiente sonoro suave com Web Audio; M alterna o som. O ambiente não tem melodia e serve como placeholder até a faixa de guitarra do usuário.
-- A primeira fatia de reconstrução planejada é um teste 2D em Godot 4 com Pajau e um inimigo sombra, usando cenário provisório. A visão de longo prazo ainda descreve uma arena 3D; não trate a fatia de teste como decisão final entre 2D e 3D. Veja [10-plano-primeira-fatia.md](10-plano-primeira-fatia.md).
+- O primeiro teste de reconstrução é a V11: uma cena 2D em HTML com Pajau e um inimigo sombra, usando cenário provisório. Godot 4 continua como destino previamente cogitado, mas a escolha de engine e a direção final entre 2D e 3D seguem abertas. Veja [10-plano-primeira-fatia.md](10-plano-primeira-fatia.md).
 - Há issues no GitHub para documentar a V10, modularizar o jogo, separar câmera/viewport e planejar multiplayer. Consulte-as antes de iniciar trabalho relacionado.
-- Para o primeiro teste visual, o usuário aprovou avaliar o pack gratuito Martial Hero como referência temporária do protagonista e Shadow Monster como referência de inimigo. As fontes, licenças e limites estão em [09-personagem-inimigo-assets.md](09-personagem-inimigo-assets.md). O Pajau final continua seguindo o conceito de `docs/02-personagem.md`.
+- O usuário aprovou usar o Martial Hero e o Shadow Monster no primeiro teste. Os arquivos CC0 estão em `assets/personagens/martial-hero/` e `assets/inimigos/shadow-monster/`; fontes e limites em [09-personagem-inimigo-assets.md](09-personagem-inimigo-assets.md). A V11 usa as animações originais e mantém o Pajau final de acordo com `docs/02-personagem.md`.
 
 ## Como manter o contexto útil
 
 - Trate itens marcados como **proposta** ou **em aberto** como ideias, não como decisões aprovadas.
 - Ao confirmar uma decisão com o usuário, atualize o documento correspondente e registre brevemente a razão quando ela afetar arquitetura ou controles.
 - Ao implementar uma mecânica, atualize a documentação para distinguir o comportamento implementado do plano futuro.
-- Preserve a V10 como referência até uma nova versão jogável ser aprovada. Versões antigas permanecem no histórico do Git, não na pasta ativa.
+- Preserve a V10 como referência até uma nova versão jogável ser aprovada. A V11 é um teste paralelo de assets; versões V5–V9 permanecem no histórico do Git, não na pasta ativa.
 - Antes de editar, confira o estado do repositório e limite a mudança ao escopo combinado.
 
 ## Leitura por assunto

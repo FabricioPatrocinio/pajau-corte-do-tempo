@@ -6,13 +6,14 @@ Iniciar uma reconstrução pequena e fácil de testar: Pajau, um inimigo sombra 
 
 ## Base técnica
 
-- Criar uma fatia 2D lateral em Godot 4, conforme o destino já descrito no projeto.
+- O primeiro teste visual foi criado em HTML em `prototipos/v11-personagem-sombra.html`, para abrir direto no navegador e validar os packs sem mexer na V10.
+- A próxima etapa de engine continua a ser definida; Godot 4 segue como destino já descrito no projeto, mas não há uma instalação Godot neste ambiente.
 - Manter `prototipos/v10-pixel-mini.html` intacto como referência e fallback jogável.
 - Esta fatia não decide sozinha a direção final entre jogo 2D e arena 3D; essa decisão continua em aberto.
 
 ## Personagem e inimigo
 
-- Consultar [09-personagem-inimigo-assets.md](09-personagem-inimigo-assets.md) e obter os dois packs nas páginas originais.
+- Consultar [09-personagem-inimigo-assets.md](09-personagem-inimigo-assets.md); os dois packs já estão baixados e registrados no projeto.
 - O Martial Hero serve como referência/provisório de animação. Não substituir o conceito aprovado do Pajau: cabelo prateado longo, casaco azul-noite, cachecol vermelho e espada enorme.
 - O Shadow Monster é o primeiro inimigo para teste. A meta de design segue sendo uma sombra negra com silhueta própria e ataques fáceis de ler.
 - Conferir quadros, dimensões, pivôs, transparência e taxa de animação antes de integrar.
@@ -21,10 +22,10 @@ Iniciar uma reconstrução pequena e fácil de testar: Pajau, um inimigo sombra 
 ## Escopo do primeiro teste
 
 1. Cena de combate simples, sem arte final de cenário.
-2. Pajau com idle, movimento, pulo e ataque disponíveis no pack; avaliar se o sprite provisório funciona na escala do protótipo.
-3. Um inimigo sombra com deslocamento e ataque simples, dano legível e estado de derrota.
-4. Controles de teclado e mouse a partir das decisões já documentadas em `docs/06-mecanicas-e-controles.md` e `docs/03-combate.md`.
-5. Exportar uma build local fácil de abrir para o usuário jogar e dar feedback.
+2. Pajau com idle, corrida, pulo e dois ataques do pack; o clique esquerdo encadeia até quatro cortes alternando as animações.
+3. Um inimigo sombra com deslocamento e ataque, vida, dano legível e retorno após derrota.
+4. Clique direito lança uma lâmina; R ativa o corte da ult na direção do cursor.
+5. Abrir `prototipos/v11-personagem-sombra.html` direto no navegador para o usuário jogar e dar feedback.
 
 ## Fora da primeira fatia
 
@@ -38,4 +39,4 @@ O usuário consegue mover Pajau, testar ataques contra a sombra e avaliar os spr
 
 ## Estado atual
 
-Este documento é a instrução de partida para Claude/Codex. Os packs ainda não foram importados para `assets/`; a próxima sessão deve baixar as versões originais, conferir os arquivos e só então criar a cena Godot.
+Este documento é a instrução de partida para Claude/Codex. Os packs já estão em `assets/`, e a V11 os usa no teste visual. O próximo ciclo é ajustar proporção, animações e combate a partir do feedback; o cenário e a decisão final entre 2D e 3D continuam para depois.

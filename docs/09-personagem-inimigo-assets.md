@@ -2,12 +2,12 @@
 
 ## Decisão para o primeiro teste visual
 
-Usar duas referências gratuitas para avaliar a leitura dos sprites e o fluxo de animação antes de montar o ambiente:
+Usar duas artes gratuitas para avaliar a leitura dos sprites e o fluxo de animação antes de montar o ambiente. Os arquivos originais já foram baixados e estão nas pastas indicadas abaixo:
 
-- **Personagem:** [Martial Hero, de LuizMelo](https://luizmelo.itch.io/martial-hero). Pack lateral com idle, corrida, pulo, queda, dois ataques, dano e morte. A página do criador declara CC0, uso comercial permitido e ausência de IA generativa. O cabelo vermelho, roupa escura e espada roxa servem como ponto de partida visual, mas chapéu e proporção da espada ainda divergem do Pajau aprovado.
-- **Inimigo:** [Shadow Monster, de Game2rise](https://opengameart.org/content/shadow-monster). A página declara CC0 e inclui corrida, animação chamada “Barking” e ataque; a taxa recomendada é 20 FPS. É a primeira referência para testar o conceito de inimigo-sombra.
+- **Personagem:** [Martial Hero, de LuizMelo](https://luizmelo.itch.io/martial-hero). Pack lateral com idle, corrida, pulo, queda, dois ataques, dano e morte. A cópia pré-fatiada veio de [gengen1988/unity-martial-hero](https://github.com/gengen1988/unity-martial-hero), cujo arquivo de licença declara CC0, uso comercial e não comercial. Os PNGs estão em `assets/personagens/martial-hero/`.
+- **Inimigo:** [Shadow Monster, de Game2rise](https://opengameart.org/content/shadow-monster). A página declara CC0 e inclui corrida, animação chamada “Barking” e ataque; a taxa recomendada é 20 FPS. Os quadros originais estão em `assets/inimigos/shadow-monster/`.
 
-O pack do personagem é gratuito com opção de contribuição; escolher a opção de download sem contribuição. A página do inimigo é a fonte original do OpenGameArt. O catálogo e o espelho [zuujis-cc0/opengameart-2d-art-27](https://github.com/zuujis-cc0/opengameart-2d-art-27) facilitam a busca de assets CC0, mas a origem/licença de cada arquivo deve ser mantida junto do asset.
+O pack do personagem é gratuito com opção de contribuição; a cópia usada veio do repositório GitHub acima. A página do inimigo é a fonte original do OpenGameArt. Os dois arquivos de origem e licenças foram preservados perto das artes.
 
 ## Limites da escolha
 
@@ -21,4 +21,4 @@ O pack do personagem é gratuito com opção de contribuição; escolher a opç�
 1. Ler `docs/00-contexto-compartilhado.md` e este documento.
 2. Validar estes dois sprites no jogo antes de planejar o ambiente.
 3. Comparar escala e silhueta com as imagens em `assets/inspiracoes/` e com o conceito aprovado em `docs/02-personagem.md`.
-4. Registrar no README ou arquivo de créditos as fontes e a licença quando os arquivos forem adicionados.
+4. Manter os arquivos `SOURCE.md` e `LICENSE.txt` junto das artes e registrar as fontes nos créditos do jogo final.
