@@ -82,10 +82,10 @@ function passoCenas3(dt){const t=hist.t,uma=(id,q,f)=>{if(hist.t>=q&&!hist.visto
     uma('l1',.4,()=>{canta(0,7,1.35,.16);ondaNaAgua(pj.x,1.6);});uma('l2',2,()=>fala('ISSO...'));uma('l3',3.8,()=>fala('ISSO EU SINTO.'));if(t>7.6){b3.fase=2;}return true;}
   if(b3.fase===2){if(vaiPara(C3.lava,48,dt)){b3.fase=3;hist.t=0;pj.f=-1;pj.est='lava';pj.t=0;}return true;}
   pj.est='lava';pj.vx=0;pj.f=-1;if(t>1.6)hist.pano=false;b3.pano=smooth((t-1.2)/.8);const molha=t>2&&b3.fase===3;if(molha&&Math.random()<dt*2.4)ondaNaAgua(pj.x-22,.5);b3.tinge=lerp(b3.tinge,molha&&hist.branco<1?1:0,1-Math.pow(.5,dt));
-  uma('l4',.6,()=>{diz(LAVA,'DÁ AQUI ESSE PANO, MOÇO.',2.4);diz(EU,'NÃO. ESSE EU LAVO.',2.4);});
-  uma('l5',6.2,()=>{som2.gota();canta(7,11,1.4,.13);fala('NÃO SAI.');});
-  uma('l6',8.4,()=>{diz(LAVA,'SANGUE VELHO NÃO SAI COM ÁGUA.',3);diz(LAVA,'MAS OLHA A PONTA. ESSE PANO ERA BRANCO.',3.4);});
-  if(hist.visto.has('l6')&&(legendas.length<2||t>14))hist.branco=Math.min(1,hist.branco+dt/4);
+  uma('l4',.6,()=>{diz(LAVA,'DÁ AQUI ESSE PANO, MOÇO.',2.4);diz(EU,'NÃO. ESSE EU LAVO.',2.4);diz(LAVA,'TU TÁ PURO OSSO. FAZ QUANTO TEMPO QUE TU NÃO COME?',3.4);diz(EU,'TRÊS SEMANAS.',1.8);diz(LAVA,'NINGUÉM AGUENTA ISSO, MOÇO.',2.4);diz(EU,'EU NÃO AGUENTEI.',2.6);});
+  if(hist.visto.has('l4')&&!legendas.length)uma('l5',2.4,()=>{hist.t=20;som2.gota();canta(7,11,1.4,.13);fala('NÃO SAI.');});
+  if(hist.visto.has('l5'))uma('l6',22.2,()=>{diz(LAVA,'SANGUE VELHO NÃO SAI COM ÁGUA.',3);diz(LAVA,'MAS OLHA A PONTA. ESSE PANO ERA BRANCO.',3.4);});
+  if(hist.visto.has('l6')&&(legendas.length<2||t>28))hist.branco=Math.min(1,hist.branco+dt/4);
   if(hist.visto.has('l6')&&!legendas.length)uma('l7',0,()=>{hist.t=30;hist.pontada=1.5;sfx.pulso();fala('BRANCO.');});
   uma('l8',32.4,()=>{canta(0,15,1.2,.17);diz(LAVA,'COSTURA FINA, FEITA À MÃO. É BARRA DE VESTIDO DE NOIVA.',4);diz(LAVA,'E ESSE TEU TERNO...',2.4);diz(LAVA,'TU TÁ VESTIDO DE NOIVO, MOÇO.',3.2);diz(EU,'TINHA UM DIA MARCADO.',2.8);diz(EU,'EU NÃO LEMBRO DO ROSTO DELA. MAS LEMBRO DE TER PRESSA.',4.2);});
   if(hist.visto.has('l8')&&!legendas.length)uma('l9',0,()=>{hist.t=60;frase('O FIM VEIO ANTES',5.4);});

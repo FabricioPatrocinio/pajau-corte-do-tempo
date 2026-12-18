@@ -24,6 +24,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - **História pé no chão:** demônios iniciaram o fim do mundo e pouco se sabe. Capítulos se ligam por névoa (`bruma.js`), nunca por portal.
 - **Morte de chefe é execução com interrogatório** (`juizo.js`): espadas negras o prendem no ar, ele mente, Pajau vai embora e elas terminam. Todo chefe novo precisa de falas em `INTERROGA` e `SUPLICA`.
 - **Símbolos proibidos (usuário):** nada de pentagrama, estrela de Davi ou símbolo religioso/esotérico no poder do Pajau; ele não acredita nos falsos mestres.
+- **Pajau ficou três semanas enterrado** (usuário, 2026-12-18): magro, desnutrido e tomado de ódio; quem o conheceu diz que era um bom rapaz. O sol parou no dia seguinte ao enterro (DIA 1 dos relatos). Não existe mais o mistério dos "três dias".
 - **Eles eram noivos; o fim veio antes do casamento** (usuário). Ninguém confia no Pajau de cara. Conversa nunca durante a luta (`conversaEspera`, em `historia.js`).
 - **Música avisa a situação:** lugar desconhecido, monstro perto e todos mortos têm sons diferentes (`musica.js`).
 - **Falta fazer, já combinado:** avanço segurando triângulo. Perto de gente ele não saca: feito no capítulo 3 (`hist.paz`).

@@ -28,7 +28,7 @@ Regra: anotar aqui o que ele disser, com a data, separando o que é dele do que 
 - **Robôs com IA**, com poderes sinistros, como raios e lasers. Também fazem parte desse fim do mundo.
 - **Como contar:** com calma e emoção, descobrindo pouco a pouco. Feito para muita gente jogar.
 
-- **Os três dias são mistério (decidido):** o velho diz que o enterrou há três dias, mas os relatos na estrada chegam ao dia 9. É de propósito. Não corrigir, não explicar; no máximo alguém estranha a conta.
+- **Ele ficou semanas enterrado (2026-12-18; substitui o mistério dos "três dias").** Por isso está péssimo: magro, desnutrido e **tomado de ódio**. Na igreja ou nos capítulos seguintes, gente comenta que ele **era um bom rapaz** e que mudou. *Proposta do Claude para a conta:* ele é enterrado; no dia seguinte o sol para (é o DIA 1 dos relatos); o jogo começa três semanas depois. Sem sol, o povo conta os dias pelo sino. Toda fala nova segue essa conta.
 
 - **Eles eram noivos (2026-12-18).** Ela já conhecia Pajau, e **o fim veio antes do casamento**. É daí que a história começa. *Proposta do Claude:* o jogador descobre no capítulo 3, junto com o pano branco, e o terno preto do enterro pode ser o terno do casamento. Continuam valendo: ela não tem nome, e ninguém confirma de quem é o sangue.
 - **Ninguém confia nele de cara (2026-12-18).** O velho e o padre não sabem se ele é do bem ou do mal. Falam de trás da porta, com medo. Confiança se ganha depois, e nunca inteira.
@@ -46,11 +46,11 @@ Regra: anotar aqui o que ele disser, com a data, separando o que é dele do que 
 1. **Cova sem dono (`abertura.js`, `poente.js`):** tela preta, coração, "O sol parou na beira do mundo. Ninguém ficou para ver." Pôr do sol no cemitério, corvos na lápide, a pá de quem o enterrou. Uma mão sai da lama, depois a outra; ele se puxa para fora e cai: "...Ar." **O jogador segura a direção e o arrasta** até uma poça, onde ele vê o próprio reflexo: "Esse rosto... De quem é?" Um cheiro passa: "Esse cheiro..." O pano dela se solta da lápide, voa por cima dele e se enrola no cabo da espada: "Você." Ele levanta, manca até lá e se apoia nela: "Você ficou." Ao arrancá-la, três raios descem, o sol termina de cair e a chuva começa a lavar a lama. "O que estou fazendo aqui?"
 2. **Carnaubal:** treino com espantalhos, árvores para escalar, dicas que somem ao serem cumpridas.
 3. **Casa de taipa:** uma voz atrás da porta avisa que as bestas seguem a luz e que todos correram para a igreja.
-4. **Igreja do Último Sino:** primeira luta, com barreira de sombras. Depois, um senhor velho (decisão do usuário) fala sem abrir a porta, com medo: "Eu enterrei um homem com esse rosto. Três dias atrás." Ele viu uma moça desconhecida no enterro, levando um pano: "Mas não era assim." "Quem chora daquele jeito não é parente."
+4. **Igreja do Último Sino:** primeira luta, com barreira de sombras. Depois, um senhor velho (decisão do usuário) fala sem abrir a porta, com medo: "Eu enterrei um rapaz com esse rosto. Já faz semanas." Era um bom rapaz, que nunca levantou a voz: "Esse ódio no teu olho, ele não tinha." "Então eu não sou ele." Ele viu uma moça desconhecida no enterro, levando um pano: "Mas não era assim." "Quem chora daquele jeito não é parente."
 5. **Estrada da Fuga:** pertences largados, mais bestas. Ele reconhece o corte na lua.
 6. **A névoa** (antes, Boca do Tempo): desce até a estrada quando o Luzeiro morre. O pano puxa para lá; Pajau entra andando e some. Alguém chama o nome dele.
 
-**Lembranças que escapam** (a tela pulsa com a dor): o cheiro de café sem saber quem fazia; não sentir frio nem fome, só falta; alguém que o esperava em casa e não tem rosto; "O que foi que eu virei?"
+**Lembranças que escapam** (a tela pulsa com a dor): o cheiro de café sem saber quem fazia; não sentir frio nem fome, só falta; alguém que o esperava em casa e não tem rosto; "as mãos que são só osso; "Três semanas debaixo da terra. E eu ando. O que foi que eu virei?"
 
 Quatro relatos de fugitivos ficam em lugares altos. O último diz: "Vi um homem cortar a lua."
 
@@ -61,7 +61,7 @@ Quatro relatos de fugitivos ficam em lugares altos. O último diz: "Vi um homem 
 1. **Estrada:** postes sem luz, um pau de arara largado, a ponte, a rua com cruzes de giz nas portas. A cada trecho, sinais de quem fugiu.
 2. **Capela de Santa Luzia:** dentro, cantam. Padre Inácio não abre a porta: "Besta também aprendeu a pedir pra entrar." Uma criança é a única que percebe quem está lutando do lado de fora.
 3. **A vigília:** três noites segurando a porta. As velas são a fé deles; a cada batida, uma se apaga.
-4. **A porta abre:** o padre ainda desconfia ("Quem luta com besta pode ser besta também." "Pode."); a criança viu tudo pelo buraco da porta. Uma moça passou por ali, com sangue na manga, e disse o próprio nome, mas a criança, o padre e Pajau não conseguem lembrar. Ela é chamada de **a Menina Esquecida**.
+4. **A porta abre:** o padre ainda desconfia ("Quem luta com besta pode ser besta também." "Pode."); uma mulher reconhece Pajau: carregou o pai dela nas costas na cheia e ria, agora está "seco de fome e cheio de ódio". "O ódio é o que me deixa de pé."; a criança viu tudo pelo buraco da porta. Uma moça passou por ali, com sangue na manga, e disse o próprio nome, mas a criança, o padre e Pajau não conseguem lembrar. Ela é chamada de **a Menina Esquecida**.
 5. **Final:** as estrelas começam a cair. "Não era uma. Eram todas." O Luzeiro foi só o primeiro.
 
 **Decisões do usuário (2026-12-18):** a amada não tem nome revelado. Nem Pajau nem o povo da igreja lembram; use "a Menina Esquecida". O começo do jogo fica lento de propósito, para a pessoa ler e se prender à história: não acelerar nem adiantar a primeira luta. *Proposta do Claude:* o nome some da cabeça de quem o ouve; o motivo fica para o capítulo 3.
@@ -73,6 +73,7 @@ Quatro relatos de fugitivos ficam em lugares altos. O último diz: "Vi um homem 
 **Proposta do Claude (falas e detalhes, ajustar com o usuário):**
 
 - Pajau entra na queda d'água e sente alguma coisa pela primeira vez. Lava o pano: o sangue velho não sai, mas a ponta clareia. É barra de vestido de noiva, e ele está vestido de noivo. A frase na tela é "O FIM VEIO ANTES".
+- A lavadeira repara que ele é puro osso. "Três semanas" sem comer. "Ninguém aguenta isso, moço." "Eu não aguentei."
 - "De quem é esse sangue?" "A água não diz." **Continua sem confirmar.** Daqui em diante a ponta do pano fica branca.
 - Os passarinhos param, cai uma pena, e o povo acha que Deus lembrou deles. O anjo, vendado, mira numa criança; Pajau corta a flecha.
 - **Serafim, o que não olha quem mata.** Diz que o céu esvaziou, que ela esperou de branco e que Pajau não foi porque já sabia. É demônio, então pode ser tudo mentira.

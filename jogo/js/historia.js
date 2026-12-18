@@ -16,12 +16,13 @@ const GATILHOS=[
   ['arvore',760,()=>diz(EU,'ESSAS ÁRVORES... DÁ PRA VER LONGE LÁ DE CIMA.')],
   ['mancha',960,()=>fala('TEM UMA MANCHA NESSE PANO. NÃO É TERRA.')],
   ['falta',1180,()=>doi('NÃO SINTO FRIO. NEM FOME. SÓ FALTA.')],
+  ['osso',1340,()=>diz(EU,'ESSAS MÃOS... SÓ OSSO. QUANTO TEMPO EU FIQUEI LÁ?',3.2)],
   ['luz',1460,()=>diz(EU,'LUZ. TEM ALGUÉM VIVO.')],
   ['casa',1555,()=>{diz(VOZ,'VAI EMBORA! ELES SEGUEM A LUZ!');diz(EU,'ELES QUEM?');diz(VOZ,'AS BESTAS. O MUNDO ACABOU, MOÇO.');diz(VOZ,'QUEM SOBROU CORREU PRA IGREJA.');}],
   ['moco',1700,()=>doi('MOÇO. FAZ TEMPO QUE NINGUÉM ME CHAMA DE GENTE.')],
   ['sino',1900,()=>{sfx.sino();diz(EU,'UM SINO. ENTÃO AINDA TEM GENTE.');}],
   ['besta',2010,()=>{hist.trava=true;pj.vx=0;sfx.rosnado();setTimeout(()=>sfx.rosnado(),500);diz(EU,'QUE BICHO É ESSE?',1.9);fx.treme=4;hist.cena='besta';hist.t=0;}],
-  ['virei',2470,()=>doi('ENTERRADO HÁ TRÊS DIAS. ENTÃO... O QUE FOI QUE EU VIREI?')],
+  ['virei',2470,()=>doi('TRÊS SEMANAS DEBAIXO DA TERRA. E EU ANDO. O QUE FOI QUE EU VIREI?')],
   ['fuga',2560,()=>diz(EU,'LARGARAM TUDO. CORRERAM SEM OLHAR PRA TRÁS.')],
   ['rosto',2800,()=>doi('ALGUÉM ME ESPERAVA EM CASA. SÓ NÃO ACHO O ROSTO.')],
   ['lua',3060,()=>diz(EU,'A LUA... TEM UM CORTE. EU CONHEÇO ESSE CORTE.')]];
@@ -84,8 +85,9 @@ function passoHistoria(dt){hist.t+=dt;hist.aviso=Math.max(0,hist.aviso-dt);hist.
   if(viu('besta')&&!hist.igreja){if(pj.x>BARREIRA-14){pj.x=BARREIRA-14;if(!hist.aviso){hist.aviso=5;fala('AS SOMBRAS FECHARAM O CAMINHO.');}}
     if(hist.luta&&!restam(2000,BARREIRA)){hist.igreja=true;sfx.estoura();sfx.sino();Object.assign(hist,{cena:'velho',trava:true,t:0});pj.est='livre';pj.vx=0;legendas.length=0;balao=null;
       diz(VELHO,'NÃO CHEGA PERTO DESSA PORTA.',2.6);diz(EU,'AS BESTAS CAÍRAM. TODAS.',2.4);diz(VELHO,'EU VI. FOI ISSO QUE ME DEU MEDO.',3);
-      diz(VELHO,'EU ENTERREI UM HOMEM COM ESSE ROSTO. TRÊS DIAS ATRÁS.',4);diz(EU,'ENTÃO QUEM FOI QUE ME ACORDOU?',2.4);diz(VELHO,'NÃO SEI. E NÃO SEI O QUE TU É.',3);
-      diz(EU,'NEM EU.',1.6);diz(VELHO,'TINHA UMA MOÇA NO ENTERRO. FICOU LONGE, NÃO FALOU COM NINGUÉM.',4.2);diz(VELHO,'LEVAVA UM PANO IGUAL AO DA TUA BAINHA. MAS NÃO ERA ASSIM.',4);diz(EU,'QUEM ERA ELA?',1.8);diz(VELHO,'QUEM CHORA DAQUELE JEITO NÃO É PARENTE. MAS NINGUÉM AQUI SABE.',4.2);
+      diz(VELHO,'EU ENTERREI UM RAPAZ COM ESSE ROSTO. JÁ FAZ SEMANAS.',3.8);diz(EU,'SEMANAS?',1.6);diz(VELHO,'TRÊS. NO DIA SEGUINTE O SOL PAROU. HOJE EU CONTO PELO SINO.',4.2);
+      diz(VELHO,'TU TÁ SÓ PELE E OSSO.',2.4);diz(EU,'QUEM FOI QUE ME ACORDOU?',2.2);diz(VELHO,'NÃO SEI. QUEM EU ENTERREI ERA UM BOM RAPAZ. NUNCA LEVANTOU A VOZ.',4.4);diz(VELHO,'ESSE ÓDIO NO TEU OLHO, ELE NÃO TINHA.',3.2);diz(EU,'ENTÃO EU NÃO SOU ELE.',2.4);
+      diz(VELHO,'TINHA UMA MOÇA NO ENTERRO. FICOU LONGE, NÃO FALOU COM NINGUÉM.',4.2);diz(VELHO,'LEVAVA UM PANO IGUAL AO DA TUA BAINHA. MAS NÃO ERA ASSIM.',4);diz(EU,'QUEM ERA ELA?',1.8);diz(VELHO,'QUEM CHORA DAQUELE JEITO NÃO É PARENTE. MAS NINGUÉM AQUI SABE.',4.2);
       diz(VELHO,'ELES SAEM DA NÉVOA, NO FIM DA ESTRADA. SE TU É GENTE, PROVA LÁ.',4.2);}}
   for(const r of RELATOS){if(hist.lidos.has(r[0]))continue;if(Math.abs(pj.x-r[0])<15&&Math.abs(pj.z-r[1])<26){hist.lidos.add(r[0]);sfx.papel();diz('RELATO '+hist.lidos.size+'/'+RELATOS.length,r[2],4.5);somaEstilo(20);}}
   if(hist.cap===1&&passagemAberta()){if(!hist.visto.has('p')){hist.visto.add('p');sfx.parar();sfx.sino();diz(EU,'A NÉVOA DESCEU ATÉ A ESTRADA.');diz(EU,'O PANO... TÁ PUXANDO PRA LÁ.');}if(pj.x>BRUMA.entra&&pj.z<=0&&!legendas.length)entraNaBruma(1);}
