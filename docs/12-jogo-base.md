@@ -34,6 +34,9 @@ Shift voltou da V10; Q (defesa) e S (descer) são novos. Os tempos e níveis da 
 | `penitentes.js` | bestas do capítulo 2: penitente e carpideira, e os lamentos | `TIPOS.penitente`, `TIPOS.carpideira`, `aparaPorta()` |
 | `cap2.js` | capítulo 2: mapa, capela, vigília, cenas finais | `ONDAS`, `C2`, `MARCOS`, `bateNaPorta()` |
 | `progresso.js` | salvamento, nota do capítulo, menu do título | `resultado()`, `CHAVE` |
+| `corrente.js` | Corrente do Instante: matar em cadeia | `CORR` (tempos e janela) |
+| `cratera.js` | borda em fogo da arena do Luzeiro e aura rosa | `fazCratera()`, `aura(seg, força)` |
+| `ceus.js` | um céu por fase | tabela `CEUS`; `ceu.forcado='sangue'` para testar |
 | `amuletos.js` | espantalhos, roçados, amuletos | `ESPANTALHOS`, `ROCADOS`, `AMULETO` |
 | `historia.js` | cenas, falas, dicas, legendas | `GATILHOS`, `DICAS` |
 | `som.js` | arquivos e síntese | objeto `sfx` |
@@ -71,6 +74,10 @@ Pedido do usuário: dash como o do Vergil. Pajau some, cruza 104 px em 0,12 s se
 - **Saques (botão direito):** combo de quatro cortes, sempre da bainha e de volta a ela: de lado, subindo, de volta, em cruz. Cada um lança uma onda que abre um selo no inimigo (dano 1, 2 ou 5). O "clac" do encaixe é o ritmo: apertar até 0,11 s antes ou depois sobe o nível do próximo. Depois da cruz, recarga de 1,1 s. Substitui o antigo Corte Violeta com brilho.
 - **Espada negra:** lâmina longa e fina, só o fio brilha. Comprimento em `LAMINA`. O combo do botão esquerdo também termina com o encaixe na bainha.
 - **Frutos:** o vermelho cura 2; o violeta enche a guarda e zera a ult. Voltam em 15 s.
+
+**Corrente do Instante (`corrente.js`):** matar com contra-corte ou Corte do Instante acende o próximo inimigo a até 250 px. Um anel fecha nele; apertar combo ou saque quando brilha leva Pajau até lá. Janela de ±0,13 s, que aperta a cada morte. Errar ou não apertar encerra. Os cortados só se partem quando a espada encaixa na bainha. Chefes não entram na corrente.
+
+**Aura rosa:** defesa absoluta. Aparece na queda do Luzeiro e em toda defesa perfeita.
 
 ## Espantalhos e amuletos
 

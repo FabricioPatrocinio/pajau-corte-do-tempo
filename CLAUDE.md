@@ -12,7 +12,9 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - Um commit por implementação, documentado, para poder regredir.
 - História e roteiro em `docs/13-historia.md`: a base é do usuário, as falas são proposta.
 - **Decisões de história:** o início lento é intencional, não acelerar. A amada é "a Menina Esquecida": ninguém lembra o nome dela, nunca dê um nome.
-- **Visual novo do Pajau em discussão:** `docs/14-conceito-pajau.md` (base B escolhida, ainda fora do jogo).
+- **Visual novo do Pajau já está no jogo** (`docs/14-conceito-pajau.md`): magro, terno preto, sem capa, pano dela na bainha. Aguarda retorno do usuário.
+- **Direção (usuário, 2026-12-18):** menos referência regional, mais cinematográfico. Cada fase tem um céu próprio (`ceus.js`); vermelho-sangue é do capítulo final.
+- **Falta fazer, já combinado:** estágios do R por combo sem apanhar e finalização por monstro (`docs/14`); avanço segurando triângulo; guardar a espada devagar no fim da luta; perto de gente ele não saca.
 - Nunca ponha comentário `//` no meio de uma linha longa de JS; rode `node --check` em `jogo/js/*.js` após editar.
 - V10, V11 e V12 em `prototipos/` são referências; não apague nem altere sem pedido explícito.
 - Sprites em `assets/gerados/` saem de `python3 ferramentas/gerar_sprites.py`; não edite à mão.

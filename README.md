@@ -38,6 +38,7 @@ Se ele não responder, confira se está pareado no sistema, clique na janela do 
 | Combo de espada | Clique esquerdo | X | □ |
 | Saques à distância | Clique direito | Y | △ |
 | Teleporte | Shift | B ou RB | ○ ou R1 |
+| Surgir em cima do inimigo | W + Shift | Cima + B | Cima + ○ |
 | Defender | Q | LB ou LT | L1 ou L2 |
 | Corte do Tempo (segure e solte) | R | RT | R2 |
 | Mirar | Mouse | Analógico direito, ou automático | Analógico direito, ou automático |
@@ -52,6 +53,7 @@ Se ele não responder, confira se está pareado no sistema, clique na janela do 
 - **Todo ataque avisa antes.** Os olhos do inimigo ficam vermelhos.
 - **Defenda no último instante** para uma defesa perfeita e responda com um contra-ataque.
 - **Ataque no mesmo instante que o inimigo** para soltar o Corte do Instante.
+- **Emende as mortes.** Depois de matar com contra-ataque ou Corte do Instante, um anel fecha no próximo inimigo. Ataque quando brilhar para continuar.
 - **Segure o Corte do Tempo** para carregar mais cortes. Ele começa com dois e cresce ao longo do jogo.
 - **Espantalhos são raros** e guardam amuletos, que aumentam a vida ou os cortes.
 - **Frutos recuperam vida.** Muitos ficam no alto das árvores e dos telhados.

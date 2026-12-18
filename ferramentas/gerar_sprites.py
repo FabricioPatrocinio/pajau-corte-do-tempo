@@ -38,12 +38,26 @@ for linha, (anim, n) in enumerate(LA):
         g = src.convert('L').resize(a.size, Image.BILINEAR)
         q = Image.new('RGBA', (LW, LH)); px = q.load(); dx, dy = (LW - a.width)//2, LH - a.height
         cheio = {(x+dx, y+dy) for y in range(a.height) for x in range(a.width) if a.getpixel((x, y)) > 105}
+        esq, dirt = min(x for x, _ in cheio), max(x for x, _ in cheio)
         for x, y in cheio:
             longe = g.getpixel((x-dx, y-dy)) < 14
             topo, topo2 = (x, y-1) not in cheio, (x, y-2) not in cheio
-            px[x, y] = h('0a0812') if longe else h('8672c4') if topo else h('3a2f5c') if topo2 else h('15101f') if (x*7+y*3) % 11 else h('221a33')
+            px[x, y] = h('060409') if longe else h('54478a') if topo and x % 3 else h('1c1430') if topo2 or topo else h('0c0814') if (x*7+y*3) % 13 else h('150e22')
+        corpo0, corpo1 = esq+round((dirt-esq)*.36), esq+round((dirt-esq)*.72)
+        for x in range(corpo0, corpo1):              # costelas e espinhos: bicho seco, com o osso furando o couro
+            col = sorted(y for y in range(LH) if (x, y) in cheio)
+            if not col: continue
+            t = col[0]; n = len([y for y in col if y < t+22])
+            if x % 5 == 0:
+                for k in range(3, min(13, n-2)): px[min(LW-1, x-(k-6)**2//14), t+k] = h('8d84a8') if k < 7 else h('4d4468')
+            if x % 6 == 2:
+                for k in range(1, 5+(x*7) % 4):
+                    if t-k >= 0: px[max(0, x-k//2), t-k] = h('b9b0cc') if k > 3 else h('2a2040')
         ex, ey = round(ox*ESC)+dx, round(oy*ESC)+dy
         for p in ((ex, ey), (ex-1, ey)): px[p] = h('f0d8ff')
+        for k in range(5):                           # dentes na ponta do focinho
+            xs = ex+4+k*3; ys = [y for y in range(ey, min(LH, ey+16)) if (xs, y) in cheio] if xs < LW else []
+            if ys: px[xs, ys[-1]] = h('e6def4'); px[xs, min(LH-1, ys[-1]+1)] = h('b9b0cc')
         folha.paste(q, (i*LW, linha*LH))
         olhos[anim].append([ex - LW//2, ey - LH])
 folha.save(SAIDA / 'lobo.png', optimize=True)

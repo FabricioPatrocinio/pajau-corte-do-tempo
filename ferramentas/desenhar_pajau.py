@@ -116,52 +116,61 @@ def desenha(P, espada=True):
     # c olho · m mão · o ombro · p pescoço · q quadril de trás · b nó do pano na bainha · s boca da bainha
     return pinta(T, False), {'c': [X0+7, Y0+4], 'm': r(m1), 'o': r(ombro_p), 'p': r((cx-.5, cy+1)), 'q': r(q(1.5, -2.4)), 'b': r((s0[0]+c*10, s0[1]+s*10-1)), 's': r(s0)}
 
-# ---------- cangaceiro sombra: mesmo esqueleto, maior e mais largo que o Pajau ----------
-SB = [h(c) for c in ('07060d', '110d1a', '211a33', '6f5aa8')]
-SB_F = [h(c) for c in ('06050b', '0c0912', '171226', '332a52')]
+# ---------- cangaceiro sombra: corpo seco, comprido demais, com a boca aberta debaixo do chapéu ----------
+SB = [h(c) for c in ('050409', '0b0813', '171028', '7a67b4')]
+SB_F = [h(c) for c in ('040308', '08060e', '100b1c', '2f2650')]
+OSSO, OSSO_S = h('b9b0cc'), h('5d5478')
 CHAPEU = [
-    '......eeee......',
-    '...ccccccccccc...',
-    '.ccccbccebccbccc.',
-    'cccbbccEEEccbbccc',
-    'bccccccceccccccccb',
-    '.bb..ccccccccc..bb',
+    '......c..ee......',
+    '...ccccceccccc...',
+    '.ccccccccccccccc.',
+    'ccecccccOccccccec.',
+    'c.cccccccccccccc.c',
+    '..c.ccccccccc..c..',
     '.....kkkkkkk......',
-    '.....kkkkk@k......',
-    '.....kkkkkkk......',
-    '......ddddd.......',
-    '......dddd........',
+    '.....kk@kk@k......',
+    '......kkkkkk......',
+    '......kOkOkO......',
+    '......mmmmmm......',
+    '.......mmmmm......',
+    '.......OkOkO......',
+    '........kkk.......',
 ]
-COR_C = {'c': h('171024'), 'b': h('5a4690'), 'e': h('8f74d6'), 'E': h('d8b468'), 'k': h('08060e'), '@': h('f0c8ff'), 'd': h('241b38')}
+COR_C = {'c': h('120c20'), 'e': h('6a57a0'), 'k': h('050409'), '@': h('f4e8ff'), 'O': OSSO, 'm': h('1c0610')}
 def cangaceiro(P):
-    T = Tela(); K = 1.12; e = lambda v: (v[0]*K, v[1]*K)+tuple(v[2:]); hip = e(P['hip']); ln = P.get('inc', .05)+.12
+    T = Tela(); K = 1.17; e = lambda v: (v[0]*K, v[1]*K)+tuple(v[2:]); hip = e(P['hip']); ln = P.get('inc', .05)+.2
     ux, uy = math.sin(ln), -math.cos(ln); fx, fy = math.cos(ln), math.sin(ln); q = lambda a, f: (hip[0]+(ux*a+fx*f)*K, hip[1]+(uy*a+fy*f)*K)
-    m2 = e(P.get('mao2', (-3, -22))); cot, mao = ik(q(16, 3.4), m2, 10.6, 10.6, 1); T.membro(q(16, 3.4), cot, 2.6, 2.2, SB_F); T.membro(cot, mao, 2.2, 1.8, SB_F)
+    def garra(m, d, tom):                             # dedos compridos
+        for k in (-.5, 0, .5): T.linha(m, (m[0]+math.cos(d+k)*5, m[1]+math.sin(d+k)*5), tom)
+    m2 = e(P.get('mao2', (-3, -22))); cot, mao = ik(q(16, 2.6), (m2[0], m2[1]+5), 11.5, 12, 1); T.osso(q(16, 2.6), cot, 1.7, 1.2, SB_F); T.osso(cot, mao, 1.2, .9, SB_F); garra(mao, math.atan2(mao[1]-cot[1], mao[0]-cot[0]), SB_F[3])
     w = P.get('onda', 0)
-    for k in range(3):                                # gibão em farrapos
-        a = P.get('aba', 1.75)+(k-1)*.22; b = q(4, -2+k*1.6)
-        for i in range(20-k*3):
-            t = i/19; ang = a+math.sin(t*3+w+k)*.25; lar = 2.6-t*1.3
-            for j in range(-3, 4):
-                if abs(j) <= lar: T.px(b[0]+math.cos(ang)*i-math.sin(ang)*j, b[1]+math.sin(ang)*i+math.cos(ang)*j, SB[2] if j < -1 else SB[1] if k else SB[0])
-    for pe, des, tons in ((e(P['pes'][0]), 1.6, SB_F), (e(P['pes'][1]), -1.2, SB)):
-        quadril = (hip[0]+des, hip[1]); jo, torn = ik(quadril, (pe[0]-1, pe[1]-3.2), 13, 13, -1); T.membro(quadril, jo, 3.4, 2.8, tons); T.membro(jo, torn, 2.8, 2.1, tons); T.membro((torn[0]-.6, torn[1]+1.7), (torn[0]+5.5, torn[1]+2), 1.8, 1.2, SB)
-    T.poligono([q(19, -4), q(19, 3.4), q(16, 6), q(8, 5.2), q(-3, 5), q(-3.4, -5), q(8, -5), q(16, -6)], lambda x, y, t: SB[3] if t > .92 else SB[2] if t > .6 else SB[1] if t > .18 else SB[0])
-    for i in range(22):                               # cartucheiras cruzadas
-        t = i/21
-        for a, c in ((q(17-t*14, -4+t*8), 'd8b468'), (q(17-t*14, 4-t*8), '8a6a3a')): T.px(*a, h(c) if i % 3 else h('3a2c1c'))
-    cx, cy = q(19.5, 1.4); cx += P.get('cab', 0)*1.5; ol = None; n = CHAPEU[7].index('@')
+    for k in range(5):                                # gibão em farrapos, até a canela
+        a = P.get('aba', 1.75)+(k-2)*.17; b = q(5, -3.2+k*1.3); n = 24-(k*7) % 9
+        for i in range(n):
+            t = i/n; ang = a+math.sin(t*4+w+k*1.7)*.3; lar = 1.7*(1-t)+.3
+            for j in range(-2, 3):
+                if abs(j) <= lar: T.px(b[0]+math.cos(ang)*i-math.sin(ang)*j, b[1]+math.sin(ang)*i+math.cos(ang)*j, SB[3] if j < -.8 and i % 5 < 2 else SB[2] if j < 0 else SB[1])
+    for pe, des, tons in ((e(P['pes'][0]), 1.3, SB_F), (e(P['pes'][1]), -1, SB)):
+        quadril = (hip[0]+des, hip[1]); jo, torn = ik(quadril, (pe[0]-1, pe[1]-2), 14, 14, -1); T.osso(quadril, jo, 2.3, 1.5, tons); T.osso(jo, torn, 1.5, 1, tons); T.linha((torn[0]-1, torn[1]+1.6), (torn[0]+5, torn[1]+1.6), SB[1]); T.linha((torn[0]+3, torn[1]+.6), (torn[0]+6, torn[1]+1.6), tons[3])
+    T.poli([q(19, -3), q(19, 2.6), q(16, 5), q(9, 3.6), q(3, 1.2), q(-3, 2.4), q(-3, -3), q(3, -1.8), q(9, -3.8), q(16, -5)], SB)
+    for a in (14.5, 12, 9.5, 7):                      # costelas à mostra
+        T.linha(q(a, -.6), q(a-1.2, 3.1-(14.5-a)*.16), OSSO_S); T.px(*q(a-1.1, 2.6-(14.5-a)*.16), OSSO)
+    T.linha(q(15.5, -.6), q(3, -.3), OSSO_S)
+    cx, cy = q(18, 2.4); cx += P.get('cab', 0)*1.5; ol = None
     for j, l in enumerate(CHAPEU):
         for i, c in enumerate(l):
-            x, y = round(cx)+i-n+3, round(cy)+j-10
+            x, y = round(cx)+i-7, round(cy)+j-10
             if c != '.': T.px(x, y, COR_C[c])
             if c == '@': ol = (x, y)
-    m1 = e(P.get('mao', (5, -24))); cot, mao = ik(q(16, -3), m1, 10.6, 10.6, P.get('cot', 1)); T.membro(q(16, -3), cot, 3.1, 2.6, SB); T.membro(cot, mao, 2.6, 2, SB); T.membro(mao, (mao[0]+1, mao[1]+.5), 1.9, 1.7, [h('2c2342')]*4)
-    a = P.get('faca', 1.1)                            # facão
-    for i in range(-3, 27):
-        x, y = mao[0]+math.cos(a)*i, mao[1]+math.sin(a)*i; nx, ny = -math.sin(a), math.cos(a)
-        for j in range(-1, 2 if i < 22 else 1): T.px(x+nx*j, y+ny*j, h('2a1a2e') if i < 1 else h('c9b4f4') if j < 0 else h('6b5a9c') if j == 0 else h('3b3158'))
-    return pinta(T), {'c': [round(ol[0]), round(ol[1])], 'm': [round(mao[0]), round(mao[1])]}
+    m1 = e(P.get('mao', (5, -24))); cot, mao = ik(q(16, -2.6), m1, 11.5, 11.5, P.get('cot', 1)); T.osso(q(16, -2.6), cot, 2, 1.4, SB); T.osso(cot, mao, 1.4, 1, SB)
+    a = P.get('faca', 1.1)                            # facão comido de ferrugem
+    for i in range(-4, 29):
+        x, y = mao[0]+math.cos(a)*i, mao[1]+math.sin(a)*i; nx, ny = -math.sin(a), math.cos(a); dente = (i*7) % 11 in (0, 4)
+        for j in range(-1, 2 if i < 23 else 1):
+            if j == -1 and dente and i > 2: continue
+            T.px(x+nx*j, y+ny*j, h('2a1a2e') if i < 1 else (h('d9d2ee') if i % 6 else h('8a5a52')) if j < 0 else h('5d5478') if j == 0 else h('2c2440'))
+    garra(mao, a+1.2, SB[2])
+    return pinta(T, False), {'c': [round(ol[0])-1, round(ol[1])], 'm': [round(mao[0]), round(mao[1])]}
 
 def pinta(T, contorno=True):
     img = Image.new('RGBA', (CW, CH)); p = img.load()

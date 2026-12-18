@@ -1,6 +1,6 @@
-# 14. Novo visual do Pajau (em discussão)
+# 14. Novo visual do Pajau
 
-**Nada disto está no jogo.** Aguarda a escolha do usuário. Imagem: [pajau-conceitos-1.png](conceitos/pajau-conceitos-1.png). Desenho: `ferramentas/conceito_pajau.py`.
+**Já no jogo:** personagem, espada e bainha menores, pano na bainha, teleporte para cima, recuo, Corrente do Instante e monstros redesenhados. **Ainda não:** avanço carregado, guarda lenta, estágios do R e finalizações por monstro. Imagem: [pajau-conceitos-1.png](conceitos/pajau-conceitos-1.png). Desenho: `ferramentas/conceito_pajau.py`.
 
 ## Pedido do usuário (2026-12-18)
 
