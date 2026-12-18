@@ -80,6 +80,7 @@ const tTop=mkTile(true),tDirt=mkTile(false);
 let skySeed=20261218;const skyRand=()=>{skySeed=(skySeed*16807)%2147483647;return (skySeed-1)/2147483646;};
 const stars=Array.from({length:48},()=>({x:Math.floor(skyRand()*VW),y:Math.floor(skyRand()*90),p:skyRand()*Math.PI*2,size:skyRand()<0.08?2:1}));
 const clouds=[{x:18,y:28,s:0.10,z:1.15,a:0.82},{x:151,y:44,s:0.07,z:0.72,a:0.55},{x:273,y:20,s:0.13,z:1.35,a:0.9},{x:365,y:37,s:0.09,z:0.9,a:0.7},{x:492,y:24,s:0.06,z:0.62,a:0.5},{x:615,y:48,s:0.11,z:1.05,a:0.78}];
+const SKY_NIGHT=180,SKY_DAWN=60,SKY_DAY=180,SKY_DUSK=60,SKY_CYCLE=SKY_NIGHT+SKY_DAWN+SKY_DAY+SKY_DUSK;
 const hillsFar=[],hillsNear=[];for(let x=0;x<=MW;x+=8){hillsFar.push(Math.round(118-Math.sin(x*0.01)*10-Math.sin(x*0.033)*4));hillsNear.push(Math.round(132-Math.sin(x*0.017+2)*8-Math.sin(x*0.05)*3));}
 const palms=[];for(let x=60,i=0;x<MW-55;x+=128+(i%3)*19,i++)palms.push({x:x+((i*37)%25),h:54+(i%3)*8,f:i%2?0.35:0.5});
 const cacti=[];for(let x=110;x<MW-40;x+=230)cacti.push({x});
@@ -91,22 +92,28 @@ let grassSeed=7319;const grassRand=()=>{grassSeed=(grassSeed*16807)%2147483647;r
 const dryGrass=[];for(let wx=12;wx<MW;wx+=23){if(grassRand()>0.46)continue;const col=Math.floor(wx/T);let base=MAP.length*T;for(let row=0;row<MAP.length;row++)if(tile(col,row)!=='.'){base=row*T;break;}const blades=[];for(let j=0,n=2+Math.floor(grassRand()*3);j<n;j++)blades.push({dx:Math.round((grassRand()-0.5)*7),h:4+Math.floor(grassRand()*6),phase:grassRand()*6.28,c:grassRand()});dryGrass.push({x:wx,base,blades});}
 function drawDryGrass(cx,cy,tw){dryGrass.forEach(t=>{const sx=t.x-cx;if(sx<-8||sx>VW+8)return;t.blades.forEach(b=>{const sway=Math.sin(tw*0.7+b.phase)*0.7,x=sx+b.dx,y=t.base-cy;const col=b.c<0.34?'#827044':b.c<0.68?'#a18b4f':'#c0a55e';line(x,y,x+sway,y-b.h,col,1);});});}
 function mixHex(a,b,t){const av=[parseInt(a.slice(1,3),16),parseInt(a.slice(3,5),16),parseInt(a.slice(5,7),16)],bv=[parseInt(b.slice(1,3),16),parseInt(b.slice(3,5),16),parseInt(b.slice(5,7),16)];return `rgb(${av.map((v,i)=>Math.round(v+(bv[i]-v)*t)).join(',')})`;}
+function smooth01(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);}
+function skyState(time){const t=((time%SKY_CYCLE)+SKY_CYCLE)%SKY_CYCLE;
+if(t<SKY_NIGHT){const q=t/SKY_NIGHT;return {day:0,moonAlpha:1,moonX:60+200*q,moonY:62-38*Math.sin(Math.PI*q),sunAlpha:0,sunX:60,sunY:80};}
+if(t<SKY_NIGHT+SKY_DAWN){const q=(t-SKY_NIGHT)/SKY_DAWN,k=smooth01(q);return {day:k,moonAlpha:1-k,moonX:260+70*q,moonY:62+16*q,sunAlpha:k,sunX:60+170*k,sunY:80-56*k};}
+if(t<SKY_NIGHT+SKY_DAWN+SKY_DAY)return {day:1,moonAlpha:0,moonX:330,moonY:78,sunAlpha:1,sunX:230,sunY:24};
+const q=(t-SKY_NIGHT-SKY_DAWN-SKY_DAY)/SKY_DUSK,k=smooth01(q);return {day:1-k,moonAlpha:k,moonX:-30+90*k,moonY:78-16*k,sunAlpha:1-k,sunX:230+110*k,sunY:24+56*k};}
 function drawCloud(cl,tw,day){const z=cl.z,w=36*z,period=VW+w,x=((cl.x+tw*cl.s)%(period)+period)%period-w,y=cl.y-day*5;if(x>w||x+w<0)return;const alpha=cl.a*(0.82+day*0.12),base=mixHex('#343047','#b37779',day),lit=mixHex('#625872','#f0bd98',day),shade=mixHex('#211d35','#855765',day),px=(n)=>Math.max(1,Math.round(n*z));
 const puffs=[[4,7,14,4],[8,4,12,5],[14,1,12,8],[22,4,9,5],[27,7,8,4],[1,9,34,4]];g.globalAlpha=alpha*0.62;puffs.forEach(([a,b,c,d])=>R(x+px(a),y+px(b+2),px(c),px(d),shade));g.globalAlpha=alpha;puffs.forEach(([a,b,c,d])=>R(x+px(a),y+px(b),px(c),px(d),base));
 g.globalAlpha=alpha*0.78;[[9,4,9,1],[16,2,7,1],[23,5,5,1],[4,8,7,1]].forEach(([a,b,c,d])=>R(x+px(a),y+px(b),px(c),px(d),lit));g.globalAlpha=1;}
 function sampleHill(arr,screenX,parallax){const q=(screenX+parallax)/8,k=Math.max(0,Math.min(arr.length-2,Math.floor(q))),t=Math.max(0,Math.min(1,q-k));return arr[k]+(arr[k+1]-arr[k])*t;}
 function drawBack(cx,cy,tw){
-const day=Math.max(0,Math.min(1,(Math.sin(tw*2*Math.PI/180- Math.PI/2)+1)/2));
+const sky=skyState(tw),day=sky.day;
 const night=['#080817','#0d0b20','#15102b','#201536','#2b1b42','#352247','#402848','#493049','#50364a'],dawn=['#37324f','#55405a','#785060','#a86768','#c77b6d','#de9270','#ecaa7b','#f3ba87','#f4c492'];
 for(let i=0;i<18;i++){const k=i*8/17,j=Math.min(7,Math.floor(k)),f=k-j,n=mixHex(night[j],night[j+1],f),d=mixHex(dawn[j],dawn[j+1],f);R(0,i*10,VW,10,mixHex(n,d,day));}
 // Faixa quente no horizonte durante o amanhecer, com halo em pixels suaves.
-const glowX=232-cx*0.025,glowY=126-day*102,glowA=Math.max(0,(day-0.2)*0.14);g.globalAlpha=glowA;for(let yy=-30;yy<=30;yy++)for(let xx=-42;xx<=42;xx++){const d=xx*xx/(42*42)+yy*yy/(30*30);if(d<1)R(glowX+xx,glowY+yy,1,1,d>0.65?'#f29b78':'#f5b27f');}g.globalAlpha=1;
+const glowX=sky.sunX-cx*0.025,glowY=sky.sunY,glowA=sky.sunAlpha*Math.max(0,(day-0.2)*0.14);g.globalAlpha=glowA;for(let yy=-30;yy<=30;yy++)for(let xx=-42;xx<=42;xx++){const d=xx*xx/(42*42)+yy*yy/(30*30);if(d<1)R(glowX+xx,glowY+yy,1,1,d>0.65?'#f29b78':'#f5b27f');}g.globalAlpha=1;
 if(ULTM>0.05){g.globalAlpha=ULTM*0.22;R(0,0,VW,VH,'#6a4aa8');g.globalAlpha=1;}
 const starAlpha=Math.max(0,1-day*1.4);stars.forEach(s=>{const pulse=0.5+0.5*Math.sin(tw*2+s.p);if(pulse<0.18)return;if(s.size>1&&pulse>0.55){g.globalAlpha=starAlpha*0.16;R(s.x-1,s.y-1,3,3,'#b9b1e9');g.globalAlpha=starAlpha*0.45;R(s.x-1,s.y,3,1,'#d6d0f1');R(s.x,s.y-1,1,3,'#d6d0f1');}g.globalAlpha=starAlpha*(0.65+pulse*0.35);R(s.x,s.y,s.size,s.size,pulse>0.82?'#fff4cf':'#e8e2ff');});g.globalAlpha=1;
 // Lua se põe enquanto o sol nasce; a ult ainda dá o impulso visual de ascensão.
-const mx=232-cx*0.05,my=Math.round(28+day*104-ULTM*10),moonAlpha=Math.max(0,1-day*2.2);g.globalAlpha=moonAlpha*0.12;for(let y=-21;y<=21;y++)for(let x=-21;x<=21;x++){const d=x*x+y*y;if(d>280&&d<430)R(mx+x,my+y,1,1,'#b7a8ef');}g.globalAlpha=moonAlpha;for(let y=-16;y<=16;y++)for(let x=-16;x<=16;x++){const d=x*x+y*y;if(d<=256){let c='#ece8ff';if(d>200)c='#cfc6f5';if((x+4)*(x+4)+(y+3)*(y+3)<14||(x-6)*(x-6)+(y-5)*(y-5)<8||(x-3)*(x-3)+(y+8)*(y+8)<5)c='#c4bbe8';R(mx+x,my+y,1,1,c);}}g.globalAlpha=1;
+const mx=sky.moonX-cx*0.05,my=Math.round(sky.moonY-ULTM*6),moonAlpha=sky.moonAlpha;g.globalAlpha=moonAlpha*0.12;for(let y=-21;y<=21;y++)for(let x=-21;x<=21;x++){const d=x*x+y*y;if(d>280&&d<430)R(mx+x,my+y,1,1,'#b7a8ef');}g.globalAlpha=moonAlpha;for(let y=-16;y<=16;y++)for(let x=-16;x<=16;x++){const d=x*x+y*y;if(d<=256){let c='#ece8ff';if(d>200)c='#cfc6f5';if((x+4)*(x+4)+(y+3)*(y+3)<14||(x-6)*(x-6)+(y-5)*(y-5)<8||(x-3)*(x-3)+(y+8)*(y+8)<5)c='#c4bbe8';R(mx+x,my+y,1,1,c);}}g.globalAlpha=1;
 // Sol nasce no horizonte e sobe até o céu claro.
-const sunX=Math.round(glowX),sunY=Math.round(glowY),sunAlpha=Math.max(0,Math.min(1,(day-0.28)*3));g.globalAlpha=sunAlpha*0.16;for(let y=-12;y<=12;y++)for(let x=-12;x<=12;x++){const d=x*x+y*y;if(d>70&&d<145)R(sunX+x,sunY+y,1,1,'#ffd08c');}g.globalAlpha=sunAlpha;for(let y=-7;y<=7;y++)for(let x=-7;x<=7;x++)if(x*x+y*y<=49)R(sunX+x,sunY+y,1,1,x*x+y*y>38?'#ffd18a':'#ffe8ae');g.globalAlpha=1;
+const sunX=Math.round(glowX),sunY=Math.round(glowY),sunAlpha=sky.sunAlpha;g.globalAlpha=sunAlpha*0.16;for(let y=-12;y<=12;y++)for(let x=-12;x<=12;x++){const d=x*x+y*y;if(d>70&&d<145)R(sunX+x,sunY+y,1,1,'#ffd08c');}g.globalAlpha=sunAlpha;for(let y=-7;y<=7;y++)for(let x=-7;x<=7;x++)if(x*x+y*y<=49)R(sunX+x,sunY+y,1,1,x*x+y*y>38?'#ffd18a':'#ffe8ae');g.globalAlpha=1;
 clouds.forEach(cl=>drawCloud(cl,tw,day));
 const farCol=mixHex('#261638','#76515a',day*0.62),nearCol=mixHex('#1a0f24','#593d45',day*0.58);for(let i=0;i<VW;i++){const h=sampleHill(hillsFar,i,cx*0.2)-cy*0.2;R(i,h,1,VH-h,farCol);}
 palms.filter(p=>p.f===0.35).forEach(p=>carnauba(p.x-cx*0.35,128-cy*0.35,p.h,'#30243a',Math.sin(tw*0.5+p.x)*0.7));

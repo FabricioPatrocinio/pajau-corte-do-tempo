@@ -7,7 +7,7 @@ Este é o ponto de entrada para qualquer pessoa ou assistente que vá trabalhar 
 - O repositório contém protótipos HTML independentes. A V10 (`prototipos/v10-pixel-mini.html`) é o protótipo 2D jogável mais recente listado no README.
 - A V10 usa Canvas 2D em resolução interna de 320×180, com movimento, mapa, câmera, ult, ciclo de céu e um primeiro teste de combate.
 - O mapa jogável agora tem 240 colunas (três vezes a extensão original), com duas áreas novas de plataformas e vales; a área inicial foi mantida e a borda direita virou passagem contínua.
-- As 48 estrelas têm posições reproduzíveis e cintilam; nuvens passam e o céu percorre noite, amanhecer e dia em um ciclo de 180 segundos.
+- As 48 estrelas têm posições reproduzíveis e cintilam; o ciclo do céu dura 8 minutos: 3 de noite, 1 de amanhecer, 3 de dia e 1 de entardecer. As fases estáveis não misturam suas cores.
 - O cenário inclui carnaúbas estilizadas em pixel art e tufos de capim seco com balanço leve, sem colisão.
 - Carnaúbas com cachos de coquinhos e frutos coletáveis aparecem ao longo das três áreas; os frutos recuperam vida ou mana.
 - A sombra causa dano ao encostar, permitindo testar os frutos de vida; usar R gasta mana, que o fruto roxo recupera. Os frutos reaparecem após 15 segundos.

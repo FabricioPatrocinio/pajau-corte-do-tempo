@@ -41,9 +41,15 @@ O céu muda com o passar do tempo: estrelas em lugares fixos cintilam, nuvens pa
 
 - O fundo noturno já tem lua e estrelas.
 - As 70 estrelas agora usam uma semente fixa, mantêm posição/tamanho entre execuções e cintilam com fases próprias.
-- Nuvens passam lentamente e o céu faz uma transição cíclica de noite para amanhecer e dia (ciclo de 180 segundos).
+- Nuvens passam lentamente e o céu percorre noite, amanhecer, dia e entardecer em um ciclo com durações definidas abaixo.
 - A lua se põe e o sol nasce durante a transição. A ult ainda influencia a altura da lua.
 - Ainda não há túnel acionado pelo nascer do sol nem bioma subterrâneo.
+
+### Duração definida do ciclo
+
+- Um ciclo completo dura 8 minutos: 3 minutos de noite, 1 minuto de amanhecer, 3 minutos de dia e 1 minuto de entardecer.
+- Durante os trechos de noite e dia, a paleta fica estável. A mistura de cores ocorre apenas durante amanhecer e entardecer.
+- O ciclo pausa enquanto a ultimate congela o tempo.
 
 ### Proposta de validação
 
