@@ -152,6 +152,7 @@ const COMBO=[
 let comboStep=-1,comboFrame=0,comboWindow=0,comboActive=false,comboQueued=false,comboHitDone=false;
 let rangedCd=0;const rangedCuts=[];
 function startMelee(){if(comboActive){if(comboStep<3)comboQueued=true;return;}comboStep=comboWindow>0&&comboStep<3?comboStep+1:0;comboWindow=0;comboFrame=0;comboActive=true;comboHitDone=false;sfx(comboStep===3?'shing':'whoosh');}
+function activateAudioSafely(){try{A();}catch(_){soundOn=false;}}
 const ULT_RANGE=112,ULT_WIDTH=4.5;let ultAngle=0,mousePos={x:VW*0.75,y:VH/2};
 const keys={};let jumpQ=false,dashQ=false,ultQ=false;
 addEventListener('keydown',e=>{A();if(e.repeat)return;keys[e.code]=true;if(['ArrowUp','KeyW','Space'].includes(e.code)){jumpQ=true;e.preventDefault();}if(['ShiftLeft','ShiftRight','KeyK'].includes(e.code))dashQ=true;if(['KeyR','Enter','KeyL'].includes(e.code))ultQ=true;if(e.code==='KeyM'){soundOn=!soundOn;}});
@@ -166,7 +167,7 @@ let padPrev=[];
 function pointerWorld(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*VW/r.width+cam.x,y:(e.clientY-r.top)*VH/r.height+cam.y};}
 cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mousePos={x:(e.clientX-r.left)*VW/r.width,y:(e.clientY-r.top)*VH/r.height};});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-cv.addEventListener('mousedown',e=>{if(e.button!==0&&e.button!==2)return;e.preventDefault();if(ult>=0)return;A();const aim=pointerWorld(e);P.face=aim.x>=P.x?1:-1;if(e.button===0)startMelee();else if(rangedCd<=0){const dx=aim.x-(P.x+P.face*5),dy=aim.y-(P.y-10),len=Math.hypot(dx,dy)||1,vx=dx/len*5.2,vy=dy/len*5.2;rangedCuts.push({x:P.x+P.face*5,y:P.y-10,vx,vy,angle:Math.atan2(vy,vx),travel:0,range:150,life:36});rangedCd=20;sfx('whoosh');}});
+cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&e.pointerType!=='pen')return;if(e.button!==0&&e.button!==2)return;e.preventDefault();if(ult>=0)return;activateAudioSafely();const aim=pointerWorld(e);P.face=aim.x>=P.x?1:-1;if(e.button===0)startMelee();else if(rangedCd<=0){const dx=aim.x-(P.x+P.face*5),dy=aim.y-(P.y-10),len=Math.hypot(dx,dy)||1,vx=dx/len*5.2,vy=dy/len*5.2;rangedCuts.push({x:P.x+P.face*5,y:P.y-10,vx,vy,angle:Math.atan2(vy,vx),travel:0,range:150,life:36});rangedCd=20;sfx('whoosh');}});
 function solid(px,py){return tile(Math.floor(px/T),Math.floor(py/T))!=='.';}
 function collideX(){const top=P.y-P.h+1,bot=P.y-1;if(P.vx>0){const ex=P.x+P.w/2;if(solid(ex,top)||solid(ex,bot)||solid(ex,P.y-P.h/2)){P.x=Math.floor(ex/T)*T-P.w/2-0.01;return 1;}}else if(P.vx<0){const ex=P.x-P.w/2;if(solid(ex,top)||solid(ex,bot)||solid(ex,P.y-P.h/2)){P.x=(Math.floor(ex/T)+1)*T+P.w/2+0.01;return -1;}}return 0;}
 function collideY(){const l=P.x-P.w/2+0.5,r=P.x+P.w/2-0.5;if(P.vy>=0){if(solid(l,P.y)||solid(r,P.y)){P.y=Math.floor(P.y/T)*T;P.vy=0;return 1;}}else{const ty=P.y-P.h;if(solid(l,ty)||solid(r,ty)){P.y=(Math.floor(ty/T)+1)*T+P.h;P.vy=0;return -1;}}return 0;}
@@ -261,7 +262,7 @@ const sh=[x-f*1,y-7+Math.round(crouch)];const sa=fl?Math.PI-SHEATH:SHEATH;line(s
 sprite(BODY,bx,by,fl);
 const hand=[x+f*3,by+8];
 if(swordL>0){const a=ult>=52&&ult<=140?ultAngle:(fl?Math.PI-swordA:swordA);const ex=hand[0]+Math.cos(a)*swordL,ey=hand[1]+Math.sin(a)*swordL;line(hand[0],hand[1],ex,ey,'#b9a8ff',1);line(hand[0],hand[1],hand[0]+Math.cos(a)*(swordL-1),hand[1]+Math.sin(a)*(swordL-1),'#eeeaff',1);R(hand[0]-Math.cos(a)*2,hand[1]-Math.sin(a)*2,1,1,'#d9a441');}
-if(comboActive){const move=COMBO[comboStep],progress=Math.min(1,comboFrame/move.duration),end=move.from+(move.to-move.from)*progress,trailStart=Math.max(0,progress-0.55);for(let layer=-1;layer<=1;layer++){let prev=null;for(let j=0;j<=8;j++){const t=trailStart+(progress-trailStart)*j/8,base=move.from+(move.to-move.from)*t,a=fl?Math.PI-base:base,rad=20+layer*2,px=x+f*2+Math.cos(a)*rad,py=y-11+Math.sin(a)*rad;if(prev)line(prev.x,prev.y,px,py,layer===0?'#fff0dc':move.color,1);prev={x:px,y:py};}}const a=fl?Math.PI-end:end,ex=x+f*3+Math.cos(a)*14,ey=y-10+Math.sin(a)*14;line(x+f*3,y-10,ex,ey,'#eeeaff',1);}
+if(comboActive){const move=COMBO[comboStep],progress=Math.min(1,comboFrame/move.duration),end=move.from+(move.to-move.from)*progress,trailStart=Math.max(0,progress-0.7);for(let layer=-1;layer<=1;layer++){let prev=null;for(let j=0;j<=10;j++){const t=trailStart+(progress-trailStart)*j/10,base=move.from+(move.to-move.from)*t,a=fl?Math.PI-base:base,rad=23+layer*2,px=x+f*2+Math.cos(a)*rad,py=y-11+Math.sin(a)*rad;if(prev)line(prev.x,prev.y,px,py,layer===0?'#fff7e8':move.color,1);prev={x:px,y:py};}}const a=fl?Math.PI-end:end;bladeShape(x+f*3,y-10,a,16,1.8,'#43345f','#e4dfdc');}
 if(P.dash>0){g.globalAlpha=0.35;sprite(BODY,bx-f*6,by,fl);sprite(BODY,bx-f*12,by,fl);g.globalAlpha=1;}
 flames.forEach(fm=>{const k=fm.l/40;R(fm.x-cx,fm.y-cy,k>0.5?2:1,k>0.5?2:1,'#1a1030');R(fm.x-cx-1,fm.y-cy,1,1,'#7d5cff');});
 if(cutP>0){const ox=P.x-cx,oy=P.y-12-cy,len=ULT_RANGE*cutP;bladeShape(ox,oy,ultAngle,len,2.4,'#30264c','#c8c1d2');}
