@@ -3,11 +3,13 @@
 Conceito aprovado no protótipo v4.
 
 - Visual arredondado, estilo anime: sombreamento em faixas (toon/cel shading) e contorno preto.
-- Casaco longo escuro, aberto embaixo, com forro vinho.
+- Casaco longo quase preto, aberto embaixo, com forro vinho.
 - Cachecol vermelho com duas pontas soltas.
 - Ombreira de samurai dourada e vermelha no ombro esquerdo (aprovada).
-- Cabelo claro espetado; olhos roxos.
-- Paleta: azul-escuro (casaco), vermelho (cachecol/forro), dourado (detalhes), roxo (energia, olhos, fio da lâmina).
+- Visual mais sombrio (referência de clima: chamas negras de anime, sem copiar personagem).
+- Cabelo branco espetado com pontas e parte de baixo pretas, franja caindo na testa (sem pontas pra cima na frente); olhos roxos.
+- Chamas negras com borda roxa saindo da mão da espada e da bainha: fracas com a espada guardada, explodem no saque e na ult, e congelam junto com o tempo.
+- Paleta: quase preto (casaco), vermelho (cachecol/forro), dourado (detalhes), roxo (energia, olhos, fio da lâmina).
 
 ## Arma
 

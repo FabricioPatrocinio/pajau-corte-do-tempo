@@ -39,7 +39,7 @@ const dl=new THREE.DirectionalLight(0xffffff,0.9);dl.position.set(3,5,4);scene.a
 const rim=new THREE.DirectionalLight(0xa79cff,0.7);rim.position.set(-3,2,-4);scene.add(rim);
 const gm=new THREE.DataTexture(new Uint8Array([70,150,255]),3,1,THREE.LuminanceFormat);gm.minFilter=gm.magFilter=THREE.NearestFilter;gm.needsUpdate=true;
 const T=(c,e,ds)=>{const m=new THREE.MeshToonMaterial({color:c,gradientMap:gm});if(e){m.emissive=new THREE.Color(e);m.emissiveIntensity=1;}if(ds)m.side=THREE.DoubleSide;return m;};
-const coat=T(0x232038,0,true),red=T(0xb3262e),gold=T(0xd19a35),skin=T(0xe8b896),hair=T(0xf0f0f7),dark=T(0x2a2a31),boot=T(0x18161d),eyeM=T(0xc8c0ff,0x7f77dd),steel=T(0xdcdde8,0,true),gem=T(0x9a8cff,0x534ab7);
+const coat=T(0x1a1726,0,true),red=T(0xb3262e),gold=T(0xd19a35),skin=T(0xe8b896),hair=T(0xf0f0f7),hairB=T(0x16141c),dark=T(0x2a2a31),boot=T(0x18161d),eyeM=T(0xc8c0ff,0x7f77dd),steel=T(0xdcdde8,0,true),gem=T(0x9a8cff,0x534ab7);
 const edgeM=new THREE.MeshBasicMaterial({color:0xb9b2ff,side:THREE.DoubleSide});
 const OL=new THREE.MeshBasicMaterial({color:0x0c0b12,side:THREE.BackSide});
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -64,8 +64,9 @@ add(cyl(0.06,0.07,0.12,10),skin,0,1.7,0,up,false);
 const head=add(sph(0.165,20,16),skin,0,1.86,0.01,up);head.scale.set(0.95,1.12,1);
 [-0.06,0.06].forEach(x=>{const e=add(sph(0.025,10,8),eyeM,x,1.87,0.15,up,false);e.scale.set(1.4,0.7,0.5);});
 const hairG=new THREE.Group();hairG.position.set(0,1.9,0);up.add(hairG);
-const hc=add(sph(0.185,20,14),hair,0,0.03,-0.02,hairG);hc.scale.set(1,0.85,1.05);
-[[-0.12,0.08,-0.08,-1.9,0.5],[0.12,0.08,-0.08,-1.9,-0.5],[0,0.13,-0.1,-2.1,0],[-0.07,0,-0.15,-2.3,0.3],[0.08,0,-0.15,-2.3,-0.3],[0,-0.08,-0.17,-2.6,0],[-0.15,-0.05,0,-1.4,1.0],[0.15,-0.05,0,-1.4,-1.0],[0.04,0.07,0.13,0.9,-0.4],[-0.07,0.05,0.14,1.0,0.5]].forEach(([x,y,z,rx,rz])=>{const c=add(new THREE.ConeGeometry(0.06,0.36,8),hair,x,y,z,hairG);c.rotation.x=rx;c.rotation.z=rz;});
+const hc=add(sph(0.185,20,14),hair,0,0.03,-0.02,hairG);hc.scale.set(1,0.85,1.05);const under=add(sph(0.18,20,14),hairB,0,-0.02,-0.05,hairG,false);under.scale.set(1.02,0.8,1.05);
+[[-0.12,0.08,-0.08,-1.9,0.5],[0.12,0.08,-0.08,-1.9,-0.5],[0,0.13,-0.1,-2.1,0],[-0.07,0,-0.15,-2.3,0.3],[0.08,0,-0.15,-2.3,-0.3],[0,-0.08,-0.17,-2.6,0],[-0.15,-0.05,0,-1.4,1.0],[0.15,-0.05,0,-1.4,-1.0]].forEach(([x,y,z,rx,rz])=>{const c=add(new THREE.ConeGeometry(0.06,0.36,8),hair,x,y,z,hairG);c.rotation.x=rx;c.rotation.z=rz;add(new THREE.ConeGeometry(0.036,0.15,8),hairB,0,0.105,0,c,false);});
+[[-0.08,0,0.15,2.75,0.25],[0,0.02,0.165,2.85,0],[0.08,0,0.15,2.75,-0.25]].forEach(([x,y,z,rx,rz])=>{const c=add(new THREE.ConeGeometry(0.05,0.2,8),hair,x,y,z,hairG);c.rotation.x=rx;c.rotation.z=rz;add(new THREE.ConeGeometry(0.03,0.08,8),hairB,0,0.06,0,c,false);});
 const pad=new THREE.SphereGeometry(0.2,16,10,0,Math.PI*2,0,Math.PI/2);
 const p1=add(pad,gold,-0.4,1.55,0,up);p1.scale.set(1,0.55,1.05);p1.rotation.z=0.45;
 const p2=add(pad,red,-0.44,1.48,0,up);p2.scale.set(1.05,0.45,1.1);p2.rotation.z=0.5;
@@ -110,6 +111,14 @@ const tgeo=new THREE.BufferGeometry();tgeo.setAttribute('position',new THREE.Buf
 const tmat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{c:{value:new THREE.Color(0xc4bcff)}},vertexShader:'attribute float a;varying float va;void main(){va=a;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 c;varying float va;void main(){gl_FragColor=vec4(c,va);}'});
 const trail=new THREE.Mesh(tgeo,tmat);trail.frustumCulled=false;scene.add(trail);
 const hist=[],v1=V(0,0,0),v2=V(0,0,0);
+const fcv=document.createElement('canvas');fcv.width=fcv.height=64;const fcx=fcv.getContext('2d');const fgr=fcx.createRadialGradient(32,32,0,32,32,32);
+fgr.addColorStop(0,'rgba(6,4,12,1)');fgr.addColorStop(0.45,'rgba(20,8,40,0.95)');fgr.addColorStop(0.75,'rgba(110,70,230,0.55)');fgr.addColorStop(1,'rgba(140,110,255,0)');fcx.fillStyle=fgr;fcx.fillRect(0,0,64,64);
+const ftex=new THREE.CanvasTexture(fcv);
+const FP=[];for(let i=0;i<160;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:ftex,transparent:true,depthWrite:false}));s.visible=false;scene.add(s);FP.push({s,life:0,max:1,v:V(0,0,0)});}
+let fpi=0,facc=0;const ftmp=V(0,0,0);
+const sayaEm=[0.1,0.35,0.6,0.85].map(y=>{const o=new THREE.Object3D();o.position.y=y;saya.add(o);return o;});
+const bladeEm=[0.3,0.55,0.8,1.0].map(y=>{const o=new THREE.Object3D();o.position.y=0.175+BL*y;sw.add(o);return o;});
+function femit(src){const o=src[Math.floor(Math.random()*src.length)];if(o.isVector3)ftmp.copy(o);else o.getWorldPosition(ftmp);const p=FP[fpi++%FP.length];p.s.position.copy(ftmp).add(V((Math.random()-0.5)*0.12,(Math.random()-0.5)*0.08,(Math.random()-0.5)*0.12));p.v.set((Math.random()-0.5)*0.25,0.7+Math.random()*0.6,(Math.random()-0.5)*0.25);p.max=0.5+Math.random()*0.5;p.life=p.max;p.s.visible=true;}
 function orient(d,h){const y=d.clone().normalize();const x=h.clone().sub(y.clone().multiplyScalar(h.dot(y))).normalize();const z=V(0,0,0).crossVectors(x,y);return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));}
 const qS=orient(dirS,V(0,1,0)),qReady=orient(V(0,0.6,1),V(0,-1,0)),qSlash=orient(V(1,0.05,0.3),V(0.2,0,1)),qFlick=orient(V(0.45,-0.75,0.45),V(1,0.2,0));
 const pReady=V(0,1.12,0.48),pSlash=V(0.6,1.22,0.35),pFlick=V(0.55,0.98,0.42),restR=V(0.44,0.86,0.08),restL=V(-0.44,0.86,0.08);
@@ -164,6 +173,11 @@ if(mode==='draw'||mode==='sheathe'||mode==='ult')mt+=sdt;
 const F=frame();
 dimE.style.opacity=F.dm;cutE.style.transform='scaleX('+F.cu+')';cutE.style.opacity=F.cu>0?1:0;flashE.style.opacity=F.fl;
 if(F.fz){hist.length=0;trailS=0;}
+if(!F.fz){const out=mode==='drawn'||(mode==='draw'&&mt>0.4)||(mode==='ult'&&mt>0.6)||(mode==='sheathe'&&mt<0.6);
+const rate=mode==='idle'?14:mode==='drawn'?30:(mode==='draw'&&mt>0.22&&mt<0.7)?200:(mode==='ult'&&mt>0.95&&mt<1.3)?240:30;
+const src=out?[aR.h,...bladeEm]:[aR.h,...sayaEm];ch.updateMatrixWorld(true);
+facc+=sdt*rate;while(facc>1){femit(src);facc--;}
+FP.forEach(p=>{if(p.life>0){p.life-=sdt;const k=p.life/p.max;p.s.position.addScaledVector(p.v,sdt);p.v.x+=Math.sin(t*9+p.s.position.y*8)*sdt*0.6;const sc=0.09+0.16*Math.sin(Math.PI*(1-k));p.s.scale.set(sc,sc*1.5,1);p.s.material.opacity=Math.min(1,k*1.4);if(p.life<=0)p.s.visible=false;}});}
 if(spin&&!drag&&(mode==='idle'||mode==='drawn'))rotY+=0.3*dt;
 ch.rotation.y=rotY;up.rotation.y=F.tw;
 sw.position.copy(F.p);sw.quaternion.copy(F.q);
