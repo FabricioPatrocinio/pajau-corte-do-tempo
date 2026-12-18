@@ -2,6 +2,9 @@
 // seca  = fecha o combo se ele ficar parado; qualquer ação interrompe.
 // calma = opcional, ao limpar a área: saca, sacode, gira, desliza devagar, para... e encaixa.
 'use strict';
+// A frase dele (usuário): matar a besta é livrá-la do tormento de viver fazendo o mal. É a primeira da partida e a que mais volta; as outras só variam o mesmo sentido.
+const PAZ=['DESCANSA. TU TAMBÉM.','ACABOU O TEU TORMENTO.','PRONTO. NÃO PRECISA MAIS FAZER O MAL.','DESCANSA. JÁ PASSOU.'],paz={ultima:-1};
+function fraseDaPaz(){let i=0;if(paz.ultima===0&&Math.random()<.65||paz.ultima>0&&Math.random()<.15)do i=1+(Math.random()*(PAZ.length-1)|0);while(i===paz.ultima);paz.ultima=i;return PAZ[i];}
 const GUA={seca:{gira:.17,entra:.22,clique:.44,fim:.56},calma:{saca:.2,sacode:.46,gira:1.12,entra:1.24,para:2.16,clique:2.5,fim:3.05},convite:6,raio:340,boca:16};
 const gua={modo:'',t:0,de:0,foi:0,convite:0,luta:0,veu:0};
 const haPerigo=()=>inimigos.some(e=>vivo(e)&&e.tipo!=='boneco'&&Math.abs(e.x-pj.x)<GUA.raio)||naArena()||lamentos.length>0;
@@ -18,7 +21,7 @@ function passoGuarda(dt){const perigo=haPerigo();if(perigo)gua.luta=1.2;else gua
     uma(2,C.saca+.1,()=>{toca('golpe',.4,.8);const[x,y]=pontaGuarda();for(let i=0;i<16;i++)solta(x,y,pj.f*rand(40,210),rand(-50,60),rand(.3,.7),['#4a2a66','#1c1030','#08060e'],{g:420,s:2});sopraCapim(pj.x+pj.f*40,60,pj.f*4);});
     uma(3,C.sacode+.08,()=>toca('corre',.22,.75));uma(4,C.gira+.04,()=>sfx.desliza(.95,1));
     if(t>C.entra&&t<C.para&&Math.random()<dt*40)solta(...ancora('s'),rand(-14,14),rand(-46,-12),rand(.2,.5),ROXO_A,{g:-10});
-    uma(9,C.clique,()=>{encaixa(1.5,true);pj.guarda=4;ganhaFome('calma',6);somaEstilo(40);fx.ondas.push({x:pj.x,y:chao(pj.x),r:150,l:1,L:1,c:'#c9a6ff'});sopraCapim(pj.x,260,9);sopraCapim(pj.x-60,200,-9);fx.treme=Math.max(fx.treme,1.6);fala(sorte(['DORME.','AGORA, SILÊNCIO.','PRONTO. NINGUÉM MAIS SE MACHUCA.','DESCANSA. TU TAMBÉM.']));});}
+    uma(9,C.clique,()=>{encaixa(1.5,true);pj.guarda=4;ganhaFome('calma',6);somaEstilo(40);fx.ondas.push({x:pj.x,y:chao(pj.x),r:150,l:1,L:1,c:'#c9a6ff'});sopraCapim(pj.x,260,9);sopraCapim(pj.x-60,200,-9);fx.treme=Math.max(fx.treme,1.6);fala(fraseDaPaz());});}
   else{uma(1,C.gira,()=>sfx.desliza(.2,.6));uma(9,C.clique,()=>encaixa(.9));}
   if(t>=C.fim)pj.est='livre';}
 // matou o último por perto: abre o convite

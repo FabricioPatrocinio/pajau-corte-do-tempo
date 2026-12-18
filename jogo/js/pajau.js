@@ -72,7 +72,7 @@ function some(){fx.sumicos.push({x:pj.x,y:peY(),f:pj.f,anim:pj.anim,q:pj.q,l:.26
   for(let i=0;i<14;i++)solta(pj.x+rand(-8,8),peY()-rand(4,52),pj.f*rand(40,190),rand(-12,12),rand(.12,.32),['#ffffff','#8fb4ff','#5a3fd0'],{risco:1,a:.93});}
 // Em cima deles: o bicho perde Pajau de vista, e o ar vira dele por um instante.
 function surgeAcima(e){pj.f=e?(e.x>=pj.x?1:-1):pj.f;reaparece();pj.vx=0;pj.vz=0;pj.paira=TELE.paira;pj.olha=.6;feito('acima');
-  if(e&&vivo(e)&&e.tipo!=='boneco'){if(!e.T.chefe&&e.est==='aviso'){e.est='livre';e.t=0;e.esp=.7;}if(zomba<=0){zomba=7;fala(sorte(['AQUI EM CIMA.','PROCURANDO QUEM?','EU JÁ CORTEI COISA MAIOR.','OLHA PRA LUA. DEPOIS PRA MIM.']));}}}
+  if(e&&vivo(e)&&e.tipo!=='boneco'){if(!e.T.chefe&&e.est==='aviso'){e.est='livre';e.t=0;e.esp=.7;}if(zomba<=0){zomba=7;fala(sorte(['AQUI EM CIMA.','PROCURANDO QUEM?','EU JÁ CORTEI COISA MAIOR.']));}}}
 function reaparece(){pj.est='livre';pj.vx=pj.rumo*120;pj.brota=.16;pj.cabelo=[];pj.panos=null;escolheQuadro();const r=fx.rastros[fx.rastros.length-1];if(r&&r.ref===pj){r.ref=null;r.x1=pj.x;r.y1=peY()-28;}
   fx.sumicos.push({x:pj.x,y:peY(),f:pj.f,anim:pj.anim,q:pj.q,l:.14,L:.14,volta:true});fx.ondas.push({x:pj.x,y:peY()-26,r:30,l:.22,L:.22,c:'#9fc0ff',ach:1});sfx.surge();sopraCapim(pj.x,60,pj.f*6);if(apoiado())poeira(pj.x,peY(),6);}
 function eco(L){fx.ecos.push({x:pj.x,y:chao(pj.x)-pj.z,f:pj.f,anim:pj.anim,q:pj.q,l:L,L});}

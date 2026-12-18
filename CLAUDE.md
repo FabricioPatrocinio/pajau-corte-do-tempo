@@ -26,6 +26,8 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - **Símbolos proibidos (usuário):** nada de pentagrama, estrela de Davi ou símbolo religioso/esotérico no poder do Pajau; ele não acredita nos falsos mestres.
 - **Pajau ficou três semanas enterrado** (usuário, 2026-12-18): magro, desnutrido e tomado de ódio; quem o conheceu diz que era um bom rapaz. A fumaça tapou o sol no dia seguinte ao enterro (DIA 1 dos relatos). Não existe mais o mistério dos "três dias".
 - **O sol quase nunca aparece** (usuário, 2026-12-18): céu coberto de fumaça e cinza. Só há duas frestas, a abertura e o buritizal do capítulo 3. Nada de "a noite venceu", "amanheceu" ou contar noites. Quantidade por céu em `FUMACA` (`fumaca.js`); céu novo precisa de um valor lá.
+- **Falas (usuário, 2026-12-18):** poucas, pé no chão, português simples, sem linguajar inventado; a pessoa precisa acompanhar. Monstros e anjos caídos não falam da mulher. Cada fase tem um chefe diferente (falta o do capítulo 2). Leia "Como escrever as falas" e "A linha da história" em `docs/13-historia.md` antes de escrever qualquer legenda.
+- **"Descansa. Tu também."** é a frase principal do Pajau: matar a besta é livrá-la do tormento. É o único "tu" do jogo.
 - **Nunca há paz** (usuário): ele busca a noiva; monstros em todo lugar, cidades tomadas há dias, quem sobrou se esconde no mato. Gente em cena é exceção, e lugar calmo é interrompido sem aviso.
 - **Eles eram noivos; o fim veio antes do casamento** (usuário). Ninguém confia no Pajau de cara. Conversa nunca durante a luta (`conversaEspera`, em `historia.js`).
 - **Música avisa a situação:** lugar desconhecido, monstro perto e todos mortos têm sons diferentes (`musica.js`).

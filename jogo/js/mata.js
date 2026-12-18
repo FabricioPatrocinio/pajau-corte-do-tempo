@@ -50,5 +50,5 @@ function desenhaTroncos(cx){const M=MATA;for(const q of mata.fogo){const f=Math.
     if(q.t>=M.aviso){const k=(q.t-M.aviso)/M.cai,y=alturaTronco(q,k);luz(x,y,46,'#ff8f35',.8);for(let i=1;i<12;i++){g.globalAlpha=1-i/12;R(g,x-5+Math.sin(i+amb.t*20)*3,y-i*9*k-10,10-i*.6,9,FOGO[i<3?3:i<6?2:1]);}g.globalAlpha=1;tronco1(x,y,q.L,q.giro+k*q.s*.8);}}}
 function tronco1(x,y,L,a,al=1){const c=Math.cos(a),s=Math.sin(a);g.globalAlpha=al;for(let i=-L/2;i<L/2;i+=1.5){const w=9-Math.abs(i/L)*4;R(g,x+c*i-w/2,y+s*i-w/2,w,w,(i+L|0)%9<3?'#c9441c':'#1c1216');}for(let i=-L/2;i<L/2;i+=5)R(g,x+c*i-1,y+s*i-4-acaso((i+amb.t*20)|0)*7,3,6,i%2?'#ff8f35':'#ffe39a');g.globalAlpha=1;}
 function desenhaCalor(){const k=mata.k;if(k<.03)return;g.globalCompositeOperation='soft-light';g.globalAlpha=.34*k;R(g,0,0,W,H,'#ffa04e');g.globalCompositeOperation='source-over';g.globalAlpha=1;}
-GATILHOS.push(['c2mata',MATA.a+14,()=>diz(EU,'A MATA TODA ACESA. E NINGUÉM PRA APAGAR.')]);
+GATILHOS.push(['c2mata',MATA.a+14,()=>diz(EU,'A MATA INTEIRA PEGANDO FOGO.')]);
 DICAS.push([MATA.a+60,MATA.b-60,'tronco','A MATA CAI. SAIA DE BAIXO OU CORTE NO AR']);

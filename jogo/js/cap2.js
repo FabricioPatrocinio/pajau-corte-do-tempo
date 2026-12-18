@@ -51,14 +51,13 @@ function desenhaCinzas(cx,cy){const q=quantaCinza();if(q<1)return;const t=amb.t;
 // ---------- história ----------
 const PADRE='PADRE INÁCIO',CRIANCA='CRIANÇA',GENTE='GENTE NA CAPELA',MULHER='MULHER NA CAPELA',LONGE='ALGUÉM, LONGE';
 GATILHOS.push(
-  ['c2voz',C2.ini+34,()=>{diz(LONGE,'PAJAU...',2);doi('ESSA VOZ. EU CONHEÇO ESSA VOZ.');}],
-  ['c2vela',4760,()=>diz(EU,'VELA ACESA NA BEIRA DA ESTRADA. PASSOU GENTE REZANDO.')],
-  ['c2cam',CAMINHAO-120,()=>diz(EU,'PARARAM O CAMINHÃO E FORAM A PÉ. O FAROL AINDA TÁ ACESO.')],
-  ['c2pen',5560,()=>{sfx.bloqueia();diz(EU,'SE ESCONDE ATRÁS DA PORTA. ENTÃO EU APAREÇO ATRÁS DELE.');}],
-  ['c2mao',6110,()=>doi('EU SABIA REZAR. ALGUÉM ME ENSINOU SEGURANDO MINHA MÃO.')],
+  ['c2voz',C2.ini+34,()=>{diz(LONGE,'PAJAU...',2);doi('ALGUÉM ME CHAMOU.');}],
+  ['c2vela',4760,()=>diz(EU,'VELAS ACESAS. PASSOU GENTE POR AQUI.')],
+  ['c2cam',CAMINHAO-120,()=>diz(EU,'LARGARAM O CAMINHÃO E SEGUIRAM A PÉ.')],
+  ['c2pen',5560,()=>{sfx.bloqueia();diz(EU,'ELE USA A PORTA DE ESCUDO. VOU PELAS COSTAS.');}],
   ['c2car',6300,()=>{sfx.pranto();diz(EU,'ESSE CHORO NÃO É DE GENTE.');}],
-  ['c2giz',6905,()=>diz(EU,'TODA PORTA COM UMA CRUZ DE GIZ. E NINGUÉM DENTRO.')],
-  ['c2canto',7640,()=>{diz(EU,'TÃO CANTANDO.');doi('ESSA MÚSICA... ALGUÉM CANTAVA ISSO PRA MIM.');}]);
+  ['c2giz',6905,()=>diz(EU,'AS CASAS ESTÃO VAZIAS.')],
+  ['c2canto',7640,()=>diz(EU,'TEM GENTE CANTANDO NA CAPELA.')]);
 DICAS.push([5540,6020,'costas','O TELEPORTE ATRAVESSA O INIMIGO: ATAQUE PELAS COSTAS'],[6320,6760,'lamento','CORTE O LAMENTO NO AR, OU DEFENDA NA HORA E ELE VOLTA']);
 const vig={est:'nada',onda:0,fe:10,feV:10,t:0,fila:[],porta:0,golpe:0,estrelas:0};
 const ONDAS=[[[0,'lobo',-1],[.6,'lobo',1],[2.2,'lobo',-1],[4,'cangaceiro',1]],[[0,'penitente',-1],[1,'carpideira',1],[3,'lobo',-1],[4.5,'penitente',1],[7,'lobo',1]],[[0,'cangaceiro',-1],[.4,'cangaceiro',1],[3,'carpideira',-1],[4,'penitente',1],[7,'carpideira',1],[8,'penitente',-1],[10,'lobo',-1],[10.5,'lobo',1]]];
@@ -74,10 +73,10 @@ function comecaOnda(){if(vig.onda===0)fechaAdro();vig.est='luta';vig.t=0;vig.ent
 function passoCap2(dt){hist.entra=Math.max(0,hist.entra-dt);while(hist.marco<MARCOS.length-1&&pj.x>MARCOS[hist.marco+1]&&!emLuta())hist.marco++;
   vig.feV=lerp(vig.feV,vig.fe,1-Math.pow(.1,dt));vig.golpe=Math.max(0,vig.golpe-dt);passoLamentos(dt);
   if(vig.est==='nada'&&pj.x>C2.porta-70&&apoiado()&&pj.est==='livre'&&!emLuta()){Object.assign(hist,{cena:'porta',trava:true,t:0});vig.est='fala';pj.vx=0;pj.f=1;legendas.length=0;balao=null;lamentos.length=0;sfx.bateu();
-    diz(EU,'ABRE. TEM BESTA VINDO ATRÁS DE MIM.',2.8);diz(PADRE,'QUEM TÁ AÍ? BESTA TAMBÉM APRENDEU A PEDIR PRA ENTRAR.',3.6);diz(EU,'EU NÃO SOU BESTA.',2);diz(PADRE,'A ÚLTIMA DISSE A MESMA COISA. COM A VOZ DA MINHA IRMÃ.',3.8);diz(EU,'ENTÃO NÃO ABRE.',2);diz(PADRE,'NÃO IA ABRIR.',1.8);diz(EU,'ELAS VÊM PELO CANTO DE VOCÊS. EU FICO AQUI FORA.',3.2);return;}
+    diz(EU,'TEM ALGUÉM AÍ? EU PROCURO UMA MOÇA.',2.8);diz(PADRE,'NÃO VOU ABRIR. ELES IMITAM VOZ DE GENTE.',3.2);diz(EU,'ENTÃO NÃO ABRE. ELES ESTÃO CHEGANDO.',2.8);diz(EU,'EU SEGURO AQUI FORA.',2.2);return;}
   if(!naVigia())return;vig.t+=dt;
   for(let i=vig.fila.length-1;i>=0;i--){const[t,tipo,l]=vig.fila[i];if(vig.t<t+1.4)continue;vig.fila.splice(i,1);const e=nasce(tipo,C2.porta+l*rand(8,20));e.x=clamp(pj.x+l*(W/2+50),CAP1+250,MUNDO-70);e.vigia=true;e.f=-l;inimigos.push(e);}
-  if(vig.est==='luta'&&!vig.fila.length&&!inimigos.some(e=>e.vigia&&vivo(e))){lamentos.length=0;vig.onda++;vig.t=0;if(vig.onda>=ONDAS.length)comecaAmem();else{vig.est='pausa';vig.fe=Math.min(10,vig.fe+2);diz(...[[GENTE,'PAROU? CONTINUA CANTANDO. NÃO PARA!',3],[CRIANCA,'PADRE, TEM ALGUÉM LUTANDO LÁ FORA. SOZINHO.',3.4]][vig.onda-1]);}}
+  if(vig.est==='luta'&&!vig.fila.length&&!inimigos.some(e=>e.vigia&&vivo(e))){lamentos.length=0;vig.onda++;vig.t=0;if(vig.onda>=ONDAS.length)comecaAmem();else{vig.est='pausa';vig.fe=Math.min(10,vig.fe+2);diz(...[[GENTE,'PAROU. SERÁ QUE ACABOU?',3],[CRIANCA,'PADRE, TEM UM HOMEM LUTANDO LÁ FORA.',3.4]][vig.onda-1]);}}
   if(vig.est==='pausa'&&vig.t>4.6&&!legendas.length)comecaOnda();
   if(vig.fe<=0&&pj.hp>0){vig.fe=0;legendas.length=0;grito('AS VELAS APAGARAM','#8fb0ac');pj.hp=0;pj.est='morto';pj.t=0;conta.mortes++;sfx.apaga();}}
 // besta que chega na porta sem ninguém no caminho bate nela, e velas se apagam lá dentro
@@ -87,13 +86,12 @@ function passoCenas2(dt){const t=hist.t,uma=(id,q,f)=>{if(hist.t>=q&&!hist.visto
   if(hist.cena==='porta'){if(!legendas.length){hist.cena='livre';hist.trava=false;vig.onda=0;comecaOnda();}return true;}
   if(hist.cena==='amem'){if(pj.est!=='morto'&&apoiado()&&pj.est!=='livre'&&t>.5)pj.est='livre';const alvo=C2.porta-74;if(t>.8&&t<6&&Math.abs(pj.x-alvo)>5&&!ultAtiva()){const s=Math.sign(alvo-pj.x);pj.x+=s*Math.min(110*dt,Math.abs(alvo-pj.x));pj.vx=s*60;pj.f=s;}else if(t>.8){pj.vx=0;pj.f=1;}
     vig.porta=smooth((t-3)/1.8);uma('am1',3,()=>{sfx.range();vig.fe=10;});
-    uma('am2',5,()=>{diz(PADRE,'FICA ONDE TU TÁ. DEIXA EU TE VER NA LUZ.',3);diz(CRIANCA,'FOI ELE, PADRE. EU VI PELO BURACO DA PORTA.',3);diz(PADRE,'QUEM LUTA COM BESTA PODE SER BESTA TAMBÉM.',3.2);diz(EU,'PODE.',1.6);diz(PADRE,'...PELO MENOS NÃO MENTE.',2.4);
-      diz(MULHER,'PADRE... EU CONHEÇO ELE. É O PAJAU.',3);diz(MULHER,'CARREGOU MEU PAI NAS COSTAS NA CHEIA. ERA UM BOM RAPAZ.',4);diz(EU,'ERA.',1.5);diz(MULHER,'ELE RIA, PADRE. ESSE AÍ TÁ SECO DE FOME E CHEIO DE ÓDIO.',4);diz(EU,'O ÓDIO É O QUE ME DEIXA DE PÉ.',2.8);
-      diz(CRIANCA,'UMA MOÇA PASSOU AQUI. DISSE QUE TU VINHA.',3.4);diz(EU,'QUE MOÇA?',1.8);diz(CRIANCA,'NÃO SEI. TINHA SANGUE NA MANGA DELA.',3);diz(PADRE,'SE ERA DELA, ELA NÃO DISSE.',2.8);diz(CRIANCA,'ELA DISSE O NOME. EU REPETI PRA NÃO ESQUECER.',3.4);diz(EU,'E QUAL ERA?',1.8);diz(CRIANCA,'...ESQUECI.',2.4);diz(PADRE,'EU TAMBÉM OUVI. ESSE NOME NÃO FICA EM NINGUÉM.',3.6);});
-    if(hist.visto.has('am2')&&!legendas.length)uma('am3',0,()=>{hist.t=20;hist.pontada=1.5;sfx.pulso();lembra();fala('NEM EM MIM.');hist.nome=3.5;});
-    if(hist.visto.has('am3'))uma('am4',24,()=>{diz(EU,'ELA FOI PRA ONDE?',2);diz(CRIANCA,'PRA ONDE AS ESTRELAS TÃO CAINDO.',3.4);});
+    uma('am2',5,()=>{diz(CRIANCA,'FOI ELE, PADRE. ELE LUTOU SOZINHO.',3);diz(MULHER,'EU CONHEÇO ELE. É O PAJAU. ERA UM BOM RAPAZ.',3.6);diz(MULHER,'MAS EU FUI NO ENTERRO DELE.',2.8);diz(PADRE,'O QUE FIZERAM COM VOCÊ, FILHO?',2.6);diz(EU,'NÃO SEI.',1.6);
+      diz(EU,'A MOÇA QUE DEIXOU ESSE PANO. ELA PASSOU AQUI?',3.4);diz(CRIANCA,'PASSOU. TINHA SANGUE NA MANGA DELA.',3);diz(EU,'COMO ELA SE CHAMA?',2);diz(CRIANCA,'ELA DISSE. MAS EU NÃO LEMBRO.',2.8);diz(PADRE,'NEM EU. NINGUÉM AQUI LEMBRA.',2.8);});
+    if(hist.visto.has('am2')&&!legendas.length)uma('am3',0,()=>{hist.t=20;hist.pontada=1.5;sfx.pulso();lembra();fala('POR QUE NINGUÉM LEMBRA O NOME DELA?');hist.nome=3.5;});
+    if(hist.visto.has('am3'))uma('am4',24,()=>{diz(EU,'PRA ONDE ELA FOI?',2);diz(PADRE,'PRO BURITIZAL. DE LÁ, IA PRA CIDADE.',3.2);});
     if(hist.visto.has('am4')&&!legendas.length)uma('am5',0,()=>{hist.t=40;hist.cena='estrelas';vig.estrelas=.01;sfx.cometa();});return true;}
-  if(hist.cena==='estrelas'){vig.estrelas+=dt;if(vig.estrelas<3)fx.treme=Math.max(fx.treme,vig.estrelas);uma('es1',41.6,()=>{sfx.trovao(.7,-.6);raioNoCeu(false,true);});uma('es2',43,()=>sfx.trovao(.5,.6));uma('es3',43.6,()=>diz(EU,'NÃO ERA UMA. ERAM TODAS.',3.6));if(hist.visto.has('es3')&&!legendas.length)entraNaBruma(-1);return true;}
+  if(hist.cena==='estrelas'){vig.estrelas+=dt;if(vig.estrelas<3)fx.treme=Math.max(fx.treme,vig.estrelas);uma('es1',41.6,()=>{sfx.trovao(.7,-.6);raioNoCeu(false,true);});uma('es2',43,()=>sfx.trovao(.5,.6));uma('es3',43.6,()=>{diz(CRIANCA,'SÃO ESTRELAS?',2);diz(EU,'NÃO. SÃO MAIS DELES CHEGANDO.',3);});if(hist.visto.has('es3')&&!legendas.length)entraNaBruma(-1);return true;}
   return false;}
 aoApertar.push(c=>{if(['KeyF','KeyM','KeyD','KeyA','KeyH'].includes(c)||!jogo.comecou)return;
   if(['velho','porta','amem','estrelas','apaga'].includes(hist.cena)&&legendas.length&&legendas[0].t>.5)legendas.shift();});

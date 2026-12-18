@@ -1,7 +1,7 @@
 // Selo violeta: explosão de cortes que as ondas do iaidô (iaido.js) abrem ao acertar. n = nível 0 a 2.
 'use strict';
 const VIOLETA=[{dano:1,r:38,dura:.42},{dano:2,r:50,dura:.5},{dano:5,r:68,dura:.75}];
-const FALAS_V=[['O TEMPO SANGRA ROXO.','ABRA.','FIQUE ONDE ESTÁ.'],['MAIS FUNDO.','DE NOVO.','EU NÃO TERMINEI.'],['RASGA A NOITE!','NADA SOBRA.','DESCANSE EM PEDAÇOS.']];
+const FALAS_V=[['DE LONGE TAMBÉM CORTA.','SAI DA FRENTE.','FICA AÍ.'],['DE NOVO.','NÃO TERMINEI.','MAIS UM.'],['ACABOU.','NÃO SOBRA NADA.','CHEGA.']];
 const ROXO=['#ffffff','#e3b8ff','#a44dff','#4a1a8f'];
 let selo=null;
 function abreSelo(x,y,n=0,ang=0,cruz=false){selo={x,y,n,ang,cruz,t:0,s:rand(99)|0,explodiu:false};sfx.selo(n);if(n===2||Math.random()<.3)fala(sorte(FALAS_V[n]));}

@@ -72,27 +72,27 @@ function posaSerafim(e,dt){let P=POSE.livreA,v=.0008;const A=e.mira,[c,s]=bracoA
 Object.assign(POSE,{livreA:{qx:0,qy:-40,inc:1,m1x:17,m1y:-43,a:1,m2x:-9,m2y:-36,p1x:5,p1y:-1,p2x:-6,p2y:1},plana:{qx:0,qy:-42,inc:0,m1x:24,m1y:-50,a:1,m2x:-24,m2y:-50,p1x:3,p1y:5,p2x:-3,p2y:8},voaA:{qx:0,qy:-38,inc:12,m1x:18,m1y:-40,a:1,m2x:-16,m2y:-52,p1x:-10,p1y:-8,p2x:-20,p2y:-12}});
 // ---------- a paz que não dura: a flecha chega antes dele, no meio de uma frase (pedido do usuário) ----------
 const DS={corte:1.35,tiro:40,cai:41.25,pousa:41.8,fala:42.9},desc={t:0};      // até tiro, a cena é só conversa; corte = quanto da última frase ela consegue dizer
-const FRASE_CORTADA='SENTA UM POUCO, MOÇO. AQUI ELES NUNCA VÊM, AQUI É O ÚNICO LUGAR QUE';
-function comecaDescida(){Object.assign(hist,{cena:'desce',t:0,trava:true,chefe:'queda'});chefe.feitos.clear();legendas.length=0;balao=null;pj.vx=0;desc.t=0;if(chefe.viu)comecaTiro();else{diz(EU,'A MOÇA DESSE PANO. TU VIU?',2.6);diz(LAVA,'PASSOU UMA, FAZ DIAS. SOZINHA. COM PRESSA.',3.2);diz(EU,'EU TAMBÉM TINHA PRESSA.',2.4);diz(LAVA,FRASE_CORTADA,9);}}
+const FRASE_CORTADA='SENTA UM POUCO. AQUI É SEGURO, NUNCA APARECEU NENHUM';
+function comecaDescida(){Object.assign(hist,{cena:'desce',t:0,trava:true,chefe:'queda'});chefe.feitos.clear();legendas.length=0;balao=null;pj.vx=0;desc.t=0;if(chefe.viu)comecaTiro();else{diz(EU,'ELA PASSOU POR AQUI?',2.2);diz(LAVA,'PASSOU, FAZ DIAS. SOZINHA. IA PRA CIDADE.',3.4);diz(LAVA,FRASE_CORTADA,9);}}
 function comecaTiro(){const x=pj.x+430,y=peY()-250,a=Math.atan2(peY()-24-y,pj.x-x);hist.t=desc.t=DS.tiro;hist.silencio=true;legendas.length=0;balao=null;calaAgua();pj.f=1;flechas.length=0;flechas.push({x,y,a,v:980,t:0,est:'cena',r:[]});toca('corre',.8,.8);sfx.corteAr();
   if(mus.bus&&som.musicaOn){const t=som.ctx.currentTime;mus.ate=0;mus.bus.gain.setTargetAtTime(0,t,.02);mus.bus.gain.setTargetAtTime(.8,t+2.2,.3);}}
 function passoDescida(dt){const x=ARENA.cai,uma=(id,q,f)=>{if(hist.t>=q&&!chefe.feitos.has(id)){chefe.feitos.add(id);f();}};pj.vx=0;
   if(desc.t<DS.tiro){hist.t=desc.t=Math.min(hist.t,DS.tiro-1);pj.est='livre';pj.f=POVO[0].X<pj.x?-1:1;if(!legendas.length||(legendas[0].texto===FRASE_CORTADA&&legendas[0].t>DS.corte))comecaTiro();return;}
   const t=desc.t=hist.t;
   for(const f of flechas)if(f.est==='cena'){f.r.push([f.x,f.y]);if(f.r.length>9)f.r.shift();f.x+=Math.cos(f.a)*f.v*dt;f.y+=Math.sin(f.a)*f.v*dt;if(f.x<pj.x+26){f.est='cai';f.t=0;f.vx=90;f.vy=-240;pj.est='pose';pj.t=0;pj.f=1;povo.est='foge';povo.t=0;fx.lento=.9;arco({ref:pj,f:1,dx:8,dy:-28,rx:64,ry:40,rot:-.3,a0:-2.2,a1:1.3,e:.42,L:.3});aco(660,.08,1.8);sfx.instante();bate(.2,9,1);vibra([0,1,1,.28]);Object.assign(clarao,{t:.36,x:pj.x+26,y:peY()-28,a:f.a});for(let i=0;i<30;i++)solta(pj.x+26,peY()-28,rand(-260,260),rand(-240,80),rand(.2,.6),['#ffffff','#ffe9a8','#8fb4ff'],{g:260,risco:1});}}
-  uma('p',DS.tiro+.8,()=>fala('NEM UM MINUTO.'));
+  uma('p',DS.tiro+.8,()=>fala('SE ESCONDE!'));
   // ele cai do céu de uma vez, sem anúncio
   if(t>DS.cai&&!chefe.e){nasceSerafim(x,460);toca('corre',.7,.6);}const e=chefe.e;if(e&&t<DS.pousa){e.z=460*(1-Math.pow(clamp((t-DS.cai)/(DS.pousa-DS.cai),0,1),2));e.f=-1;e.est='livre';solta(e.x+rand(-26,26),meioY(e)-rand(10,60),rand(-20,20),rand(-40,20),rand(.6,1.6),PLUMA,{onda:22,s:2});}
   if(e)uma('d',DS.pousa,()=>{e.z=0;for(let i=0;i<4;i++)ondaNaAgua(x+(i-1.5)*24,3);sfx.abalo(1);sfx.trovao(.8,0,.1);raioNoCeu(true,true);sfx.metal(35,4.6,.7);vibra([0,1,1,.45],[.5,.6,.4,.35],[.95,.25,.15,.4]);fx.treme=14;fx.ondas.push({x,y:chao(x)-6,r:190,l:.8,L:.8,c:'#ffffff'});
     for(let i=0;i<80;i++)solta(x+rand(-30,30),chao(x)-4,rand(-230,230),rand(-420,-90),rand(.5,1.2),GOTA,{g:640,s:i%3?1:2});for(let i=0;i<40;i++)solta(x+rand(-20,20),chao(x)-rand(10,80),rand(-160,160),rand(-120,20),rand(1.2,2.8),PLUMA,{a:.95,onda:22,s:i%3?1:2});});
   if(e)e.recuo=Math.max(0,(e.recuo||0)-dt);
-  uma('h',DS.fala,()=>{diz(EU,'CORRE PRA TRÁS DA ÁGUA!',1.8);diz(SERAFIM,'EU SÓ ACERTO QUEM MERECE.',2.6);diz(EU,'ELA SÓ VEIO LAVAR ROUPA.',2.2);diz(SERAFIM,'POR ISSO EU NÃO OLHO.',2.8);});
+  uma('h',DS.fala,()=>{diz(EU,'ELA NÃO FEZ NADA PRA VOCÊ.',2.4);diz(SERAFIM,'EU NÃO ESCOLHO. ESCUTO UM CORAÇÃO E ATIRO.',3.4);diz(EU,'ENTÃO ESCUTA O MEU.',2);});
   passoFlechas2(dt);if(e)posaSerafim(e,dt);if(chefe.feitos.has('h')&&!legendas.length){flechas.length=0;comecaSerafim();}}
 function passoFlechas2(dt){for(let i=flechas.length-1;i>=0;i--){const f=flechas[i];if(f.est!=='cai')continue;f.vy+=620*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.a+=dt*14;if(f.y>chao(f.x)-3)flechas.splice(i,1);}}
 // já viu a cena? um toque pula direto para a luta
 aoApertar.push(c=>{if(hist.cena!=='desce'||['KeyF','KeyM'].includes(c)||!chefe.viu||hist.t<DS.pousa||legendas.length)return;vib.fila.length=0;fx.lento=0;if(!chefe.e)nasceSerafim();flechas.length=0;comecaSerafim();});
-INTERROGA.serafim=[[EU,'QUEM TE MANDOU?',2],[SERAFIM,'NINGUÉM MANDA MAIS. O CÉU ESVAZIOU.',3],[EU,'MENTIRA.',1.5],[SERAFIM,'ELA ESTAVA DE BRANCO. ESPERANDO POR TI.',3.2],[SERAFIM,'E TU NÃO FOI PORQUE JÁ SABIA.',3],[EU,'SABIA DO QUÊ?',1.8],[SERAFIM,'QUE O FIM ERA TEU CONVIDADO.',3.2],[EU,'VOCÊ FALA DEMAIS PRA QUEM NÃO VIU NADA.',2.8]];
-SUPLICA.serafim=[[SERAFIM,'ESPERA! EU VI O ROSTO DELA!',2.6],[EU,'COM OS OLHOS TAMPADOS?',2.2]];
+INTERROGA.serafim=[[EU,'QUEM MANDOU VOCÊ?',2],[SERAFIM,'FOI DEUS. EU SOU UM ANJO.',2.6],[EU,'MENTIRA.',1.5],[SERAFIM,'VOCÊ VAI PRA CIDADE. NÃO FOMOS NÓS QUE QUEIMAMOS AQUILO.',4],[EU,'ENTÃO QUEM FOI?',2],[SERAFIM,'ALGUMA COISA QUE OS HOMENS FIZERAM.',3]];
+SUPLICA.serafim=[[SERAFIM,'ESPERA! EU POSSO TE GUIAR!',2.4],[EU,'VOCÊ ATIROU NELA.',2]];
 // ---------- desenho ----------
 const SFT=['#23283a','#59617a','#a7afc4','#eef1f8'];
 function desenhaFlecha(f,cx){const x=f.x-cx,c=Math.cos(f.a),s=Math.sin(f.a),L=f.forte?34:24,cor=f.forte?'#ff5a7c':'#ffe9a8';f.r.forEach(([a,b],i)=>{const k=i/f.r.length,n=f.r[i+1]||[f.x,f.y];g.globalAlpha=k*.55;linha(g,a-cx,b,n[0]-cx,n[1],f.est==='volta'?'#8fb4ff':cor,f.forte?3:1);});g.globalAlpha=1;luz(x,f.y,f.forte?26:16,cor,.55);

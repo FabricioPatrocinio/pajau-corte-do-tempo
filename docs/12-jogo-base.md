@@ -102,7 +102,7 @@ Pedido do usuário: dash como o do Vergil. Pajau some, cruza 104 px em 0,12 s se
 Pedido do usuário: espantalhos raros, sempre perto de plantação, que dão amuletos quando a pessoa bate neles.
 
 - Três no capítulo 1, cada um dentro de um roçado de milho seco. Aguentam 10 de dano, soltam palha, brilham mais conforme se desmancham e não voltam.
-- **Patuá de corpo fechado:** +1 de vida máxima, e cura tudo.
+- **Amuleto de pano (`patua` no código):** +1 de vida máxima, e cura tudo.
 - **Lasca da lua:** +2 cortes na ult. O R começa com 2 cortes e chega a 6 com duas lascas.
 - O que foi pego continua depois da morte; só T (reiniciar) zera.
 - Para pôr outro: uma linha em `ESPANTALHOS` e um roçado em `ROCADOS`.
@@ -116,7 +116,7 @@ Cai do céu como cometa (ideia do usuário). Nome, visual e falas são proposta:
 - **Postura:** linha fina sob a vida. Cheia, ele cai tonto por 2,3 s e recebe 1,5 vez o dano.
 - **Fase 2:** com metade da vida. Varrida dupla, mais espadas, menos pausa.
 - **Morreu?** Volta direto para a luta, sem ver a cena de novo. A cena só pode ser pulada depois de vista uma vez.
-- **Ao vencer:** patuá de vida, e a Boca do Tempo abre.
+- **Ao vencer:** amuleto de vida, e a Boca do Tempo abre.
 - **Para outro boss:** siga o contrato `T.chefe`; `fereChefe`, `passoChefe` e `desenhaChefe` são chamados por `inimigos.js`.
 
 ## Capítulo 2 e mundo único

@@ -24,7 +24,7 @@ function passoQueda(dt){const t=hist.t,Q=QUEDA,x=ARENA.cai,y=chao(x),uma=(id,q,f
   uma('a',Q.estrela,()=>{tom('sine',1320,1310,2.6,.05);tom('sine',1987,1975,2.2,.02,.3);});
   for(let i=0;i<3;i++)uma('v'+i,Q.estrela+.7+i*.85,()=>{sfx.coracao();vibra([0,.3,.1,.09],[.21,.18,.05,.08]);});
   LASCAS.forEach(([s,d,u],i)=>uma('l'+i,s+d,()=>{sfx.trovao(.3+i*.06,u*2-1);sfx.abalo(.22);vibra([0,.4,.2,.16]);fx.treme=Math.max(fx.treme,2.5);}));
-  uma('b',Q.mexe,()=>{sfx.metal(35,3.6,.5);fala('AQUELA ESTRELA... TÁ VINDO PRA CÁ.');});
+  uma('b',Q.mexe,()=>{sfx.metal(35,3.6,.5);fala('AQUELA ESTRELA... ESTÁ VINDO PRA CÁ.');});
   uma('b2',Q.cai,()=>{sfx.metal(36,3,.7);sfx.metal(42,2.6,.4,.9);vibra([0,.7,.5,.3]);});uma('b3',Q.bate-PESO.surdo,()=>{fx.lento=PESO.lento;});
   if(t>Q.mexe&&t<Q.bate){const k=(t-Q.mexe)/(Q.bate-Q.mexe);fx.treme=Math.max(fx.treme,k*k*5);sopraCapim(lerp(pj.x,x,.5),420,-k*dt*60);if(Math.random()<k*dt*40)solta(pj.x+rand(-200,260),chao(pj.x)-1,rand(-60,-10),rand(-40,-8),rand(.4,.9),['#8a6f74','#5c4655'],{s:2});}
   // impacto: primeiro a luz, um instante de silêncio, e só então o estrondo
@@ -36,7 +36,7 @@ function passoQueda(dt){const t=hist.t,Q=QUEDA,x=ARENA.cai,y=chao(x),uma=(id,q,f
   uma('e',Q.sorri,()=>{nasceChefe();chefe.acesas=0;sfx.metal(30,4,.45);sfx.riso();vibra([0,.15,.5,.5]);});
   for(let i=0;i<5;i++)uma('f'+i,Q.espadas+i*.46,()=>{chefe.acesas=i+1;const s=chefe.espadas[i];sfx.acende(i);sfx.abalo(.2+i*.04);vibra([0,.3+i*.08,.5,.12]);fx.treme=Math.max(fx.treme,2);for(let k=0;k<12;k++)solta(s.x,s.y+rand(-18,22),rand(-50,50),rand(-60,30),rand(.2,.6),BRASA,{risco:1});});
   uma('g',Q.levanta,()=>{sfx.abalo(.6);sfx.metal(35,3.2,.6);vibra([0,.8,.4,.35],[.5,.35,.1,.2]);fx.treme=7;poeira(x,y,30);});
-  uma('h',Q.fala,()=>{diz(LUZEIRO,'VOCÊ ABRIU A PORTA, PAJAU. EU SÓ CAÍ POR ELA.',3.6);diz(EU,'EU NÃO TE CONHEÇO.',2.2);diz(LUZEIRO,'A TUA ESPADA CONHECE.',2.6);});
+  uma('h',Q.fala,()=>{diz(LUZEIRO,'ENTÃO É VOCÊ O MORTO QUE LEVANTOU.',3);diz(EU,'E VOCÊ, O QUE É?',2);diz(LUZEIRO,'O PRIMEIRO QUE CAIU.',2.4);});
   if(chefe.e)passoPose(chefe.e,dt);passoEspadas(dt);
   if(chefe.feitos.has('h')&&!legendas.length)comecaLuta();}
 aoApertar.push(c=>{if(hist.cena!=='queda'||c==='KeyF'||c==='KeyM')return;if(chefe.viu&&hist.t>.6){for(const k of[...'abcdefgh','b2','b3','v0','v1','v2',...LASCAS.map((_,i)=>'l'+i)])chefe.feitos.add(k);vib.fila.length=0;fx.lento=0;for(let i=0;i<5;i++)chefe.feitos.add('f'+i);legendas.length=0;balao=null;fx.p.length=0;comecaLuta();}

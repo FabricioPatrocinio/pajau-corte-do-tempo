@@ -22,7 +22,7 @@ function cortaRevide(){const e=rev.e,d=pj.f,y=chao(e.x);e.marca=false;rev.e=null
   for(let i=0;i<30;i++)solta(e.x+rand(-3,3),y-rand(e.T.alt*2),rand(-240,240),rand(-190,30),rand(.2,.65),['#ffffff','#d9a0ff','#8a3cff'],{g:340,risco:1});
   fx.ondas.push({x:e.x,y,r:90,l:.5,L:.5,c:'#d9a0ff',ach:.2});poeira(e.x,y,20);sopraCapim(e.x,190,7);sopraCapim(e.x-40,150,-7);sfx.estoura();sfx.peso();
   fere(e,{dano:e.T.chefe?4:99,dir:d,ang:1.45,kb:0,forca:3,para:.16,mudo:true});if(!vivo(e)&&!e.T.chefe)e.final='alto';bate(.16,8,d);assusta(REV.medo);
-  grito('REVIDE','#d9a0ff');fala(sorte(['DE LONGE TAMBÉM NÃO ADIANTA.','DISTÂNCIA É SÓ TEMPO.','VOCÊ ME CHAMOU.','QUEM É O PRÓXIMO?']));}
+  grito('REVIDE','#d9a0ff');fala(sorte(['DE LONGE TAMBÉM NÃO ADIANTA.','VOCÊ ME CHAMOU.','QUEM É O PRÓXIMO?']));}
 function passoRevide(dt){if(!rev.fase)return 1;rev.t+=dt;const e=rev.e;pj.est='revide';pj.t=rev.t;pj.vx=pj.vz=0;pj.imune=Math.max(pj.imune,.6);for(const k in fila)fila[k]=0;
   if(rev.fase==='solta'){pj.z=0;if(rev.t>=REV.solta){rev.fase='';pj.est='pose';pj.t=0;encaixa(1);}return 1;}
   if(!e||!vivo(e)){zeraRevide();pj.est='livre';return 1;}

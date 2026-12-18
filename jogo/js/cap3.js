@@ -7,15 +7,15 @@ LARGOS.push([10060,10700],[11640,12400]);
 LUGARES.push([CAP3,'O BURITIZAL'],[9880,'A CACHOEIRA'],[C3.estrada,'ESTRADA DE AREIA'],[C3.cidade,'A CIDADE ACESA']);
 for(const n of['O BURITIZAL','A CACHOEIRA'])LUGAR_CALMO.add(n);
 ORIGEM.push(['lobo',11070],['cangaceiro',11190],['lobo',11390],['carpideira',11500],['penitente',11690],['lobo',11750],['lobo',11790],['cangaceiro',11880],['carpideira',11950],['penitente',12010],['cangaceiro',12060]);
-FINAIS[3]=['A CIDADE TEM LUZ. E NÃO É VELA.'];
+FINAIS[3]=['ALGUÉM DEIXOU AS LUZES ACESAS.'];
 GATILHOS.push(
-  ['c3dia',C3.ini+70,()=>{fala('SOL.');}],
-  ['c3sol',9300,()=>diz(EU,'UM BURACO NA FUMAÇA. SÓ AQUI DÁ PRA VER O SOL.')],
-  ['c3riso',9560,()=>{diz(EU,'NENHUM GRITO. NENHUMA BESTA.');diz(EU,'E O CHEIRO DELA. ELA PASSOU POR AQUI.');}],
-  ['c3vem',9900,()=>{diz(LAVA,'QUEM É? FICA AÍ!',1.8);diz(EU,'EU SÓ PROCURO UMA MOÇA.',2.4);diz(LAVA,'AS CIDADES CAÍRAM FAZ DIAS. TÁ TUDO CHEIO DE BICHO.',3.4);diz(LAVA,'QUEM ESCAPOU SE ESCONDEU NO MATO. EU SÓ DESÇO PRA LAVAR E VOLTO.',4);diz(LAVA,'ENTRA. A ÁGUA NÃO PERGUNTA NADA.',2.8);}],
-  ['c3seca',11010,()=>diz(EU,'A LUZ VAI FICANDO PRA TRÁS.')],
-  ['c3cid',C3.cidade+10,()=>diz(EU,'CAIU FAZ DIAS. E CONTINUA ACESA. PRA QUEM?')],
-  ['c3reto',11860,()=>{diz(EU,'ESSE CORTE NA PAREDE... É RETO DEMAIS.');diz(EU,'BESTA NÃO CORTA ASSIM.');}]);
+  ['c3dia',C3.ini+70,()=>{fala('O SOL.');}],
+  ['c3sol',9300,()=>diz(EU,'A FUMAÇA ABRIU AQUI.')],
+  ['c3riso',9560,()=>{diz(EU,'NENHUM MONSTRO. ESTÁ CALMO DEMAIS.');}],
+  ['c3vem',9900,()=>{diz(LAVA,'QUEM ESTÁ AÍ?',1.6);diz(EU,'NÃO VOU TE MACHUCAR. PROCURO UMA MOÇA.',3);diz(LAVA,'AQUI SÓ TEM EU. TODO MUNDO SE ESCONDEU NO MATO.',3.4);diz(LAVA,'ENTRA NA ÁGUA. VOCÊ ESTÁ COBERTO DE TERRA.',3);}],
+  ['c3seca',11010,()=>diz(EU,'A FUMAÇA VOLTOU.')],
+  ['c3cid',C3.cidade+10,()=>diz(EU,'A CIDADE FOI TOMADA. MAS AS LUZES ESTÃO ACESAS.')],
+  ['c3reto',11860,()=>{diz(EU,'ESSE CORTE NA PAREDE É RETO DEMAIS.');diz(EU,'NENHUM MONSTRO FAZ ISSO.');}]);
 DICAS.push([10040,10760,'repele','CORTE OU DEFENDA TODAS AS FLECHAS: VOCÊ SURGE ATRÁS DELE']);
 const b3={pano:0,tinge:0,fase:0,depois:0,frase:0,texto:'',avisou:0};
 
@@ -60,30 +60,30 @@ function passoCap3(dt){hist.entra=Math.max(0,hist.entra-dt);b3.frase=Math.max(0,
   const alvo=(hist.cena==='desce'&&desc.t>=DS.tiro)||naArena()&&hist.cena!=='desce'&&hist.chefe!=='nada'?.22:1;brejo.luz=lerp(brejo.luz,alvo,1-Math.pow(alvo<1?.08:.45,dt));
   while(hist.marco<MARCOS3.length-1&&pj.x>MARCOS3[hist.marco+1]&&(hist.marco>0||hist.banho)&&(hist.marco>1||hist.chefe==='vencido')&&!emLuta())hist.marco++;
   // perto de gente ele não saca (combinado antigo do usuário)
-  hist.paz=!['luta','queda','morre'].includes(hist.chefe)&&povo.est!=='dentro'&&pj.x>9960&&pj.x<10720;b3.avisou=Math.max(0,b3.avisou-dt);if(hist.paz&&(fila.golpe>0||fila.lamina>0)){fila.golpe=fila.lamina=0;if(!b3.avisou&&!legendas.length&&!balao){b3.avisou=7;fala('AQUI NÃO. ELA JÁ TEM MEDO DEMAIS.');}}
+  hist.paz=!['luta','queda','morre'].includes(hist.chefe)&&povo.est!=='dentro'&&pj.x>9960&&pj.x<10720;b3.avisou=Math.max(0,b3.avisou-dt);if(hist.paz&&(fila.golpe>0||fila.lamina>0)){fila.golpe=fila.lamina=0;if(!b3.avisou&&!legendas.length&&!balao){b3.avisou=7;fala('AQUI NÃO. VOU ASSUSTAR ELA.');}}
   if(hist.cena!=='livre')return;
   if(!hist.banho&&pj.x>=C3.pedra+30&&apoiado()&&pj.est==='livre'&&!legendas.length){Object.assign(hist,{cena:'lava',t:0,trava:true});b3.fase=0;balao=null;pj.vx=0;return;}
   if(!hist.banho&&pj.x>C3.queda+20)pj.x=C3.queda+20;
   if(hist.banho&&hist.chefe==='nada'){pj.x=clamp(pj.x,ARENA.a,ARENA.b);if(!legendas.length)b3.depois+=dt;if(b3.depois>2.4&&apoiado()&&pj.est==='livre')comecaDescida();return;}
   if(hist.chefe==='vencido'&&povo.est==='dentro'&&hist.t>1.6){povo.est='volta';povo.t=0;hist.silencio=false;}
-  if(hist.chefe==='vencido'&&povo.est==='volta'&&povo.t>2.6&&!hist.visto.has('c3fim')&&!emLuta()){hist.visto.add('c3fim');diz(LAVA,'TU MATOU UM ANJO.',2.4);diz(EU,'AQUILO NÃO ERA ANJO.',2.2);diz(LAVA,'E TU? O QUE É QUE TU É?',2.6);diz(EU,'AINDA NÃO SEI.',2);diz(LAVA,'A TUA MOÇA FOI PRA CIDADE. EU DISSE QUE LÁ TÁ TOMADO.',3.6);diz(LAVA,'ELA FALOU QUE TINHA CASAMENTO MARCADO.',3.2);diz(EU,'ENTÃO EU TÔ ATRASADO.',2.6);}
+  if(hist.chefe==='vencido'&&povo.est==='volta'&&povo.t>2.6&&!hist.visto.has('c3fim')&&!emLuta()){hist.visto.add('c3fim');diz(LAVA,'VOCÊ MATOU UM ANJO.',2.4);diz(EU,'ANJO NÃO ATIRA EM GENTE.',2.4);diz(LAVA,'CUIDADO NA CIDADE. A SUA MOÇA FOI ATRÁS DE ALGUÉM LÁ.',3.8);diz(EU,'DE QUEM?',1.6);diz(LAVA,'ELA NÃO QUIS DIZER.',2.4);}
   if(pj.x>C3.portao-30&&apoiado()&&!emLuta()&&!legendas.length)entraNaBruma(1);}
 // ---------- o banho e o pano ----------
 function passoCenas3(dt){const t=hist.t,uma=(id,q,f)=>{if(hist.t>=q&&!hist.visto.has(id)){hist.visto.add(id);f();}};
   if(hist.cena==='desce'){passoCap3(dt);passoDescida(dt);return true;}if(hist.cena!=='lava')return false;passoCap3(dt);
   if(b3.fase===0){if(vaiPara(C3.queda,62,dt)){b3.fase=1;hist.t=0;pj.f=1;for(const id of['l1','l2','l3','l4','l5','l6','l7','l8','l9'])hist.visto.delete(id);}return true;}
   if(b3.fase===1){pj.est='livre';pj.vx=0;if(Math.random()<dt*70){const s=Math.random()<.5?-1:1;solta(pj.x+s*rand(4,9),peY()-rand(34,52),s*rand(20,80),rand(-30,20),rand(.3,.6),GOTA,{g:420});}if(t<6&&Math.random()<dt*16)solta(pj.x+rand(-7,7),peY()-rand(4,40),rand(-5,5),rand(20,60),rand(.5,.9),['#6a4a34','#3f2c20'],{g:200,s:rand()<.4?2:1});
-    uma('l1',.4,()=>{canta(0,7,1.35,.16);ondaNaAgua(pj.x,1.6);});uma('l2',2,()=>fala('ISSO...'));uma('l3',3.8,()=>fala('ISSO EU SINTO.'));if(t>7.6){b3.fase=2;}return true;}
+    uma('l1',.4,()=>{canta(0,7,1.35,.16);ondaNaAgua(pj.x,1.6);});uma('l2',2,()=>fala('A ÁGUA ESTÁ FRIA.'));uma('l3',3.8,()=>fala('EU CONSIGO SENTIR.'));if(t>7.6){b3.fase=2;}return true;}
   if(b3.fase===2){if(vaiPara(C3.lava,48,dt)){b3.fase=3;hist.t=0;pj.f=-1;pj.est='lava';pj.t=0;}return true;}
   pj.est='lava';pj.vx=0;pj.f=-1;if(t>1.6)hist.pano=false;b3.pano=smooth((t-1.2)/.8);const molha=t>2&&b3.fase===3;if(molha&&Math.random()<dt*2.4)ondaNaAgua(pj.x-22,.5);b3.tinge=lerp(b3.tinge,molha&&hist.branco<1?1:0,1-Math.pow(.5,dt));
-  uma('l4',.6,()=>{diz(LAVA,'DÁ AQUI ESSE PANO, MOÇO.',2.4);diz(EU,'NÃO. ESSE EU LAVO.',2.4);diz(LAVA,'TU TÁ PURO OSSO. FAZ QUANTO TEMPO QUE TU NÃO COME?',3.4);diz(EU,'TRÊS SEMANAS.',1.8);diz(LAVA,'NINGUÉM AGUENTA ISSO, MOÇO.',2.4);diz(EU,'EU NÃO AGUENTEI.',2.6);});
-  if(hist.visto.has('l4')&&!legendas.length)uma('l5',2.4,()=>{hist.t=20;som2.gota();canta(7,11,1.4,.13);fala('NÃO SAI.');});
-  if(hist.visto.has('l5'))uma('l6',22.2,()=>{diz(LAVA,'SANGUE VELHO NÃO SAI COM ÁGUA.',3);diz(LAVA,'MAS OLHA A PONTA. ESSE PANO ERA BRANCO.',3.4);});
+  uma('l4',.6,()=>{diz(LAVA,'ME DÁ O PANO QUE EU LAVO.',2.4);diz(EU,'NÃO. ESSE EU LAVO.',2.2);diz(LAVA,'VOCÊ ESTÁ SÓ OSSO. FAZ QUANTO TEMPO QUE NÃO COME?',3.6);diz(EU,'TRÊS SEMANAS.',2);});
+  if(hist.visto.has('l4')&&!legendas.length)uma('l5',2.4,()=>{hist.t=20;som2.gota();canta(7,11,1.4,.13);fala('A MANCHA NÃO SAI.');});
+  if(hist.visto.has('l5'))uma('l6',22.2,()=>{diz(LAVA,'ISSO É SANGUE. E É VELHO, NÃO SAI MAIS.',3);diz(LAVA,'MAS OLHA A PONTA. O PANO ERA BRANCO.',3.4);});
   if(hist.visto.has('l6')&&(legendas.length<2||t>28))hist.branco=Math.min(1,hist.branco+dt/4);
-  if(hist.visto.has('l6')&&!legendas.length)uma('l7',0,()=>{hist.t=30;hist.pontada=1.5;sfx.pulso();fala('BRANCO.');});
-  uma('l8',32.4,()=>{canta(0,15,1.2,.17);diz(LAVA,'COSTURA FINA, FEITA À MÃO. É BARRA DE VESTIDO DE NOIVA.',4);diz(LAVA,'E ESSE TEU TERNO...',2.4);diz(LAVA,'TU TÁ VESTIDO DE NOIVO, MOÇO.',3.2);diz(EU,'TINHA UM DIA MARCADO.',2.8);diz(EU,'EU NÃO LEMBRO DO ROSTO DELA. MAS LEMBRO DE TER PRESSA.',4.2);});
+  if(hist.visto.has('l6')&&!legendas.length)uma('l7',0,()=>{hist.t=30;hist.pontada=1.5;sfx.pulso();fala('EU LEMBRO DELA DE BRANCO.');});
+  uma('l8',32.4,()=>{canta(0,15,1.2,.17);diz(LAVA,'ISSO É PEDAÇO DE UM VESTIDO DE NOIVA.',3.2);diz(LAVA,'E VOCÊ ESTÁ DE TERNO.',2.4);diz(EU,'A GENTE IA SE CASAR.',3);});
   if(hist.visto.has('l8')&&!legendas.length)uma('l9',0,()=>{hist.t=60;frase('O FIM VEIO ANTES',5.4);});
-  if(hist.t>=60){if(hist.t>65&&!hist.visto.has('l10')){hist.visto.add('l10');diz(EU,'DE QUEM É ESSE SANGUE?',2.6);diz(LAVA,'A ÁGUA NÃO DIZ.',2.6);}
+  if(hist.t>=60){if(hist.t>65&&!hist.visto.has('l10')){hist.visto.add('l10');diz(EU,'DE QUEM É ESSE SANGUE?',2.6);diz(LAVA,'ISSO EU NÃO SEI DIZER.',2.6);}
     if(hist.t>66&&!legendas.length){hist.pano=true;pj.panos=null;hist.branco=1;b3.pano=0;b3.tinge=0;hist.banho=true;hist.visto.delete('l10');Object.assign(hist,{cena:'livre',trava:false,t:0});pj.est='livre';b3.depois=0;}}
   return true;}
 aoApertar.push(c=>{if(['KeyF','KeyM','KeyD','KeyA','KeyH'].includes(c)||!jogo.comecou||hist.cap!==3)return;if(['lava','desce'].includes(hist.cena)&&legendas.length&&legendas[0].t>.5)legendas.shift();});
