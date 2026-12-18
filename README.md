@@ -22,6 +22,7 @@ Abra no navegador:
 - [prototipos/v6-saque-ik.html](prototipos/v6-saque-ik.html): braços articulados, saque e guarda da espada, câmera lenta.
 - [prototipos/v7-movimento.html](prototipos/v7-movimento.html): movimentação numa arena: corrida, pulo, dash e quique na parede. Teclado, controle ou toque.
 - [prototipos/v8-conceito-2d.html](prototipos/v8-conceito-2d.html): conceito 2D em silhueta com luz de recorte, noite de lua no sertão (carnaúbas e mandacarus), chamas negras e a ult completa com som e boneco de treino partido ao meio.
+- [prototipos/v9-pixel-art.html](prototipos/v9-pixel-art.html): mesmo cenário do v8, com o Pajau em pixel art colorido (contorno e luz de recorte automáticos) e a ult completa.
 
 Próximo passo: projeto Godot 4.
 
