@@ -12,6 +12,7 @@ O protagonista é o Pajau. Um corte dele congela o tempo. O estilo mistura a peg
 4. [Ult: Corte do Tempo](docs/04-ult.md)
 5. [Ideias em aberto](docs/05-ideias-abertas.md)
 6. [Mecânicas centrais e controles](docs/06-mecanicas-e-controles.md)
+7. [Multiplayer e interação entre ults](docs/07-multiplayer-e-ults.md)
 
 ## Protótipos de conceito
 
