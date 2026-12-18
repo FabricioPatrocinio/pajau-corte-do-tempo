@@ -33,6 +33,15 @@ Ritmo: mais rápido e animado que o Onimusha (que é parado demais), sem virar e
 - Elenco com vários personagens, cada um com cooldown de saque, combos e ults próprios.
 - Protagonista: Pajau.
 
+## Cenário: lagos e pântano
+
+- Buracos do mapa viram lagos de pântano: água escura com reflexo da lua, juncos nas margens, névoa e vaga-lumes.
+- Na água: anda mais devagar, afunda devagar, pulo vira braçada; respingo com som.
+
+## Mouse
+
+- Clique esquerdo: golpe com a bainha na direção do cursor. Clique direito: dash pro lado do cursor. Cursor em pixel.
+
 ## Interface (HUD)
 
 - Tela limpa: sem painel nem borda, só os elementos flutuando no canto.
