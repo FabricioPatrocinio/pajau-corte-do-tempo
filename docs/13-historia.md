@@ -19,7 +19,7 @@
 1. **Cova sem dono:** chuva leve, neblina e raios. O chão se abre, ele sai da cova de terno e cai de joelhos: "Dói. Mas não é no corpo." A lápide tem o nome dele. Um pano vermelho está preso nela; o vento o leva até o pescoço dele. "Esse pano... ainda tem o cheiro de alguém." Ao pegar a espada, três raios descem.
 2. **Carnaubal:** treino com espantalhos, árvores para escalar, dicas que somem ao serem cumpridas.
 3. **Casa de taipa:** uma voz atrás da porta avisa que as bestas seguem a luz e que todos correram para a igreja.
-4. **Igreja do Último Sino:** primeira luta, com barreira de sombras. Depois, um senhor velho (decisão do usuário) reconhece o rosto: "Eu mesmo te enterrei, três dias atrás." Ele viu uma moça desconhecida no enterro, com um pano parecido, sem a mancha. Ninguém a viu depois.
+4. **Igreja do Último Sino:** primeira luta, com barreira de sombras. Depois, um senhor velho (decisão do usuário) reconhece o rosto: "Eu mesmo te enterrei, três dias atrás." Ele viu uma moça desconhecida no enterro, levando um pano: "Mas não era assim." Ele não explica. Ninguém a viu depois.
 5. **Estrada da Fuga:** pertences largados, mais bestas. Ele reconhece o corte na lua.
 6. **Boca do Tempo:** abre quando a estrada fica limpa. O pano muda de lado e puxa para dentro. Do outro lado, alguém chama o nome dele.
 
@@ -46,11 +46,11 @@ Quatro relatos de fugitivos ficam em lugares altos. O último diz: "Vi um homem 
 | Cova | O pano tem um cheiro que ele conhece, sem saber de quem |
 | Topo das árvores | Alguém de vermelho na pedra distante, que some no relâmpago |
 | Carnaubal | O pano tem uma mancha que não é de terra |
-| Igreja | Uma moça que ninguém conhecia estava no enterro; o pano dela não tinha a mancha |
+| Igreja | Uma moça que ninguém conhecia estava no enterro; ela levava um pano que "não era assim" |
 | Luzeiro | "Pergunta de quem é o sangue nesse pano." Primeira vez que alguém diz sangue |
 | Boca do Tempo | O pano puxa para dentro, sem explicação |
 | Capítulo 2 | Uma moça passou com sangue na manga, talvez nem dela. Disse o nome na capela, e ninguém consegue guardá-lo: é a Menina Esquecida |
-| Capítulo 3 | Nova pista sobre o sumiço, sem fechar a pergunta |
+| Capítulo 3 | **O pano era branco** (aprovado pelo usuário em 2026-12-18). O velho: "Quando eu vi, ele era branco." O jogador entende sozinho que o vermelho é sangue; ninguém diz de quem. Até lá, nenhuma fala pode dizer que o pano sempre foi vermelho nem adiantar isso |
 
 ## Chegada dos chefes (ideia do usuário; implementado com o Luzeiro em `chefe.js`, falas são proposta)
 

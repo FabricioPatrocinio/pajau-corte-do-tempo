@@ -11,7 +11,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - **Escala real:** 1 m = 29 px (`METRO` em `jogo/js/construcoes.js`). Toda construção, árvore ou objeto novo segue essa régua.
 - Um commit por implementação, documentado, para poder regredir.
 - História e roteiro em `docs/13-historia.md`: a base é do usuário, as falas são proposta.
-- **Decisões de história:** o início lento é intencional, não acelerar. A amada é "a Menina Esquecida": ninguém lembra o nome dela, nunca dê um nome. O pano tem sangue, provavelmente dela: nunca confirmar. As pessoas sabem pouco e só dão pistas soltas (`docs/13-historia.md`).
+- **Decisões de história:** o início lento é intencional, não acelerar. A amada é "a Menina Esquecida": ninguém lembra o nome dela, nunca dê um nome. O pano tem sangue, provavelmente dela: nunca confirmar. Guardado para o capítulo 3, não adiantar: o pano era branco. As pessoas sabem pouco e só dão pistas soltas (`docs/13-historia.md`).
 - **Visual novo do Pajau já está no jogo** (`docs/14-conceito-pajau.md`): magro, terno preto, sem capa, pano dela na bainha. Aguarda retorno do usuário.
 - **Direção (usuário, 2026-12-18):** menos referência regional, mais cinematográfico. Cada fase tem um céu próprio (`ceus.js`); vermelho-sangue é do capítulo final.
 - **Feito em 2026-12-18, aguarda retorno:** estágios do R, espadas negras e finalizações (`fome.js`, `docs/04-ult.md`); guardar a espada, aura e revide contra ataque de longe (`guardar.js`, `cratera.js`, `revide.js`, `docs/12`).
