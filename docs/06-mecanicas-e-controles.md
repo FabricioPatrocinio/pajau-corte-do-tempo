@@ -35,10 +35,11 @@ Ritmo: mais rápido e animado que o Onimusha (que é parado demais), sem virar e
 
 ## Interface (HUD)
 
-- Painel com retrato do Pajau, nome, barra de vida (com rastro branco do dano recebido) e barra de guarda.
-- Guarda: mistura de defesa e recarga. 4 segmentos que recarregam com o tempo; dash gasta 1; bloqueio vai gastar guarda; guarda vazia = guarda quebrada.
-- Ult = lua: o ícone vai de lua nova a lua cheia conforme a energia enche. A lua do cenário nasce no horizonte e sobe junto, e o céu e o painel ganham brilho. Lua cheia libera a ult; depois dela a lua volta a ser nova.
-- Estilo próprio (pixel, dourado e roxo), sem copiar interface de outro jogo.
+- Tela limpa: sem painel nem borda, só os elementos flutuando no canto.
+- Vida: barra vermelha em forma de lâmina (grossa no cabo, fina na ponta), com guarda dourada e rastro branco do dano.
+- Guarda: 4 segmentos inclinados embaixo da vida; mistura de defesa e recarga (dash gasta 1, bloqueio vai gastar, recarrega com o tempo).
+- Ult = lua: o ícone vai de lua nova a cheia; a lua do cenário nasce e sobe junto e o céu clareia. Cheia, sem piscar, com um halo suave.
+- Medidor de estilo (inspirado na ideia de ranking de estilo de jogos de ação, com nomes e visual nossos): BOM, MASSA, BRABO, ARRETADO, LENDARIO. Sobe com dash, quique na parede, ult (e golpes, quando entrarem) e cai com o tempo parado.
 
 ## Controles (rascunho)
 
