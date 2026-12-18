@@ -36,7 +36,7 @@ Ritmo: mais rápido e animado que o Onimusha (que é parado demais), sem virar e
 ## Interface (HUD)
 
 - Tela limpa: sem painel nem borda, só os elementos flutuando no canto.
-- Vida: barra vermelha em forma de lâmina (grossa no cabo, fina na ponta), com guarda dourada e rastro branco do dano.
+- Vida e mana: barras compactas, de tamanhos iguais e fáceis de ler; vida em vermelho e mana em roxo. A mana alimenta a ult.
 - Guarda: 4 segmentos inclinados embaixo da vida; mistura de defesa e recarga (dash gasta 1, bloqueio vai gastar, recarrega com o tempo).
 - Ult = lua: o ícone vai de lua nova a cheia; a lua do cenário nasce e sobe junto e o céu clareia. Cheia, sem piscar, com um halo suave.
 - Medidor de estilo (inspirado na ideia de ranking de estilo de jogos de ação, com nomes e visual nossos): BOM, MASSA, BRABO, ARRETADO, LENDARIO. Sobe com dash, quique na parede, ult (e golpes, quando entrarem) e cai com o tempo parado.

@@ -10,9 +10,10 @@ O cenário deve trazer referências reconhecíveis do Piauí e do sertão, inclu
 
 ### Primeira camada implementada na V10
 
-- As palmeiras de fundo ganharam copas em leque inspiradas na carnaúba e balanço sutil nas frondes.
-- Tufos de capim seco foram distribuídos de forma reproduzível pelo terreno; as hastes balançam levemente.
-- A vegetação é decorativa nesta etapa e não altera colisões ou movimentação.
+- As árvores grandes de fundo têm troncos altos e copas palmadas em leque, com cachos de coquinhos escuros.
+- Frutos de carnaúba também aparecem no caminho como itens coletáveis: os avermelhados recuperam vida e os violetas recuperam mana.
+- O capim seco é menos denso e balança levemente. O chão tem menos pontos de textura e as colinas têm contorno interpolado para reduzir o aspecto serrilhado.
+- Os frutos coletáveis são entidades de jogo; árvores e capim de fundo continuam sem colisão.
 
 ### Polimento do céu e do fundo implementado
 
@@ -76,11 +77,14 @@ A V10 recebe esses controles em um recorte simples para testar resposta e legibi
 ### Primeiro teste implementado na V10
 
 - Botão esquerdo: sequência de quatro cortes próximos, com animação, alcance e ritmo próprios; novos cliques encadeiam o próximo golpe.
-- Botão direito: corte de energia em forma de lâmina, lançado na direção do cursor, com intervalo entre disparos e colisão com o cenário.
+- Botão direito: lâmina de energia em rajada, lançada na direção do cursor, com rastros de movimento, intervalo entre disparos e colisão com o cenário.
 - Inimigo de teste: sombra de silhueta escura e olhos roxos, com quatro pontos de vida e reaparecimento após ser derrotada.
 - O inimigo fica parado neste primeiro recorte; a etapa valida controle, alcance, leitura do acerto e feedback visual antes de adicionar comportamento de combate.
 - A ultimate em R captura a direção do cursor ao ser ativada. A cena escurece durante o congelamento e o corte aparece como uma lâmina estreita, não como um feixe de luz. O alcance é 112 unidades, com faixa de acerto de 4,5 unidades para cada lado da mira.
 - O corte à distância do botão direito também aparece como uma lâmina curta e pontuda, com corpo escuro e fio metálico claro, em vez de uma esfera.
+- A lâmina à distância percorre uma trajetória reta em alta velocidade e deixa rastros estreitos para comunicar a rajada e o corte.
+- As barras de vida e mana da V10 foram reduzidas e têm largura igual. A mana alimenta a ultimate.
+- O contato com a sombra causa dano e empurrão. Frutos de vida restauram 28% da barra e frutos de mana restauram 32%; ambos reaparecem após 15 segundos.
 
 O ritmo visual busca a ação estilosa das referências já discutidas, com animações próprias para o Pajau. O protótipo não replica movimentos ou efeitos específicos de outros jogos.
 
