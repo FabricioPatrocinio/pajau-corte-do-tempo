@@ -11,6 +11,7 @@ Conceito aprovado no protótipo v4.
 - Energia escura com borda azul-violeta saindo da mão da espada e da bainha: fraca com a espada guardada, cresce no saque e na ult, e congela junto com o tempo.
 - Paleta atual: azul-noite (casaco), prata (cabelo e lâmina), azul-glacial (olhos e energia), vermelho (cachecol/forro) e dourado discreto (detalhes).
 - A combinação usa contrastes frios de prata e azul com identidade própria do Pajau; o cachecol vermelho continua como marca visual.
+- Direção de atmosfera: fantasia sombria, brutal e melancólica, com a silhueta do guerreiro contrastando com o ambiente. Usar referências como clima e proporção, sem reproduzir personagens ou desenhos específicos.
 
 ## Arma
 
@@ -18,9 +19,9 @@ Conceito aprovado no protótipo v4.
 - Furo circular na lâmina, perto da guarda, com diâmetro proporcional à largura da lâmina (cerca de 55%) e aro dourado.
 - Furo também na bainha, alinhado com o furo da lâmina quando a espada está guardada.
 - Proporção exata: bainha com o mesmo comprimento e a mesma curva da lâmina.
-- A espada deve ser grande em relação ao Pajau: lâmina e bainha têm aproximadamente a altura visível do personagem, sem esconder sua silhueta.
+- Direção de escala no protótipo: Pajau esguio diante de uma espada de quase duas vezes a altura do sprite. A lâmina mistura o perfil limpo e veloz de uma katana com a massa e presença de um montante; os detalhes próprios do Pajau mantêm sua identidade.
 - Bainha na cintura esquerda, ponta para trás.
 
 ## Próximo passo
 
-Modelagem real (Blender) usando o protótipo como referência de silhueta, proporção e cores.
+Modelagem real (Blender) usando o protótipo como referência de silhueta, proporção e cores. Validar primeiro no jogo se a espada enorme continua legível durante movimento e combos.

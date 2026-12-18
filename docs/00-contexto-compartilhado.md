@@ -8,13 +8,13 @@ Este é o ponto de entrada para qualquer pessoa ou assistente que vá trabalhar 
 - A V10 usa Canvas 2D em resolução interna de 320×180, com movimento, mapa, câmera, ult, ciclo de céu e um primeiro teste de combate.
 - O mapa jogável agora tem 240 colunas (três vezes a extensão original), com duas áreas novas de plataformas e vales; a área inicial foi mantida e a borda direita virou passagem contínua.
 - As 48 estrelas têm posições reproduzíveis; as maiores têm quatro pixels que apagam e reacendem alguns de cada vez, como pequenas brasas. O ciclo do céu dura 8 minutos: 3 de noite, 1 de amanhecer, 3 de dia e 1 de entardecer. As fases estáveis não misturam suas cores.
-- O cenário inclui carnaúbas estilizadas em pixel art e tufos de capim seco com balanço leve, sem colisão.
+- O cenário inclui carnaúbas em pixel art com troncos contínuos levemente irregulares, frondes detalhadas e tufos de capim seco com balanço leve. As árvores de fundo não têm colisão.
 - Carnaúbas com cachos de coquinhos e frutos coletáveis aparecem ao longo das três áreas; os frutos recuperam vida ou mana.
 - A sombra causa dano ao encostar, permitindo testar os frutos de vida; usar R gasta mana, que o fruto roxo recupera. Os frutos reaparecem após 15 segundos.
 - O HUD usa barras finas e discretas de vida e mana, com o mesmo tamanho e rótulos curtos. Textura do chão, estrelas e capim foram reduzidos e as colinas usam contorno mais suave para diminuir o ruído visual.
 - Céu e fundo têm gradiente mais detalhado, nuvens em camadas e tons ligados ao amanhecer; lua, sol e estrelas têm halos em pixel art.
 - O botão esquerdo encadeia um combo de quatro cortes próximos; o direito dispara uma lâmina em rajada, mirando pelo cursor e deixando rastros lineares. Há bonecos de treino distribuídos pelo mapa e uma sombra de combate na primeira área.
-- O sprite da V10 usa cabelo prateado, casaco azul-noite, detalhes azul-glacial e o cachecol vermelho; a katana longa tem aproximadamente a altura visível do personagem.
+- O sprite da V10 usa cabelo prateado, casaco azul-noite, detalhes azul-glacial e cachecol vermelho. A espada cresceu para quase o dobro da altura do sprite, combinando lâmina elegante com presença de montante; a câmera enquadra o personagem mais abaixo para reduzir a área de chão visível.
 - A ult no R mira na direção do cursor, escurece a cena e desenha um corte fino em forma de lâmina com alcance de 112 unidades e faixa de acerto estreita.
 - A V10 gera efeitos de lâmina e um ambiente sonoro suave com Web Audio; M alterna o som. O ambiente não tem melodia e serve como placeholder até a faixa de guitarra do usuário.
 - O README e `docs/01-visao.md` também descrevem um jogo 3D e apontam Godot 4 como destino. A relação entre esse plano e a linha atual do protótipo 2D ainda precisa ser decidida. Não presuma que uma dessas direções substituiu a outra.

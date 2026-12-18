@@ -13,6 +13,7 @@ O cenário deve trazer referências reconhecíveis do Piauí e do sertão, inclu
 - As árvores grandes de fundo têm troncos altos e copas palmadas em leque, com cachos de coquinhos escuros.
 - Frutos de carnaúba também aparecem no caminho como itens coletáveis: os avermelhados recuperam vida e os violetas recuperam mana.
 - O capim seco é menos denso e balança levemente. O chão tem menos pontos de textura e as colinas têm contorno interpolado para reduzir o aspecto serrilhado.
+- A câmera enquadra o Pajau um pouco mais abaixo para deixar menos chão ocupando a tela. As carnaúbas da V10 ganharam tronco contínuo com pequenas irregularidades e frondes com folíolos.
 - Os frutos coletáveis são entidades de jogo; árvores e capim de fundo continuam sem colisão.
 
 ## Extensão do cenário
