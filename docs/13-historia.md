@@ -28,6 +28,8 @@ Regra: anotar aqui o que ele disser, com a data, separando o que é dele do que 
 - **Robôs com IA**, com poderes sinistros, como raios e lasers. Também fazem parte desse fim do mundo.
 - **Como contar:** com calma e emoção, descobrindo pouco a pouco. Feito para muita gente jogar.
 
+- **"Descansa. Tu também." (do usuário, 2026-12-18).** Ele gostou dessa mania do Pajau e deu o sentido: ao matar as bestas, Pajau **as livra do tormento que é viver e fazer o mal**. Matar é também um gesto de misericórdia. Hoje a frase é uma das quatro sorteadas ao guardar a espada com todos mortos (`guardar.js`).
+  *Propostas do Claude, ainda fora do jogo:* (1) contraste com o ódio: ele luta com raiva e só amansa na hora de guardar a espada; (2) nunca dizer a frase a chefe que mente, para o silêncio pesar; (3) alguém do passado reconhecer a frase, porque o bom rapaz já falava assim; (4) no fim, alguém dizer "descansa, tu também" para ele, o único que não consegue descansar.
 - **O sol raramente aparece (do usuário, 2026-12-18).** O céu fica coberto de fumaça e cinza quase o tempo todo; por isso "a noite venceu" não fazia sentido. Proposta aplicada: a fumaça tapou o sol no DIA 1, e só há duas frestas até aqui, a abertura e o buritizal.
 - **Ele ficou semanas enterrado (2026-12-18; substitui o mistério dos "três dias").** Por isso está péssimo: magro, desnutrido e **tomado de ódio**. Na igreja ou nos capítulos seguintes, gente comenta que ele **era um bom rapaz** e que mudou. *Proposta do Claude para a conta:* ele é enterrado; no dia seguinte o sol para (é o DIA 1 dos relatos); o jogo começa três semanas depois. Sem sol, o povo conta os dias pelo sino. Toda fala nova segue essa conta.
 
