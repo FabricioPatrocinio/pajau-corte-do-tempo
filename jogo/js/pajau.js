@@ -70,18 +70,19 @@ function escolheQuadro(){let a='Idle',q=(pj.clk*8|0)%8;
   else if(pj.est==='cova'){const t=hist.t;a='Ajoelha';q=t<COVA.dor?0:(t*4|0)%4;if(t>COVA.levanta){a='Idle';q=0;}}else if(pj.est==='pega'){a='Attack2';q=0;}else if(pj.est==='pose'){a='Attack1';q=5;}else if(pj.est==='defesa'){a='Attack1';q=3;}
   else if(!apoiado()){a=pj.vz>0?'Jump':'Fall';q=(pj.clk*8|0)%2;}else if(Math.abs(pj.vx)>25){a='Run';q=(pj.clk*13|0)%8;}pj.anim=a;pj.q=q;}
 function ancora(k){const s=SPR.pajau[pj.anim][pj.q][k];return[pj.x+s[0]*pj.f,chao(pj.x)-pj.z+s[1]];}
-// Cabelo longo: corrente de pontos com vento e inércia. Presa no tempo congelado como todo o resto.
-function passoCabelo(dt){const c=ancora('c'),b=[c[0]-pj.f*7,c[1]+1];if(!pj.cabelo.length||Math.abs(pj.cabelo[0][0]-b[0])>60)pj.cabelo=Array.from({length:8},(_,i)=>[b[0]-pj.f*i,b[1]+i*3]);
-  pj.cabelo[0]=b;for(let i=1;i<8;i++){const p=pj.cabelo[i],a=pj.cabelo[i-1],v=Math.sin(amb.t*3.1-i*.7)*.9;const tx=a[0]-pj.f*(1.15+i*.09)-pj.f*Math.max(-20,pj.vx*pj.f)*.012+v*.35-.2*pj.f,ty=a[1]+3-Math.min(1.7,Math.abs(pj.vx)*.011)+Math.sin(amb.t*11-i*.9)*Math.min(.8,Math.abs(pj.vx)*.006)+pj.vz*-.004+v*.2,k=1-Math.pow(.00002,dt*(1.15-i*.06));p[0]=lerp(p[0],tx,k);p[1]=lerp(p[1],ty,k);
-    const dx=p[0]-a[0],dy=p[1]-a[1],d=Math.hypot(dx,dy)||1;if(d>3.4){p[0]=a[0]+dx/d*3.4;p[1]=a[1]+dy/d*3.4;}}}
-function desenhaCabelo(cx){const c=pj.cabelo;for(const[cor,o,e]of[['#0a0c1c',0,2],['#7f93bd',0,0],['#b9c8e4',1,-1],['#f3f6ff',1,-3]])for(let i=1;i<c.length;i++)for(let k=0;k<3;k++){const x=lerp(c[i-1][0],c[i][0],k/3),y=lerp(c[i-1][1],c[i][1],k/3),l=(i<3?4:i<5?3:2)+e;if(l>0)R(g,x-cx-l/2+(e<0?o*pj.f:0),y-(e===2?.5:0),l,e===2?2:2,cor);}}
+const FIO=3;                                    // pontos do cabelo: curto, só até a nuca
+// Cabelo: corrente de pontos com vento e inércia. Presa no tempo congelado como todo o resto.
+function passoCabelo(dt){const c=ancora('c'),b=[c[0]-pj.f*7,c[1]];if(!pj.cabelo.length||Math.abs(pj.cabelo[0][0]-b[0])>60)pj.cabelo=Array.from({length:FIO},(_,i)=>[b[0]-pj.f*i,b[1]+i*3]);
+  pj.cabelo[0]=b;for(let i=1;i<FIO;i++){const p=pj.cabelo[i],a=pj.cabelo[i-1],v=Math.sin(amb.t*3.1-i*.7)*.9;const tx=a[0]-pj.f*(1.15+i*.09)-pj.f*Math.max(-20,pj.vx*pj.f)*.012+v*.35-.2*pj.f,ty=a[1]+3-Math.min(1.7,Math.abs(pj.vx)*.011)+Math.sin(amb.t*11-i*.9)*Math.min(.8,Math.abs(pj.vx)*.006)+pj.vz*-.004+v*.2,k=1-Math.pow(.00002,dt*(1.15-i*.06));p[0]=lerp(p[0],tx,k);p[1]=lerp(p[1],ty,k);
+    const dx=p[0]-a[0],dy=p[1]-a[1],d=Math.hypot(dx,dy)||1;if(d>2.8){p[0]=a[0]+dx/d*2.8;p[1]=a[1]+dy/d*2.8;}}}
+function desenhaCabelo(cx){const c=pj.cabelo;for(const[cor,o,e]of[['#0a0c1c',0,2],['#7f93bd',0,0],['#b9c8e4',1,-1],['#f3f6ff',1,-3]])for(let i=1;i<c.length;i++)for(let k=0;k<3;k++){const x=lerp(c[i-1][0],c[i][0],k/3),y=lerp(c[i-1][1],c[i][1],k/3),l=(i<2?4:2)+e;if(l>0)R(g,x-cx-l/2+(e<0?o*pj.f:0),y-(e===2?.5:0),l,e===2?2:2,cor);}}
 // Tecido: correntes de pontos com inércia, peso e vento. a = âncora do sprite, n pontos de seg px, l = largura na base e na ponta.
 // O vermelho é só do pano dela: é o que o olho deve seguir na tela.
 const PANO_PRETO=['#05060b','#10121b','#1f2331','#545c7c'],PANO_DELA=['#4a0a1c','#a3162f','#e0283f','#ff6a72'],PANO_BRANCO=['#5b6079','#a9b1cc','#eef1fa','#ffffff'];
 const PANOS=[
-  {id:'aba',a:'q',dx:1.5,dy:-1,n:8,seg:2.7,l:[4,6],peso:430,vento:60,c:PANO_PRETO},
+  {id:'aba',a:'q',dx:1.5,dy:-1,n:9,seg:2.6,l:[3,7],peso:430,vento:60,c:PANO_PRETO},
   {id:'camisa',a:'f',dx:-1,dy:1,n:4,seg:2,l:[4,3],peso:380,vento:50,c:PANO_BRANCO},
-  {id:'aba',a:'q',dx:-1,dy:-1,n:8,seg:2.5,l:[3,6],peso:400,vento:80,c:PANO_PRETO},
+  {id:'aba',a:'q',dx:-1,dy:-1,n:10,seg:2.5,l:[3,7],peso:400,vento:80,c:PANO_PRETO},
   {id:'dela',a:'p',dx:-2,dy:1,n:12,seg:2.5,l:[4,3],peso:95,vento:250,c:PANO_DELA},
   {id:'dela',a:'p',dx:-2.5,dy:2,n:8,seg:2.4,l:[3,2],peso:130,vento:210,c:PANO_DELA}];
 const temPano=()=>hist.pano;

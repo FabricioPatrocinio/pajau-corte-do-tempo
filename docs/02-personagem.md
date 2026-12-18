@@ -6,7 +6,9 @@
 
 Sprite próprio, desenhado por `ferramentas/desenhar_pajau.py` (não usa mais o Martial Hero):
 
-- Magro e pálido: terno, calça e gravata pretos, camisa branca por dentro. Cabelo prateado longo, simulado no código.
+- Muito magro, pálido, rosto encovado: falta energia vital, mas ainda é um pouco humano. Terno, calça e gravata pretos, camisa branca por dentro, sobretudo de gola alta até o tornozelo.
+- Cabelo prateado **curto**, jogado para trás até a nuca (pedido do usuário; substitui o longo). Postura inspirada em Vergil e Dante, com desenho próprio.
+- Golpes poderosos e **limpos**: arco fino, fio branco, corpo negro, poucas partículas.
 - **Regra de cor: no Pajau, vermelho é só o pano dela** (a amada). Nada mais nele usa vermelho.
 - O pano estava na lápide e vai até ele na abertura (`hist.pano`).
 - Abas do paletó, barra da camisa e pano são tecido simulado, com peso e vento (`PANOS` em `pajau.js`).
