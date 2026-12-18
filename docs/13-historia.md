@@ -28,10 +28,11 @@ Regra: anotar aqui o que ele disser, com a data, separando o que é dele do que 
 - **Robôs com IA**, com poderes sinistros, como raios e lasers. Também fazem parte desse fim do mundo.
 - **Como contar:** com calma e emoção, descobrindo pouco a pouco. Feito para muita gente jogar.
 
+- **Os três dias são mistério (decidido):** o velho diz que o enterrou há três dias, mas os relatos na estrada chegam ao dia 9. É de propósito. Não corrigir, não explicar; no máximo alguém estranha a conta.
+
 **Perguntas em aberto (propostas do Claude, decidir com o usuário)**
 
 - A morte dele foi a causa ou só coincidiu? "Tudo indica" é mais forte que uma resposta: cada pessoa pode contar uma data que bate com o enterro, sem ninguém ligar os pontos.
-- Datas: o velho diz que o enterrou há **três dias**, mas os relatos na estrada já vão até o **dia 9**. Ou um dos dois muda, ou a diferença vira pista (o tempo parou, como o sol). Hoje está sem explicação.
 - Os robôs: máquinas de guerra dos homens que passaram a caçar gente, ou coisa dos demônios? De que lado estão? Um primeiro sinal leve, antes de aparecerem, pode ser uma carcaça metálica queimada na estrada ou um feixe de luz reto demais no horizonte.
 - O sol parado na beira do mundo termina de cair quando Pajau arranca a espada (proposta já no jogo, ligada à cena do pôr do sol). Combina com a acusação do Luzeiro: "Cortou a lua e esqueceu".
 
