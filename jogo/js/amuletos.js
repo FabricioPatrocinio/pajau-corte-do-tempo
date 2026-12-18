@@ -7,7 +7,7 @@ const VIDA0=6,ULT_MAX=3;
 const amuletos=[];
 const AMULETO={
   patua:{nome:'PATUÁ DE CORPO FECHADO',cor:'#ffb45e',tons:['#fff0c8','#ffb45e','#7a4a1e'],pega(){pj.hpMax++;pj.hp=pj.hpMax;return'+1 DE VIDA';},falas:['PATUÁ. ALGUÉM COSTURAVA ISSO PRA MIM.','OUTRO. QUANTO MEDO ESSA GENTE TINHA.']},
-  lasca:{nome:'LASCA DA LUA',cor:'#b9c4ff',tons:['#ffffff','#b9c4ff','#5a4fc0'],pega(){ult.max=Math.min(ULT_MAX,ult.max+1);ult.cd=0;return`R AGORA TEM ${ult.max*2} CORTES`;},falas:['UM PEDAÇO DA LUA. CORTA SÓ DE OLHAR.','A ESPADA PUXA ISSO. COMO SE FOSSE DELA.']}};
+  lasca:{nome:'LASCA DA LUA',cor:'#b9c4ff',tons:['#ffffff','#b9c4ff','#5a4fc0'],pega(){ult.max=Math.min(ULT_MAX,ult.max+1);ult.cd=0;return`O  R  CHEGA AO ESTÁGIO ${tetoR()}`;},falas:['UM PEDAÇO DA LUA. CORTA SÓ DE OLHAR.','A ESPADA PUXA ISSO. COMO SE FOSSE DELA.']}};
 function zeraAmuletos(){amuletos.length=0;pj.hpMax=VIDA0;ult.max=1;hist.pegos={patua:0,lasca:0};}
 function soltaAmuleto(x,tipo,z=30){amuletos.push({x,z,tipo,vz:190,t:0});const c=AMULETO[tipo].tons;for(let i=0;i<20;i++){const a=rand(TAU),v=rand(30,150);solta(x,chao(x)-z,Math.cos(a)*v,Math.sin(a)*v,rand(.3,.8),c,{a:.93,risco:1});}}
 // cada golpe arranca palha; no fim ele se desmancha e solta o que escondia

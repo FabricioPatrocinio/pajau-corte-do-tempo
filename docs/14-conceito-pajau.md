@@ -61,7 +61,7 @@ Animação de estudo: [pajau-embainhar.gif](conceitos/pajau-embainhar.gif), feit
 
 **Proposta do Claude para a história:** perto de gente, o botão de ataque não saca. Ele só segura o cabo, e a mão treme.
 
-## Ultimate por estágios (pedido do usuário; números são proposta)
+## Ultimate por estágios (feito em 2026-12-18; valores finais em `docs/04-ult.md`)
 
 O estágio sobe com combos e acertos sem sofrer dano. Nome provisório do medidor: **Fome da espada**.
 

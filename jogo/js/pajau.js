@@ -22,13 +22,13 @@ const laminas=[],apoiado=()=>pj.z<=0||!!pj.piso,peY=()=>chao(pj.x)-pj.z;
 function iniciaGolpe(i){const contra=pj.contra>0&&i>=0;pj.golpe=contra?CONTRA:i<0?AEREO:GOLPES[i];if(contra){pj.contra=0;fx.lento=.2;grito('CONTRA-CORTE','#9fe8ff');sfx.perfeita();i=3;}pj.combo=i<0?-1:i;pj.est='golpe';pj.t=0;pj.bateu=false;pj.arcoFeito=false;fila.golpe=0;
   const ix=eixo();if(!(pj.olha>0))pj.f=ix||(rato.x+cam.x>=pj.x?1:-1);}
 const eixo=()=>hist.trava?0:(teclas.KeyD||teclas.ArrowRight?1:0)-(teclas.KeyA||teclas.ArrowLeft?1:0);
-function fereHeroi(dir,e=null){if(pj.hp<=0||ultAtiva()||pj.imune>0)return false;if(apara(dir,e))return true;pj.piso=null;pj.hp--;conta.golpes++;if(pj.hp<=0)conta.mortes++;pj.imune=1;pj.est=pj.hp>0?'dor':'morto';pj.t=0;pj.vx=dir*150;pj.vz=90;pj.z=Math.max(pj.z,.1);estilo.v*=.4;
+function fereHeroi(dir,e=null){if(pj.hp<=0||ultAtiva()||pj.imune>0)return false;if(apara(dir,e))return true;pj.piso=null;pj.hp--;perdeFome();conta.golpes++;if(pj.hp<=0)conta.mortes++;pj.imune=1;pj.est=pj.hp>0?'dor':'morto';pj.t=0;pj.vx=dir*150;pj.vz=90;pj.z=Math.max(pj.z,.1);estilo.v*=.4;
   bate(.09,5,dir);sfx.dor();for(let i=0;i<12;i++)solta(pj.x,chao(pj.x)-pj.z-28,dir*rand(20,160),rand(-110,20),rand(.2,.5),['#ff8fa0','#e0283f','#5c0f22'],{g:380,risco:1});return true;}
 function acerta(gp){let n=0,matou=false;const y=pj.z;for(const e of inimigos){const d=(e.x-pj.x)*pj.f;if(vivo(e)&&d>-16&&d<gp.alc+e.T.corpo*.6&&(Math.abs(e.z-y)<54||(!apoiado()&&e.z<y&&y-e.z<e.T.alt*2+40))){if(toqueVale()&&emAtaque(e)){instante(e);return 1;}n+=fere(e,{dano:gp.dano,dir:pj.f,ang:gp.ang,kb:gp.kb,forca:gp.forca,sobe:gp.final?130:gp.nome==='saque'?50:0,para:gp.final?.11:.06})?1:0;if(!vivo(e))matou=true;}}if(gp===CONTRA&&matou)abreCorrente();return n;}
 function passoHeroi(dt){
   if(hist.trava||!hist.espada)for(const k in fila)if(hist.trava||(k!=='pulo'&&k!=='desce'))fila[k]=0;
-  for(const k in fila)fila[k]=Math.max(0,fila[k]-dt);pj.desce=Math.max(0,pj.desce-dt);passoDuelo(dt);passoIaido(dt);pj.t+=dt;pj.clk+=dt;pj.olha=Math.max(0,(pj.olha||0)-dt);pj.paira=apoiado()?0:Math.max(0,(pj.paira||0)-dt);zomba=Math.max(0,zomba-dt);pj.imune=Math.max(0,pj.imune-dt);pj.esqCd=Math.max(0,(pj.esqCd||0)-dt);pj.brota=Math.max(0,(pj.brota||0)-dt);
-  if(pj.est!=='golpe'){pj.janela-=dt;if(pj.janela<=0&&pj.combo>=0){pj.combo=-1;if(pj.est==='livre')encaixa(.6);}}
+  for(const k in fila)fila[k]=Math.max(0,fila[k]-dt);pj.desce=Math.max(0,pj.desce-dt);passoDuelo(dt);passoIaido(dt);passoGuarda(dt);passoFome(dt);pj.t+=dt;pj.clk+=dt;pj.olha=Math.max(0,(pj.olha||0)-dt);pj.paira=apoiado()?0:Math.max(0,(pj.paira||0)-dt);zomba=Math.max(0,zomba-dt);pj.imune=Math.max(0,pj.imune-dt);pj.esqCd=Math.max(0,(pj.esqCd||0)-dt);pj.brota=Math.max(0,(pj.brota||0)-dt);
+  if(pj.est!=='golpe'){pj.janela-=dt;if(pj.janela<=0&&pj.combo>=0){pj.combo=-1;if(pj.est==='livre')terminaCombo(.5);}}
   const ix=eixo(),noChao=apoiado(),livre=pj.est==='livre',cancela=pj.est==='golpe'&&pj.t>pj.golpe.prep+pj.golpe.ativo;
   if(pj.est==='morto'){pj.vx*=Math.pow(.02,dt);if(pj.t>2.1)recomeca();}
   else if(pj.est==='cova'||pj.est==='pega')pj.vx=0;
@@ -43,13 +43,14 @@ function passoHeroi(dt){
     if(pj.arcoFeito&&!pj.bateu&&pj.t>=G.prep+.025){pj.bateu=true;if(acerta(G)&&!noChao){pj.arEsq=true;pj.esqCd=0;pj.paira=Math.max(pj.paira,.2);pj.vz=Math.max(pj.vz,0);}if(G.final&&!pj.piso){const x=pj.x+pj.f*62;poeira(x,chao(x),18);fx.ondas.push({x,y:chao(x),r:40,l:.35,L:.35,c:'#cfe2ff',ach:.16});for(let i=0;i<12;i++)solta(x+rand(-22,22),chao(x),rand(-40,40),rand(-190,-60),rand(.3,.6),['#a98a84','#5c3d4b'],{g:520,s:2});fx.treme=Math.max(fx.treme,3);sfx.peso();}}
     if(pj.arcoFeito)pj.vx*=Math.pow(.006,dt);
     if(fila.golpe>0&&pj.t>=G.liga&&!G.ar&&!G.final)iniciaGolpe(noChao?pj.combo+1:-1);
-    else if(pj.t>=G.prep+G.ativo+G.rec||(G.ar&&noChao&&pj.t>.1)){pj.est='livre';pj.janela=G.final||G.ar?0:.42;if(G.final)pj.combo=-1;if(G.final||G.ar)encaixa(.7);}}
+    else if(pj.t>=G.prep+G.ativo+G.rec||(G.ar&&noChao&&pj.t>.1)){pj.est='livre';pj.janela=G.final||G.ar?0:.42;if(G.final)pj.combo=-1;if(G.final||G.ar)terminaCombo(.6);}}
   if(livre||pj.est==='livre'){const alvo=ix*132;pj.vx=lerp(pj.vx,alvo,1-Math.pow(noChao?.00001:.004,dt));if(Math.abs(pj.vx)<2)pj.vx=0;if(ix&&!(pj.olha>0))pj.f=ix;}
   if(pj.est==='livre'||cancela){
-    if(fila.defesa>0&&noChao&&pj.guarda>=1){fila.defesa=0;pj.est='defesa';pj.t=0;pj.f=rato.x+cam.x>=pj.x?1:-1;const p=inimigos.filter(e=>vivo(e)&&(e.est==='aviso'||e.est==='ataca')).sort((a,b)=>Math.abs(a.x-pj.x)-Math.abs(b.x-pj.x))[0];if(p)pj.f=p.x>pj.x?1:-1;}
+    if(fila.defesa>0&&noChao&&pj.guarda>=1){fila.defesa=0;pj.est='defesa';pj.t=0;aura(.24,.82);pj.f=rato.x+cam.x>=pj.x?1:-1;const p=inimigos.filter(e=>vivo(e)&&(e.est==='aviso'||e.est==='ataca')).sort((a,b)=>Math.abs(a.x-pj.x)-Math.abs(b.x-pj.x))[0];if(p)pj.f=p.x>pj.x?1:-1;}
     else if(fila.desce>0&&pj.piso){fila.desce=0;pj.piso=null;pj.z-=1;pj.vz=-40;pj.desce=.16;pj.est='livre';}
     else if(fila.esquiva>0&&pj.esqCd<=0&&(noChao||pj.arEsq)){fila.esquiva=0;preparaTele(ix);if(pj.alvoT)fila.pulo=0;some();if(noChao)poeira(pj.x,peY(),8,pj.rumo);sopraCapim(pj.x,50,pj.rumo*5);}
     else if(fila.pulo>0&&noChao){fila.pulo=0;pj.est='livre';pj.vz=305;pj.piso=null;pj.z=Math.max(0,pj.z)+.1;sfx.pulo();poeira(pj.x,peY(),6);}
+    else if(pj.est==='livre'&&fila.lamina>0&&gua.convite>0&&noChao){comecaGuarda('calma');}
     else if(pj.est==='livre'&&fila.lamina>0&&iai.cd<=0)iniciaIaido();
     else if(pj.est==='livre'&&fila.golpe>0&&!laminas.length)iniciaGolpe(noChao?(pj.combo+1)%4:-1);}        // corte próximo espera a lâmina sumir (decisão da V12)
   const z0=pj.z,c0=chao(pj.x);
@@ -78,6 +79,7 @@ function eco(L){fx.ecos.push({x:pj.x,y:chao(pj.x)-pj.z,f:pj.f,anim:pj.anim,q:pj.
 function escolheQuadro(){let a='Idle',q=(pj.clk*8|0)%8;
   if(pj.est==='morto'){a='Death';q=Math.min(5,pj.t*7|0);}else if(pj.est==='dor'){a='Take Hit';q=Math.min(3,pj.t*14|0);}else if(pj.est==='esquiva'){a='Run';q=2;}
   else if(pj.est==='iaido'){const t=iai.t-IAI.saca;[a,q]=t<0?['Attack1',2]:t<IAI.corta+IAI.segura?SAQUES[iai.i]?.q||['Attack1',4]:iai.t<IAI.clique?['Attack1',5]:['Attack1',1];}
+  else if(pj.est==='guarda'){a='Attack1';q=gua.t<GUA[gua.modo].clique?5:1;if(gua.t>=GUA[gua.modo].clique){a='Idle';q=0;}}
   else if(pj.est==='golpe'){const G=pj.golpe;[a,q]=G.q[pj.t<G.prep?0:pj.t<G.prep+G.ativo?1:2];}
   else if(pj.est==='cova'){const t=hist.t;a='Ajoelha';q=t<COVA.dor?0:(t*4|0)%4;if(t>COVA.levanta){a='Idle';q=0;}}else if(pj.est==='pega'){a='Attack2';q=0;}else if(pj.est==='pose'){a='Attack1';q=5;}else if(pj.est==='defesa'){a='Attack1';q=3;}
   else if(!apoiado()){a=pj.vz>0?'Jump':'Fall';q=(pj.clk*8|0)%2;}else if(Math.abs(pj.vx)>25){a='Run';q=(pj.clk*13|0)%8;}pj.anim=a;pj.q=q;}
@@ -118,7 +120,7 @@ function desenhaHeroi(cx){const x=pj.x-cx,y=chao(pj.x)-pj.z,k=pj.piso?.8:clamp(1
   if(pj.imune>0&&pj.esqCd<=0&&pj.hp>0&&!ultAtiva()&&(amb.t*18|0)%2)g.globalAlpha=.45;
   const m=ancora('m');let esp=null;                                       // espada: na mão só durante o golpe; parada, fica na bainha
   if(pj.est==='golpe'&&!ultAtiva()){const G=pj.golpe,A=G.a;if(pj.t<G.prep){esp=A.a0+A.rot;if(G.final&&pj.t>.1)luz(m[0]-cx+Math.cos(esp)*50*pj.f,m[1]+Math.sin(esp)*50,12,'#9fc0ff',.8);}else esp=lerp(A.a0,A.a1,outCubic((pj.t-G.prep)/A.L/.42))+A.rot;}                  // a lâmina segue a mesma curva da cabeça do arco
-  const ia=pj.est==='iaido'?laminaIaido():null;if(ia)esp=ia.e;if(pj.est==='pose')esp=.25;if(pj.est==='pega')esp=-1.25;if(pj.est==='defesa'){esp=-1.2;const a=m[0]-cx+pj.f*10;if(pj.t<DUELO.perfeita)luz(a,m[1]-14,26,'#ff8fd0',.8);}
+  const ia=pj.est==='iaido'?laminaIaido():pj.est==='guarda'?laminaGuarda():null;if(ia)esp=ia.e;if(pj.est==='pose')esp=.25;if(pj.est==='pega')esp=-1.25;if(pj.est==='defesa'){esp=-1.2;const a=m[0]-cx+pj.f*10;if(pj.t<DUELO.perfeita)luz(a,m[1]-14,26,'#ff8fd0',.8);}
   if(pj.contra>0)luz(x,y-26,30,'#5cc8ff',.5+.3*Math.sin(amb.t*30));
   const buraco=pj.est==='cova'&&pj.z<0;if(buraco){g.save();g.beginPath();g.rect(x-40,-TOPO,80,chao(pj.x)+TOPO-1);g.clip();}       // ainda dentro da terra
   const ang=esp===null?0:pj.f>0?esp:Math.PI-esp,frente=esp!==null&&(!!ia||(pj.t>=(pj.golpe?.prep||0)&&pj.est==='golpe'));

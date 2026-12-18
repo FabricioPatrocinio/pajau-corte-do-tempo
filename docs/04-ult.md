@@ -6,6 +6,23 @@ Sensação do corte: limpo, preciso e elegante, na pegada dos cortes do Vergil (
 
 A ult começa com a espada embainhada. A implementação simplificada da V10 serve apenas de referência; a sequência abaixo registra o comportamento atual da V12 e os pontos que ainda podem ser refinados.
 
+## Estágios e espadas negras (em `jogo/`, 2026-12-18)
+
+Vale sobre o texto da V12 abaixo. Código em `jogo/js/fome.js`; números na tabela `FOME`.
+
+| Estágio | Pontos | Segurar R | O que sai |
+|---|---|---|---|
+| 1 Quieta | 0 | toque | 2 cortes |
+| 2 Inquieta | 8 | 0,68 s | 4 cortes + 3 espadas negras do céu |
+| 3 Acordada | 18 | 1,30 s | 6 cortes + 6 espadas |
+| 4 Faminta | 30 | 1,85 s | 6 cortes + 10 espadas + finalização de cada monstro |
+
+- **Sobe:** acerto +1; golpe diferente do anterior +1 extra; encaixe no ritmo +2; defesa perfeita, Instante e revide +3; guardar com calma +6.
+- **Desce:** levar dano derruba um estágio; fora de luta, esvazia devagar depois de 8 s; usar o R zera.
+- **Teto:** lascas da lua. Sem lasca vai até o 2, com uma até o 3, com duas até o 4 (simplifica a proposta do `docs/14`, que abria o 4 ao vencer o Luzeiro).
+- **Na tela:** a bainha brilha, vaza luz e solta raios conforme o estágio; quatro marcas ao lado do R.
+- **Finalizações (`FINAL`):** lobo aberto ao meio no ar; cangaceiro em fatias; penitente em cruz, com a porta; carpideira se desfaz para cima. O Luzeiro só recebe o dano das espadas, sem finalização própria ainda.
+
 ## Comportamento implementado na V12
 
 1. **Concentração:** segurar R interrompe o tempo do cenário e carrega a ult. O cursor atualiza a direção enquanto Pajau prepara a espada.

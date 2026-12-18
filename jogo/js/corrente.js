@@ -13,7 +13,7 @@ function avancaCorrente(){const e=corr.alvo,d=e.x>=pj.x?1:-1,x0=pj.x,z0=pj.z;pj.
   for(let i=0;i<8;i++){const k=i/8,x=lerp(x0,pj.x,k);fx.ecos.push({x,y:chao(x)-lerp(z0,pj.z,k),f:d,anim:'Attack1',q:4,l:.16+i*.05,L:.5});}
   Object.assign(clarao,{t:.3,x:(x0+e.x)/2,y,a:(corr.n%2?-1:1)*.14});e.marca=true;e.est='dor';e.t=0;e.vx=0;e.corteA=(corr.n%2?1:-1)*(.35+acaso(corr.n)*.5);corr.vit.push(e);corr.n++;
   for(let i=0;i<22;i++){const a=rand(TAU),v=rand(80,340);solta(e.x,y,Math.cos(a)*v,Math.sin(a)*v,rand(.15,.45),['#ffffff','#ffe9a8','#b48aff'],{g:160,risco:1});}
-  sfx.instante();somaEstilo(45);fx.treme=Math.max(fx.treme,4);grito('INSTANTE  x'+(corr.n+1),'#ffe9a8');if(!acendeAlvo())fechaCorrente();}
+  sfx.instante();somaEstilo(45);ganhaFome('corrente'+corr.n,1);fx.treme=Math.max(fx.treme,4);grito('INSTANTE  x'+(corr.n+1),'#ffe9a8');if(!acendeAlvo())fechaCorrente();}
 function fechaCorrente(){corr.on=false;corr.alvo=null;corr.solta=corr.vit.length?CORR.solta:0;pj.est='pose';pj.t=0;pj.vx=0;for(const k in fila)fila[k]=0;if(corr.vit.length>1)fala(sorte(['NENHUM DE VOCÊS VIU.','CONTEM QUANTOS SOBRARAM.','AINDA ESTÃO DE PÉ. POR POUCO.']));}
 // dt é o tempo real: o mundo fica lento, o anel não. Devolve quanto o mundo anda.
 function passoCorrente(dt){corr.veu=clamp(corr.veu+(corr.on||corr.solta>0?dt*7:-dt*4),0,1);

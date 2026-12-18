@@ -10,7 +10,7 @@ const SAQUES=[
   {nome:'de volta',q:['Attack2',4],eixo:-.22,L:36,ang:.15,a0:-.6,a1:2.5,arcos:[{dx:6,dy:-27,rx:84,ry:18,rot:.14,a0:-1.1,a1:2.7,e:.66,L:.24}]},
   {nome:'cruz',q:['Attack2',4],eixo:.8,L:34,ang:.8,cruz:true,final:true,a0:-2.3,a1:1,arcos:[{dx:8,dy:-27,rx:74,ry:56,rot:.2,a0:-2.5,a1:1.1,e:.4,L:.3},{dx:8,dy:-27,rx:74,ry:56,rot:-.2,a0:2.2,a1:-1.3,e:.4,L:.34}]}];
 const iai={i:-1,nivel:0,t:0,cd:0,janela:0,quer:false,foi:0,brilho:0};
-function iniciaIaido(){const perfeito=iai.ritmo;iai.i=iai.janela>0||pj.est==='iaido'?(iai.i+1)%SAQUES.length:0;if(iai.i===0)iai.nivel=0;if(perfeito&&iai.i>0){iai.nivel=Math.min(2,iai.nivel+1);feito('violeta');somaEstilo(22);sfx.brilho();}
+function iniciaIaido(){const perfeito=iai.ritmo;iai.i=iai.janela>0||pj.est==='iaido'?(iai.i+1)%SAQUES.length:0;if(iai.i===0)iai.nivel=0;if(perfeito&&iai.i>0){iai.nivel=Math.min(2,iai.nivel+1);feito('violeta');somaEstilo(22);ganhaFome('',2);sfx.brilho();}
   Object.assign(iai,{t:0,quer:false,ritmo:false,foi:0});pj.est='iaido';pj.t=0;pj.f=rato.x+cam.x>=pj.x?1:-1;fila.lamina=0;toca('saque',.45,1.5);}
 aoApertar.push(c=>{if(c!=='Mouse2'||pj.est!=='iaido')return;iai.quer=true;iai.ritmo=Math.abs(iai.t-IAI.clique)<=IAI.ritmo;});
 function passoIaido(dt){iai.brilho=Math.max(0,iai.brilho-dt);
@@ -22,7 +22,7 @@ function passoIaido(dt){iai.brilho=Math.max(0,iai.brilho-dt);
   if(iai.t>=I.clique){if(iai.quer)iniciaIaido();else if(iai.t>I.clique+I.ritmo){pj.est='livre';iai.janela=I.espera;}}}
 const bocaBainha=()=>{return ancora('s');};
 // clac: faísca na boca da bainha. Também fecha o combo do botão esquerdo.
-function encaixa(f=1){iai.brilho=.16*f;sfx.encaixa(f);const[x,y]=bocaBainha();for(let i=0;i<7*f;i++)solta(x,y,pj.f*rand(10,90),rand(-70,20),rand(.12,.3),['#ffffff','#e2bd6c','#8a5cff'],{g:200,risco:1});}
+function encaixa(f=1,calma=false){iai.brilho=.16*f;sfx.encaixa(f,calma);const[x,y]=bocaBainha();for(let i=0;i<7*f;i++)solta(x,y,pj.f*rand(10,90),rand(-70,20),rand(.12,.3),['#ffffff','#e2bd6c','#8a5cff'],{g:200,risco:1});}
 function lancaOnda(S){const x=pj.x+pj.f*14,y=peY()-28;let dx=rato.x+cam.x-x,dy=rato.y+cam.y-y;if(dx*pj.f<12)dx=12*pj.f;const a=Math.atan2(clamp(dy,-Math.abs(dx)*1.6,Math.abs(dx)*1.6),dx),v=S.final?560:500;
   laminas.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,a,l:.46,r:[],S,n:S.final?Math.max(1,iai.nivel):iai.nivel});}
 function acertaOnda(l,e){const d=l.vx<0?-1:1;fere(e,{dano:0,dir:d,ang:d>0?l.a:Math.PI-l.a,kb:0,forca:1.1,para:.03});abreSelo(e.x,meioY(e)-4,l.n,l.S.ang*d,l.S.cruz);}
