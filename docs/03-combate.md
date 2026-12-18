@@ -22,6 +22,14 @@
 - Ao sacar, sai uma energia da bainha/lâmina (efeito a definir: faísca, onda roxa, rastro).
 - Lâmina reduzida para 0,95 (bainha acompanha) para o braço alcançar o saque de forma realista.
 
+## Reação aos golpes
+
+- Todo golpe gera reação no outro: recuo visível, atordoamento curto (hitstun) e som/efeito de impacto.
+- Pulo existe no duelo: serve pra esquivar, passar por cima de golpes baixos e atacar de cima.
+- Colisão entre personagens: eles se empurram e não atravessam um ao outro.
+- Efeitos por golpe/poder: empurrão (joga o outro pra longe), lentidão ou só dano.
+- Pajau: foco em dano puro e alto, sem empurrão nem lentidão. Compensa com risco (golpes que exigem timing).
+
 ## Timing dos golpes
 
 O timing do combo do protótipo v5 precisa melhorar. Regras para os próximos:
