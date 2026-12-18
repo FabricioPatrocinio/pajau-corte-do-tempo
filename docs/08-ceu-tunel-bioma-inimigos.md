@@ -79,7 +79,8 @@ A V10 recebe esses controles em um recorte simples para testar resposta e legibi
 - Botão direito: corte de energia em forma de lâmina, lançado na direção do cursor, com intervalo entre disparos e colisão com o cenário.
 - Inimigo de teste: sombra de silhueta escura e olhos roxos, com quatro pontos de vida e reaparecimento após ser derrotada.
 - O inimigo fica parado neste primeiro recorte; a etapa valida controle, alcance, leitura do acerto e feedback visual antes de adicionar comportamento de combate.
-- A ultimate em R captura a direção do cursor ao ser ativada. Seu corte e sua área de acerto percorrem uma faixa de até 112 unidades, com largura de 11 unidades para cada lado da linha de mira.
+- A ultimate em R captura a direção do cursor ao ser ativada. A cena escurece durante o congelamento e o corte aparece como uma lâmina estreita, não como um feixe de luz. O alcance é 112 unidades, com faixa de acerto de 4,5 unidades para cada lado da mira.
+- O corte à distância do botão direito também aparece como uma lâmina curta e pontuda, com corpo escuro e fio metálico claro, em vez de uma esfera.
 
 O ritmo visual busca a ação estilosa das referências já discutidas, com animações próprias para o Pajau. O protótipo não replica movimentos ou efeitos específicos de outros jogos.
 
