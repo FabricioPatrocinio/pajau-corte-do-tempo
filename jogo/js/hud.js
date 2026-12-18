@@ -2,7 +2,7 @@
 'use strict';
 const estilo={v:0,mostra:0,r:-1,pop:0},PATENTES=[[20,'BOM','#9a90c0'],[70,'MASSA','#c8bcff'],[130,'BRABO','#ff4d62'],[200,'ARRETADO','#ff9a4d'],[270,'LENDÁRIO','#ffd25a']];
 function somaEstilo(v){estilo.v=Math.min(330,estilo.v+v);estilo.mostra=3;}
-const LUGARES=[[0,'COVA SEM DONO'],[580,'CARNAUBAL'],[1500,'CASA DE TAIPA'],[1960,'IGREJA DO ÚLTIMO SINO'],[2440,'ESTRADA DA FUGA'],[3440,'LAJEDO DA QUEDA'],[3960,'BOCA DO TEMPO'],[4300,'ESTRADA DAS VELAS'],[6860,'RUA DAS CRUZES DE GIZ'],[7790,'CAPELA DE SANTA LUZIA']];
+const LUGARES=[[0,'COVA SEM DONO'],[580,'CARNAUBAL'],[1500,'CASA DE TAIPA'],[1960,'IGREJA DO ÚLTIMO SINO'],[2440,'ESTRADA DA FUGA'],[3440,'LAJEDO DA QUEDA'],[3960,'A NÉVOA'],[4300,'ESTRADA DAS VELAS'],[6860,'RUA DAS CRUZES DE GIZ'],[7790,'CAPELA DE SANTA LUZIA']];
 const hud={lugar:-1,t:9,hpL:6,ajuda:0};
 function passoHud(dt){estilo.v=Math.max(0,estilo.v-dt*14);estilo.mostra=Math.max(0,estilo.mostra-dt);estilo.pop=Math.max(0,estilo.pop-dt);let r=-1;PATENTES.forEach((p,i)=>{if(estilo.v>=p[0])r=i;});if(r>estilo.r)estilo.pop=.18;estilo.r=r;
   hud.hpL=lerp(hud.hpL,pj.hp,1-Math.pow(.05,dt));hud.t+=dt;let l=0;LUGARES.forEach((p,i)=>{if(pj.x>=p[0])l=i;});if(jogo.comecou&&l!==hud.lugar){hud.lugar=l;hud.t=0;}hud.ajuda=Math.max(0,hud.ajuda-dt);}

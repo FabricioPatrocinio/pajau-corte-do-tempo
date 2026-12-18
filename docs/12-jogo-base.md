@@ -200,6 +200,10 @@ Pedido do usuário: som mais pesado contra chefes, cenas mais lentas e cinematog
 - **Vibração:** `vibra([atraso,forte,fraco,duração],...)` toca uma sequência; `vibraSempre(forte,fraco)` mantém enquanto a cena pede. O tremor comum continua igual fora disso.
 - Próximos chefes devem reutilizar `abalo`, `metal`, `vibra` e as faixas (`cine`).
 
+## Névoa entre capítulos (2026-12-18)
+
+Decisão do usuário: nada de portal. A estrada some na névoa, Pajau entra andando e sai em outra parte do mapa. Código em `bruma.js`: `desenhaBanco` (barranco de névoa no fim do cap. 1 e começo do cap. 2), `entraNaBruma(dir)` (cena de saída, usada também no fim do cap. 2). Os dois túneis de pedra e a luz roxa da Boca do Tempo saíram. Todo capítulo novo deve começar e terminar assim.
+
 ## Próximos passos sugeridos, em ordem
 
 1. Feedback do usuário: janelas do Instante e do brilho, dificuldade, ritmo das falas. O violeta com três extensões limpa a igreja inteira; avaliar se é recompensa justa.

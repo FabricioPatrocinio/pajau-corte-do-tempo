@@ -14,6 +14,9 @@
 - **Espantalhos guardam amuletos** que aumentam a vida ou os cortes da ult. As lascas da lua são proposta: pedaços que caíram quando ela foi cortada.
 - O protagonista foi enterrado de roupa social; com a espada, as coisas começam a fazer sentido.
 
+- **Pé no chão (2026-12-18):** sem viagem. São demônios que começaram um fim do mundo, e muita coisa ainda não se sabe. Passagem entre lugares é névoa, nunca portal.
+- **Chefes são demônios:** quando falam, dizem besteira e mentira. Nada do que dizem confirma a história, nem o que parece verdade.
+
 ## Capítulo 1 implementado (falas e detalhes são proposta do Claude, ajustar com o usuário)
 
 1. **Cova sem dono:** chuva leve, neblina e raios. O chão se abre, ele sai da cova de terno e cai de joelhos: "Dói. Mas não é no corpo." A lápide tem o nome dele. Um pano vermelho está preso nela; o vento o leva até o pescoço dele. "Esse pano... ainda tem o cheiro de alguém." Ao pegar a espada, três raios descem.
@@ -21,7 +24,7 @@
 3. **Casa de taipa:** uma voz atrás da porta avisa que as bestas seguem a luz e que todos correram para a igreja.
 4. **Igreja do Último Sino:** primeira luta, com barreira de sombras. Depois, um senhor velho (decisão do usuário) reconhece o rosto: "Eu mesmo te enterrei, três dias atrás." Ele viu uma moça desconhecida no enterro, levando um pano: "Mas não era assim." Ele não explica. Ninguém a viu depois.
 5. **Estrada da Fuga:** pertences largados, mais bestas. Ele reconhece o corte na lua.
-6. **Boca do Tempo:** abre quando a estrada fica limpa. O pano muda de lado e puxa para dentro. Do outro lado, alguém chama o nome dele.
+6. **A névoa** (antes, Boca do Tempo): desce até a estrada quando o Luzeiro morre. O pano puxa para lá; Pajau entra andando e some. Alguém chama o nome dele.
 
 **Lembranças que escapam** (a tela pulsa com a dor): o cheiro de café sem saber quem fazia; não sentir frio nem fome, só falta; alguém que o esperava em casa e não tem rosto; "O que foi que eu virei?"
 
@@ -48,7 +51,7 @@ Quatro relatos de fugitivos ficam em lugares altos. O último diz: "Vi um homem 
 | Carnaubal | O pano tem uma mancha que não é de terra |
 | Igreja | Uma moça que ninguém conhecia estava no enterro; ela levava um pano que "não era assim" |
 | Luzeiro | "Pergunta de quem é o sangue nesse pano." Primeira vez que alguém diz sangue |
-| Boca do Tempo | O pano puxa para dentro, sem explicação |
+| Névoa | O pano puxa para dentro, sem explicação |
 | Capítulo 2 | Uma moça passou com sangue na manga, talvez nem dela. Disse o nome na capela, e ninguém consegue guardá-lo: é a Menina Esquecida |
 | Capítulo 3 | **O pano era branco** (aprovado pelo usuário em 2026-12-18). O velho: "Quando eu vi, ele era branco." O jogador entende sozinho que o vermelho é sangue; ninguém diz de quem. Até lá, nenhuma fala pode dizer que o pano sempre foi vermelho nem adiantar isso |
 

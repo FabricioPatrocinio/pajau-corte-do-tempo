@@ -63,7 +63,7 @@ DICAS.push([5540,6020,'costas','O TELEPORTE ATRAVESSA O INIMIGO: ATAQUE PELAS CO
 const vig={est:'nada',onda:0,fe:10,feV:10,t:0,fila:[],porta:0,golpe:0,estrelas:0};
 const ONDAS=[[[0,'lobo',-1],[.6,'lobo',1],[2.2,'lobo',-1],[4,'cangaceiro',1]],[[0,'penitente',-1],[1,'carpideira',1],[3,'lobo',-1],[4.5,'penitente',1],[7,'lobo',1]],[[0,'cangaceiro',-1],[.4,'cangaceiro',1],[3,'carpideira',-1],[4,'penitente',1],[7,'carpideira',1],[8,'penitente',-1],[10,'lobo',-1],[10.5,'lobo',1]]];
 const naVigia=()=>vig.est==='luta'||vig.est==='pausa';
-function comecaCap2(){hist.cap=2;margem.a=CAP1+180;margem.b=MUNDO;limpa();zeraVisao();povoa();zeraConta();zeraChefe();lamentos.length=0;Object.assign(hist,{cena:'livre',t:0,trava:false,espada:true,pano:true,igreja:true,luta:true,chefe:'vencido',preto:0,abre:0,fim:0,res:null,entra:4.2,pontada:0,aviso:0,marco:0});Object.assign(vig,{est:'nada',onda:0,fe:10,feV:10,t:0,fila:[],porta:0,golpe:0,estrelas:0});
+function comecaCap2(){hist.cap=2;margem.a=CAP1+180;margem.b=MUNDO;limpa();bruma.k=1;zeraVisao();povoa();zeraConta();zeraChefe();lamentos.length=0;Object.assign(hist,{cena:'livre',t:0,trava:false,espada:true,pano:true,igreja:true,luta:true,chefe:'vencido',preto:0,abre:0,fim:0,res:null,entra:4.2,pontada:0,aviso:0,marco:0});Object.assign(vig,{est:'nada',onda:0,fe:10,feV:10,t:0,fila:[],porta:0,golpe:0,estrelas:0});
   for(const[id,x]of GATILHOS)x>CAP1?hist.visto.delete(id):hist.visto.add(id);hist.visto.add('p');for(const r of relatosDo(2))hist.lidos.delete(r[0]);clima.chuva=0;clima.trovoes.length=0;clima.prox=12;mus.trecho=Math.max(mus.trecho,9);pj.x=C2.ini;cam.x=margem.a;hud.lugar=-1;hud.t=9;salva();}
 const MARCOS=[C2.ini,5080,5900,6640,7230,7760];
 function voltaCap2(){if(vig.est!=='nada'){for(let i=inimigos.length-1;i>=0;i--)if(inimigos[i].vigia)inimigos.splice(i,1);Object.assign(vig,{fe:Math.max(6,vig.fe),t:0,golpe:0});if(naVigia())comecaOnda();return 8000;}
@@ -91,7 +91,7 @@ function passoCenas2(dt){const t=hist.t,uma=(id,q,f)=>{if(t>=q&&!hist.visto.has(
     if(hist.visto.has('am2')&&!legendas.length)uma('am3',0,()=>{hist.t=20;hist.pontada=1.5;sfx.pulso();lembra();fala('NEM EM MIM.');hist.nome=3.5;});
     uma('am4',24,()=>{diz(EU,'ELA FOI PRA ONDE?',2);diz(CRIANCA,'PRA ONDE AS ESTRELAS TÃO CAINDO.',3.4);});
     if(hist.visto.has('am4')&&!legendas.length)uma('am5',0,()=>{hist.t=40;hist.cena='estrelas';vig.estrelas=.01;sfx.cometa();});return true;}
-  if(hist.cena==='estrelas'){vig.estrelas+=dt;if(vig.estrelas<3)fx.treme=Math.max(fx.treme,vig.estrelas);uma('es1',41.6,()=>{sfx.trovao(.7,-.6);raioNoCeu(false,true);});uma('es2',43,()=>sfx.trovao(.5,.6));uma('es3',43.6,()=>diz(EU,'NÃO ERA UMA. ERAM TODAS.',3.6));if(hist.visto.has('es3')&&!legendas.length){hist.cena='fim';hist.fim=0;fechaCapitulo();}return true;}
+  if(hist.cena==='estrelas'){vig.estrelas+=dt;if(vig.estrelas<3)fx.treme=Math.max(fx.treme,vig.estrelas);uma('es1',41.6,()=>{sfx.trovao(.7,-.6);raioNoCeu(false,true);});uma('es2',43,()=>sfx.trovao(.5,.6));uma('es3',43.6,()=>diz(EU,'NÃO ERA UMA. ERAM TODAS.',3.6));if(hist.visto.has('es3')&&!legendas.length)entraNaBruma(-1);return true;}
   return false;}
 aoApertar.push(c=>{if(['KeyF','KeyM','KeyT','KeyD','KeyA','KeyH'].includes(c)||!jogo.comecou)return;if(hist.cena==='fim'&&hist.cap===1&&hist.fim>4.8){comecaCap2();for(const k in fila)fila[k]=0;}
   else if(['porta','amem','estrelas'].includes(hist.cena)&&legendas.length&&legendas[0].t>.5)legendas.shift();});

@@ -109,7 +109,7 @@ cruzeiro(q,560-18,pe(542));desenhaTumulo(q,TUMULO);
   for(const[x,l,a]of[[770,17,12],[935,11,8],[1420,21,15],[1665,17,13],[1960,20,14],[3450,33,39],[3420,20,20],[3560,15,5],[3655,24,7],[3900,20,6],[3972,24,26]])pedra(q,x,pe(x),l,a,n);
   for(const x of[610,1990,2590,2990,3180])ossada(q,x,pe(x));
   for(const x of[2460,2760,3055,3472]){const b=pe(x);R(q,x,b-7,11,7,'#5c3d4b');R(q,x,b-7,11,1,'#a98a84');R(q,x+4,b-9,3,2,'#3a2a38');R(q,x+15,b-4,7,4,'#43324b');linha(q,x+24,b,x+31,b-5,'#7a5c4a');}             // trouxas largadas na fuga
-  tunel(q,TX,pe(TX),n);tunel(q,CAP1+214,pe(CAP1+214),n);mundoDois(q,pe,n,r);
+  mundoDois(q,pe,n,r);
   // solo
   for(let x=0;x<MUNDO;x++){const y0=Math.round(chao(x));for(let y=y0;y<H;y++){const p=y-y0,v=n(x/13,y/4.5),k=p/46+(v-.5)*.5+(dither(x,y)-.5)*.16;
       let cor=k<.1?'#4e3040':k<.3?'#3a2233':k<.55?'#281828':k<.8?'#1a101d':'#0e0914';
@@ -122,12 +122,6 @@ cruzeiro(q,560-18,pe(542));desenhaTumulo(q,TUMULO);
   return c;}
 function pedra(q,x,b,l,a,n){for(let i=-l;i<=l;i++){const k=1-Math.pow(Math.abs(i)/l,2.6),y0=b-a*k*(.8+n((x+i)/5,6)*.35);for(let y=Math.round(y0);y<b+2;y++){const v=n((x+i)/8,y/4);R(q,x+i,y,1,1,y<y0+1.4?'#8d7594':i>l*.2&&v>.55?'#57435f':v<.3?'#1d1523':v>.6?'#43324b':'#31243a');}}}
 function ossada(q,x,b){const o='#cbbfc4',s='#857487';R(q,x,b-4,7,4,o);R(q,x+6,b-3,4,2,o);R(q,x+2,b-3,2,2,'#150c18');R(q,x-2,b-6,3,1,o);R(q,x-4,b-9,2,4,o);R(q,x+5,b-6,3,1,o);R(q,x+7,b-9,1,3,s);for(let i=0;i<5;i++){linha(q,x-13-i*4,b,x-15-i*4,b-7+Math.abs(i-2),s);R(q,x-15-i*4,b-7+Math.abs(i-2),3,1,o);}}
-function tunel(q,x,b,n){const w=118,h=150;for(let i=-w;i<=w;i++){const k=1-Math.pow(Math.abs(i)/w,3),y0=b-h*k-n((x+i)/9,3)*22*k;for(let y=Math.round(y0);y<b+2;y++){const ex=i/46,ey=(b-y)/82;if(ey>=-.1&&ex*ex+ey*ey<1+n((x+i)/5,y/5)*.22-.1){const d=Math.hypot(ex,ey);R(q,x+i,y,1,1,d>.88?'#3c2a5c':d>.7?'#1a1130':'#080511');continue;}
-      const v=n((x+i)/13,y/4.4);R(q,x+i,y,1,1,y<y0+2?'#8d7594':v>.64?'#4a3653':v<.3?'#1a1220':'#2c2034');}}
-  // pinturas rupestres: convite para o próximo bioma
-  const p='#b0433f';for(const[a,d]of[[-74,-60],[-66,-78],[62,-66]]){R(q,x+a,b+d,5,2,p);R(q,x+a,b+d+2,1,3,p);R(q,x+a+4,b+d+2,1,3,p);R(q,x+a+5,b+d-2,1,2,p);R(q,x+a+6,b+d-3,2,1,p);}R(q,x+60,b-98,1,8,p);R(q,x+57,b-95,7,1,p);R(q,x+59,b-102,3,3,p);
-  amb.luzes.push({x,y:b-34,r:70,c:'#7a4dff',f:.6});}
-
 // ---------- quadro a quadro ----------
 function passoAmbiente(dt){amb.t+=dt;amb.proxCadente-=dt;if(amb.proxCadente<=0){amb.proxCadente=9+rand(14);amb.cadente={x:rand(60,400),y:rand(8,60),v:0,s:Math.random()<.5?-1:1};}
   if(amb.cadente){amb.cadente.v+=dt;if(amb.cadente.v>.7)amb.cadente=null;}for(const c of amb.capim)c.e*=Math.pow(.02,dt);passoClima(dt);}
