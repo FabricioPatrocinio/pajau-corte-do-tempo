@@ -131,13 +131,13 @@ const S=()=>({p:0,v:0});function step(s,t,dt,k,d){s.v+=(t-s.p)*k*dt;s.v*=Math.po
 const spSk=S(),spTail=S(),spLean=S();
 const hud=document.getElementById('hud');
 let last=performance.now();
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(0.033,(now-last)/1000);last=now;
+function loop(now){requestAnimationFrame(loop);const dt=Math.max(0.001,Math.min(0.033,(now-last)/1000));last=now;
 const wish=readInput(dt);const wl=wish.length();
 dashCd-=dt;wallT-=dt;
 if(dashQ&&dashCd<=0){dashDir=wl>0.1?wish.clone().normalize():V(Math.sin(facing),0,Math.cos(facing));dashT=DASHT;dashCd=DASHT+DASHCD;if(!grounded)vy=Math.max(vy,0.5);}
 dashQ=false;
 if(dashT>0){dashT-=dt;vel.copy(dashDir).multiplyScalar(DASHD/DASHT);ghostT-=dt;if(ghostT<=0){ghost(pos);ghostT=0.035;}if(!grounded)vy=Math.max(vy-G*dt*0.2,0);}
-else{const tgt=wish.clone().multiplyScalar(RUN);const rate=(wl>0.1?ACC:DEC)*(grounded?1:AIRK);const d=tgt.sub(vel);const dl2=d.length();if(dl2>rate*dt)d.multiplyScalar(rate*dt/dl2);vel.add(d);}
+else{const tgt=wish.clone().multiplyScalar(RUN);const rate=(wl>0.1?ACC:DEC)*(grounded?1:AIRK);const d=tgt.sub(vel);const dl2=d.length();if(dl2>1e-9&&dl2>rate*dt)d.multiplyScalar(rate*dt/dl2);vel.add(d);}
 if(jumpQ){if(grounded){vy=JUMPV;grounded=false;}
 else if(wallT>0&&wallN){const along=vel.clone().sub(wallN.clone().multiplyScalar(vel.dot(wallN)));vel.copy(wallN.clone().multiplyScalar(RUN*1.15)).add(along.multiplyScalar(0.7));if(wl>0.1&&wish.dot(wallN)>0)vel.add(wish.clone().multiplyScalar(RUN*0.4));vy=JUMPV*0.95;wallT=0;dashCd=0;bounces++;flash('Quique!');}}
 jumpQ=false;

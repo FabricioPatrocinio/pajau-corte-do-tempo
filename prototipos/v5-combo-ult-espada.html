@@ -125,7 +125,7 @@ const bsh=document.getElementById('show');bsh.onclick=()=>{show=!show;bsh.textCo
 document.getElementById('combo').onclick=()=>{if(show)bsh.onclick();if(uT<0)cT=0;};
 document.getElementById('ult').onclick=()=>{if(show)bsh.onclick();if(cT<0)uT=0;};
 const dim=document.getElementById('dim'),cut=document.getElementById('cut'),flash=document.getElementById('flash');
-function loop(now){requestAnimationFrame(loop);let dt=Math.min(0.05,(now-last)/1000);last=now;const t=now*0.001;
+function loop(now){requestAnimationFrame(loop);let dt=Math.max(0.001,Math.min(0.05,(now-last)/1000));last=now;const t=now*0.001;
 const tg=show?camS:camN;cp.lerp(tg.p,0.12);clk.lerp(tg.l,0.12);cam.position.copy(cp);cam.lookAt(clk);
 if(show){if(spin&&!drag)showY+=0.5*dt;showG.rotation.y=showY;renderer.render(scene,cam);return;}
 let frozen=false,P=[0,0,0.05,-1.25,0,0];
