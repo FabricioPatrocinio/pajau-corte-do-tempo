@@ -14,6 +14,7 @@ Este é o ponto de entrada para qualquer pessoa ou assistente que vá trabalhar 
 - As barras compactas de vida e mana têm o mesmo tamanho. Textura do chão, estrelas e capim foram reduzidos e as colinas usam contorno mais suave para diminuir o ruído visual.
 - Céu e fundo têm gradiente mais detalhado, nuvens em camadas e tons ligados ao amanhecer; lua, sol e estrelas têm halos em pixel art.
 - O botão esquerdo encadeia um combo de quatro cortes próximos; o direito dispara uma lâmina em rajada, mirando pelo cursor e deixando rastros lineares. Há bonecos de treino distribuídos pelo mapa e uma sombra de combate na primeira área.
+- O sprite da V10 usa cabelo prateado, casaco azul-noite, detalhes azul-glacial e o cachecol vermelho; a katana longa tem aproximadamente a altura visível do personagem.
 - A ult no R mira na direção do cursor, escurece a cena e desenha um corte fino em forma de lâmina com alcance de 112 unidades e faixa de acerto estreita.
 - O README e `docs/01-visao.md` também descrevem um jogo 3D e apontam Godot 4 como destino. A relação entre esse plano e a linha atual do protótipo 2D ainda precisa ser decidida. Não presuma que uma dessas direções substituiu a outra.
 - Há issues no GitHub para documentar a V10, modularizar o jogo, separar câmera/viewport e planejar multiplayer. Consulte-as antes de iniciar trabalho relacionado.
