@@ -119,7 +119,7 @@ function desenhaBraco(ox,oy,mx,my){const dx=mx-ox,dy=my-oy,d=Math.min(18.5,Math.
   const t=(x0,y0,x1,y1,e,c)=>{const n=Math.ceil(Math.hypot(x1-x0,y1-y0))*1.4;for(let i=0;i<=n;i++)R(g,lerp(x0,x1,i/n)-e/2,lerp(y0,y1,i/n)-e/2,e,e,c);};
   t(ox,oy,cxx,cyy,3.4,'#0b0b11');t(cxx,cyy,X,Y,2.6,'#0f0f16');t(ox,oy-1.3,cxx,cyy-1.3,1,'#59617f');t(cxx,cyy-1,X,Y-1,1,'#59617f');
   R(g,X-1,Y-1,2,2,'#c9ccd8');const b=Math.atan2(Y-cyy,X-cxx);R(g,X+Math.cos(b)*2-1,Y+Math.sin(b)*2-1,3,2,'#d8cbca');R(g,X+Math.cos(b)*2-1,Y+Math.sin(b)*2+1,2,1,'#80707a');return[X+Math.cos(b)*2,Y+Math.sin(b)*2];}
-function desenhaHeroi(cx){const x=pj.x-cx,y=chao(pj.x)-pj.z,k=pj.piso?.8:clamp(1-pj.z/90,.3,1);if((pj.est==='cova'&&hist.t<COVA.sobe)||pj.est==='esquiva')return;if(pj.z>=0)R(g,x-13*k,pj.piso?y+1:chao(pj.x)+1,26*k,2,'#0b0711');
+function desenhaHeroi(cx){const x=pj.x-cx,y=chao(pj.x)-pj.z,k=pj.piso?.8:clamp(1-pj.z/90,.3,1);if((pj.est==='cova'&&hist.t<COVA.sobe)||pj.est==='esquiva'||ult.some)return;if(pj.z>=0)R(g,x-13*k,pj.piso?y+1:chao(pj.x)+1,26*k,2,'#0b0711');
   if(pj.imune>0&&pj.esqCd<=0&&pj.hp>0&&!ultAtiva()&&(amb.t*18|0)%2)g.globalAlpha=.45;
   const m=ancora('m');let esp=null;                                       // espada: na mão só durante o golpe; parada, fica na bainha
   if(pj.est==='golpe'&&!ultAtiva()){const G=pj.golpe,A=G.a;if(pj.t<G.prep){esp=A.a0+A.rot;if(G.final&&pj.t>.1)luz(m[0]-cx+Math.cos(esp)*50*pj.f,m[1]+Math.sin(esp)*50,12,'#9fc0ff',.8);}else esp=lerp(A.a0,A.a1,outCubic((pj.t-G.prep)/A.L/.42))+A.rot;}                  // a lâmina segue a mesma curva da cabeça do arco

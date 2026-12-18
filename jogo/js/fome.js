@@ -1,7 +1,7 @@
 // A fome da espada: estágios do R. Sobe com combo variado e acerto sem apanhar; levar dano derruba um estágio (docs/14).
-// A partir do estágio 2 o R termina com espadas negras caindo do céu. No 4, cada monstro tem a sua finalização.
+// A partir do estágio 2 o R termina com a coroa de espadas negras (estrela.js). No 4, cada monstro tem a sua finalização.
 'use strict';
-const FOME={passos:[0,8,18,30],nomes:['QUIETA','INQUIETA','ACORDADA','FAMINTA'],carga:[0,.68,1.3,1.85],cores:['#6f63d8','#9a6cff','#c86bff','#ff7af0'],chuva:[0,3,6,10]};
+const FOME={passos:[0,8,18,30],nomes:['QUIETA','INQUIETA','ACORDADA','FAMINTA'],carga:[0,.68,1.3,1.85],cores:['#6f63d8','#9a6cff','#c86bff','#ff7af0']};
 const ROXO_A=['#ffffff','#d9a0ff','#8a3cff'];
 const fome={v:0,ultimo:'',calma:0,pisca:0};
 const tetoR=()=>Math.min(4,ult.max+1),estagio=()=>{let n=1;for(let i=1;i<4;i++)if(fome.v>=FOME.passos[i])n=i+1;return Math.min(n,tetoR());};
@@ -20,22 +20,6 @@ function desenhaFome(cx){const n=estagio();if(n<2||!hist.espada||['morto','esqui
 function raioCurto(x0,y0,x1,y1,c,g1=1){let x=x0,y=y0;const n=Math.max(3,Math.hypot(x1-x0,y1-y0)/11|0);for(let i=1;i<=n;i++){const k=i/n,X=lerp(x0,x1,k)+(i<n?(Math.random()-.5)*9:0),Y=lerp(y0,y1,k)+(i<n?(Math.random()-.5)*5:0);linha(g,x,y,X,Y,c,g1);x=X;y=Y;}}
 function desenhaFomeHud(){const n=estagio(),T=tetoR();for(let i=0;i<4;i++){const a=FOME.passos[i],b=FOME.passos[i+1]??a+1,k=i===0?1:clamp((fome.v-FOME.passos[i-1])/(a-FOME.passos[i-1]),0,1),x=98+i*9;R(g,x,27,7,3,i<T?'#2c2440':'#15111f');if(i<T)R(g,x,27,i<n?7:7*k,3,i<n?FOME.cores[i]:'#5a4a86');}
   if(fome.pisca>0){g.globalAlpha=Math.min(1,fome.pisca);textoS(g,'ESPADA '+FOME.nomes[n-1],98,18,FOME.cores[n-1]);g.globalAlpha=1;}}
-// ---------- extensão do R: espadas negras ----------
-const NEGRA={abre:.62,passo:.075,cai:.13,fica:.5};
-const chuva=[];let chuvaT=0;
-function abreChuva(){if(hist.chefe==='luta'&&chefe.e&&vivo(chefe.e)&&chefe.e.z<=60){abreCerco(chefe.e);return;}chuva.length=0;chuvaT=0;const n=FOME.chuva[ult.nivel-1],al=inimigos.filter(e=>(vivo(e)||ult.vit.has(e))&&e.tipo!=='boneco'&&e.x>cam.x-10&&e.x<cam.x+W+10).sort((a,b)=>Math.abs(a.x-pj.x)-Math.abs(b.x-pj.x));
-  for(let i=0;i<n;i++){const e=al.length?al[i%al.length]:null,v=i/Math.max(1,al.length)|0,x=e?e.x+(v?(v%2?1:-1)*(8+v*6):0):pj.x+ult.dir*(40+i*26);chuva.push({x:clamp(x,cam.x+8,cam.x+W-8),e,i,inc:(acaso(i*3.7)-.5)*.34,alto:cam.y+34+acaso(i*5.1)*38,caiu:false,foi:0});}
-  ult.fase='chuva';ult.t=0;raioNoCeu(false,true);sfx.trovao(.8,0);aco(220,.07,2.6);grito(ult.nivel===4?'A ESPADA TEM FOME':'CÉU NEGRO','#d9a0ff');}
-function passoChuva(dt){if(cerco.on){passoPose(cerco.e,dt);return passoCerco(dt);}chuvaT+=dt;const C=NEGRA;for(const q of chuva){const t0=C.abre+q.i*C.passo;if(!q.foi&&chuvaT>=t0){q.foi=1;toca('lanca',.3,1.2);}
-    if(!q.caiu&&chuvaT>=t0+C.cai){q.caiu=true;const y=chao(q.x);fx.treme=Math.max(fx.treme,6);sfx.peso();if(q.i%2===0)sfx.trovao(.35,q.i%4?.4:-.4);poeira(q.x,y,7);fx.ondas.push({x:q.x,y,r:34,l:.35,L:.35,c:'#c86bff',ach:.25});
-      for(let i=0;i<12;i++)solta(q.x,y-rand(30),rand(-150,150),rand(-200,-20),rand(.2,.6),ROXO_A,{g:420,risco:1});
-      for(const e of inimigos)if(vivo(e)&&Math.abs(e.x-q.x)<e.T.corpo+12){ult.vit.add(e);fere(e,{dano:e.T.chefe?2:3,dir:e.x>=pj.x?1:-1,ang:1.4,kb:0,forca:2.6,para:0,mudo:true});}}}
-  return chuvaT>=C.abre+chuva.length*C.passo+C.cai+C.fica;}
-function desenhaChuvaNegra(cx){if(ult.fase!=='chuva')return;const C=NEGRA;for(const q of chuva){const t0=C.abre+q.i*C.passo,s=smooth((chuvaT-q.i*.03)/.3),k=clamp((chuvaT-t0)/C.cai,0,1),L=62,dx=Math.sin(q.inc),yc=chao(q.x)+5,x=q.x-cx,y=lerp(q.alto+L,yc,k*k),px=x-dx*L,py=y-L*Math.cos(q.inc);if(s<=0)continue;
-    if(k<=0){luz(px,py+20,34,'#8a2aff',.55*s);if((amb.t*20+q.i*3|0)%6===0)raioCurto(px,-TOPO,px,py,'#c9a6ff');}
-    else if(k<1){for(const[o,c]of[[-2,'#5a1fb0'],[0,'#ffffff'],[2,'#c86bff']])R(g,x+o,q.alto,1,Math.max(0,y-q.alto),c);}
-    else{luz(x,yc-14,26,'#a03cff',.6);if(chuvaT-t0<.26){raioCurto(x+(q.i%2?9:-9),-TOPO,x,yc-20,'#e6d4ff',2);}}
-    lamina(px,py,Math.PI/2-q.inc,L*s+1);}}
 // ---------- finalizações: como cada um acaba ----------
 const FINAL={lobo:'alto',cangaceiro:'fatias',penitente:'cruz',carpideira:'ergue'};
 function marcaFinais(){for(const e of ult.vit){if(e.T.chefe||e.tipo==='boneco')continue;if(vivo(e))fere(e,{dano:99,dir:ult.dir,ang:ult.ang,kb:0,forca:3,para:0,mudo:true});e.final=FINAL[e.tipo];e.t=0;e.vx=0;}}

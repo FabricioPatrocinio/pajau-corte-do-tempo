@@ -25,6 +25,7 @@ Shift voltou da V10; Q (defesa) e S (descer) são novos. Os tempos e níveis da 
 | `inimigos.js` | lobo e cangaceiro sombra | tabela `TIPOS`, posições em `ORIGEM` |
 | `pajau.js` | movimento, combo, teleporte, lâmina, cabelo | tabelas `GOLPES`, `AEREO` e `TELE` |
 | `ult.js` | ultimate | `nivelCarga()`, fases em `passoUlt()` |
+| `estrela.js` | R: estrela de cortes e coroa de espadas negras | `ESTRELA`, `COROA` |
 | `duelo.js` | defesa, contra-corte, Corte do Instante | janelas de tempo em `DUELO` |
 | `iaido.js` | botão direito: combo de saques, ondas, bainha | `IAI` (tempos) e `SAQUES` (cortes) |
 | `violeta.js` | selo que a onda abre ao acertar | dano, raio e duração em `VIOLETA` |

@@ -6,16 +6,28 @@ Sensação do corte: limpo, preciso e elegante, na pegada dos cortes do Vergil (
 
 A ult começa com a espada embainhada. A implementação simplificada da V10 serve apenas de referência; a sequência abaixo registra o comportamento atual da V12 e os pontos que ainda podem ser refinados.
 
+## Estrela e coroa (em `jogo/`, 2026-12-18)
+
+Pedido do usuário depois de jogar: o vai e volta cansava e as espadas caíam retas, sem geometria. Código em `jogo/js/estrela.js`.
+
+1. **Uma travessia só** (0,30 s) pela linha da mira.
+2. **Estrela:** Pajau some. Cada corte liga duas pontas, acelerando, até fechar uma estrela de 3, 5, 7 ou 9 pontas num traço só. Só o vulto dele aparece nas pontas. Cada corte sobe uma nota.
+3. **Silêncio** de 0,3 s com a estrela parada. Ele reaparece onde começou.
+4. **Coroa** (do estágio 2 em diante): as espadas negras nascem nas pontas da estrela, viradas para dentro, giram acelerando e entram uma a uma nos alvos, cada uma do seu ângulo. No estágio 4 há um segundo anel, menor, girando ao contrário.
+5. A espada volta à bainha e a tela se parte.
+
+No chefe, a coroa dá lugar ao cerco (`juizo.js`). O total de golpes por alvo não mudou: 2, 4, 6, 6. Números em `ESTRELA` e `COROA`.
+
 ## Estágios e espadas negras (em `jogo/`, 2026-12-18)
 
 Vale sobre o texto da V12 abaixo. Código em `jogo/js/fome.js`; números na tabela `FOME`.
 
 | Estágio | Pontos | Segurar R | O que sai |
 |---|---|---|---|
-| 1 Quieta | 0 | toque | 2 cortes |
-| 2 Inquieta | 8 | 0,68 s | 4 cortes + 3 espadas negras do céu |
-| 3 Acordada | 18 | 1,30 s | 6 cortes + 6 espadas |
-| 4 Faminta | 30 | 1,85 s | 6 cortes + 10 espadas + finalização de cada monstro |
+| 1 Quieta | 0 | toque | travessia + estrela de 3 |
+| 2 Inquieta | 8 | 0,68 s | travessia + estrela de 5 + 5 espadas |
+| 3 Acordada | 18 | 1,30 s | travessia + estrela de 7 + 7 espadas |
+| 4 Faminta | 30 | 1,85 s | travessia + estrela de 9 + 14 espadas + finalização de cada monstro |
 
 - **Sobe:** acerto +1; golpe diferente do anterior +1 extra; encaixe no ritmo +2; defesa perfeita, Instante e revide +3; guardar com calma +6.
 - **Desce:** levar dano derruba um estágio; fora de luta, esvazia devagar depois de 8 s; usar o R zera.

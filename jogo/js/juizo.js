@@ -10,7 +10,7 @@ function anelNegro(x,y,n,rot,raio,surge,frente,entra=()=>0){for(let i=0;i<n;i++)
     g.globalAlpha=Math.min(1,surge*2)*(tr?.75:1);luz(px-c*20,py-s*8,20,'#8a2aff',.5);for(let j=1;j<7;j++){const b=a-j*.055;R(g,x+Math.cos(b)*(r+30),y+Math.sin(b)*(r+30)*.42-(1-surge)*210,2,1,j<3?'#d9a0ff':'#5a1fb0');}lamina(px,py,an,46);}g.globalAlpha=1;}
 // ---------- R no chefe ----------
 const cerco={on:false,e:null,n:0,t:0,rot:0,foi:0,z:0,fim:false};
-function abreCerco(e){Object.assign(cerco,{on:true,e,n:[0,5,8,12][ult.nivel-1],t:0,rot:0,foi:0,z:e.z,fim:false});chuva.length=0;ult.fase='chuva';ult.t=0;raioNoCeu(false,true);sfx.trovao(.9);sfx.metal(34,3.2,.7);vibra([0,.6,.4,.3],[.5,.3,.3,.8]);grito(ult.nivel===4?'NENHUMA SAÍDA':'CERCO NEGRO','#d9a0ff');}
+function abreCerco(e){Object.assign(cerco,{on:true,e,n:[0,5,8,12][ult.nivel-1],t:0,rot:0,foi:0,z:e.z,fim:false});ult.fase='chuva';ult.t=0;raioNoCeu(false,true);sfx.trovao(.9);sfx.metal(34,3.2,.7);vibra([0,.6,.4,.3],[.5,.3,.3,.8]);grito(ult.nivel===4?'NENHUMA SAÍDA':'CERCO NEGRO','#d9a0ff');}
 const entraCerco=i=>clamp((cerco.t-CERCO.gira-i*CERCO.passo)/.09,0,1);
 function passoCerco(dt){const q=cerco,e=q.e,C=CERCO;q.t+=dt;const gk=clamp(q.t/C.gira,0,1);if(q.t<C.gira)q.rot+=dt*(1.5+gk*gk*11);e.z=lerp(q.z,C.alto,smooth(q.t/1));vibraSempre(0,0);
   while(q.foi<q.n&&q.t>=C.gira+q.foi*C.passo+.07){const i=q.foi++;fere(e,{dano:2,dir:i%2?1:-1,ang:rand(-1,1),kb:0,forca:1.4,para:0,mudo:true});sfx.abalo(.17);toca('impacto',.5,.8);vibra([0,.55,.5,.07]);fx.treme=Math.max(fx.treme,5);for(let j=0;j<8;j++)solta(e.x,meioY(e),rand(-200,200),rand(-160,60),rand(.2,.6),ROXO_A,{g:240,risco:1});}
