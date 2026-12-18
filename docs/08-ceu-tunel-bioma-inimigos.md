@@ -62,24 +62,26 @@ Próxima implementação proposta: validar um trecho curto — perceber a mudan�
 
 ### Direção confirmada
 
-Combinar ataque de perto e rajadas de poder à distância. O botão esquerdo é o ataque próximo, o direito dispara à distância, e R ativa a ultimate mirando na direção do cursor.
+Combinar um combo de perto com um corte de espada à distância. O botão esquerdo encadeia quatro golpes próximos; o direito dispara um corte de energia em linha reta, mirando pelo cursor. R ativa a ultimate mirando na direção do cursor.
 
 ### Decisões a testar
 
 - Se os ataques também terão entradas no teclado ou controle.
 - Alcance, velocidade, custo e recuperação de cada ataque.
-- Se a rajada pode ser repetida, carregada ou limitada por energia/cooldown.
-- Como a rajada interage com inimigos e cenário.
+- Se o corte à distância pode ser carregado ou terá variações.
+- Como o corte interage com inimigos e cenário.
 
 A V10 recebe esses controles em um recorte simples para testar resposta e legibilidade antes de adicionar combos ou recursos avançados.
 
 ### Primeiro teste implementado na V10
 
-- Botão esquerdo: golpe próximo na direção do cursor, com alcance curto e tempo de recuperação.
-- Botão direito: rajada roxa apontada pelo cursor, com intervalo entre disparos e colisão com o cenário.
-- Inimigo de teste: sombra de silhueta escura e olhos roxos, com três pontos de vida e reaparecimento após ser derrotada.
+- Botão esquerdo: sequência de quatro cortes próximos, com animação, alcance e ritmo próprios; novos cliques encadeiam o próximo golpe.
+- Botão direito: corte de energia em forma de lâmina, lançado na direção do cursor, com intervalo entre disparos e colisão com o cenário.
+- Inimigo de teste: sombra de silhueta escura e olhos roxos, com quatro pontos de vida e reaparecimento após ser derrotada.
 - O inimigo fica parado neste primeiro recorte; a etapa valida controle, alcance, leitura do acerto e feedback visual antes de adicionar comportamento de combate.
 - A ultimate em R captura a direção do cursor ao ser ativada. Seu corte e sua área de acerto percorrem uma faixa de até 112 unidades, com largura de 11 unidades para cada lado da linha de mira.
+
+O ritmo visual busca a ação estilosa das referências já discutidas, com animações próprias para o Pajau. O protótipo não replica movimentos ou efeitos específicos de outros jogos.
 
 ## Inimigos de sombra
 
@@ -95,7 +97,7 @@ Começar com um inimigo de teste que se aproxima e executa um ataque claramente 
 
 - É possível entender quando o inimigo está ocioso, avançando, atacando, recebendo golpe e derrotado.
 - O jogador percebe o alcance e o momento do ataque inimigo.
-- Os ataques próximos e as rajadas acertam de forma consistente e fácil de compreender.
+- O combo próximo e o corte à distância acertam de forma consistente e fácil de compreender.
 - Efeitos e brilhos não escondem a silhueta nem o Pajau.
 
 ## Próximas decisões

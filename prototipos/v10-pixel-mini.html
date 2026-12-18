@@ -106,7 +106,7 @@ dummies.forEach(d=>{let cx=Math.floor(d.x/T);for(let cy=0;cy<MAP.length;cy++)if(
 function drawDummy(d,cx,cy){const x=Math.round(d.x-cx),y=Math.round(d.y-cy);
 const body=(yoff,clipTop,clipBot)=>{for(const [dx,dy,w,h,c] of [[0,-22,2,22,'#5a3b2a'],[-4,-17,10,2,'#5a3b2a'],[-2,-14,6,9,'#b59a5a'],[-1,-21,4,4,'#c7ad6c'],[-2,-12,6,1,'#7a5f34'],[-2,-8,6,1,'#7a5f34']]){const top=dy,bot=dy+h;const t0=Math.max(top,clipTop),b0=Math.min(bot,clipBot);if(b0>t0)R(x+dx,y+yoff+t0,w,b0-t0,c);}};
 if(!d.top)body(0,-99,99);else{body(0,-d.top.cutY,99);const t=d.top;g.save();R(0,0,0,0,'#000');const tx=Math.round(t.x-cx),ty=Math.round(t.y-cy);g.translate(tx-x,ty-y);body(0,-99,-d.top.cutY);g.restore();}}
-const shadow={x:178,y:0,hp:3,maxHp:3,hit:0,down:0};
+const shadow={x:178,y:0,hp:4,maxHp:4,hit:0,down:0};
 for(let cy=0;cy<MAP.length;cy++)if(tile(Math.floor(shadow.x/T),cy)!=='.'){shadow.y=cy*T;break;}
 function hurtShadow(){if(shadow.down>0)return;shadow.hp--;shadow.hit=8;addStyle(5);sfx('click');if(shadow.hp<=0){shadow.down=150;addStyle(18);}}
 function insideUltRange(x,y){const dx=x-P.x,dy=y-(P.y-10),along=dx*Math.cos(ultAngle)+dy*Math.sin(ultAngle),side=Math.abs(-dx*Math.sin(ultAngle)+dy*Math.cos(ultAngle));return along>=0&&along<=ULT_RANGE&&side<=ULT_WIDTH;}
@@ -139,7 +139,15 @@ function sprite(rows,x,y,flip){const w=rows[0].length;rows.forEach((row,j)=>{for
 let HP=1,HPD=1,GUARD=4,ULTM=1;
 const P={x:40,y:100,vx:0,vy:0,w:6,h:18,face:1,ground:false,air:0,wall:0,wallN:0,dash:0,dashCd:0,frame:0,step:0};
 const cam={x:0,y:0};const scarf=Array.from({length:6},()=>({x:0,y:0}));
-let melee=0,meleeCd=0,blastCd=0;const blasts=[];
+const COMBO=[
+ {duration:18,hit:8,reach:28,from:-2.15,to:0.55,color:'#b99aff'},
+ {duration:18,hit:8,reach:32,from:0.65,to:-1.8,color:'#e0c4ff'},
+ {duration:20,hit:9,reach:31,from:-1.7,to:0.95,color:'#91d8ff'},
+ {duration:24,hit:11,reach:39,from:2.2,to:-1.05,color:'#fff0c4'}
+];
+let comboStep=-1,comboFrame=0,comboWindow=0,comboActive=false,comboQueued=false,comboHitDone=false;
+let rangedCd=0;const rangedCuts=[];
+function startMelee(){if(comboActive){if(comboStep<3)comboQueued=true;return;}comboStep=comboWindow>0&&comboStep<3?comboStep+1:0;comboWindow=0;comboFrame=0;comboActive=true;comboHitDone=false;sfx(comboStep===3?'shing':'whoosh');}
 const ULT_RANGE=112,ULT_WIDTH=11;let ultAngle=0,mousePos={x:VW*0.75,y:VH/2};
 const keys={};let jumpQ=false,dashQ=false,ultQ=false;
 addEventListener('keydown',e=>{A();if(e.repeat)return;keys[e.code]=true;if(['ArrowUp','KeyW','Space'].includes(e.code)){jumpQ=true;e.preventDefault();}if(['ShiftLeft','ShiftRight','KeyK'].includes(e.code))dashQ=true;if(['KeyR','Enter','KeyL'].includes(e.code))ultQ=true;if(e.code==='KeyM'){soundOn=!soundOn;}});
@@ -154,7 +162,7 @@ let padPrev=[];
 function pointerWorld(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*VW/r.width+cam.x,y:(e.clientY-r.top)*VH/r.height+cam.y};}
 cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mousePos={x:(e.clientX-r.left)*VW/r.width,y:(e.clientY-r.top)*VH/r.height};});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-cv.addEventListener('mousedown',e=>{if(e.button!==0&&e.button!==2)return;e.preventDefault();if(ult>=0)return;A();const aim=pointerWorld(e);P.face=aim.x>=P.x?1:-1;if(e.button===0){if(meleeCd<=0){melee=12;meleeCd=18;sfx('whoosh');}}else if(blastCd<=0){const dx=aim.x-(P.x+P.face*5),dy=aim.y-(P.y-10),len=Math.hypot(dx,dy)||1;blasts.push({x:P.x+P.face*5,y:P.y-10,vx:dx/len*4,vy:dy/len*4,life:60});blastCd=28;sfx('hum');}});
+cv.addEventListener('mousedown',e=>{if(e.button!==0&&e.button!==2)return;e.preventDefault();if(ult>=0)return;A();const aim=pointerWorld(e);P.face=aim.x>=P.x?1:-1;if(e.button===0)startMelee();else if(rangedCd<=0){const dx=aim.x-(P.x+P.face*5),dy=aim.y-(P.y-10),len=Math.hypot(dx,dy)||1,vx=dx/len*5.2,vy=dy/len*5.2;rangedCuts.push({x:P.x+P.face*5,y:P.y-10,vx,vy,angle:Math.atan2(vy,vx),travel:0,range:150,life:36});rangedCd=20;sfx('whoosh');}});
 function solid(px,py){return tile(Math.floor(px/T),Math.floor(py/T))!=='.';}
 function collideX(){const top=P.y-P.h+1,bot=P.y-1;if(P.vx>0){const ex=P.x+P.w/2;if(solid(ex,top)||solid(ex,bot)||solid(ex,P.y-P.h/2)){P.x=Math.floor(ex/T)*T-P.w/2-0.01;return 1;}}else if(P.vx<0){const ex=P.x-P.w/2;if(solid(ex,top)||solid(ex,bot)||solid(ex,P.y-P.h/2)){P.x=(Math.floor(ex/T)+1)*T+P.w/2+0.01;return -1;}}return 0;}
 function collideY(){const l=P.x-P.w/2+0.5,r=P.x+P.w/2-0.5;if(P.vy>=0){if(solid(l,P.y)||solid(r,P.y)){P.y=Math.floor(P.y/T)*T;P.vy=0;return 1;}}else{const ty=P.y-P.h;if(solid(l,ty)||solid(r,ty)){P.y=(Math.floor(ty/T)+1)*T+P.h;P.vy=0;return -1;}}return 0;}
@@ -195,9 +203,11 @@ P.y+=P.vy;const hy=collideY();P.ground=hy===1;if(P.ground){P.air=0;P.airDashed=f
 if(P.y>MAP.length*T+60){P.x=40;P.y=100;P.vy=0;}
 if(P.ground&&Math.abs(P.vx)>0.6&&!locked){P.step+=Math.abs(P.vx);if(P.step>14){P.step=0;sfx('step');}}
 P.frame++;if(!frozen){STYLE=Math.max(0,STYLE-0.25);if(styleShow>0&&STYLE<20)styleShow--;}
-if(!frozen){if(meleeCd>0)meleeCd--;if(blastCd>0)blastCd--;if(melee>0){melee--;if(melee===7&&shadow.down===0&&Math.abs(shadow.y-P.y)<24&&(shadow.x-P.x)*P.face>0&&Math.abs(shadow.x-P.x)<27)hurtShadow();}
+if(!frozen){if(rangedCd>0)rangedCd--;if(comboWindow>0&&!comboActive){comboWindow--;if(comboWindow===0)comboStep=-1;}
+if(comboActive){comboFrame++;const hit=COMBO[comboStep];if(!comboHitDone&&comboFrame>=hit.hit){comboHitDone=true;if(shadow.down===0&&Math.abs(shadow.y-P.y)<24&&(shadow.x-P.x)*P.face>0&&Math.abs(shadow.x-P.x)<hit.reach)hurtShadow();}
+if(comboFrame>=hit.duration){comboActive=false;if(comboStep<3)comboWindow=34;else{comboStep=-1;comboWindow=0;}if(comboQueued&&comboStep>=0){comboQueued=false;startMelee();}}}
 if(shadow.hit>0)shadow.hit--;if(shadow.down>0){shadow.down--;if(shadow.down===0)shadow.hp=shadow.maxHp;}
-for(let i=blasts.length-1;i>=0;i--){const b=blasts[i];b.x+=b.vx;b.y+=b.vy;b.life--;if(shadow.down===0&&Math.hypot(b.x-shadow.x,b.y-(shadow.y-10))<9){hurtShadow();blasts.splice(i,1);continue;}if(b.life<=0||solid(b.x,b.y))blasts.splice(i,1);}}
+for(let i=rangedCuts.length-1;i>=0;i--){const b=rangedCuts[i];b.x+=b.vx;b.y+=b.vy;b.travel+=Math.hypot(b.vx,b.vy);b.life--;if(shadow.down===0&&Math.hypot(b.x-shadow.x,b.y-(shadow.y-10))<10){hurtShadow();rangedCuts.splice(i,1);continue;}if(b.travel>=b.range||b.life<=0||solid(b.x,b.y))rangedCuts.splice(i,1);}}
 if(ult>=0)stepUlt();else{frozen=false;tint=Math.max(0,tint-0.08);cutP=Math.max(0,cutP-0.15);crouch=0;}
 const tx=P.x-VW/2,ty=(ult>=0?P.y-12-VH/2:P.y-VH*0.62);cam.x+=(tx-cam.x)/(ult>=0?6:20);cam.y+=(ty-cam.y)/(ult>=0?6:20);cam.x=Math.max(0,Math.min(MW-VW,cam.x));
 if(!frozen){dummies.forEach(d=>{if(d.top){d.top.x+=d.top.vx;d.top.y+=d.top.vy;d.top.vy+=0.2;if(d.top.y>d.y+200){d.top=null;}}});
@@ -233,7 +243,7 @@ for(let ty=r0;ty<=r1;ty++)for(let tx=c0;tx<=c1;tx++){const t=tile(tx,ty);if(t===
 drawDryGrass(cx,cy,tw);
 dummies.forEach(d=>drawDummy(d,cx,cy));
 drawShadow(cx,cy);
-blasts.forEach(b=>{const x=Math.round(b.x-cx),y=Math.round(b.y-cy);R(x-2,y-1,5,3,'#7148ca');R(x-1,y-2,3,5,'#b99aff');R(x,y-1,1,2,'#f1eaff');});
+rangedCuts.forEach(b=>{const x=b.x-cx,y=b.y-cy,nx=-Math.sin(b.angle),ny=Math.cos(b.angle),dx=Math.cos(b.angle),dy=Math.sin(b.angle);line(x+nx*7+dx*2,y+ny*7+dy*2,x-nx*7+dx*2,y-ny*7+dy*2,'#7148ca',3);line(x+nx*5+dx*3,y+ny*5+dy*3,x-nx*5+dx*3,y-ny*5+dy*3,'#cbb3ff',2);line(x+nx*3+dx*4,y+ny*3+dy*4,x-nx*3+dx*4,y-ny*3+dy*4,'#fff0dc',1);line(x-dx*8,y-dy*8,x-dx*3,y-dy*3,'#9d75ef',1);});
 if(tint>0){const im=g.getImageData(0,0,VW,VH),d=im.data,px=P.x-cx,py=P.y-12-cy,rad=tint*360;for(let y=0;y<VH;y++)for(let x=0;x<VW;x++){if((x-px)*(x-px)+(y-py)*(y-py)>rad*rad)continue;const i=(y*VW+x)*4,l=d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11;d[i]=l*0.2+5;d[i+1]=l*0.18+3;d[i+2]=l*0.28+9;}g.putImageData(im,0,0);}
 // Pajau
 const x=Math.round(P.x-cx),y=Math.round(P.y-cy),f=P.face,fl=f<0;
@@ -247,12 +257,13 @@ const sh=[x-f*1,y-7+Math.round(crouch)];const sa=fl?Math.PI-SHEATH:SHEATH;line(s
 sprite(BODY,bx,by,fl);
 const hand=[x+f*3,by+8];
 if(swordL>0){const a=ult>=52&&ult<=140?ultAngle:(fl?Math.PI-swordA:swordA);const ex=hand[0]+Math.cos(a)*swordL,ey=hand[1]+Math.sin(a)*swordL;line(hand[0],hand[1],ex,ey,'#b9a8ff',1);line(hand[0],hand[1],hand[0]+Math.cos(a)*(swordL-1),hand[1]+Math.sin(a)*(swordL-1),'#eeeaff',1);R(hand[0]-Math.cos(a)*2,hand[1]-Math.sin(a)*2,1,1,'#d9a441');}
+if(comboActive){const move=COMBO[comboStep],progress=Math.min(1,comboFrame/move.duration),end=move.from+(move.to-move.from)*progress,trailStart=Math.max(0,progress-0.55);for(let layer=-1;layer<=1;layer++){let prev=null;for(let j=0;j<=8;j++){const t=trailStart+(progress-trailStart)*j/8,base=move.from+(move.to-move.from)*t,a=fl?Math.PI-base:base,rad=20+layer*2,px=x+f*2+Math.cos(a)*rad,py=y-11+Math.sin(a)*rad;if(prev)line(prev.x,prev.y,px,py,layer===0?'#fff0dc':move.color,1);prev={x:px,y:py};}}const a=fl?Math.PI-end:end,ex=x+f*3+Math.cos(a)*14,ey=y-10+Math.sin(a)*14;line(x+f*3,y-10,ex,ey,'#eeeaff',1);}
 if(P.dash>0){g.globalAlpha=0.35;sprite(BODY,bx-f*6,by,fl);sprite(BODY,bx-f*12,by,fl);g.globalAlpha=1;}
 flames.forEach(fm=>{const k=fm.l/40;R(fm.x-cx,fm.y-cy,k>0.5?2:1,k>0.5?2:1,'#1a1030');R(fm.x-cx-1,fm.y-cy,1,1,'#7d5cff');});
 if(cutP>0){const ox=P.x-cx,oy=P.y-12-cy,len=ULT_RANGE*cutP,ex=ox+Math.cos(ultAngle)*len,ey=oy+Math.sin(ultAngle)*len,nx=-Math.sin(ultAngle),ny=Math.cos(ultAngle);for(let k=-2;k<=2;k++)line(ox+nx*k,oy+ny*k,ex+nx*k,ey+ny*k,k===0?'#ffffff':'#b9a8ff',1);}
 if(flash>0)R(0,0,VW,VH,flash>2?'#ffffff':'#d6ccff');
 drawHUD();
-if(P.frame===1)document.getElementById('hud').innerHTML='PAJAU · V10 · TESTE DE COMBATE<br>←→/AD mover · ↑/W/Espaço pular · Shift dash · R ult · M som<br>Mouse esquerdo: golpe perto · mouse direito: rajada · aponte para escolher direção<br>No ar, encostado na parede: pulo = quique · inimigo-sombra: 3 acertos';}
+if(P.frame===1)document.getElementById('hud').innerHTML='PAJAU · V10 · TESTE DE COMBATE<br>←→/AD mover · ↑/W/Espaço pular · Shift dash · R ult · M som<br>Mouse esquerdo: combo de 4 cortes próximos · clique para encadear<br>Mouse direito: corte de espada à distância · aponte para escolher direção';}
 function loop(now){requestAnimationFrame(loop);acc+=Math.min(100,now-last);last=now;while(acc>=1000/60){update();acc-=1000/60;}render();}
 for(let i=0;i<scarf.length;i++){scarf[i].x=P.x;scarf[i].y=P.y-13;}
 requestAnimationFrame(loop);
