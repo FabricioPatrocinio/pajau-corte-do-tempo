@@ -16,6 +16,10 @@ Decisão do usuário (2026-12-18): o jogo inteiro funciona **só no teclado** e 
 
 O navegador só libera o som depois de um clique ou tecla; jogando só no controle, o aviso aparece no topo.
 
+## Mata em chamas (`mata.js`)
+
+Pedido do usuário: chamas intensas e coisas que caem **sobre ele ou sobre os inimigos**. Cada tronco avisa por 1,15 s (estalo, chuva de brasa, anel no chão), cai e fere todo mundo embaixo: 1 de vida nele, 3 nas bestas. Mais da metade mira uma besta, se houver alguma perto. Três respostas: sair, atrair a besta para baixo ou **cortar o tronco no ar** (dá estilo e fome). O fogo que fica no chão dura 3,4 s. Em x 6010 uma árvore inteira tomba sobre a estrada uma vez: recuar, pular ou teleportar. `chama(x,y,l,h)` desenha fogo em qualquer fase.
+
 ## Onde mexer (leia só o arquivo do assunto)
 
 | Arquivo em `jogo/js/` | Responsabilidade | Ajustes mais comuns |
@@ -42,6 +46,7 @@ O navegador só libera o som depois de um clique ou tecla; jogando só no contro
 | `menu.js` | título, pausa, controles, fim de capítulo | `TELAS`, `ONDE` |
 | `abertura.js` | nascimento de Pajau: fases, câmera, lama, mãos, corvos, aroma | `ABRE`, `ORDEM` |
 | `poente.js` | pôr do sol, contraluz, sombras compridas e **poças com reflexo** (servem em qualquer fase) | `SOL`, `POCAS`, `poente.k` |
+| `mata.js` | mata em chamas (cap. 2, x 5560 a 6820): troncos que caem, árvore que tomba | `MATA`, `ARDE`, `RASTEIRO` |
 | `corrente.js` | Corrente do Instante: matar em cadeia | `CORR` (tempos e janela) |
 | `cratera.js` | borda em fogo da arena do Luzeiro e aura rosa | `fazCratera()`, `aura(seg, força)` |
 | `ceus.js` | um céu por fase | tabela `CEUS`; `ceu.forcado='sangue'` para testar |

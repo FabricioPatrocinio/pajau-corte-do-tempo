@@ -47,6 +47,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 
 1. Pedir ao usuário para jogar `jogo/index.html` e colher feedback de ritmo, peso, dificuldade e ult.
 2. Ajustar pelas tabelas `GOLPES` e `TIPOS`, sem mudar controles ou níveis da ult sem registrar a decisão.
+   Novidades que aguardam retorno (2026-12-18): abertura ao pôr do sol, R em estrela e coroa, menus e pausa, mata em chamas (`mata.js`).
 3. O primeiro boss (Luzeiro, `jogo/js/chefe.js`) está pronto; falta retorno sobre dificuldade. O capítulo 2 também aguarda retorno, principalmente a vigília. Fatia seguinte sugerida: capítulo 3 e segundo boss.
 4. Seguir a lista de próximos passos de `docs/12-jogo-base.md`, uma fatia por vez.
 
