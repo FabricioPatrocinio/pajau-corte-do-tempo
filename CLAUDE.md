@@ -6,7 +6,8 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 
 - **A versão jogável atual é `jogo/index.html`.** Leia `docs/12-jogo-base.md`: mapa dos arquivos, decisões, como testar e próximos passos. Evolua essa base.
 - Controle (Xbox e PlayStation) em `jogo/js/controle.js`; mapa em `docs/12-jogo-base.md`.
-- Controles novos desde a V12: Shift = teleporte, Q = defesa, S = descer, botão direito = combo de saques (iaidô). Detalhes em `docs/12-jogo-base.md`.
+- Controles: J = combo, K = saques (iaidô), L ou Shift = teleporte, Q = defesa, S = descer, R = ult; mouse opcional. Detalhes em `docs/12-jogo-base.md`.
+- **100% teclado e 100% controle** (pedido do usuário): toda ação e todo menu precisam funcionar nos dois, sem mouse. Menus em `jogo/js/menu.js`; Start ou Esc pausa. No online futuro não haverá pausa (`jogo.online`).
 - **Capítulo 2 pronto** (`cap2.js`, `penitentes.js`, `progresso.js`): estrada, capela e vigília. Leia "Capítulo 2 e mundo único" em `docs/12-jogo-base.md` antes de mexer em limites ou salvamento.
 - **Escala real:** 1 m = 29 px (`METRO` em `jogo/js/construcoes.js`). Toda construção, árvore ou objeto novo segue essa régua.
 - Um commit por implementação, documentado, para poder regredir.

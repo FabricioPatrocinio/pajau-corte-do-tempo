@@ -28,4 +28,4 @@ function desenhaCorrente(cx){for(const e of corr.vit)riscoFino(e.x-cx,meioY(e),e
   const e=corr.alvo;if(!corr.on||!e)return;const x=e.x-cx,y=meioY(e),k=clamp(corr.t/corr.dur,0,1.3),ja=Math.abs(corr.t-corr.dur)<=corr.jan,r=Math.max(9,lerp(52,11,Math.min(1,k))),c=ja?'#ffffff':'#ffb35c';
   for(let i=0;i<64;i++){const a=i/64*TAU+amb.t;R(g,x+Math.cos(a)*r,y+Math.sin(a)*r,ja?2:1,ja?2:1,c);if(i%16<5)R(g,x+Math.cos(a)*11,y+Math.sin(a)*11,1,1,'#ff8a3d');}
   if(ja){luz(x,y,46,'#ffe9a8',.95);riscoFino(x,y,0,30,2,'#ffffff','#ffe9a8');riscoFino(x,y,Math.PI/2,20,2,'#ffffff','#ffe9a8');}
-  textoS(g,pad.ativo?botao(2)+' / '+botao(3):'CLIQUE',x,y-e.T.alt-24,ja?'#ffffff':'#c98a45',1,.5);}
+  textoS(g,pad.ativo?botao(2)+' / '+botao(3):'J OU CLIQUE',x,y-e.T.alt-24,ja?'#ffffff':'#c98a45',1,.5);}

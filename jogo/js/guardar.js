@@ -36,7 +36,7 @@ function laminaGuarda(){const C=GUA[gua.modo],t=gua.t,f=pj.f,y=peY(),an=IAI.bain
 function desenhaGuarda(cx){if(pj.est==='guarda'&&gua.modo==='calma'){const C=GUA.calma,t=gua.t,[x,y]=ancora('s');if(t>C.entra&&t<C.clique){const k=t<C.para?.35+.2*Math.sin(t*20):.2;luz(x-cx,y,16,'#b48aff',k);riscoFino(x-cx,y,0,4,1,'#ffffff','#c9b4ff');}
     if(t>=C.clique){const k=clamp((t-C.clique)/.4,0,1);luz(x-cx,y,60*(1-k),'#e6d4ff',1-k);riscoFino(x-cx,y,-.12*pj.f,90*outCubic(k),2.4*(1-k),'#ffffff','#b48aff');}}}
 function desenhaGuardaTela(){if(gua.veu>0){const h=Math.round(20*smooth(gua.veu));R(g,0,0,W,h,'#030206');R(g,0,H-h,W,h,'#030206');}
-  if(gua.convite>0&&pj.est==='livre'&&!legendas.length&&gua.veu<=0){g.globalAlpha=Math.min(1,gua.convite,(GUA.convite-gua.convite)*2);textoS(g,(pad.ativo?botao(3):'BOTÃO DIREITO')+'   GUARDAR COM CALMA',W/2,H-30,'#f0e4ff',1,.5);g.globalAlpha=1;}}
+  if(gua.convite>0&&pj.est==='livre'&&!legendas.length&&gua.veu<=0){g.globalAlpha=Math.min(1,gua.convite,(GUA.convite-gua.convite)*2);textoS(g,(pad.ativo?botao(3):'K OU BOTÃO DIREITO')+'   GUARDAR COM CALMA',W/2,H-30,'#f0e4ff',1,.5);g.globalAlpha=1;}}
 // ---------- som: aço, madeira e uma sala que responde ----------
 function sala(){const c=som.ctx;if(som.sala)return som.sala;const n=c.sampleRate*2.2|0,b=c.createBuffer(2,n,c.sampleRate);for(let k=0;k<2;k++){const d=b.getChannelData(k);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.6);}const v=c.createConvolver(),q=c.createGain();v.buffer=b;q.gain.value=.5;v.connect(q);q.connect(som.mestre);return som.sala=v;}
 const temSom=()=>som.ctx&&som.ligado;

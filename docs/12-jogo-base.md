@@ -6,11 +6,15 @@ Versão jogável atual. Nasceu da V12, com a atmosfera da V10. V10, V11 e V12 co
 
 ## Controles
 
-A/D mover · Espaço pular · S descer de plataforma · Shift teleporte · Q defender · clique esquerdo combo · clique direito saques (iaidô) · R segurar e soltar (ult) · F tela cheia · M música · H ajuda · T reiniciar.
+**Tabela completa:** README ou tela Controles do jogo (`tabelaControles()` em `menu.js`). Resumo do teclado: A/D andar · Espaço pular · J combo · K saques · L teleporte · Q defender · R segurar e soltar · Esc ou P pausa · F tela cheia · M música · H ajuda.
 
-Shift voltou da V10; Q (defesa) e S (descer) são novos. Os tempos e níveis da ult não mudaram.
+Decisão do usuário (2026-12-18): o jogo inteiro funciona **só no teclado** e **só no controle**, sem misturar. Mouse é opcional. `ATALHO`, em `base.js`, faz J, K e L valerem como clique, clique direito e Shift; `rato.usa` diz se a mira é do mouse ou automática (`miraPad`).
 
-**Controle:** analógico ou direcional move (para baixo desce) · A pular · X combo · Y saques · B ou RB teleporte · LB ou LT defender · RT segurar e soltar (ult) · analógico direito mira (sem ele, a mira é automática) · Start ajuda · Select segurado 1 s recomeça. Dicas trocam de nome sozinhas no PlayStation. O navegador só libera o som depois de um clique ou tecla.
+**Menus (`menu.js`):** título, pausa, controles e fim de capítulo, todos em `TELAS`. Toda tecla entra por `aperta()` em `base.js`: com menu aberto, nada chega ao jogo. No controle, depois de abrir ou fechar um menu os botões só voltam a valer quando soltos. Perder o foco, sair da tela cheia ou desconectar o controle pausa sozinho. O antigo T e o Select de 1 s saíram: recomeçar fica na pausa.
+
+**Online futuro:** não haverá pausa. `jogo.online=true` já deixa o menu abrir sem parar o mundo (`pausado()`).
+
+O navegador só libera o som depois de um clique ou tecla; jogando só no controle, o aviso aparece no topo.
 
 ## Onde mexer (leia só o arquivo do assunto)
 
@@ -35,6 +39,7 @@ Shift voltou da V10; Q (defesa) e S (descer) são novos. Os tempos e níveis da 
 | `penitentes.js` | bestas do capítulo 2: penitente e carpideira, e os lamentos | `TIPOS.penitente`, `TIPOS.carpideira`, `aparaPorta()` |
 | `cap2.js` | capítulo 2: mapa, capela, vigília, cenas finais | `ONDAS`, `C2`, `MARCOS`, `bateNaPorta()` |
 | `progresso.js` | salvamento, nota do capítulo, menu do título | `resultado()`, `CHAVE` |
+| `menu.js` | título, pausa, controles, fim de capítulo | `TELAS`, `ONDE` |
 | `corrente.js` | Corrente do Instante: matar em cadeia | `CORR` (tempos e janela) |
 | `cratera.js` | borda em fogo da arena do Luzeiro e aura rosa | `fazCratera()`, `aura(seg, força)` |
 | `ceus.js` | um céu por fase | tabela `CEUS`; `ceu.forcado='sangue'` para testar |

@@ -39,17 +39,21 @@ function ajusta(){const dpr=window.devicePixelRatio||1,e=Math.min(innerWidth/LB,
 addEventListener('resize',ajusta);ajusta();
 
 // ---------- entrada ----------
-const teclas=Object.create(null),rato={x:W*.7,y:H*.6},fila={pulo:0,golpe:0,lamina:0,esquiva:0,defesa:0,desce:0};   // fila = buffer em segundos
+const teclas=Object.create(null),rato={x:W*.7,y:H*.6,usa:false},fila={pulo:0,golpe:0,lamina:0,esquiva:0,defesa:0,desce:0};   // fila = buffer em segundos
 const aoApertar=[],aoSoltar=[];let modoTeste=false;
 const BUF=.16;
-addEventListener('keydown',e=>{if(['Space','ArrowUp','ArrowLeft','ArrowRight','ArrowDown'].includes(e.code))e.preventDefault();
-  if(e.repeat)return;teclas[e.code]=true;aoApertar.forEach(f=>f(e.code));
-  if(['Space','KeyW','ArrowUp'].includes(e.code))fila.pulo=BUF;if(['ShiftLeft','ShiftRight'].includes(e.code))fila.esquiva=BUF;if(['KeyS','ArrowDown'].includes(e.code))fila.desce=BUF;});
-addEventListener('keyup',e=>{teclas[e.code]=false;aoSoltar.forEach(f=>f(e.code));});
+// quem joga só no teclado bate com J, saca com K e some com L; a mira acha o inimigo sozinha até o mouse se mexer
+const ATALHO={KeyJ:'Mouse0',KeyK:'Mouse2',KeyL:'ShiftLeft'};
+// porta única de entrada: menu aberto fica com a tecla; pausa vem antes de tudo. Devolve true quando a tecla é do jogo
+function aperta(c,crua=c){if(menu.tela){teclaDoMenu(crua);return false;}if(c==='Escape'||c==='KeyP'){abrePausa();return false;}aoApertar.forEach(f=>f(c));
+  if(['Space','KeyW','ArrowUp'].includes(c)&&!(pad.ativo&&c==='KeyW'))fila.pulo=BUF;else if(c==='ShiftLeft'||c==='ShiftRight')fila.esquiva=BUF;else if(c==='KeyS'||c==='ArrowDown')fila.desce=BUF;else if(c==='Mouse0')fila.golpe=.24;else if(c==='Mouse2')fila.lamina=BUF;return true;}
+addEventListener('keydown',e=>{if(['Space','ArrowUp','ArrowLeft','ArrowRight','ArrowDown','Backspace'].includes(e.code))e.preventDefault();
+  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const c=ATALHO[e.code]||e.code;if(c!==e.code)rato.usa=false;if(aperta(c,e.code))teclas[c]=true;});
+addEventListener('keyup',e=>{const c=ATALHO[e.code]||e.code;teclas[c]=false;aoSoltar.forEach(f=>f(c));});
 addEventListener('blur',()=>{for(const k in teclas)teclas[k]=false;aoSoltar.forEach(f=>f('KeyR'));});
 function aponta(e){const r=tela.getBoundingClientRect();rato.x=(e.clientX-r.left)*W/r.width;rato.y=(e.clientY-r.top)*H/r.height;}
-addEventListener('pointermove',aponta);
-tela.addEventListener('pointerdown',e=>{e.preventDefault();aponta(e);aoApertar.forEach(f=>f('Mouse'+e.button));if(e.button===0)fila.golpe=.24;if(e.button===2)fila.lamina=BUF;});
+addEventListener('pointermove',e=>{aponta(e);if(Math.hypot(e.movementX,e.movementY)>2)rato.usa=true;});
+tela.addEventListener('pointerdown',e=>{e.preventDefault();aponta(e);rato.usa=true;aperta('Mouse'+e.button);});
 addEventListener('contextmenu',e=>e.preventDefault());
 
 // ---------- fonte 3x5 ----------

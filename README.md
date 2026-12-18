@@ -35,17 +35,18 @@ Se ele não responder, confira se está pareado no sistema, clique na janela do 
 | Andar | A / D | Analógico esquerdo ou direcional | Analógico esquerdo ou direcional |
 | Pular | Espaço | A | ✕ |
 | Descer de plataforma | S | Para baixo | Para baixo |
-| Combo de espada | Clique esquerdo | X | □ |
-| Saques à distância | Clique direito | Y | △ |
-| Teleporte | Shift | B ou RB | ○ ou R1 |
-| Surgir em cima do inimigo | W + Shift | Cima + B | Cima + ○ |
+| Combo de espada | J ou clique esquerdo | X | □ |
+| Saques à distância | K ou clique direito | Y | △ |
+| Teleporte | L ou Shift | B ou RB | ○ ou R1 |
+| Surgir em cima do inimigo | W + L ou W + Shift | Cima + B | Cima + ○ |
 | Defender | Q | LB ou LT | L1 ou L2 |
 | Corte do Tempo (segure e solte) | R | RT | R2 |
-| Guardar a espada com calma (opcional, depois da luta) | Botão direito | Y | Triângulo |
-| Revide: ataque na hora em que o tiro inimigo chega, e ataque de novo | Clique | X | Quadrado |
-| Mirar | Mouse | Analógico direito, ou automático | Analógico direito, ou automático |
-| Ajuda | H | Start | Options |
-| Recomeçar | T | Segure Select por 1 s | Segure Share/Create por 1 s |
+| Guardar a espada com calma (opcional, depois da luta) | K ou botão direito | Y | Triângulo |
+| Revide: ataque na hora em que o tiro inimigo chega, e ataque de novo | J ou clique | X | Quadrado |
+| Mirar | Automático ou mouse | Analógico direito, ou automático | Analógico direito, ou automático |
+| Pausa e menu | Esc ou P | Start | Options |
+| Escolher no menu | W/S ou setas e Enter | Direcional e A (B volta) | Direcional e ✕ (○ volta) |
+| Ajuda rápida | H | Select | Share/Create |
 | Tela cheia / música | F / M | – | – |
 
 ## Dicas de combate

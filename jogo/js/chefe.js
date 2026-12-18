@@ -39,7 +39,7 @@ function passoQueda(dt){const t=hist.t,Q=QUEDA,x=ARENA.cai,y=chao(x),uma=(id,q,f
   uma('h',Q.fala,()=>{diz(LUZEIRO,'VOCÊ ABRIU A PORTA, PAJAU. EU SÓ CAÍ POR ELA.',3.6);diz(EU,'EU NÃO TE CONHEÇO.',2.2);diz(LUZEIRO,'A TUA ESPADA CONHECE.',2.6);});
   if(chefe.e)passoPose(chefe.e,dt);passoEspadas(dt);
   if(chefe.feitos.has('h')&&!legendas.length)comecaLuta();}
-aoApertar.push(c=>{if(hist.cena!=='queda'||c==='KeyF'||c==='KeyM'||c==='KeyT')return;if(chefe.viu&&hist.t>.6){for(const k of[...'abcdefgh','b2','b3','v0','v1','v2',...LASCAS.map((_,i)=>'l'+i)])chefe.feitos.add(k);vib.fila.length=0;fx.lento=0;for(let i=0;i<5;i++)chefe.feitos.add('f'+i);legendas.length=0;balao=null;fx.p.length=0;comecaLuta();}
+aoApertar.push(c=>{if(hist.cena!=='queda'||c==='KeyF'||c==='KeyM')return;if(chefe.viu&&hist.t>.6){for(const k of[...'abcdefgh','b2','b3','v0','v1','v2',...LASCAS.map((_,i)=>'l'+i)])chefe.feitos.add(k);vib.fila.length=0;fx.lento=0;for(let i=0;i<5;i++)chefe.feitos.add('f'+i);legendas.length=0;balao=null;fx.p.length=0;comecaLuta();}
   else if(hist.t>QUEDA.fala&&legendas.length&&legendas[0].t>.4)legendas.shift();});
 
 // ---------- dano, postura e morte ----------
