@@ -22,7 +22,7 @@ function fere(e,{dano=1,dir=1,ang=0,kb=90,sobe=0,forca=1,mudo=false,para=.055}={
   return true;}
 function passoInimigos(dt){
   const ocupado=inimigos.some(e=>e.est==='aviso'||e.est==='ataca');let vez=!ocupado;
-  for(const e of inimigos){const T=e.T;e.t+=dt;e.branco=Math.max(0,e.branco-dt);e.barra=Math.max(0,e.barra-dt);if(e.tipo==='boneco')continue;if(e.T.chefe){passoChefe(e,dt);continue;}
+  for(const e of inimigos){const T=e.T;e.t+=dt;e.branco=Math.max(0,e.branco-dt);e.barra=Math.max(0,e.barra-dt);if(e.tipo==='boneco'||e.marca)continue;if(e.T.chefe){passoChefe(e,dt);continue;}
     if(e.est==='morto'){e.x+=e.vx*dt;e.vx*=Math.pow(.05,dt);if(e.t<.9&&Math.random()<dt*70)solta(e.x+rand(-T.corpo,T.corpo),chao(e.x)-rand(T.alt*2),rand(-14,14),rand(-50,-12),rand(.5,1.1),['#6a4fa6','#33254f','#100b1c'],{g:-20,s:rand()<.5?3:2,onda:14});
       continue;}
     if(e.tipo==='carpideira'){passoCarpideira(e,dt);continue;}bateNaPorta(e,dt);
