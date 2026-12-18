@@ -42,7 +42,7 @@
 - O pulo usa velocidade vertical e gravidade em unidades por segundo, com entrada única por pressionamento da tecla.
 - O corte próximo e o corte arremessado são exclusivos durante suas janelas de ação; enquanto o projétil está no ar, o combo próximo espera. Isso mantém um intervalo visual entre os ataques.
 - Sons separados acompanham corte próximo, pulo, lançamento, impacto, saque da ultimate e divisão da sombra. A música provisória `Pale Breath (Loop)` começa na primeira tecla/clique e pode ser alternada com M.
-- A ultimate executa saque, passagem até atrás do inimigo, hit-stop curto, corte de retorno ao ponto inicial e nova pausa no impacto. A sombra se divide no segundo corte.
+- A ultimate usa R segurado e solto: concentra por níveis (0–0,68 s = 2 passagens; 0,68–1,30 s = 4; 1,30 s ou mais = 6). O tempo do cenário congela durante a concentração e execução. Após o saque, Pajau avança na direção travada pela mira, alterna passagens de ida e volta com hit-stop curto e termina exatamente no ponto inicial. A V12 mostra o nível e a contagem de cortes no HUD.
 - O HUD da V12 usa barras finas e curtas de vida e mana, com a mana representando a recarga da ultimate.
 
 ## Lâmina arremessada na V10
