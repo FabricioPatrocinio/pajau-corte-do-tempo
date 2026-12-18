@@ -10,6 +10,7 @@
 - **O pano vermelho é da amada dele.** Antes de sumir, ela visitava o túmulo e deixou o pano lá. Ele descobre isso aos poucos, ao longo do jogo.
 - Pegar a espada chama raios.
 - **Os chefes caem do céu como cometas**, em cenas bem cinematográficas.
+- **Espantalhos guardam amuletos** que aumentam a vida ou os cortes da ult. As lascas da lua são proposta: pedaços que caíram quando ela foi cortada.
 - O protagonista foi enterrado de roupa social; com a espada, as coisas começam a fazer sentido.
 
 ## Capítulo 1 implementado (falas e detalhes são proposta do Claude, ajustar com o usuário)

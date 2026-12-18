@@ -20,6 +20,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 
 ## Ultimate V12: decisão e implementação
 
+- **Em `jogo/`, a ult começa com 2 cortes** e cresce com as lascas da lua dos espantalhos (`amuletos.js`). Os níveis abaixo são o máximo.
 - Segurar **R** concentra; soltar executa. A mira acompanha o cursor e é travada ao soltar.
 - Carga abaixo de 0,68 s: nível 1, duas passagens. De 0,68 s até antes de 1,30 s: nível 2, quatro passagens. A partir de 1,30 s: nível 3, seis passagens.
 - Pajau alterna passagens pela linha da mira, avançando e voltando. Se houver inimigo alinhado dentro do alcance, atravessa esse alvo; caso contrário, percorre uma distância fixa.

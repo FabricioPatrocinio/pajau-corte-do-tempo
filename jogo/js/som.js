@@ -30,6 +30,8 @@ Object.assign(sfx,{
   pulso:()=>{tom('sine',64,36,.16,.5);tom('sine',58,32,.2,.4,.2);tom('sine',1320,1290,.9,.018,.05);},
   // bainha: o aço raspa (desliza) e a guarda bate na madeira (encaixa)
   desliza:()=>{chiado(.15,.2,'bandpass',2300,6200);tom('sine',2400,3900,.14,.02);},encaixa:(f=1)=>{chiado(.018,.7*f,'highpass',5200,3000);tom('square',2100,1500,.03,.09*f);tom('triangle',520,330,.07,.28*f,.004);tom('sine',3150,3110,.28,.05*f,.006);},
+  palha:()=>{chiado(.35,.4,'bandpass',3200,900);chiado(.2,.25,'highpass',5200,2600,.06);tom('triangle',180,90,.12,.2);},
+  amuleto:t=>{(t==='lasca'?[988,1480,1976,2960]:[494,740,988,1480]).forEach((f,i)=>{tom('sine',f,f*.998,1.3-i*.15,.13,i*.09);tom('triangle',f*2.01,f*2,.5,.03,i*.09);});chiado(.5,.1,'highpass',4000,8000,.1);},
   corteV:()=>{tom('sawtooth',300,60,.16,.12);chiado(.16,.3,'bandpass',5200,900);},
   fruto:()=>[660,880,1320].forEach((f,i)=>tom('triangle',f,f,.2,.09,i*.06)),papel:()=>{chiado(.18,.16,'highpass',2600,5200);tom('triangle',990,1180,.3,.06,.08);},
   sino:()=>[196,392,466,588,784].forEach((f,i)=>tom('sine',f,f*.995,3.2-i*.45,.13-i*.018))});

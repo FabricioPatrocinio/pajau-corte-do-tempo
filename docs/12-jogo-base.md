@@ -27,6 +27,7 @@ Shift voltou da V10; Q (defesa) e S (descer) são novos. Os tempos e níveis da 
 | `iaido.js` | botão direito: combo de saques, ondas, bainha | `IAI` (tempos) e `SAQUES` (cortes) |
 | `violeta.js` | selo que a onda abre ao acertar | dano, raio e duração em `VIOLETA` |
 | `terreno.js` | árvores, pedras, igreja, plataformas, frutos, relatos | `ARVORES`, `PEDRAS`, `FRUTOS` |
+| `amuletos.js` | espantalhos, roçados, amuletos | `ESPANTALHOS`, `ROCADOS`, `AMULETO` |
 | `historia.js` | cenas, falas, dicas, legendas | `GATILHOS`, `DICAS` |
 | `som.js` | arquivos e síntese | objeto `sfx` |
 | `tempestade.js` | som do trovão com eco e da chuva | tabelas `TROVAO` e `CHUVA` |
@@ -61,6 +62,16 @@ Pedido do usuário: dash como o do Vergil. Pajau some, cruza 104 px em 0,12 s se
 - **Saques (botão direito):** combo de quatro cortes, sempre da bainha e de volta a ela: de lado, subindo, de volta, em cruz. Cada um lança uma onda que abre um selo no inimigo (dano 1, 2 ou 5). O "clac" do encaixe é o ritmo: apertar até 0,11 s antes ou depois sobe o nível do próximo. Depois da cruz, recarga de 1,1 s. Substitui o antigo Corte Violeta com brilho.
 - **Espada negra:** lâmina longa e fina, só o fio brilha. Comprimento em `LAMINA`. O combo do botão esquerdo também termina com o encaixe na bainha.
 - **Frutos:** o vermelho cura 2; o violeta enche a guarda e zera a ult. Voltam em 15 s.
+
+## Espantalhos e amuletos
+
+Pedido do usuário: espantalhos raros, sempre perto de plantação, que dão amuletos quando a pessoa bate neles.
+
+- Três no capítulo 1, cada um dentro de um roçado de milho seco. Aguentam 10 de dano, soltam palha, brilham mais conforme se desmancham e não voltam.
+- **Patuá de corpo fechado:** +1 de vida máxima, e cura tudo.
+- **Lasca da lua:** +2 cortes na ult. O R começa com 2 cortes e chega a 6 com duas lascas.
+- O que foi pego continua depois da morte; só T (reiniciar) zera.
+- Para pôr outro: uma linha em `ESPANTALHOS` e um roçado em `ROCADOS`.
 
 ## Clima e abertura
 

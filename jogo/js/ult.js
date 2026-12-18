@@ -1,8 +1,9 @@
 // Ultimate: segurar R concentra, soltar executa. Níveis e tempos são decisão aprovada (docs/04-ult.md).
+// ult.max: nível que ele já alcança. Começa em 1 (2 cortes); cada lasca da lua (amuletos.js) abre mais um.
 // Sentimento: o tempo para; os cortes ficam suspensos no ar; só quando a espada volta à bainha o mundo se parte.
 'use strict';
-const ult={fase:'nada',t:0,cd:0,ang:0,nivel:0,i:0,n:0,ini:[0,0],fim:[0,0],de:[0,0],para:[0,0],cortes:[],atingiu:null,racha:0,dir:1,escuro:0};
-const ultAtiva=()=>ult.fase!=='nada',nivelCarga=t=>t>=1.3?3:t>=.68?2:1,centro=()=>[pj.x,chao(pj.x)-pj.z-24];
+const ult={fase:'nada',max:1,t:0,cd:0,ang:0,nivel:0,i:0,n:0,ini:[0,0],fim:[0,0],de:[0,0],para:[0,0],cortes:[],atingiu:null,racha:0,dir:1,escuro:0};
+const ultAtiva=()=>ult.fase!=='nada',nivelCarga=t=>Math.min(ult.max,t>=1.3?3:t>=.68?2:1),centro=()=>[pj.x,chao(pj.x)-pj.z-24];
 function carregaUlt(){if(ult.cd>0||ultAtiva()||!hist.espada||hist.trava||selo||!['livre','golpe','iaido'].includes(pj.est)||pj.hp<=0||laminas.length)return;Object.assign(ult,{fase:'carga',t:0,nivel:1,cortes:[],ini:[pj.x,pj.z]});pj.est='livre';pj.vx=0;fx.arcos.length=0;sfx.parar();toca('saque',.25,.6);}
 function soltaUlt(){if(ult.fase!=='carga')return;ult.nivel=nivelCarga(ult.t);ult.n=ult.nivel*2;ult.i=0;mira();const[sx,sy]=centro(),c=Math.cos(ult.ang),s=Math.sin(ult.ang);let alvo=null;
   for(const e of inimigos){if(!vivo(e))continue;const ex=e.x-sx,ey=meioY(e)-sy,ao=ex*c+ey*s,lado=Math.abs(-ex*s+ey*c);if(ao>0&&ao<252&&lado<57&&(!alvo||ao<alvo))alvo=ao;}

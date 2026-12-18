@@ -97,17 +97,17 @@ function montaAmbiente(){
 function fazMundo(){const[c,q]=novo(MUNDO,H+TOPO),r=semente(2718),n=ruido(101);q.translate(0,TOPO);
   const T='#33253a',TL='#6f5570',F='#2a2438',FL='#5f5a7a';
   const pe=x=>Math.round(chao(x))+1;
-  for(const[x,h]of[[478,258],[540,214],[660,236],[735,284],[1000,226],[1195,262],[1410,288],[1480,232],[1985,276],[2475,262],[3400,240]])carnauba(q,x,pe(x),h,T,TL,F,FL,r,2);       // 7 a 10 m
-  for(const[x,h]of[[640,96],[960,82],[1300,118],[1520,88],[1835,92],[2445,104],[2560,110],[2780,86],[3340,98],[3420,78]])mandacaru(q,x,pe(x),h,'#1e2233','#4c5a78',r);
+  for(const[x,h]of[[478,258],[540,214],[660,236],[735,284],[1000,226],[1195,262],[1410,288],[1480,232],[1985,276],[2440,262],[3400,240]])carnauba(q,x,pe(x),h,T,TL,F,FL,r,2);       // 7 a 10 m
+  for(const[x,h]of[[640,96],[960,82],[1300,118],[1835,92],[2572,110],[2780,86],[3340,98],[3420,78]])mandacaru(q,x,pe(x),h,'#1e2233','#4c5a78',r);
   const cerca=(a,b)=>{for(let x=a;x<b;x+=13){const t=(r()-.5)*4,h=30+r()*7;if(r()<.12)continue;linha(q,x,pe(x),x+t,pe(x)-h,'#2c1f2c',2);linha(q,x+2,pe(x),x+t+2,pe(x)-h,'#6b5160');}for(const d of[12,25])for(let x=a;x<b-6;x++){const y=pe(x)-d+Math.sin(x*.09)*1.2;if(n(x/17,d)>.2)R(q,x,y,1,1,x%9<5?'#5d4654':'#3a2a38');}};
-  cerca(330,440);cerca(1445,1545);cerca(1925,1975);
+  cerca(330,440);cerca(1418,1550);ROCADOS.forEach(([a,b],i)=>rocado(q,a,b,pe,i+1));cerca(1925,1975);
   cemiterio(q,14,440,pe,n,{sem:4021,vaos:[[76,150],[222,252],[268,364],[412,440]]});mausoleu(q,316,pe(316),n);portao(q,456,pe(456),66);for(const x of[90,97,172,258])vela(q,x,pe(x),3+x%3);
 cruzeiro(q,560-18,pe(542));desenhaTumulo(q,TUMULO);
   for(const a of ARVORES)desenhaArvore(q,a,r,n);for(const[a,b,h]of PEDRAS)desenhaPilar(q,a,b,h,n);
   casa(q,CASA,pe(CASA+18),n,r);igreja(q,IGREJA,n);
   galhoSeco(q,262,pe(262),-1.45,30,2.4,'#1f1626','#4d3b58',r);
-  for(const[x,l,a]of[[700,17,12],[935,11,8],[1420,21,15],[1665,17,13],[1960,20,14],[3450,33,39],[3420,20,20]])pedra(q,x,pe(x),l,a,n);
-  for(const x of[610,1990,2530,2990,3180])ossada(q,x,pe(x));
+  for(const[x,l,a]of[[770,17,12],[935,11,8],[1420,21,15],[1665,17,13],[1960,20,14],[3450,33,39],[3420,20,20]])pedra(q,x,pe(x),l,a,n);
+  for(const x of[610,1990,2590,2990,3180])ossada(q,x,pe(x));
   for(const x of[2460,2760,3055]){const b=pe(x);R(q,x,b-7,11,7,'#5c3d4b');R(q,x,b-7,11,1,'#a98a84');R(q,x+4,b-9,3,2,'#3a2a38');R(q,x+15,b-4,7,4,'#43324b');linha(q,x+24,b,x+31,b-5,'#7a5c4a');}             // trouxas largadas na fuga
   tunel(q,TX,pe(TX),n);
   // solo
