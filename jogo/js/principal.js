@@ -15,7 +15,7 @@ function atualiza(dt){jogo.t+=dt;clarao.t=Math.max(0,clarao.t-dt);fx.treme=Math.
   somChuva(ultAtiva()?0:clima.chuva);passoUlt(dt);passoCabelo(dt);passoEfeitos(dt);
   const folga=ultAtiva()?0:pj.f*26+(pj.est==='esquiva'?16*pj.f:pj.vx*.12);cam.x=lerp(cam.x,clamp(pj.x-W/2+folga,0,MUNDO-W),1-Math.pow(ultAtiva()?.004:.06,dt));cam.y=lerp(cam.y,clamp(chao(pj.x)-pj.z-(pj.piso||pj.z<=0?132:104),-TOPO+6,0),1-Math.pow(.05,dt));}
 function desenha(){const tr=fx.treme,cx=clamp(Math.round(cam.x+(tr>.4?(Math.random()-.5)*tr+fx.dir*tr*.3:0)),0,MUNDO-W),vy=Math.round(cam.y),cy=(tr>.4?Math.round((Math.random()-.5)*tr*.7):0)-vy;
-  desenhaFundo(cx,vy);g.save();g.translate(0,cy);desenhaPlano(cx);desenhaFenda(cx);if(ult.escuro>.4)desenhaCapim(cx);g.restore();desenhaChuvaLonge(cx,vy);desenhaNeblina(cx,vy,0);desenhaVeu();
+  desenhaFundo(cx,vy);desenhaNeblina(cx,vy,2);g.save();g.translate(0,cy);desenhaPlano(cx);desenhaFenda(cx);if(ult.escuro>.4)desenhaCapim(cx);g.restore();desenhaChuvaLonge(cx,vy);desenhaNeblina(cx,vy,0);desenhaVeu();
   g.save();g.translate(0,cy);if(jogo.comecou){desenhaHistoriaMundo(cx);desenhaInimigos(cx);}desenhaEfeitosTras(cx);desenhaHeroi(cx);if(ult.escuro<=.4)desenhaCapim(cx);desenhaRespingos(cx);desenhaLaminas(cx);desenhaVioleta(cx);desenhaEfeitos(cx);desenhaUlt(cx);g.restore();
   desenhaNeblina(cx,vy,1);desenhaChuvaPerto(cx,vy);desenhaFrente(cx,vy);desenhaPontada();desenhaRacha(cx,vy);desenhaClarao(cx,vy);desenhaHud(cx);saida.drawImage(buf,0,0,tela.width,tela.height);}
 let antes=0;

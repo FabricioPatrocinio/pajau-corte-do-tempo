@@ -28,8 +28,10 @@ function desenhaRespingos(cx){const k=clima.chuva,t=amb.t*2.1;if(k<=.03)return;f
 
 // Neblina rente ao chão: duas faixas que se repetem e correm em velocidades diferentes.
 function fazNeblina(sem,alt){const L=960,[c,q]=novo(L,alt),a=ruido(sem,12),b=ruido(sem+5,32);for(let x=0;x<L;x++)for(let y=0;y<alt;y++){const v=a(x/80,y/18)*.65+b(x/30,y/8)*.35,k=clamp((v-.34)*2.4,0,1)*Math.sin(Math.min(1,y/(alt*.62))*Math.PI/2)*Math.min(1,(alt-y)/14),n=Math.floor(k*5+dither(x,y)*.95)/5;if(n>0){q.globalAlpha=n*.72;R(q,x,y,1,1,y<alt*.4?'#a79ad0':'#7c6aa6');}}return c;}
-const neblina=[fazNeblina(303,74),fazNeblina(404,56)];
-function desenhaNeblina(cx,cy,qual){const k=(.4+.6*clima.chuva)*(1-ult.escuro*.75);const c=neblina[qual],L=c.width,x=-(((amb.t*(qual?13:-7)+cx*(qual?1.2:.9))%L+L)%L),y=(qual?CHAO-30:CHAO-62)+Math.sin(amb.t*.3+qual*2)*3-cy*(qual?1.1:.9);g.globalAlpha=k*(qual?.62:.8);g.drawImage(c,Math.round(x),Math.round(y));if(x+L<W)g.drawImage(c,Math.round(x+L),Math.round(y));g.globalAlpha=1;}
+const neblina=[fazNeblina(303,74),fazNeblina(404,56),fazNeblina(505,104)];
+// densidade por lugar: cemitério fechado, resto do caminho mais limpo. Novos lugares com bruma: acrescente [centro, alcance, força].
+const BRUMAS=[[200,420,1],[2180,330,.6]],densidade=x=>BRUMAS.reduce((m,[c,a,f])=>Math.max(m,f*(1-smooth((Math.abs(x-c)-a*.5)/(a*.5)))),.18);
+function desenhaNeblina(cx,cy,qual){const d=densidade(cx+W/2),k=(qual===2?d*d*.85:.35+.65*d)*(1-ult.escuro*.75);const c=neblina[qual],L=c.width,x=-(((amb.t*[-7,13,4][qual]+cx*[.9,1.2,.7][qual])%L+L)%L),y=[CHAO-62,CHAO-30,CHAO-96][qual]+Math.sin(amb.t*.3+qual*2)*3-cy*[.9,1.1,.7][qual];g.globalAlpha=k*[1,.8,.95][qual];g.drawImage(c,Math.round(x),Math.round(y));if(x+L<W)g.drawImage(c,Math.round(x+L),Math.round(y));g.globalAlpha=1;}
 
 // Fenda do túmulo: o chão se abre de hist.abre=0 a 1 e depois repousa entreaberto.
 const RACHAS=[[-9,-1,38],[-5,-1,23],[7,1,30],[11,1,44],[2,1,17]].map(([x,s,n],j)=>{const p=[[x,3]];for(let i=0;i<n;i+=3){const[a,b]=p[p.length-1];p.push([a+s*(1.6+acaso(i+j*9)*1.6),Math.min(34,b+(acaso(i*2.1+j)-.3)*3)]);}return p;});

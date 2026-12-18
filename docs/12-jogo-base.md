@@ -16,6 +16,7 @@ Shift voltou da V10; Q (defesa) e S (descer) são novos. Os tempos e níveis da 
 |---|---|---|
 | `base.js` | tela, entrada, relevo `chao(x)`, fonte em pixel | resolução, buffer de comandos |
 | `ambiente.js` | céu, lua, nuvens, camadas, mundo, luzes, capim | paleta `COR`, posições em `fazMundo()` |
+| `pecas.js` | peças reutilizáveis: cruzes, lápides, mausoléu, portão, velas | `cemiterio()` com outra `sem` gera outro cemitério |
 | `clima.js` | chuva, neblina, raios no céu, fenda do túmulo | tabela `CLIMA` |
 | `efeitos.js` | partículas, arco de corte, lâmina, tremor, hit-stop | cores em `TOM`, `impacto()` |
 | `inimigos.js` | lobo e cangaceiro sombra | tabela `TIPOS`, posições em `ORIGEM` |
@@ -57,7 +58,7 @@ Pedido do usuário: dash como o do Vergil. Pajau some, cruza 104 px em 0,12 s se
 
 ## Clima e abertura
 
-- Chuva leve e neblina no cemitério e no carnaubal; a chuva some antes da casa de taipa. Raios a cada 5 a 14 s, ao acaso, com trovão atrasado. Tudo depende de `amb.t`: na ult, as gotas param no ar.
+- Chuva leve e neblina no cemitério e no carnaubal; a chuva some antes da casa de taipa. A neblina fica mais densa nos lugares listados em `BRUMAS`. Raios a cada 5 a 14 s, ao acaso, com trovão atrasado. Tudo depende de `amb.t`: na ult, as gotas param no ar.
 - Abertura em `COVA` (`historia.js`), 12 s, qualquer tecla pula: raio, terra rachando, ele sobe da fenda, cai de joelhos com a dor, levanta.
 - `GATILHOS` usa nomes (`casa`, `besta`...). Uma fala espera a anterior e não dispara em luta.
 

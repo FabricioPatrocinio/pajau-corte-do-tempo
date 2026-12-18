@@ -80,6 +80,7 @@ function montaAmbiente(){
   // 4. silhuetas próximas
   camada(.58,(q,L)=>{const n=ruido(19),r=semente(977);perfil(q,L,H,x=>213-n(x/55,1)*7-n(x/6,4)*3,COR.perto,COR.pertoLuz);
     let k=0;for(let x=36;x<L;x+=62+r()*74){const t=k++%5;if(t===2)mandacaru(q,x|0,212,32+r()*18|0,COR.perto,COR.pertoLuz,r);else if(t===4)galhoSeco(q,x,212,-1.5,21,2,COR.perto,null,r);else carnauba(q,x,213,84+r()*38,COR.perto,COR.pertoLuz,COR.perto,COR.pertoLuz,r,1);}
+    cemiterioLonge(q,4,330,x=>213-n(x/55,1)*7,88);
     for(let x=0;x<L;x+=3)if(n(x/14,7)>.5)linha(q,x,212,x+(r()-.5)*5,212-5-r()*9,COR.perto);});
   amb.nevoa4=nevoa(186,236,'#4a2f62',.4);
   // 5. plano de jogo (mundo inteiro) e 6. moldura da frente
@@ -99,8 +100,9 @@ function fazMundo(){const[c,q]=novo(MUNDO,H+TOPO),r=semente(2718),n=ruido(101);q
   for(const[x,h]of[[478,158],[540,104],[660,132],[735,150],[1000,122],[1180,140],[1410,156],[1480,116],[1690,132],[1960,150],[2060,118],[2400,140],[3400,120]])carnauba(q,x,pe(x),h,T,TL,F,FL,r,1.35);
   for(const[x,h]of[[640,46],[960,38],[1300,54],[1520,40],[1920,50],[2370,44],[2560,52],[2780,40],[3340,44],[3420,36]])mandacaru(q,x,pe(x),h,'#1e2233','#4c5a78',r);
   const cerca=(a,b)=>{for(let x=a;x<b;x+=13){const t=(r()-.5)*4,h=17+r()*6;if(r()<.12)continue;linha(q,x,pe(x),x+t,pe(x)-h,'#2c1f2c',2);linha(q,x+2,pe(x),x+t+2,pe(x)-h,'#6b5160');}for(const d of[7,14])for(let x=a;x<b-6;x++){const y=pe(x)-d+Math.sin(x*.09)*1.2;if(n(x/17,d)>.2)R(q,x,y,1,1,x%9<5?'#5d4654':'#3a2a38');}};
-  cerca(20,76);cerca(330,440);cerca(1445,1545);cerca(1980,2070);
-  for(const[x,e]of[[40,0],[178,1],[206,0],[286,1],[318,0],[372,1],[404,0]])cova(q,x,pe(x),e);cruzeiro(q,520,pe(520));desenhaTumulo(q,TUMULO);
+  cerca(330,440);cerca(1445,1545);cerca(1980,2070);
+  cemiterio(q,14,440,pe,n,{sem:4021,vaos:[[76,150],[222,252],[284,350],[418,440]]});mausoleu(q,316,pe(316),n);portao(q,452,pe(452));for(const x of[90,97,172,258])vela(q,x,pe(x),3+x%3);
+cruzeiro(q,520,pe(520));desenhaTumulo(q,TUMULO);
   for(const a of ARVORES)desenhaArvore(q,a,r,n);for(const[a,b,h]of PEDRAS)desenhaPilar(q,a,b,h,n);
   casa(q,CASA,pe(CASA+18),r);{const x=CASA+72,b=pe(CASA+84);for(const o of[0,12]){R(q,x+o,b-25,11,25,'#4b3346');R(q,x+o,b-25,11,1,'#d8c2cc');R(q,x+o+8,b-24,2,24,'#7d5a6b');for(const j of[6,17])R(q,x+o,b-j,11,1,'#1a1220');}}
   desenhaIgreja(q,IGREJA,n);
@@ -126,7 +128,6 @@ function casa(q,x,b,r){const w=66,h=33,n=ruido(202);               // casa de ta
   R(q,x+20,b-16,1,14,'#c96a36');amb.luzes.push({x:x+46,y:b-18,r:46,c:'#ff9a45',f:1.3},{x:x+46,y:b-2,r:26,c:'#c45a3a',f:2.1});}
 function cruzeiro(q,x,b){R(q,x-11,b-5,23,5,'#33263a');R(q,x-11,b-5,23,1,'#7d6685');R(q,x-7,b-9,15,4,'#3d2d43');R(q,x-7,b-9,15,1,'#7d6685');R(q,x-1,b-54,4,46,'#231827');R(q,x+2,b-54,1,46,'#8a7192');R(q,x-13,b-44,28,4,'#231827');R(q,x-13,b-44,28,1,'#8a7192');
   for(const s of[-1,1])linha(q,x+s*9+1,b-40,x+s*12,b-29,'#8f1433');for(const d of[-9,-5,8]){R(q,x+d,b-8,1,3,'#e8dcd0');R(q,x+d,b-9,1,1,'#ffd68c');amb.luzes.push({x:x+d,y:b-9,r:13,c:'#ff8a3d',f:d+12});}}
-function cova(q,x,b,e){for(let i=-7;i<8;i++)R(q,x+i,b-Math.round(Math.sqrt(49-i*i)*.42),1,4,'#3a2736');linha(q,x-5,b-3,x-5+e*2,b-15,'#4a3543',2);linha(q,x-9+e,b-11,x+e,b-11-e,'#6b5160',1);}
 function pedra(q,x,b,l,a,n){for(let i=-l;i<=l;i++){const k=1-Math.pow(Math.abs(i)/l,2.6),y0=b-a*k*(.8+n((x+i)/5,6)*.35);for(let y=Math.round(y0);y<b+2;y++){const v=n((x+i)/8,y/4);R(q,x+i,y,1,1,y<y0+1.4?'#8d7594':i>l*.2&&v>.55?'#57435f':v<.3?'#1d1523':v>.6?'#43324b':'#31243a');}}}
 function ossada(q,x,b){const o='#cbbfc4',s='#857487';R(q,x,b-4,7,4,o);R(q,x+6,b-3,4,2,o);R(q,x+2,b-3,2,2,'#150c18');R(q,x-2,b-6,3,1,o);R(q,x-4,b-9,2,4,o);R(q,x+5,b-6,3,1,o);R(q,x+7,b-9,1,3,s);for(let i=0;i<5;i++){linha(q,x-13-i*4,b,x-15-i*4,b-7+Math.abs(i-2),s);R(q,x-15-i*4,b-7+Math.abs(i-2),3,1,o);}}
 function tunel(q,x,b,n){const w=82,h=92;for(let i=-w;i<=w;i++){const k=1-Math.pow(Math.abs(i)/w,3),y0=b-h*k-n((x+i)/9,3)*14*k;for(let y=Math.round(y0);y<b+2;y++){const ex=i/31,ey=(b-y)/47;if(ey>=-.1&&ex*ex+ey*ey<1+n((x+i)/5,y/5)*.22-.1){const d=Math.hypot(ex,ey);R(q,x+i,y,1,1,d>.88?'#3c2a5c':d>.7?'#1a1130':'#080511');continue;}
