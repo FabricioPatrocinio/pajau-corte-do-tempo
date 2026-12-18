@@ -43,6 +43,10 @@ Pedido do usuário: chamas intensas e coisas que caem **sobre ele ou sobre os in
 | `chefe.js` | Luzeiro: queda, luta, morte, cratera | `QUEDA` (tempos da cena), `GL` (golpes), `POSE` |
 | `penitentes.js` | bestas do capítulo 2: penitente e carpideira, e os lamentos | `TIPOS.penitente`, `TIPOS.carpideira`, `aparaPorta()` |
 | `cap2.js` | capítulo 2: mapa, capela, vigília, cenas finais | `ONDAS`, `C2`, `MARCOS`, `bateNaPorta()` |
+| `brejo.js` | cenário do capítulo 3: brejo, buritis, cachoeira, reflexo, som de água | `C3` (posições), `AGUAS`, `DEGRAUS` |
+| `cap3.js` | capítulo 3: povo, banho, pano branco, estrada, cidade | `POVO`, `passoCenas3()`, `MARCOS3` |
+| `arqueiro.js` | Serafim, o arqueiro vendado: descida, flechas, luta | `SF` (ritmo, abertura, fuga), `DS` (tempos da cena) |
+| `colosso.js` | trilha dos gigantes: caçada, virada, lamento, vazio | `COLOSSO` (tempos), `VIRADA`, `LAMENTO` |
 | `progresso.js` | salvamento, nota do capítulo, menu do título | `resultado()`, `CHAVE` |
 | `menu.js` | título, pausa, controles, fim de capítulo | `TELAS`, `ONDE` |
 | `abertura.js` | nascimento de Pajau: fases, câmera, lama, mãos, corvos, aroma | `ABRE`, `ORDEM` |
@@ -128,6 +132,28 @@ Os dois capítulos ficam no mesmo mapa: o 1 vai até `CAP1` (4150) e o 2 daí at
 **Progresso:** salva em `localStorage`. Recomeçar o capítulo 2 restaura vida e cortes do início dele, para o amuleto não somar sem fim. As notas são DE PÉ, BRABO, ARRETADO e LENDA.
 
 **Medido com robô:** estrada em cerca de 1 min; vigília em 1 min, sem mortes, com 10, 7 e 4 velas ao longo das noites. O robô reage mais rápido que uma pessoa: a dificuldade humana ainda precisa de retorno.
+
+## Capítulo 3: ÁGUA CLARA (2026-12-18)
+
+Pedido do usuário: manhã tranquila num brejo de água clara com cachoeira e gente tomando banho; som profundo; um anjo caído arqueiro aparece na mesma cena; repelir **todas** as flechas faz Pajau surgir atrás dele; ele foge; depois do chefe, seguir até outra cidade.
+
+- **Mundo próprio de dia.** O cenário é um canvas à parte (`fazBrejo()`), criado só quando o capítulo começa. O mundo noturno dos capítulos 1 e 2 não muda. `capDe(x)` diz o capítulo de uma posição.
+- **Ordem:** brejo, cachoeira, banho (cena `lava`), descida do anjo (cena `desce`), luta, volta do povo, estrada de areia, cidade acesa, névoa.
+- **Perto de gente ele não saca** (`hist.paz`).
+- **Serafim:** os riscos sobre a cabeça contam as flechas da salva. Cortar ou defender todas leva às costas dele, aberto por `SF.aberto` (3,1 s), com dano 1,45×. Fora disso o dano é 0,5× e ele voa para longe. `pesada` quebra a guarda; `chuva` cai do céu e só dá para desviar. Na metade da vida ele passa a atirar de cima dos degraus.
+- `surgeAtras` esvazia a lista `flechas` no meio do laço de `passoFlechas`; a checagem `if(!f)continue` é necessária.
+- **Verificado no Chrome, sem erros de JS:** cenas, luta com robô, virada, fase 2, execução, volta do povo, morte e recomeço, estrada, cidade, fim, menus e salvamento, e regressão dos capítulos 1 e 2. **Falta:** o usuário jogar e dizer se a dificuldade e o ritmo das flechas estão bons. O som foi medido, não ouvido.
+
+## Trilha dos gigantes (`colosso.js`)
+
+Pedido do usuário: usar **Shadow of the Colossus** como inspiração de música e som. Só o clima e o método; nenhuma melodia é citada.
+
+1. **O caminho quase não tem música.** Na estrada e na cidade do capítulo 3, uma corda a cada 13 s (`vazio`).
+2. **O chefe tem orquestra:** cordas graves insistentes, tambor, trompa e coro (`musicaCaca`).
+3. **A música vira com o jogador:** ao surgir nas costas do Serafim, a orquestra abre em maior na mesma hora (`musicaVirada`). Fechou a guarda, volta a caçada.
+4. **A morte do gigante soa triste** (`comecaLamento`, 24 s), nunca comemorativa.
+
+Em chefes novos, siga as quatro regras. O Luzeiro ainda usa `musicaChefe` (`peso.js`).
 
 ## Clima e abertura
 

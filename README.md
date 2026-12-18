@@ -67,6 +67,7 @@ Se ele não responder, confira se está pareado no sistema, clique na janela do 
 
 - **Capítulo 1:** do cemitério à igreja e à estrada, com o primeiro boss.
 - **Capítulo 2, Quem Reza:** a estrada até a capela onde o povo se esconde, e três noites defendendo a porta.
+- **Capítulo 3, Água Clara:** um brejo ao amanhecer, uma cachoeira e o arqueiro que não olha quem mata.
 - Progresso salvo no próprio navegador e nota no fim de cada capítulo.
 
 O jogo ainda está em desenvolvimento. Se travar em algum ponto ou achar algo estranho, [abra uma issue](https://github.com/FabricioPatrocinio/pajau-corte-do-tempo/issues) contando onde foi e se estava no teclado ou no controle.

@@ -66,6 +66,19 @@ Quatro relatos de fugitivos ficam em lugares altos. O último diz: "Vi um homem 
 
 **Decisões do usuário (2026-12-18):** a amada não tem nome revelado. Nem Pajau nem o povo da igreja lembram; use "a Menina Esquecida". O começo do jogo fica lento de propósito, para a pessoa ler e se prender à história: não acelerar nem adiantar a primeira luta. *Proposta do Claude:* o nome some da cabeça de quem o ouve; o motivo fica para o capítulo 3.
 
+## Capítulo 3 implementado: ÁGUA CLARA
+
+**Do usuário:** gente se banhando numa cachoeira, brejo típico do Piauí com águas claras, dia amanhecido e tranquilo, som profundo e tocante; um anjo caído com arco poderoso; repelir tudo e surgir atrás dele; ele foge um pouco; depois, outra cidade. O pano era branco. Eles eram noivos e o fim veio antes do casamento.
+
+**Proposta do Claude (falas e detalhes, ajustar com o usuário):**
+
+- Pajau entra na queda d'água e sente alguma coisa pela primeira vez. Lava o pano: o sangue velho não sai, mas a ponta clareia. É barra de vestido de noiva, e ele está vestido de noivo. A frase na tela é "O FIM VEIO ANTES".
+- "De quem é esse sangue?" "A água não diz." **Continua sem confirmar.** Daqui em diante a ponta do pano fica branca.
+- Os passarinhos param, cai uma pena, e o povo acha que Deus lembrou deles. O anjo, vendado, mira numa criança; Pajau corta a flecha.
+- **Serafim, o que não olha quem mata.** Diz que o céu esvaziou, que ela esperou de branco e que Pajau não foi porque já sabia. É demônio, então pode ser tudo mentira.
+- O povo volta com medo dele: "E tu? O que é que tu é?" "Ainda não sei."
+- A moça do pano foi para a cidade, sozinha. A cidade está acesa e vazia, e um corte reto e queimado atravessa as paredes: primeiro sinal, bem leve, dos robôs com laser do caderno.
+
 ## Pistas sobre a amada (proposta, soltar devagar)
 
 | Quando | O que ele descobre |
