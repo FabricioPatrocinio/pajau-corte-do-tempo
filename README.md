@@ -19,6 +19,7 @@ Abra no navegador:
 
 - [prototipos/v5-combo-ult-espada.html](prototipos/v5-combo-ult-espada.html): personagem, combo de 3 golpes, ult com congelamento de tela e close na espada.
 - [prototipos/v6-saque-ik.html](prototipos/v6-saque-ik.html): braços articulados, saque e guarda da espada, câmera lenta.
+- [prototipos/v7-movimento.html](prototipos/v7-movimento.html): movimentação numa arena: corrida, pulo, dash e quique na parede. Teclado, controle ou toque.
 
 Próximo passo: projeto Godot 4.
 
