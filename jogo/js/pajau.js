@@ -118,7 +118,7 @@ function desenhaHeroi(cx){const x=pj.x-cx,y=chao(pj.x)-pj.z,k=pj.piso?.8:clamp(1
   if(pj.imune>0&&pj.esqCd<=0&&pj.hp>0&&!ultAtiva()&&(amb.t*18|0)%2)g.globalAlpha=.45;
   const m=ancora('m');let esp=null;                                       // espada: na mão só durante o golpe; parada, fica na bainha
   if(pj.est==='golpe'&&!ultAtiva()){const G=pj.golpe,A=G.a;if(pj.t<G.prep){esp=A.a0+A.rot;if(G.final&&pj.t>.1)luz(m[0]-cx+Math.cos(esp)*50*pj.f,m[1]+Math.sin(esp)*50,12,'#9fc0ff',.8);}else esp=lerp(A.a0,A.a1,outCubic((pj.t-G.prep)/A.L/.42))+A.rot;}                  // a lâmina segue a mesma curva da cabeça do arco
-  const ia=pj.est==='iaido'?laminaIaido():null;if(ia)esp=ia.e;if(pj.est==='pose')esp=.25;if(pj.est==='pega')esp=-1.25;if(pj.est==='defesa'){esp=-1.2;const a=m[0]-cx+pj.f*10;if(pj.t<DUELO.perfeita)luz(a,m[1]-14,26,'#9fe8ff',.8);}
+  const ia=pj.est==='iaido'?laminaIaido():null;if(ia)esp=ia.e;if(pj.est==='pose')esp=.25;if(pj.est==='pega')esp=-1.25;if(pj.est==='defesa'){esp=-1.2;const a=m[0]-cx+pj.f*10;if(pj.t<DUELO.perfeita)luz(a,m[1]-14,26,'#ff8fd0',.8);}
   if(pj.contra>0)luz(x,y-26,30,'#5cc8ff',.5+.3*Math.sin(amb.t*30));
   const buraco=pj.est==='cova'&&pj.z<0;if(buraco){g.save();g.beginPath();g.rect(x-40,-TOPO,80,chao(pj.x)+TOPO-1);g.clip();}       // ainda dentro da terra
   const ang=esp===null?0:pj.f>0?esp:Math.PI-esp,frente=esp!==null&&(!!ia||(pj.t>=(pj.golpe?.prep||0)&&pj.est==='golpe'));

@@ -19,7 +19,7 @@ function instante(e){const d=e.x>=pj.x?1:-1,x0=pj.x,y=chao(pj.x)-pj.z-25;toque.l
 function apara(dir,e){if(!e)return false;if(toqueVale()){instante(e);return true;}
   if(pj.est!=='defesa')return false;const perfeita=pj.t<DUELO.perfeita,x=pj.x+(e.x>pj.x?12:-12),y=chao(pj.x)-pj.z-28;if(!perfeita&&(e.x-pj.x)*pj.f<0)return false;
   for(let i=0;i<(perfeita?22:9);i++){const a=rand(TAU),v=rand(60,perfeita?300:170);solta(x,y,Math.cos(a)*v,Math.sin(a)*v,rand(.15,.4),perfeita?['#ffffff','#9fe8ff','#3c6fd0']:['#ffe9a8','#c98a45'],{g:260,risco:1});}
-  if(perfeita){pj.f=e.x>pj.x?1:-1;pj.contra=DUELO.contra;if(e.T.chefe)aparouChefe(e);else{e.est='dor';e.t=0;e.tonto=1;e.vx=pj.f*70;}sfx.perfeita();bate(.1,3,-pj.f);fx.lento=.3;fx.ondas.push({x,y,r:38,l:.3,L:.3,c:'#9fe8ff',ach:1});ult.cd=Math.max(0,ult.cd-1);somaEstilo(26);grito('DEFESA PERFEITA','#9fe8ff');if(Math.random()<.6)fala(sorte(['LENTO.','PREVISÍVEL.','MINHA VEZ.']));}
+  if(perfeita){pj.f=e.x>pj.x?1:-1;pj.contra=DUELO.contra;if(e.T.chefe)aparouChefe(e);else{e.est='dor';e.t=0;e.tonto=1;e.vx=pj.f*70;}sfx.perfeita();aura(.55,.8);bate(.1,3,-pj.f);fx.lento=.3;fx.ondas.push({x,y,r:38,l:.3,L:.3,c:'#9fe8ff',ach:1});ult.cd=Math.max(0,ult.cd-1);somaEstilo(26);grito('DEFESA PERFEITA','#9fe8ff');if(Math.random()<.6)fala(sorte(['LENTO.','PREVISÍVEL.','MINHA VEZ.']));}
   else{pj.guarda-=1;pj.gEspera=1.1;pj.vx=dir*110;sfx.bloqueia();bate(.05,2,dir);if(pj.guarda<=0){pj.guarda=0;pj.est='dor';pj.t=-.45;sfx.dor();grito('GUARDA QUEBRADA','#ff6f8f');}}
   return true;}
 function passoDuelo(dt){pj.contra=Math.max(0,pj.contra-dt);pj.gEspera=Math.max(0,pj.gEspera-dt);if(pj.est!=='defesa'&&!pj.gEspera)pj.guarda=Math.min(4,pj.guarda+dt*.85);}
