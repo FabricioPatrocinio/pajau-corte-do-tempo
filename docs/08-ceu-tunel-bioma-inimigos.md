@@ -1,0 +1,79 @@
+# 8. Ciclo do céu, túnel, bioma e inimigos
+
+Este documento registra uma direção proposta para expandir o protótipo jogável. Os itens abaixo ainda precisam ser experimentados no jogo antes de virarem decisões finais.
+
+## Céu em movimento
+
+### Ideia
+
+O céu muda com o passar do tempo: estrelas em lugares fixos cintilam, nuvens passam, a lua aparece e o sol nasce. A mudança deve ser visível e gradual, preservando a atmosfera de noite do sertão.
+
+### Estado implementado na V10
+
+- O fundo noturno já tem lua e estrelas.
+- As 70 estrelas agora usam uma semente fixa, mantêm posição/tamanho entre execuções e cintilam com fases próprias.
+- Nuvens passam lentamente e o céu faz uma transição cíclica de noite para amanhecer e dia (ciclo de 180 segundos).
+- A lua se põe e o sol nasce durante a transição. A ult ainda influencia a altura da lua.
+- Ainda não há túnel acionado pelo nascer do sol nem bioma subterrâneo.
+
+### Proposta de validação
+
+1. Validar visualmente o ritmo do céu e ajustar a duração se necessário.
+2. Testar se as nuvens e a luz do amanhecer preservam a leitura do cenário e do personagem.
+3. Decidir se a lua e o sol pertencem ao ciclo do cenário, à progressão da fase, ou aos dois.
+
+## Túnel e novo bioma
+
+### Ideia
+
+Quando o sol aparecer, o jogador encontra uma entrada e segue por um túnel subterrâneo até um bioma novo. O túnel pode funcionar como transição e introduzir a atmosfera do lugar seguinte.
+
+### Em aberto
+
+- O nascer do sol abre a passagem automaticamente ou sinaliza que ela está disponível?
+- O túnel é uma área jogável curta, uma transição narrativa ou ambas?
+- Qual é a identidade visual e a mecânica principal do bioma subterrâneo?
+- A passagem ocorre na mesma sessão ou entre etapas/fases?
+
+### Primeiro recorte jogável sugerido
+
+Próxima implementação proposta: validar um trecho curto — perceber a mudança do céu, localizar a entrada, atravessar o túnel e chegar a uma pequena área subterrânea. Evitar construir uma fase extensa antes de testar esse fluxo.
+
+## Combate e controles com mouse
+
+### Intenção relatada
+
+Combinar ataque de perto e rajadas de poder à distância. A interpretação inicial dos controles é botão esquerdo para o ataque próximo e botão direito para o ataque à distância; confirmar com o usuário antes de tratar o mapeamento como fechado.
+
+### Decisões a testar
+
+- Se os ataques também terão entradas no teclado ou controle.
+- Alcance, velocidade, custo e recuperação de cada ataque.
+- Se a rajada pode ser repetida, carregada ou limitada por energia/cooldown.
+- Como o jogador mira e como a rajada interage com inimigos e cenário.
+
+A V10 atual não implementa ataques de mouse nem inimigos. Começar com um ataque próximo e uma rajada simples permite testar resposta e legibilidade antes de adicionar combos ou recursos avançados.
+
+## Inimigos de sombra
+
+### Direção visual
+
+Os primeiros inimigos podem ser sombras negras e simples, apropriadas para validar o combate. Mesmo com uma paleta escura, cada tipo precisa ter uma silhueta e uma antecipação de ataque reconhecíveis. Detalhes discretos — olhos, fissuras ou bordas luminosas — podem ajudar a ler direção, estado e perigo sem deixar de parecer sombra.
+
+### Protótipo inicial sugerido
+
+Começar com um inimigo de teste que se aproxima e executa um ataque claramente anunciado. Validar detecção de acerto, reação ao golpe, dano e derrota. Só então variar comportamento e aparência.
+
+### Critérios de validação
+
+- É possível entender quando o inimigo está ocioso, avançando, atacando, recebendo golpe e derrotado.
+- O jogador percebe o alcance e o momento do ataque inimigo.
+- Os ataques próximos e as rajadas acertam de forma consistente e fácil de compreender.
+- Efeitos e brilhos não escondem a silhueta nem o Pajau.
+
+## Próximas decisões
+
+1. Confirmar o mapeamento dos botões e as entradas equivalentes de teclado/controle.
+2. Escolher se o ciclo de céu é contínuo ou um evento de progressão.
+3. Definir o conceito visual e a mecânica central do bioma subterrâneo.
+4. Implementar um recorte pequeno com um inimigo de sombra para validar o combate.

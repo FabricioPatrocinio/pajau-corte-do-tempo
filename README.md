@@ -6,6 +6,8 @@ O protagonista é o Pajau. Um corte dele congela o tempo. O estilo mistura a peg
 
 ## Documentação
 
+Comece por [Contexto compartilhado](docs/00-contexto-compartilhado.md) para entender o estado atual, as decisões e como retomar o trabalho.
+
 1. [Visão geral](docs/01-visao.md)
 2. [Personagem](docs/02-personagem.md)
 3. [Combate e animação](docs/03-combate.md)
@@ -13,6 +15,7 @@ O protagonista é o Pajau. Um corte dele congela o tempo. O estilo mistura a peg
 5. [Ideias em aberto](docs/05-ideias-abertas.md)
 6. [Mecânicas centrais e controles](docs/06-mecanicas-e-controles.md)
 7. [Multiplayer e interação entre ults](docs/07-multiplayer-e-ults.md)
+8. [Ciclo do céu, túnel, bioma e inimigos](docs/08-ceu-tunel-bioma-inimigos.md)
 
 ## Protótipos de conceito
 
