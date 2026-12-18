@@ -15,8 +15,8 @@ const entraCerco=i=>clamp((cerco.t-CERCO.gira-i*CERCO.passo)/.09,0,1);
 function passoCerco(dt){const q=cerco,e=q.e,C=CERCO;q.t+=dt;const gk=clamp(q.t/C.gira,0,1);if(q.t<C.gira)q.rot+=dt*(1.5+gk*gk*11);e.z=lerp(q.z,C.alto,smooth(q.t/1));vibraSempre(0,0);
   while(q.foi<q.n&&q.t>=C.gira+q.foi*C.passo+.07){const i=q.foi++;fere(e,{dano:2,dir:i%2?1:-1,ang:rand(-1,1),kb:0,forca:1.4,para:0,mudo:true});sfx.abalo(.17);toca('impacto',.5,.8);vibra([0,.55,.5,.07]);fx.treme=Math.max(fx.treme,5);for(let j=0;j<8;j++)solta(e.x,meioY(e),rand(-200,200),rand(-160,60),rand(.2,.6),ROXO_A,{g:240,risco:1});}
   const fim=C.gira+q.n*C.passo+C.segura;if(!q.fim&&q.t>=fim-.12){q.fim=true;sfx.abalo(.75);vibra([0,1,1,.5],[.55,.5,.3,.3],[.95,.2,.1,.25]);fx.treme=14;for(const r of[60,110])fx.ondas.push({x:e.x,y:meioY(e),r,l:.5,L:.5,c:'#d9a0ff',ach:1});for(let i=0;i<60;i++){const a=rand(TAU),v=rand(90,420);solta(e.x,meioY(e),Math.cos(a)*v,Math.sin(a)*v,rand(.3,.9),ROXO_A,{g:120,risco:1});}}
-  if(q.t>=fim){q.on=false;return true;}return false;}
-function desenhaCerco(cx,frente){const q=cerco;if(!q.on)return;const x=q.e.x-cx,y=meioY(q.e);if(!frente)luz(x,y,80,'#6a14d8',.6);anelNegro(x,y,q.n,q.rot,lerp(64,52,clamp(q.t/CERCO.gira,0,1)),smooth(q.t/CERCO.desce),frente,entraCerco);if(frente)desenhaGaiola(q.e,cx,clamp(q.t/.6,0,1)*(1-smooth((q.t-CERCO.gira-q.n*CERCO.passo-.1)/.25)),q.t);
+  if(q.t>=fim){q.on=false;if(e.tipo==='serafim'&&vivo(e)&&e.est!=='vira')foge(e);return true;}return false;}
+function desenhaCerco(cx,frente){const q=cerco;if(!q.on)return;const x=q.e.x-cx,y=meioY(q.e);if(!frente)luz(x,y,80,'#6a14d8',.6);anelNegro(x,y,q.n,q.rot,lerp(64,52,clamp(q.t/CERCO.gira,0,1)),smooth(q.t/CERCO.desce),frente,entraCerco);if(frente)desenhaFios(q.e,cx,clamp(q.t/.6,0,1)*(1-smooth((q.t-CERCO.gira-q.n*CERCO.passo-.1)/.25)),q.t);
   if(frente&&q.foi&&(amb.t*30|0)%2)raioCurto(x+rand(-30,30),-TOPO,x,y,'#c9a6ff');}
 // ---------- execução ----------
 const jz={lado:1,rot:0,t0:0,anel:0};

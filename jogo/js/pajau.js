@@ -132,7 +132,7 @@ function desenhaHeroi(cx){const x=pj.x-cx,y=chao(pj.x)-pj.z,k=pj.piso?.8:clamp(1
   const mao=ia?ia.m:frente?[pj.x+pj.f*(8+Math.cos(esp)*12),y-32+Math.sin(esp)*13]:m,LE=ia?ia.L:LAMINA;
   const pf=y+2-mao[1],LL=esp===null?0:ia&&LE<LAMINA?LE:Math.sin(ang)>0?Math.min(LE,Math.max(16,pf/Math.sin(ang))):LE;      // a ponta para no chão
   if(esp!==null&&!frente)lamina(mao[0]-cx,mao[1],ang,LL);
-  const solto=pj.anim.startsWith('Attack')&&pj.q>=4&&ult.fase!=='corte',alto=solto&&esp!==null&&Math.sin(esp)<-.25&&!(ia&&LE<LAMINA);      // braço erguido passa por trás da cabeça, para não tapar o rosto
+  const solto=pj.anim.startsWith('Attack')&&pj.q>=4&&!['corte','pausa','issen','chuva'].includes(ult.fase),alto=solto&&esp!==null&&Math.sin(esp)<-.25&&!(ia&&LE<LAMINA);      // braço erguido passa por trás da cabeça, para não tapar o rosto
   const braco=()=>{const o=ancora('o'),h=desenhaBraco(o[0]-cx,o[1],mao[0]-cx,mao[1]);if(frente)lamina(h[0],h[1],ang,LL);};
   if(alto)braco();
   if(temPano())desenhaPanos(cx,'dela');

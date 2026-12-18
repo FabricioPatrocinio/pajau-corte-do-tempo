@@ -1,5 +1,5 @@
 // A fome da espada: estágios do R. Sobe com combo variado e acerto sem apanhar; levar dano derruba um estágio (docs/14).
-// A partir do estágio 2 o R termina com a coroa de espadas negras (estrela.js). No 4, cada monstro tem a sua finalização.
+// A partir do estágio 2 o R abre as asas de espadas negras (issen.js). No 4, cada monstro tem a sua finalização.
 'use strict';
 const FOME={passos:[0,8,18,30],nomes:['QUIETA','INQUIETA','ACORDADA','FAMINTA'],carga:[0,.68,1.3,1.85],cores:['#6f63d8','#9a6cff','#c86bff','#ff7af0']};
 const ROXO_A=['#ffffff','#d9a0ff','#8a3cff'];
@@ -21,12 +21,12 @@ function raioCurto(x0,y0,x1,y1,c,g1=1){let x=x0,y=y0;const n=Math.max(3,Math.hyp
 function desenhaFomeHud(){const n=estagio(),T=tetoR();for(let i=0;i<4;i++){const a=FOME.passos[i],b=FOME.passos[i+1]??a+1,k=i===0?1:clamp((fome.v-FOME.passos[i-1])/(a-FOME.passos[i-1]),0,1),x=98+i*9;R(g,x,27,7,3,i<T?'#2c2440':'#15111f');if(i<T)R(g,x,27,i<n?7:7*k,3,i<n?FOME.cores[i]:'#5a4a86');}
   if(fome.pisca>0){g.globalAlpha=Math.min(1,fome.pisca);textoS(g,'ESPADA '+FOME.nomes[n-1],98,18,FOME.cores[n-1]);g.globalAlpha=1;}}
 // ---------- finalizações: como cada um acaba ----------
-const FINAL={lobo:'alto',cangaceiro:'fatias',penitente:'cruz',carpideira:'ergue'};
+const FINAL={lobo:'alto',cangaceiro:'fatias',penitente:'quatro',carpideira:'ergue'};
 function marcaFinais(){for(const e of ult.vit){if(e.T.chefe||e.tipo==='boneco')continue;if(vivo(e))fere(e,{dano:99,dir:ult.dir,ang:ult.ang,kb:0,forca:3,para:0,mudo:true});e.final=FINAL[e.tipo];e.t=0;e.vx=0;}}
 // desenha o corpo (já em cvE, pés em 80,100) aos pedaços; k vai de 0 a 1
 function desenhaFinal(e,x,y,k){const s=outCubic(k),f=1-smooth((k-.55)/.45),P=(sx,sy,sw,sh,dx,dy,a=f)=>{if(sh<=0)return;g.globalAlpha=Math.max(0,a);g.drawImage(cvE,sx,sy,sw,sh,Math.round(x-80+sx+dx),Math.round(y-100+sy+dy),sw,sh);};
   if(e.final==='fatias')for(let j=0;j<8;j++){const at=clamp((k-j*.035)/.8,0,1),o=outCubic(at);P(0,24+j*10,160,10,(j%2?1:-1)*o*(16-j),at*at*(8-j)*5);if(k<.4)R(g,x-26*(1-k*2),y-76+j*10,52*(1-k*2),1,'#ffffff');}
-  else if(e.final==='alto'){const h=Math.sin(Math.min(1,k*1.25)*Math.PI)*62;P(0,0,80,120,-s*20,-h);P(80,0,80,120,s*20,-h*.85);if(k<.35)R(g,x,y-110,1,110,'#ffffff');}
-  else if(e.final==='cruz'){const m=66;P(0,0,80,m,-s*22,-s*16+k*k*30);P(80,0,80,m,s*22,-s*16+k*k*30);P(0,m,80,54,-s*13,0);P(80,m,80,54,s*13,0);if(k<.35){R(g,x-40,y-34,80,1,'#ffffff');R(g,x,y-84,1,84,'#ffffff');}}
+  else if(e.final==='alto'){const h=Math.sin(Math.min(1,k*1.25)*Math.PI)*62;P(0,0,80,120,-s*20,-h);P(80,0,80,120,s*20,-h*.85);if(k<.35)riscoFino(x,y-40,-1.25,44,1.5,'#ffffff','#c9b4ff');}
+  else if(e.final==='quatro'){const m=66;P(0,0,80,m,-s*22,-s*16+k*k*30);P(80,0,80,m,s*22,-s*16+k*k*30);P(0,m,80,54,-s*13,0);P(80,m,80,54,s*13,0);if(k<.35)riscoFino(x,y-34,-.22,44,1.5,'#ffffff','#c9b4ff');}
   else for(let j=0;j<40;j++){const a=acaso(j*2.7),at=clamp((k-(1-j/40)*.25)/.75,0,1);P(0,j*3,160,3,(a-.5)*at*46,-at*at*(60+a*90),f*(1-at*.6));}
   g.globalAlpha=1;if(k<.7&&Math.random()<.5)solta(e.x+rand(-16,16),y-rand(60),rand(-40,40),rand(-90,-20),rand(.3,.8),ROXO_A,{g:-20});}
