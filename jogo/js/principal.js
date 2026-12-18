@@ -7,7 +7,7 @@ function recomeca(){limpa();zeraVisao();pj.x=pontoDeVolta();if(hist.chefe==='lut
 function novoJogo(){zeraAmuletos();zeraChefe();limpa();zeraVisao();povoa();comecaHistoria();cam.x=0;cam.y=0;}
 aoApertar.push(c=>{if(!jogo.comecou&&prontos===totalImg&&c!=='KeyF'&&c!=='KeyM'){jogo.comecou=true;novoJogo();for(const k in fila)fila[k]=0;setTimeout(()=>{for(const k in fila)fila[k]=0;},0);}
   if(c==='KeyF'){document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();}if(c==='KeyT'&&jogo.comecou)novoJogo();else if(hist.cena==='cova'&&hist.t>.6)hist.t=Math.max(hist.t,COVA.fim);});
-function atualiza(dt){jogo.t+=dt;clarao.t=Math.max(0,clarao.t-dt);fx.treme=Math.max(0,fx.treme-dt*16);passoHud(dt);passoMusica(dt);
+function atualiza(dt){passoControle(dt);jogo.t+=dt;clarao.t=Math.max(0,clarao.t-dt);fx.treme=Math.max(0,fx.treme-dt*16);passoHud(dt);passoMusica(dt);
   if(!jogo.comecou){passoAmbiente(dt);escolheQuadro();pj.clk+=dt;passoCabelo(dt);passoPanos(dt);cam.x=20-Math.cos(jogo.t*.12)*20;hist.espada=hist.pano=true;return;}
   if(fx.para>0){fx.para-=dt;return;}                                        // hit-stop: tudo segura por alguns quadros
   if(fx.lento>0){fx.lento-=dt;dt*=.3;}
@@ -18,7 +18,7 @@ function desenha(){const tr=fx.treme,cx=clamp(Math.round(cam.x+(tr>.4?(Math.rand
   const vw=W,vh=H;palco(ceuQ,LB,AB);desenhaCeu(cx,vy+vh-AB);palco(G,vw,vh);g.drawImage(ceuB,0,0,W,H);desenhaCamadas(cx,vy);desenhaNeblina(cx,vy,2);g.save();g.translate(0,cy);desenhaPlano(cx);desenhaFenda(cx);desenhaCratera(cx);if(ult.escuro>.4)desenhaCapim(cx);g.restore();desenhaChuvaLonge(cx,vy);desenhaNeblina(cx,vy,0);desenhaVeu();
   g.save();g.translate(0,cy);if(jogo.comecou){desenhaHistoriaMundo(cx);desenhaChefeTras(cx);desenhaInimigos(cx);desenhaAmuletos(cx);}desenhaEfeitosTras(cx);desenhaHeroi(cx);if(ult.escuro<=.4)desenhaCapim(cx);desenhaRespingos(cx);desenhaLaminas(cx);desenhaVioleta(cx);desenhaEfeitos(cx);desenhaChefeFrente(cx,cy);desenhaUlt(cx);g.restore();
   desenhaNeblina(cx,vy,1);desenhaChuvaPerto(cx,vy);desenhaFrente(cx,vy);desenhaRacha(cx,vy);desenhaClarao(cx,vy);
-  palco(hudQ,LB,AB);g.clearRect(0,0,W,H);g.drawImage(amb.vinheta,0,0);desenhaPontada();desenhaHud(cx);palco(G,vw,vh);
+  palco(hudQ,LB,AB);g.clearRect(0,0,W,H);g.drawImage(amb.vinheta,0,0);desenhaPontada();desenhaHud(cx);desenhaAvisoPad();palco(G,vw,vh);
   saida.drawImage(buf,0,0,tela.width,tela.height);saida.drawImage(hudB,0,0,tela.width,tela.height);}
 let antes=0;
 function laco(agora){requestAnimationFrame(laco);const dt=Math.min(1/30,(agora-antes)/1000||0);antes=agora;if(prontos<totalImg)return;atualiza(dt);desenha();}

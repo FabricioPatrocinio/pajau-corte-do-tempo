@@ -87,7 +87,7 @@ function passoHistoria(dt){hist.t+=dt;hist.aviso=Math.max(0,hist.aviso-dt);hist.
   if(passagemAberta()){if(!hist.visto.has('p')){hist.visto.add('p');sfx.parar();sfx.sino();diz(EU,'A BOCA ABRIU.');diz(EU,'O PANO DELA... TÁ PUXANDO PRA LÁ.');}if(Math.abs(pj.x-TX)<10&&pj.z<=0){hist.cena='fim';hist.trava=true;hist.fim=0;pj.vx=0;sfx.estoura();}}
   if(hist.cena==='livre'&&viu('sino')&&!hist.igreja){hist.sino-=dt;if(hist.sino<0){hist.sino=11;sfx.sino();}}
   if(Math.abs(pj.vx)>60&&hist.t>3)feito('anda');if(!pj.piso&&pj.z>20)feito('pulo');if(pj.piso&&pj.z>70)feito('sobe');if(pj.est==='esquiva')feito('esquiva');if(pj.combo===3)feito('combo');if(ult.fase==='corte')feito('ult');if(pj.contra>0)feito('defesa');if(clarao.t>0)feito('instante');
-  hist.dica=null;for(const d of DICAS)if(pj.x>=d[0]&&pj.x<d[1]&&!hist.feitos.has(d[2])){hist.dica=d[3];break;}}
+  hist.dica=null;for(const d of DICAS)if(pj.x>=d[0]&&pj.x<d[1]&&!hist.feitos.has(d[2])){hist.dica=textoDica(d);break;}}
 function desenhaHistoriaMundo(cx){const t=amb.t;desenhaPanoDela(cx);desenhaPega(cx);
   if(!hist.espada){const x=ESPADA-cx,y=chao(ESPADA);luz(x,y-30,40+Math.sin(t*2)*4,'#4a6cff',.55);lamina(x,y-56,Math.PI/2,58);const k=(t*.6)%1;riscoFino(x,y-45+k*42,0,5*(1-k),1,'#ffffff','#9fc0ff');if(Math.random()<.12)solta(ESPADA+rand(-9,9),y-rand(50),0,rand(-26,-8),rand(.6,1.1),['#dfe8ff','#7d6cff','#2b2560'],{});}
   for(const r of RELATOS){if(hist.lidos.has(r[0]))continue;const x=r[0]-cx,y=chao(r[0])-r[1]-9+Math.sin(t*2+r[0])*1.5;if(x<-20||x>W+20)continue;luz(x,y,15,'#ffb45e',.6);R(g,x-4,y-5,8,9,'#e8dcc4');R(g,x-4,y-5,8,1,'#fff6de');for(const j of[-2,0,2])R(g,x-3,y+j,5,1,'#8a6f5c');}

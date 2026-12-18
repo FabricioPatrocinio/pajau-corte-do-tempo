@@ -10,6 +10,8 @@ A/D mover · Espaço pular · S descer de plataforma · Shift teleporte · Q def
 
 Shift voltou da V10; Q (defesa) e S (descer) são novos. Os tempos e níveis da ult não mudaram.
 
+**Controle:** analógico ou direcional move (para baixo desce) · A pular · X combo · Y saques · B ou RB teleporte · LB ou LT defender · RT segurar e soltar (ult) · analógico direito mira (sem ele, a mira é automática) · Start ajuda · Select segurado 1 s recomeça. Dicas trocam de nome sozinhas no PlayStation. O navegador só libera o som depois de um clique ou tecla.
+
 ## Onde mexer (leia só o arquivo do assunto)
 
 | Arquivo em `jogo/js/` | Responsabilidade | Ajustes mais comuns |
@@ -27,6 +29,7 @@ Shift voltou da V10; Q (defesa) e S (descer) são novos. Os tempos e níveis da 
 | `iaido.js` | botão direito: combo de saques, ondas, bainha | `IAI` (tempos) e `SAQUES` (cortes) |
 | `violeta.js` | selo que a onda abre ao acertar | dano, raio e duração em `VIOLETA` |
 | `terreno.js` | árvores, pedras, igreja, plataformas, frutos, relatos | `ARVORES`, `PEDRAS`, `FRUTOS` |
+| `controle.js` | controle Xbox e PlayStation, mira automática, vibração | `BOTOES` |
 | `chefe.js` | Luzeiro: queda, luta, morte, cratera | `QUEDA` (tempos da cena), `GL` (golpes), `POSE` |
 | `amuletos.js` | espantalhos, roçados, amuletos | `ESPANTALHOS`, `ROCADOS`, `AMULETO` |
 | `historia.js` | cenas, falas, dicas, legendas | `GATILHOS`, `DICAS` |

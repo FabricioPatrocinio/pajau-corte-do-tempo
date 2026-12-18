@@ -5,6 +5,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 ## Estado agora
 
 - **A versão jogável atual é `jogo/index.html`.** Leia `docs/12-jogo-base.md`: mapa dos arquivos, decisões, como testar e próximos passos. Evolua essa base.
+- Controle (Xbox e PlayStation) em `jogo/js/controle.js`; mapa em `docs/12-jogo-base.md`.
 - Controles novos desde a V12: Shift = teleporte, Q = defesa, S = descer, botão direito = combo de saques (iaidô). Detalhes em `docs/12-jogo-base.md`.
 - **Escala real:** 1 m = 29 px (`METRO` em `jogo/js/construcoes.js`). Toda construção, árvore ou objeto novo segue essa régua.
 - Um commit por implementação, documentado, para poder regredir.
