@@ -16,6 +16,7 @@ Este é o ponto de entrada para qualquer pessoa ou assistente que vá trabalhar 
 - O botão esquerdo encadeia um combo de quatro cortes próximos; o direito dispara uma lâmina em rajada, mirando pelo cursor e deixando rastros lineares. Há bonecos de treino distribuídos pelo mapa e uma sombra de combate na primeira área.
 - O sprite da V10 usa cabelo prateado, casaco azul-noite, detalhes azul-glacial e o cachecol vermelho; a katana longa tem aproximadamente a altura visível do personagem.
 - A ult no R mira na direção do cursor, escurece a cena e desenha um corte fino em forma de lâmina com alcance de 112 unidades e faixa de acerto estreita.
+- A V10 gera efeitos de lâmina e um ambiente sonoro suave com Web Audio; M alterna o som. O ambiente não tem melodia e serve como placeholder até a faixa de guitarra do usuário.
 - O README e `docs/01-visao.md` também descrevem um jogo 3D e apontam Godot 4 como destino. A relação entre esse plano e a linha atual do protótipo 2D ainda precisa ser decidida. Não presuma que uma dessas direções substituiu a outra.
 - Há issues no GitHub para documentar a V10, modularizar o jogo, separar câmera/viewport e planejar multiplayer. Consulte-as antes de iniciar trabalho relacionado.
 

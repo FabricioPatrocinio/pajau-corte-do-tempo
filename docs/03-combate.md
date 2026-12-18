@@ -30,6 +30,12 @@
 - Efeitos por golpe/poder: empurrão (joga o outro pra longe), lentidão ou só dano.
 - Pajau: foco em dano puro e alto, sem empurrão nem lentidão. Compensa com risco (golpes que exigem timing).
 
+## Som no protótipo V10
+
+- Os efeitos de golpe são sintetizados localmente: corte próximo, golpe final, lâmina à distância, impacto e saque metálico têm timbres separados.
+- Há uma camada ambiente baixa, sem melodia, para sustentar o cenário noturno. Ela é provisória e pode ser substituída pela música de guitarra do projeto.
+- A tecla M alterna todos os sons.
+
 ## Timing dos golpes
 
 O timing do combo do protótipo v5 precisa melhorar. Regras para os próximos:
