@@ -162,6 +162,7 @@ Esboços: `docs/conceitos/abertura-nova.png` e `docs/conceitos/roupas-pajau.png`
 - Roupa: ou ele se lava, ou tira a camisa e segue em frente. Mais adiante acha uma roupa e decide se usa; a aparência muda, com uma camisa mais preta ou parecida.
 
 - **Nada de Pajau gigante no começo:** ele sai do túmulo dele, no tamanho do jogo (`docs/conceitos/saida-do-tumulo.png`, feito por `tumulo.py`; substitui o primeiro quadro da folha).
+- **Não exagerar no cenário:** nada de árvore com caveira no tronco nem chão de caveiras; cemitério normal, pé no chão. O jogo ainda usa essas peças nos capítulos 1 e 2: trocar pelas de `assets/terceiros/ansimuz-natureza/` quando a abertura for montada.
 - Ritmo: caprichar em uma coisa forte por dia, só no capítulo 1.
 
 **Proposta (não é dele):**

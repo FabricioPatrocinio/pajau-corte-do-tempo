@@ -14,12 +14,25 @@ def terra(C, sem, n, x, y, ex, ey):
     r = random.Random(sem); d = ImageDraw.Draw(C)
     for _ in range(n):
         a, b = int(r.gauss(x, ex))//2*2, int(y-abs(r.gauss(0, ey)))//2*2; z = r.choice((2, 2, 2, 4, 6)); d.rectangle((a, b, a+z-1, b+z-1), fill=r.choice([(32, 22, 30), (58, 40, 40), (92, 62, 48), (140, 94, 62)]))
+NAT = N.R/'assets/terceiros/ansimuz-natureza'
+def chao(C, y, f):
+    """terra comum, sem caveiras"""
+    t = N.tinge(N.x2(Image.open(NAT/'terra.png').convert('RGBA').crop((224, 4, 304, 64))), (20, 13, 24), (150, 96, 78), .8, 1.7); p = t.load()
+    for b in range(t.height):                              # escurece para baixo
+        for a in range(t.width):
+            k = 1-.8*N.pontilha(min(.99, b/74), a//2, b//2, 6)/6; c = p[a, b]; p[a, b] = (int(c[0]*k), int(c[1]*k), int(c[2]*k), c[3])
+    cp = N.tinge(N.x2(Image.open(N.CEM/'tileset.png').convert('RGBA').crop((64, 60, 128, 69))), (14, 12, 24), (170, 140, 84), .5, 1.25)
+    for x in range(N.W):
+        Y0 = round((y+f(x))/2)*2; C.paste((11, 8, 16, 255), (x, Y0+24, x+1, N.H)); C.alpha_composite(t.crop((x % 160, 0, x % 160+1, min(t.height, N.H-Y0+6))), (x, Y0-6))
+        if abs(x-CX) > 84+6*math.sin(x*.7): C.alpha_composite(cp.crop((x % 128, 0, x % 128+1, 10+2*((x//2*7+x//6*5) % 5))), (x, Y0-10))
+def arvore(g=1.35):
+    a = Image.open(NAT/'arvore.png').convert('RGBA'); a = a.crop((0, 0, a.width, 234)); return N.tinge(N.x2(a), (22, 13, 26), (232, 142, 92), .6, g)
 def cena(passo):
-    C = N.cena(640, 262, 11, -60, 268, 40); N.pe(C, N.arvore('tree-3'), 286, 440); N.pe(C, N.ImageOps.mirror(N.arvore('tree-1')), 800, 440)
-    N.pe(C, N.pedra('stone-4'), 366, 436); N.pe(C, N.pedra('stone-2'), 606, 436); N.pe(C, N.pedra('statue'), 686, 438)
+    C = N.cena(640, 262, 11, -60, 268, 40); N.pe(C, arvore(), 262, 440); N.pe(C, N.ImageOps.mirror(arvore(1.1)), 860, 440)
+    N.pe(C, N.pedra('stone-4'), 366, 436); N.pe(C, N.pedra('stone-2'), 606, 436); N.pe(C, N.x2(N.abre('bush-large')), 686, 440)
     t = N.pedra('stone-1', 2.).rotate(8, Image.NEAREST, expand=True); N.pe(C, t, CX-50, Y+2)     # a lápide dele, torta, sem nome
     d = ImageDraw.Draw(C); d.ellipse((CX-46, Y-6, CX+46, Y+18), fill=(9, 6, 14))                # boca da cova
-    G = Image.new('RGBA', C.size); N.chao(G, Y, perfil); m = G.getchannel('A'); dm = ImageDraw.Draw(m)
+    G = Image.new('RGBA', C.size); chao(G, Y, perfil); m = G.getchannel('A'); dm = ImageDraw.Draw(m)
     borda = [(CX-44+i*2, Y+2+round(9*math.sin(i/44*math.pi)+2*math.sin(i*.9))) for i in range(45)]; dm.polygon([(CX-44, 0), *borda, (CX+44, 0)], fill=0); G.putalpha(m)
     if passo == 1:
         w, h = BAIXO.size; q = Image.new('L', (w, h)); ImageDraw.Draw(q).polygon([(w-1470+x, h-978+y) for x, y in ((1406, 896), (1424, 900), (1436, 930), (1446, 960), (1458, 972), (1458, 978), (1435, 978), (1430, 960), (1416, 936))], fill=255); b = BAIXO.copy(); b.putalpha(N.ImageChops.multiply(q, b.getchannel('A'))); b = b.crop(b.getbbox()).transpose(Image.FLIP_TOP_BOTTOM).rotate(-14, Image.BICUBIC, expand=True)
