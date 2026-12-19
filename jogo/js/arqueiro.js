@@ -87,7 +87,7 @@ function passoDescida(dt){const x=ARENA.cai,uma=(id,q,f)=>{if(hist.t>=q&&!chefe.
   if(e)uma('d',DS.pousa,()=>{e.z=0;for(let i=0;i<4;i++)ondaNaAgua(x+(i-1.5)*24,3);sfx.abalo(1);sfx.trovao(.8,0,.1);raioNoCeu(true,true);sfx.metal(35,4.6,.7);vibra([0,1,1,.45],[.5,.6,.4,.35],[.95,.25,.15,.4]);fx.treme=14;fx.ondas.push({x,y:chao(x)-6,r:190,l:.8,L:.8,c:'#ffffff'});
     for(let i=0;i<80;i++)solta(x+rand(-30,30),chao(x)-4,rand(-230,230),rand(-420,-90),rand(.5,1.2),GOTA,{g:640,s:i%3?1:2});for(let i=0;i<40;i++)solta(x+rand(-20,20),chao(x)-rand(10,80),rand(-160,160),rand(-120,20),rand(1.2,2.8),PLUMA,{a:.95,onda:22,s:i%3?1:2});});
   if(e)e.recuo=Math.max(0,(e.recuo||0)-dt);
-  uma('h',DS.fala,()=>{diz(EU,'ELA NÃO FEZ NADA PRA VOCÊ.',2.4);diz(SERAFIM,'EU NÃO ESCOLHO. ESCUTO UM CORAÇÃO E ATIRO.',3.4);diz(EU,'ENTÃO ESCUTA O MEU.',2);});
+  uma('h',DS.fala,()=>{diz(EU,'VOCÊ ERROU O ALVO.',2.4);diz(SERAFIM,'EU NÃO ESCOLHO. ESCUTO UM CORAÇÃO E ATIRO.',3.4);diz(EU,'ENTÃO ESCUTA O MEU.',2);});
   passoFlechas2(dt);if(e)posaSerafim(e,dt);if(chefe.feitos.has('h')&&!legendas.length){flechas.length=0;comecaSerafim();}}
 function passoFlechas2(dt){for(let i=flechas.length-1;i>=0;i--){const f=flechas[i];if(f.est!=='cai')continue;f.vy+=620*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.a+=dt*14;if(f.y>chao(f.x)-3)flechas.splice(i,1);}}
 // já viu a cena? um toque pula direto para a luta

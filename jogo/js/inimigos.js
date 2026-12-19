@@ -47,7 +47,7 @@ function quadroInimigo(e){if(e.tipo==='lobo'){if(e.est==='aviso')return['Barking
 const[cvE,qE]=novo(160,120);
 const T0=e=>e.T.corpo*.8;
 function desenhaInimigos(cx){for(const e of inimigos){if(e.x<cx-90||e.x>cx+W+90)continue;const x=e.x-cx,y=Math.round(chao(e.x)-e.z);if(e.tipo==='boneco'){desenhaBoneco(e,x,y);continue;}if(e.T.chefe){desenhaChefe(e,cx);continue;}const[an,q]=quadroInimigo(e);
-  if(e.est==='morto'&&!ultAtiva()){const TF=e.final||e.partido?1.5:.95;if(e.t>TF)continue;const k=e.t/TF,a=e.dir>0?e.ang:Math.PI-e.ang,ux=Math.cos(a),uy=Math.sin(a),s=e.partido?smooth(k*1.15)*24:outCubic(k)*11;      // corpo partido pelo corte
+  if(e.est==='morto'){const TF=e.final||e.partido?1.5:.95;if(e.t>TF)continue;const k=e.t/TF,a=e.dir>0?e.ang:Math.PI-e.ang,ux=Math.cos(a),uy=Math.sin(a),s=e.partido?smooth(k*1.15)*24:outCubic(k)*11;      // corpo partido pelo corte
     qE.clearRect(0,0,160,120);if(CORPO[e.tipo])CORPO[e.tipo](qE,e,80,100,e.t<.06?'#ffffff':null);else desenhaQuadro(e.tipo,an,q,80,100,e.f,qE,e.t<.06?'#ffffff':null);if(e.final){desenhaFinal(e,x,y,k);continue;}const px=80,py=100-e.T.alt;
     for(const l of[-1,1]){g.save();g.translate(Math.round(x-80-uy*l*s+ux*l*s*.5),Math.round(y-100+ux*l*s+uy*l*s*.5+(l>0?0:k*k*8)));g.beginPath();g.moveTo(px-ux*200,py-uy*200);g.lineTo(px+ux*200,py+uy*200);g.lineTo(px+ux*200-uy*l*200,py+uy*200+ux*l*200);g.lineTo(px-ux*200-uy*l*200,py-uy*200+ux*l*200);g.closePath();g.clip();g.globalAlpha=1-smooth((k-.35)/.65);g.drawImage(cvE,0,0);g.restore();}continue;}
   const treme=e.branco>0||e.medo>0&&e.est==='livre'?(Math.random()<.5?-1:1):0;R(g,x-e.T.corpo*.8,chao(e.x)+1,e.T.corpo*1.6,2,'#0b0711');

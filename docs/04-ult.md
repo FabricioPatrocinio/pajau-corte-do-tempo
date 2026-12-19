@@ -6,36 +6,24 @@ Sensação do corte: limpo, preciso e elegante, na pegada dos cortes do Vergil (
 
 A ult começa com a espada embainhada. A implementação simplificada da V10 serve apenas de referência; a sequência abaixo registra o comportamento atual da V12 e os pontos que ainda podem ser refinados.
 
-## Quatro golpes, um por barra (em `jogo/`, 2026-12-18; vale sobre o resto deste arquivo)
+## Quatro golpes, um por estágio (em `jogo/`, 2026-12-19; vale sobre o resto deste arquivo)
 
-Pedido do usuário: tirar a bola branca de trás, pôr chama roxa com raios, e cada barra ser uma ult diferente, mais sinistra e mais forte. Código em `jogo/js/chama.js`.
+Pedido do usuário: o R estava "jogado"; cada etapa um golpe diferente, com estilo e prazer de usar (referência: as ultimates do Vergil no DMC5, só a sensação), com raios negros e, em alguns casos, chamas negras. Os fios que prendiam os inimigos eram feios: **corrente só se sair do chão e fizer sentido**; na dúvida, só espadas.
 
-| Barra | Fogo atrás | Golpe depois das passadas | Dano num alvo só |
+| Estágio | Golpe | O que acontece | Dano em cada alvo (chefe) |
 |---|---|---|---|
-| 1 | labareda baixa | nenhum: corte rápido | 3 |
-| 2 Asas Negras | duas colunas espelhadas | 6 espadas negras | cerca de 23 |
-| 3 Tempestade | muralha de ponta a ponta | 5 pares de raios, de fora para dentro, e um no meio | cerca de 37 |
-| 4 A Espada Tem Fome | magenta de miolo preto | 16 espadas e a sombra gigante do próprio Pajau, que corta a tela | mata tudo que não é chefe |
+| 1 | Travessia | um corte só, com raio negro correndo na linha | 2 |
+| 2 | Chão Negro | ele crava a espada, a rachadura corre para os dois lados e lâminas negras rompem o chão, levantando cada inimigo | 28 (cerco) |
+| 3 | Mil Cortes | ele some, 20 cortes enchem a tela cada vez mais rápido, com raios; tudo para; a tela se parte em faixas | 17 (cerco + 15) |
+| 4 | Fome | fogo negro, correntes saem do chão e prendem, a sombra dele se levanta, ergue a espada e corta o mundo | mata (cerco + 14) |
 
-- O fogo é ruído esticado na vertical (`passoFogo`), com contorno espelhado (`PERFIL`). No clique da bainha ele é cortado ao meio, como a lua era.
-- A sombra usa o corpo do próprio sprite (`corpoNoFogo`). Sem chifre, marca ou símbolo.
-- No chefe: 2 = cerco; 3 = cerco e tempestade; 4 = cerco e sombra. A mudança de fase do chefe espera o R acabar (`viraNaHora`).
-- Passadas: 2, 4, 6 e 6. O 4 dura cerca de 5,5 s e custa 7 ms por quadro no Chrome de teste.
-
-## Um corte só (em `jogo/`, 2026-12-18)
-
-Código em `jogo/js/issen.js`. Referências do usuário: a **Yamato** do Vergil (DMC) e o **issen** do Onimusha, com a forma oni. Só o método e a sensação, sem copiar golpe ou arte.
-
-**Regra do usuário:** "forma geométrica" queria dizer **simetria**, não figura. Nada de cubo, estrela, cruz, pentagrama ou qualquer símbolo. Pajau não usa simbologia; quem gosta disso são o diabo e as bestas.
-
-1. **Saque:** o fogo roxo sobe atrás do alvo (antes era uma lua). Todo mundo vira silhueta nele, e as espadas negras finalmente aparecem. Pajau toma a forma oni: cabelo que sobe, fumaça negra, olho que risca o ar. Sem chifre nem marca.
-2. **Travessia** (0,20 s) pela linha da mira.
-3. **Passadas:** 2, 4, 6 ou 8, cada uma espelho da anterior, cada vez mais rápidas. São rasas de propósito (`ISSEN.ang`, até 0,42 rad): linhas abertas demais no mesmo ponto virariam estrela.
-4. **Silêncio:** ele para do outro lado, de costas para os inimigos, e começa a guardar a espada.
-5. **Asas negras** (estágio 2 em diante): 6, 8 ou 12 espadas abrem dos dois lados, recuam e entram aos pares; no 4 há mais 4 por dentro. O alto e o chão ficam abertos, para nunca formar roda ou cruz. Fios pretos prendem mãos e pés (`desenhaFios`).
-6. **O clique:** a espada encaixa na bainha e só então **todo o dano acontece** (`marca` anota, `cobra` aplica), a lua parte ao meio e a tela desliza no mesmo corte. Ele volta exatamente ao ponto de início.
-
-No chefe, as asas dão lugar ao cerco (`juizo.js`), e o dano das passadas é cobrado antes de o cerco começar. Números em `ISSEN`, `ASAS` e `LUNA`. Dura cerca de 1,3 s no estágio 1 e 4,8 s no 4. Finalização do penitente: antes tinha duas linhas em cruz; agora é um corte inclinado.
+- **Todos terminam igual:** silêncio, a espada entra devagar na bainha, o clique, e só então o dano (`marca` anota, `cobra` aplica) e a tela se parte (`desenhaRacha`).
+- **Código:** `atos.js` (tabela `ATOS`, um passo por golpe em `PASSO_ATO`), `chama.js` (fogo, raio, corrente, espinho e sombra), `issen.js` (dano, centro, bainha, presença), `ult.js` (carga, travessia, racha).
+- **Preto na noite só aparece com contorno:** tudo é pintado em três passadas (violeta, claro, preto).
+- **O mundo para no R**, então o que é dele usa `oni.t`, nunca `amb.t`.
+- **No chefe**, do estágio 2 em diante abre o cerco de espadas (`juizo.js`), agora com correntes do chão; no 3 e no 4 o golpe do estágio vem depois.
+- **Regra do usuário:** simetria, nunca símbolo. Sem estrela, cruz ou pentagrama.
+- **Corrigido:** monstros mortos reapareciam de pé durante o R, porque o desenho pulava o corpo desfeito enquanto o R estava ativo.
 
 ## Estágios e espadas negras (em `jogo/`, 2026-12-18)
 

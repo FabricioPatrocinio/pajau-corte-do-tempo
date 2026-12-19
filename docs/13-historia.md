@@ -66,6 +66,7 @@ Regra: anotar aqui o que ele disser, com a data, separando o que é dele do que 
 
 - **Pé no chão:** a pessoa precisa conseguir acompanhar. Nada de fala aleatória ou enigma solto.
 - **Pajau fala pouco (2026-12-19).** Uma frase curta, ou silêncio. Não pergunta o óbvio, não comenta o que a tela já mostra. Provocação em luta pode.
+- **Resposta com peso, nunca seca (2026-12-19).** "Mentira." no interrogatório irritou o usuário: parecia um tonto. Ele responde curto, mas com estilo, como "Tolice. Quem cai do céu não fala por ele."
 - **Menos legenda.** Se a fala não dá informação nem muda a cena, sai.
 - **Português simples.** Sem inventar linguajar do Piauí. Todos dizem "você"; o único "tu" é a frase do Pajau, "Descansa. Tu também."
 - **Anjos caídos e monstros não falam da mulher.** No máximo, um deles dá pista sobre a cidade que vem a seguir (feito com o Serafim).

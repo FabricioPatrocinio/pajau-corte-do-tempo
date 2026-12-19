@@ -1,0 +1,63 @@
+// Os quatro golpes do R, um por estágio (pedido do usuário em 2026-12-19: cada etapa um golpe diferente, com estilo e prazer de usar).
+// 1 TRAVESSIA: um corte só. 2 CHÃO NEGRO: ele crava a espada e as lâminas rompem o chão. 3 MIL CORTES: ele some e a tela se enche de cortes.
+// 4 FOME: fogo negro, correntes que saem do chão e a sombra dele corta o mundo. Todos acabam igual: silêncio, bainha, clique, e só então o dano.
+'use strict';
+const ATOS=[null,
+  {nome:'TRAVESSIA',guarda:[.16,.78],fim:.8},
+  {nome:'CHÃO NEGRO',guarda:[1.22,1.86],fim:1.9,crava:.2,rompe:.46,vez:.06,dano:9,chefe:4},
+  {nome:'MIL CORTES',guarda:[1.5,2.25],fim:2.3,n:20,dano:16,chefe:15},
+  {nome:'FOME',guarda:[2.7,3.4],fim:3.45,prende:.3,vez:.07,sombra:1,ergue:1.5,corta:2.3,chefe:14}];
+const ato={n:0,t:0,al:[],r:[],esp:[],raios:[],foi:0,prox:0,feitos:new Set()};
+const alvosDoAto=()=>inimigos.filter(e=>vivo(e)&&e.tipo!=='boneco'&&Math.abs(e.x-astro.x)<W*.52).sort((a,b)=>Math.abs(a.x-astro.x)-Math.abs(b.x-astro.x));
+const chefeAqui=()=>hist.chefe==='luta'&&chefe.e&&vivo(chefe.e)?chefe.e:null;
+function depoisDaTravessia(){const b=chefeAqui();if(b&&ult.nivel>1&&b.z<=60){cobra();if(chefeAqui()&&b.est!=='vira'){abreCerco(b);return;}fechaUlt();return;}abreAto();}
+function depoisDoCerco(){const b=chefeAqui();if(b&&b.est!=='vira'&&ult.nivel>2)abreAto();else fechaUlt();}
+function abreAto(){Object.assign(ato,{n:ult.nivel,t:0,foi:0,prox:.04,al:alvosDoAto()});ato.r.length=ato.esp.length=ato.raios.length=0;ato.feitos.clear();ult.fase='issen';ult.t=0;}
+const danoAto=(e,d)=>marca(e,e.T.chefe?ATOS[ato.n].chefe:d);
+function raioDoCeu(x,y,e=3){ato.raios.push({x,y,t:0,e,s:Math.random()*999|0});sfx.trovao(.35,clamp((x-cam.x)/W*2-1,-1,1));fx.treme=Math.max(fx.treme,5);for(let i=0;i<14;i++)solta(x,y,rand(-150,150),rand(-190,20),rand(.2,.6),ROXO_A,{g:360,risco:1});}
+function passoAto(dt){const A=ATOS[ato.n],t=ato.t+=dt,uma=(id,q,f)=>{if(ato.t>=q&&!ato.feitos.has(id)){ato.feitos.add(id);f();}};for(const r of ato.raios)r.t+=dt;pj.anim='Attack1';if(t>A.guarda[0]-.05)pj.q=5;PASSO_ATO[ato.n](t,dt,A,uma);
+  if(t>A.guarda[0])uma('lento',0,()=>{vibra([0,.12,.5,A.guarda[1]-A.guarda[0]]);sfx.metal(52,1.6,.1);});if(t<A.fim)return false;const b=chefeAqui();if(b?.tipo==='serafim'&&b.est!=='vira'&&ato.n>2)foge(b);return true;}
+const PASSO_ATO=[null,(t)=>{pj.q=5;},
+  // 2: a espada entra no chão, a rachadura corre para os dois lados e as lâminas sobem como onda
+  (t,dt,A,uma)=>{pj.q=t<A.crava?4:5;const e0=ult.dir;uma('crava',A.crava,()=>{const x=pj.x+pj.f*16;sfx.abalo(.8);sfx.corteV();sfx.metal(30,3,.6);vibra([0,.9,.8,.2],[.1,.2,.5,.5]);fx.treme=9;fx.para=.06;fx.ondas.push({x,y:chao(x),r:120,l:.5,L:.5,c:VIO[1],ach:.16});for(let i=0;i<30;i++)solta(x,chao(x)-2,rand(-200,200),rand(-240,-20),rand(.3,.8),['#1c1426','#5a4a78','#9a52f2'],{g:420,s:2});
+      for(const e of ato.al)for(const[d,a,L]of[[0,0,92],[-15,-.3,70],[15,.3,70]])ato.esp.push({x:e.x+d,a:-Math.PI/2+a,L,e:d?null:e});for(let x=astro.x-W*.5;x<astro.x+W*.5;x+=27)if(!ato.al.some(e=>Math.abs(e.x-x)<26)&&Math.abs(x-pj.x)>34)ato.esp.push({x:x+acaso(x|0)*8,a:-Math.PI/2+(acaso(x*3|0)-.5)*.7,L:26+acaso(x*7|0)*26});
+      for(const q of ato.esp)q.de=A.rompe+Math.abs(q.x-pj.x)/620;});
+    for(const q of ato.esp){if(q.foi||t<q.de)continue;q.foi=true;for(let i=0;i<6;i++)solta(q.x+rand(-4,4),chao(q.x)-2,rand(-60,60),rand(-200,-40),rand(.3,.7),['#1c1426','#5a4a78'],{g:420,s:2});if(q.e){danoAto(q.e,A.dano);sfx.peso();sfx.abalo(.35);toca('lanca',.35,.8);vibra([0,.7,.6,.1]);fx.treme=Math.max(fx.treme,6);}else if(acaso(q.x|0)>.6)toca('lanca',.1,1.2);}
+    for(const q of ato.esp)if(q.e&&q.foi&&vivo(q.e)&&!q.e.T.chefe)q.e.z=Math.max(q.e.z,30*outCubic((t-q.de)/.16));uma('puxa',A.guarda[0]-.14,()=>{toca('saque',.4,.8);});},
+  // 3: some. Os cortes vêm cada vez mais rápidos, espelhados, nunca no mesmo ponto. Depois, nada se mexe
+  (t,dt,A,uma)=>{uma('some',0,()=>{ult.some=true;sfx.parar();toca('corre',.6,1.5);});while(ato.foi<A.n&&t>=ato.prox){const i=ato.foi++,s=i%2?1:-1,u=acaso(i*5+3),al=ato.al.length?ato.al[i%ato.al.length]:null,x=al&&i%3===0?al.x+rand(-12,12):astro.x+s*(18+u*W*.36),y=chao(x)-(al&&i%3===0?rand(24,44):18+acaso(i*9)*118),a=s*(.12+acaso(i*3)*.5)*(i%4<2?1:-1);
+      ato.r.push({x,y,a,L:70+acaso(i*7)*120+(i%5===0?90:0),de:t,s});ato.prox=t+lerp(.15,.034,Math.sqrt(i/A.n));toca('saque',.34,1+i*.03);toca('corre',.2,1.4);aco(392*Math.pow(2,[0,3,7,10,12][i%5]/12),.018,1);fx.treme=Math.max(fx.treme,2.5);vibra([0,.25+i*.02,.5,.05]);fx.ecos.push({x:x-Math.cos(a)*s*40,y:Math.min(chao(x),y+24),f:s,anim:'Attack1',q:4+i%2,l:.14,L:.2});if(al&&i%2===0){al.branco=.05;if(!al.T.chefe)al.z=Math.max(al.z,8);}if(i%6===5&&al)raioDoCeu(al.x,meioY(al),2);}
+    uma('cala',A.guarda[0]-.14,()=>{ult.some=false;pj.x=ult.fim[0];pj.z=ult.fim[1];pj.f=ult.dir;sfx.parar();eco(.3);aco(1175,.03,2.6);for(const e of ato.al)danoAto(e,A.dano);});},
+  // 4: o fogo negro sobe, as correntes prendem, a sombra dele se levanta, ergue a espada e corta
+  (t,dt,A,uma)=>{uma('fogo',0,()=>{sfx.terra();sfx.abalo(.7);sfx.metal(26,4,.8);vibra([0,.5,.2,.8],[.6,.4,.2,.4]);fx.treme=5;});if(t<A.corta)vibraSempre(.1+smooth(t/A.corta)*.45,.1);else vibraSempre(0,0);
+    ato.al.forEach((e,i)=>{const q=A.prende+i*A.vez;uma('p'+i,q,()=>{sfx.metal(44+i,1.6,.4);sfx.lataria(.5);vibra([0,.6,.6,.12]);fx.treme=Math.max(fx.treme,4);for(const s of[-1,1])for(let j=0;j<9;j++)solta(e.x+s*(e.T.corpo+44),chao(e.x)-3,rand(-60,60),rand(-200,-40),rand(.3,.7),['#1c1426','#5a4a78'],{g:420,s:2});});if(!e.T.chefe&&vivo(e))e.z=Math.max(e.z,10*smooth((t-q)/.4));});
+    uma('olho',A.sombra,()=>{sfx.abalo(.9);sfx.trovao(.6,0,.1);sfx.metal(24,4,.7);});if(t>A.sombra&&t<A.corta){fx.treme=Math.max(fx.treme,1.5+(t-A.sombra)*1.6);if(Math.random()<dt*7)raioDoCeu(astro.x+rand(-W*.42,W*.42),chao(astro.x),2);}
+    uma('para',A.corta-.2,()=>sfx.parar());uma('corta',A.corta,()=>{sfx.corteV();sfx.trovao(1,0);sfx.abalo(1);sfx.metal(22,4,.8,.1);vibra([0,1,1,.5],[.5,.6,.4,.3]);fx.treme=17;fx.para=.09;sopraCapim(astro.x,500,ult.dir*12);for(const e of ato.al)danoAto(e,99);for(let i=0;i<80;i++){const x=astro.x+rand(-W/2,W/2);solta(x,chao(astro.x)-44,ult.dir*rand(40,420),rand(-130,60),rand(.3,1),i%3?[VIO[0],VIO[1],PRETO]:ROXO_A,{g:60,risco:1});}});}];
+// no clique: o que estava suspenso se desfaz
+function cliqueAto(){if(ato.n===2)for(const q of ato.esp)for(let i=0;i<(q.e?14:5);i++)solta(q.x+Math.cos(q.a)*rand(q.L),chao(q.x)+Math.sin(q.a)*rand(q.L),rand(-120,120),rand(-160,40),rand(.3,.9),i%3?[PRETO,VIO[0],VIO[1]]:ROXO_A,{g:300,s:i%2+1});
+  if(ato.n===3){for(const r of ato.r)for(let i=0;i<9;i++){const p=rand(-r.L,r.L);solta(r.x+Math.cos(r.a)*p,r.y+Math.sin(r.a)*p,rand(-110,110),rand(-110,60),rand(.25,.7),ROXO_A,{g:160,risco:1});}ato.al.slice(0,4).forEach(e=>raioDoCeu(e.x,meioY(e),4));}
+  if(ato.n===4)for(let i=0;i<70;i++){const x=astro.x+rand(-W/2,W/2);solta(x,chao(x)-rand(70),(astro.x-x)*.6,rand(-190,-30),rand(.5,1.3),[PRETO,VIO[0],VIO[1]],{g:-40,s:rand()<.5?3:2});}}
+// ---------- atrás dos inimigos: luz, fogo e sombra. oni.parte conta o fim, depois do clique ----------
+function desenhaChamas(cx){if(oni.lua<=0)return;const n=ult.nivel,fim=oni.parte>0?1-smooth(oni.parte):1,X=astro.x-cx,Y=chao(astro.x),A=ATOS[ato.n]||{},t=ato.n?ato.t:0;luz(X,Y-40,150+n*16,'#5a2ac0',.34*oni.lua*fim);luz(X,Y-30,80,'#8a5cf0',.3*oni.lua*fim);
+  if(cerco.on||n===1)return;if(ato.n===2){const k=smooth((t-A.rompe)/.3)*fim;for(const e of ato.al)fogoNegro(e.x-50,e.x+50,52,k,cx,14);return;}
+  if(ato.n!==4)return;const k=smooth(t/.8)*fim;if(t>A.sombra)desenhaSombraDele(cx,t,A,fim);fogoNegro(astro.x-W*.55,astro.x+W*.55,x=>26+74*Math.pow(Math.abs(x-astro.x)/(W*.5),1.3),k,cx);}
+function desenhaSombraDele(cx,t,A,fim){const f=ult.dir,k=smooth((t-A.sombra)/.7),corte=t>=A.corta,S=sombraDele(corte?5:2),X=Math.round(astro.x-cx-f*34),Y=Math.round(chao(astro.x))+6,al=fim*(corte?1-smooth((t-A.corta-.25)/.5):1);if(al<=0)return;const h=S.h,y0=Math.round((1-k)*190);luz(X,Y-130,130,VIO[1],.3*k*al);
+  g.globalAlpha=al;g.save();g.translate(X,0);g.scale(f,1);for(let y=0;y<h-y0;y+=2){const u=1-y/h,o=Math.round(Math.sin(y*.07-oni.t*5)*(1.5+(1-u)*3));g.drawImage(S.c,0,y,S.w,2,-50*SOMBRA+o,Y-70*SOMBRA+y+y0,S.w,2);}g.restore();
+  const P=k2=>{const q=SPR.pajau.Attack1[corte?5:2][k2];return[X+f*q[0]*SOMBRA,Y-2+q[1]*SOMBRA+y0];},[ex,ey]=P('c');if(k>.6){const q=(k-.6)/.4*al;luz(ex,ey,16,VIO[1],.9*q);g.globalAlpha=q;R(g,ex-3,ey-1,7,2,'#ffffff');for(let i=0;i<34;i++)R(g,ex-f*i*1.7,ey-i*.4+Math.sin(oni.t*11-i*.4)*i*.1,2,i<8?2:1,i<9?VIO[2]:VIO[1]);}
+  // cabelo, braço e a espada: comprida, preta, com a borda acesa. O braço do sprite vem separado, então o da sombra também
+  const[ox,oy]=P('o'),e=corte?lerp(-2.2,.5,outCubic((t-A.corta)/.12)):lerp(-3.4,-2.2,smooth((t-A.ergue)/.6)),L=165*smooth((t-A.ergue+.3)/.5),b=lerp(-2.5,-1.1,smooth((t-A.ergue)/.6)),be=corte?lerp(-1.1,.7,outCubic((t-A.corta)/.12)):b,hx=ox+Math.cos(be)*f*48,hy=oy+Math.sin(be)*48;g.globalAlpha=al;
+  for(const[q,cor]of[[5,VIO[0]],[2,VIO[1]],[0,PRETO]]){for(let i=0;i<11;i++){const a=.15+i*.17,Lc=(28+acaso(i*3)*26)*k;for(let d=0;d<Lc;d+=2){const u=d/Lc,w=7*(1-u)+q*(1-u*.5);if(w<1)continue;R(g,ex-f*(6+i*.8)-Math.cos(a)*f*d-w/2,ey-6-Math.sin(a)*d*.75+u*u*16+Math.sin(oni.t*5+i-d*.05)*u*6-w/2,w,w,cor);}}
+    for(let i=q?9:-5;i<48;i+=2){const w=11-i*.08+q;R(g,lerp(ox,hx,i/48)-w/2,lerp(oy,hy,i/48)+Math.sin(Math.max(0,i)/48*Math.PI)*4-w/2,w,w,cor);}
+    if(L>6){const c=Math.cos(e)*f,s=Math.sin(e);for(let i=-30;i<L;i++){const u=i/L,w=(i<0?5:8*Math.pow(1-u,.45))+q*.6;R(g,hx+c*i-w/2,hy+s*i+Math.sin(Math.max(0,u)*Math.PI)*-5-w/2,w,w,cor);}}}
+  luz(ex,ey,15,VIO[1],.8*al*k);g.globalAlpha=al*smooth((k-.5)/.4);R(g,ex-3,ey-1,8,3,'#ffffff');if(!corte&&L>60&&acaso(oni.t*12|0)>.4){const c=Math.cos(e)*f,s=Math.sin(e);raioNegro(hx+c*L*.2,hy+s*L*.2,hx+c*L,hy+s*L-8,1,oni.t*12|0,1);}g.globalAlpha=1;}
+// ---------- na frente de tudo ----------
+function desenhaAto(cx){for(const r of ato.raios){const k=1-r.t/.26;if(k>0&&oni.lua>0){luz(r.x-cx,r.y,50,VIO[1],k*.8);raioNegro(r.x-cx+(acaso(r.s)-.5)*70,-TOPO,r.x-cx,r.y,r.e*(.5+k),r.s+(r.t*22|0),2);}}if(ult.fase!=='issen')return;const A=ATOS[ato.n],t=ato.t,guarda=t>=A.guarda[0];
+  if(ato.n===1){const c=ult.cortes[0];riscoFino(c.x-cx,c.y,c.a,c.t+60,2.2,'#ffffff','#1c0f3a');const q=oni.t*16|0;for(let i=0;i<3;i++){const p=(acaso(q+i*7)-.5)*c.t*1.8,l=26+acaso(q+i)*40;raioNegro(c.x-cx+Math.cos(c.a)*p,c.y+Math.sin(c.a)*p,c.x-cx+Math.cos(c.a)*(p+l),c.y+Math.sin(c.a)*(p+l)+(acaso(q+i*3)-.5)*26,1,q+i*13);}}
+  if(ato.n===2){if(t>A.crava){const k=clamp((t-A.crava)/(A.rompe-A.crava+.25),0,1),x0=pj.x+pj.f*16;for(const s of[-1,1]){let px=x0,py=chao(x0)+2;const L=W*.6*k;for(let d=9;d<L;d+=9){const x=x0+s*d,y=chao(x)+2+(acaso(d*3+s)-.5)*5;linha(g,px-cx,py,x-cx,y,VIO[1],3);linha(g,px-cx,py,x-cx,y,PRETO,2);px=x;py=y;}if(k<1)luz(px-cx,py,26,VIO[1],.9);}}
+    for(const q of ato.esp)if(q.foi)espinho(q.x,q.a,q.L,outCubic((t-q.de)/.13),cx);const q=oni.t*13|0,v=ato.esp.filter(q=>q.foi&&q.L>60);if(v.length>1&&acaso(q)>.4){const a=v[q%v.length],b=v[(q+1)%v.length];if(Math.abs(a.x-b.x)<120)raioNegro(a.x-cx+Math.cos(a.a)*a.L*.8,chao(a.x)+Math.sin(a.a)*a.L*.8,b.x-cx+Math.cos(b.a)*b.L*.7,chao(b.x)+Math.sin(b.a)*b.L*.7,1,q);}}
+  if(ato.n===3){const cala=t>A.guarda[0]-.14;for(const r of ato.r){const d=t-r.de,k=clamp(d/.06,0,1),c=Math.cos(r.a),s=Math.sin(r.a),L=r.L*k,o=(1-k)*-r.L*r.s;riscoFino(r.x-cx+c*o,r.y+s*o,r.a,L,(cala?1.1:1.8)+Math.max(0,1-d*7)*5,cala?'#cfc4f0':'#ffffff',d<.1?VIO[1]:'#1c0f3a');}}
+  if(ato.n===4){ato.al.forEach((e,i)=>{const k=clamp((t-A.prende-i*A.vez)/.22,0,1);if(vivo(e)&&t<A.corta)prende(e,cx,k);});if(t>=A.corta){const d=t-A.corta,y=chao(astro.x)-44,a=LUNA.ang*ult.dir,k=1-smooth(d/.7);
+      if(d<.16){const f=ult.dir,ox=astro.x-cx-f*34,oy=chao(astro.x)-96,w=clamp(d/.1,0,1);for(let i=0;i<150;i++){const u=i/150;if(u>w)break;const b=lerp(-1.9,.5,u),e=26*Math.sin(u*Math.PI)+3;for(let r=0;r<e;r+=3){const q=205-r;R(g,ox+Math.cos(b)*f*q*1.25,oy+Math.sin(b)*q,4,4,r<3?'#ffffff':r<6?VIO[1]:PRETO);}}}
+      riscoFino(astro.x-cx,y,a,W*.8,14*k+2.4,VIO[2],VIO[1]);riscoFino(astro.x-cx,y,a,W*.76,10*k+.6,PRETO,PRETO);if(d<.05){g.globalCompositeOperation='difference';R(g,0,-TOPO,W,H+TOPO*2,'#f1e6ff');g.globalCompositeOperation='color';R(g,0,-TOPO,W,H+TOPO*2,'#7a4cf0');g.globalCompositeOperation='source-over';}}}
+  if(ult.some)return;if(guarda)desenhaGuardando(cx);else if(ato.n===2&&t>A.crava-.1){const o=ancora('o'),h=desenhaBraco(o[0]-cx,o[1],o[0]-cx+pj.f*12,o[1]+9);lamina(h[0],h[1],Math.PI/2-.16*pj.f,LAMINA*.62);}
+  else{const c=ult.cortes[0],o=ancora('o'),h=desenhaBraco(o[0]-cx,o[1],o[0]-cx+pj.f*15,o[1]+6);lamina(h[0],h[1],pj.f>0?.35:Math.PI-.35,LAMINA);}}
