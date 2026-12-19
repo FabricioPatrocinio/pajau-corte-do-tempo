@@ -8,6 +8,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 REF = RAIZ / "assets/personagens/pajau3/referencia.png"
 FUNDO = RAIZ / "docs/conceitos/ultimate-corte-fino.png"
 SAIDA = Path(__file__).with_name("ultimate-rosto.png")
+SEQUENCIA = Path(__file__).with_name("ultimate-sequencia.png")
 TAM = (1280, 720)
 
 GLIFOS = {
@@ -60,7 +61,46 @@ def principal():
     d.line((90, 596, 1190, 596), fill=(191, 184, 211, 95), width=1)
     texto_pixel(base, "SILÊNCIO.", TAM[0] / 2, 636)
     base.convert("RGB").save(SAIDA)
+    gerar_sequencia(ref)
     print(SAIDA)
+
+
+def gerar_sequencia(ref):
+    """Dois quadros: concentração no rosto e o golpe atravessado por raios."""
+    w, h = 640, 720
+    placa = Image.new("RGB", (w * 2, h), (5, 4, 9))
+
+    rosto = ref.crop((1100, 55, 1410, 460)).resize((w, h), Image.Resampling.LANCZOS)
+    rosto = ImageEnhance.Brightness(rosto).enhance(.72)
+    rosto = ImageEnhance.Contrast(rosto).enhance(1.15)
+    placa.paste(rosto, (0, 0))
+    escuro = Image.new("RGBA", (w, h), (5, 4, 10, 95))
+    placa.paste(Image.alpha_composite(placa.crop((0, 0, w, h)).convert("RGBA"), escuro).convert("RGB"), (0, 0))
+
+    fundo = Image.open(FUNDO).convert("RGB").resize((w, h), Image.Resampling.LANCZOS)
+    fundo = ImageOps.grayscale(fundo)
+    fundo = ImageOps.colorize(fundo, black="#08070c", white="#51465b").convert("RGB")
+    fundo = ImageEnhance.Brightness(fundo).enhance(.52)
+    placa.paste(fundo, (w, 0))
+
+    # O clarão acompanha o corte diagonal do conceito, com ramificações curtas.
+    raios = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(raios)
+    linha = [(0, 425), (110, 401), (180, 388), (255, 352), (340, 322), (430, 280), (520, 247), (639, 210)]
+    for delta, cor, largura in [(7, (102, 67, 255, 60), 25), (0, (238, 223, 255, 245), 5), (-4, (255, 248, 255, 255), 2)]:
+        d.line([(x, y + delta) for x, y in linha], fill=cor, width=largura, joint="curve")
+    for x, y in [(160, 390), (285, 340), (410, 289), (520, 250)]:
+        d.line((x, y, x + 22, y - 42, x + 10, y - 46, x + 39, y - 95), fill=(210, 198, 255, 225), width=3)
+        d.line((x + 4, y + 3, x - 23, y + 28, x - 14, y + 31, x - 42, y + 62), fill=(146, 111, 255, 190), width=2)
+    placa.paste(Image.alpha_composite(placa.crop((w, 0, w * 2, h)).convert("RGBA"), raios).convert("RGB"), (w, 0))
+
+    # Moldura central deixa claro que são dois tempos da mesma ultimate.
+    d = ImageDraw.Draw(placa)
+    d.rectangle((w - 2, 0, w + 1, h), fill=(215, 203, 240))
+    d.line((38, 596, w - 38, 596), fill=(220, 211, 238), width=1)
+    texto_pixel(placa, "SILÊNCIO.", w / 2, 636, escala=4)
+    SEQUENCIA.parent.mkdir(parents=True, exist_ok=True)
+    placa.save(SEQUENCIA)
 
 
 if __name__ == "__main__":
