@@ -15,7 +15,7 @@ const querSubir=()=>!hist.trava&&!!(teclas.KeyW||teclas.ArrowUp||pad.cima);
 const maisPerto=r=>inimigos.filter(e=>vivo(e)&&Math.abs(e.x-pj.x)<r&&Math.abs(e.z-pj.z)<150).sort((a,b)=>Math.abs(a.x-pj.x)-Math.abs(b.x-pj.x))[0];
 // Escolhe o destino do teleporte: {x,z} para cima ou null para o passo comum; pj.rumo é o lado do movimento.
 function preparaTele(ix){pj.alvoT=null;pj.rumo=ix||pj.f;pj.longe=TELE.dist;const e=maisPerto(TELE.caca);
-  if(querSubir()){const z=e?e.z+e.T.alt*2+TELE.acima:pj.z+TELE.sobe,lado=e?(e.x>=pj.x?1:-1):pj.f;pj.alvoT={x:clamp(e?e.x+lado*16:pj.x+ix*34,margem.a+22,margem.b-60),z:Math.min(TELE.teto,Math.max(z,pj.z+12)),e};pj.f=lado;return;}
+  if(querSubir()){const z=e?e.z+e.T.alt*2+TELE.acima:pj.z+TELE.sobe,lado=e?(e.x>=pj.x?1:-1):pj.f;pj.alvoT={x:clamp(e?e.x+lado*16:pj.x+ix*34,margem.a+22,margem.b-60),z:Math.min(hist.cap===5?TOPO5+150:TELE.teto,Math.max(z,pj.z+12)),e};pj.f=lado;return;}
   if(ix&&e&&e.tipo!=='boneco'&&(e.x-pj.x)*ix<0&&Math.abs(e.x-pj.x)<150){pj.f=-ix;pj.longe=TELE.recuo;pj.olha=.55;}else if(ix)pj.f=ix;}
 let zomba=0;
 const laminas=[],apoiado=()=>pj.z<=0||!!pj.piso,peY=()=>chao(pj.x)-pj.z;

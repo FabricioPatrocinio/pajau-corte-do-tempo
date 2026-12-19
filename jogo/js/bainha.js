@@ -8,7 +8,7 @@ const tempoParado=()=>bai.fase!=='';
 function feridoPerto(){if(bai.fase||!hist.espada||hist.trava||hist.paz||hist.chefe==='luta'||ultAtiva()||corr.on||corr.solta>0||rev.fase||pj.hp<=0||!apoiado())return null;let m=null,d=BAI.alcance;for(const e of inimigos){const a=Math.abs(e.x-pj.x);if(a<d&&alvoBainha(e)&&ferido(e)){d=a;m=e;}}return m;}
 const maoLivre=()=>['livre','guarda','pose'].includes(pj.est)||pj.est==='golpe'&&pj.t>pj.golpe.prep+pj.golpe.ativo||pj.est==='iaido'&&iai.t>IAI.saca+IAI.corta+IAI.segura;
 // até onde um corte que atravessa pode levar: beira do galho, limites do mapa e a igreja fechada
-function ateOnde(x){if(pj.piso)x=clamp(x,pj.piso.x0+2,pj.piso.x1-2);x=clamp(x,margem.a+22,margem.b-60);return hist.cap===1&&!hist.igreja&&pj.x<BARREIRA?Math.min(x,BARREIRA-16):x;}
+function ateOnde(x){if(pj.piso)x=clamp(x,pj.piso.x0+2,pj.piso.x1-2);x=limiteDoMuro(clamp(x,margem.a+22,margem.b-60));return hist.cap===1&&!hist.igreja&&pj.x<BARREIRA?Math.min(x,BARREIRA-16):x;}
 function tentaBainha(){if(!(fila.lamina>0)||!maoLivre())return false;const a=feridoPerto();if(!a)return false;const f=a.x>=pj.x?1:-1,v=inimigos.filter(e=>{const d=(e.x-pj.x)*f;return alvoBainha(e)&&d>-BAI.atras&&d<BAI.alcance+20;});
   const longe=Math.max(...v.map(e=>(e.x-pj.x)*f+e.T.corpo));const x1=ateOnde(pj.x+f*(longe+BAI.sobra));
   Object.assign(bai,{fase:'prep',t:0,vit:v,x0:pj.x,x1,fim:!inimigos.some(e=>vivo(e)&&e.tipo!=='boneco'&&!(v.includes(e)&&ferido(e))&&!(hist.cap===1&&!hist.igreja&&e.x0>BARREIRA)&&Math.abs(e.x-pj.x)<GUA.raio)&&!lamentos.length});

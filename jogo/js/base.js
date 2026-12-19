@@ -1,8 +1,8 @@
 // Base: tela, utilitários, entrada e fonte em pixel. Tudo em script clássico para abrir com duplo clique.
 'use strict';
 const LB=480,AB=270;let W=LB,H=AB;                         // tela base e vista atual do mundo (ver visao.js)
-const CAP3=8840,CAP4=12440,capDe=x=>x<=CAP1?1:x<CAP3?2:x<CAP4?3:4;                 // CAP3 = onde começa o mundo de dia (brejo.js), separado do noturno
-const CHAO=218,CAP1=4150,MUNDO=8700,TOPO=270,TX=CAP1-82;   // TOPO = céu extra para escalar; TX = túnel
+const CAP3=8840,CAP4=12440,CAP5=16100,capDe=x=>x<=CAP1?1:x<CAP3?2:x<CAP4?3:x<CAP5?4:5;                 // CAP3 = onde começa o mundo de dia (brejo.js), separado do noturno
+const CHAO=218,CAP1=4150,MUNDO=8700,TOPO=270,TOPO5=560,TX=CAP1-82;   // TOPO = céu extra para escalar, TOPO5 = o da cidade, com prédio alto; TX = túnel
 // 1080p = escala 4 exata
 const tela=document.getElementById('jogo'),saida=tela.getContext('2d',{alpha:false});
 const buf=document.createElement('canvas');buf.width=W;buf.height=H;

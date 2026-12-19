@@ -72,7 +72,7 @@ Regra: anotar aqui o que ele disser, com a data, separando o que é dele do que 
 - **Anjos caídos e monstros não falam da mulher.** No máximo, um deles dá pista sobre a cidade que vem a seguir (feito com o Serafim).
 - **Sem estereótipo (2026-12-19).** O Nordeste está no cenário, não em nome engraçado nem em jeito de falar.
 - **A moça:** no máximo uma menção por capítulo, e só se trouxer informação nova.
-- **Cada fase tem um chefe diferente.** Capítulo 1, Luzeiro; capítulo 2, Cabriola; capítulo 3, Serafim; capítulo 4, Fardo.
+- **Cada fase tem um chefe diferente.** Capítulo 1, Luzeiro; capítulo 2, Cabriola; capítulo 3, Serafim; capítulo 4, Fardo; capítulo 5, Capataz.
 - *Regra de trabalho do Claude:* cada conversa responde uma pergunta e abre outra. Pajau não repete nem ecoa a fala do outro.
 
 ## A linha da história (revisão de 2026-12-19, aprovada pelo usuário)
@@ -89,7 +89,8 @@ Cada capítulo responde uma pergunta.
 | Serafim | Uma frase só: não foram eles que queimaram a vila, foram os homens |
 | 4 | Rafael, amigo dele, não o reconhece e conta como o amigo morreu. Todos fugiram e pararam na ponte |
 | Fardo | Morre em silêncio |
-| 5 | Entrada na cidade grande, as primeiras máquinas (a fazer) |
+| 5 | As máquinas foram feitas por gente, para cortar monstro, e pararam de escolher (proposta) |
+| Capataz | Morre sem conversa; outros guindastes acendem ao longe |
 
 **Continua valendo:** ela é a Menina Esquecida e nunca tem nome; ninguém confirma de quem é o sangue; antes do capítulo 3 ninguém diz que o pano era branco; o começo é lento de propósito.
 
@@ -105,9 +106,13 @@ Cada capítulo responde uma pergunta.
 - **Fardo, redesenho aprovado pelo usuário (2026-12-19):** magro e curvado, feito de ferragem, asfalto e cintos de segurança, puxando os carros por correntes. Esboço em `docs/imagens/esboco-fardo.png`. A luta e a escalada continuam.
 - **Feixe reto no céu (proposta):** primeiro sinal das máquinas, depois da ponte.
 
-## Entrada na cidade grande, capítulo 5 (esboço de 2026-12-19, AGUARDA o usuário)
+## Entrada na cidade grande, capítulo 5 (aprovado pelo usuário em 2026-12-19, já no jogo)
 
-Imagem: `docs/imagens/esboco-cidade.png`, feita por `ferramentas/esbocos/cidade.js`. **Nada disso está no jogo.** Do usuário: entrada na cidade, lugar e monstros mais complexos, primeiras máquinas. O resto é proposta do Claude:
+Imagem: `docs/imagens/esboco-cidade.png`, feita por `ferramentas/esbocos/cidade.js`. Do usuário: entrada na cidade, lugar e monstros mais complexos, primeiras máquinas, **subir nos prédios e ver a cidade do alto**. Ele gostou da imagem. O resto é proposta do Claude:
+
+- **Quem fez as máquinas (proposta, pode mudar):** a mulher da janela diz que foram as pessoas, para cortar só os monstros, e que no segundo dia elas pararam de escolher. Os relatos nos telhados contam o mesmo: todo mundo bateu palma quando elas chegaram.
+- **Capataz (nome é proposta):** o guindaste que manda nas outras. Ninguém dirige. Morre sem conversa, porque máquina não tem tormento: por isso o Pajau diz só "Esse aí não sente nada".
+- **Gancho do fim:** outros guindastes acendem no horizonte. "Tem mais deles." A moça não é citada neste capítulo.
 
 - **Lugar:** rua de prédios vazios, lojas fechadas, topos cortados retos e escorregados. Céu de chumbo, frio. Uma única janela acesa: alguém se esconde ali.
 - **Primeira máquina:** quatro patas, 2,3 m, placas claras e limpas, sem rosto, só uma fenda de luz. É silenciosa, o contrário dos monstros.

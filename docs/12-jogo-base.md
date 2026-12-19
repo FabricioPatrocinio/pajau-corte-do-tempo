@@ -51,6 +51,10 @@ Pedido do usuário: chamas intensas e coisas que caem **sobre ele ou sobre os in
 | `estrada.js` | cenário do capítulo 4: torre, pinguela, ponto de ônibus, carros, ponte, céu de enxofre | `C4` (posições), `FILA` (carros), `carro()` |
 | `cap4.js` | capítulo 4: comida, cães, Rafael, feixe de luz, fim | `ACHADOS`, `BICHOS`, `BOCAS`, `divide()`, `MARCOS4` |
 | `fardo.js` | Fardo, chefe do capítulo 4: entrada, luta, subida pelo braço, música | `FD` (tempos e alcance), `DF` (entrada), `GL.soco/varre/carro` |
+| `cidade.js` | cenário do capítulo 5: prédios, sacadas, andaimes, rua, cidade em seis planos, vista do alto | `C5` (posições), `PREDIOS`, `SACADAS`, `ANDAIMES`, `alturaVista()` |
+| `maquina.js` | primeira máquina: corta em linha reta, bestas também | `TIPOS.maquina`, `MQ` |
+| `cap5.js` | capítulo 5: prédio caído, luz nos telhados, mulher da janela, fim | `MARCOS5`, `FX5` (luz), `CT` (cena da máquina) |
+| `capataz.js` | Capataz, chefe do capítulo 5: entrada, luta, lança que se pisa, morte, música | `CZ`, `DC` (entrada), `GL.mira/risca/pisa` |
 | `arqueiro.js` | Serafim, o arqueiro vendado: descida, flechas, luta | `SF` (ritmo, abertura, fuga), `DS` (tempos da cena) |
 | `colosso.js` | trilha dos gigantes: caçada, virada, lamento, vazio | `COLOSSO` (tempos), `VIRADA`, `LAMENTO` |
 | `progresso.js` | salvamento, nota do capítulo, menu do título | `resultado()`, `CHAVE` |
@@ -306,6 +310,19 @@ Pedido do usuário: ele vai a pé até a estrada, longe, cortando caminho; acha 
 - **Vila do capítulo 3 (2026-12-19):** duas casas térreas (`casaTerrea` em `cap3.js`), longe uma da outra, com cerca e postes. A segunda queimou e tem o corte reto. Saiu o portão de cidade.
 - **Avanço (`avanco.js`, 2026-12-19):** segurar K, botão direito ou triângulo e soltar. O toque curto continua sendo o saque, sem atraso. Depois de `AVN.segura` ele se abaixa com a mão no cabo; carga cheia dá clique, luz e vibração. Solto cedo: 125 px e 2 cortes; cheio: 215 px e 4 cortes. Os cortes abrem um a um enquanto ele guarda a espada, o último no clique. Andar vira o corpo; pular, sumir, defender, bater ou apanhar cancela. Vale contra chefe. `ateOnde()` (`bainha.js`) limita o corte que atravessa. O mouse agora marca `teclas.Mouse0/2` como pressionado.
 - **R conferido em todos os chefes (2026-12-19):** Luzeiro, Cabriola, Serafim e Fardo, sem erros de JS. O nome do chefe some da tela durante o R.
+
+## Capítulo 5: CORTE RETO (2026-12-19)
+
+Esboço aprovado pelo usuário, com um pedido: **subir nos prédios e ver a cidade de um ponto alto**, como nas árvores.
+
+- **Ordem:** avenida, lobo partido, cena da primeira máquina, andaime, telhados, prédio caído, mulher da janela, rua com bestas e máquinas, praça em obras, Capataz, luzes no horizonte, névoa.
+- **O prédio caído (`passoMuro`) fecha a rua:** só se passa por cima (300 px). `limiteDoMuro` segura também o avanço e o corte final. O andaime leva ao telhado. Depois dele, o Edifício Central (676 px, opcional) tem a vista mais alta, um relato e o guindaste andando longe.
+- **Vista do alto:** acima de 150 px a câmera abre para 960 (`NIVEIS`, `visao.js`). Só na cidade, o horizonte sobe para a altura dos olhos e cada plano desce mais que o de trás (`alturaVista`). O céu extra é `TOPO5`, não `TOPO`.
+- **Luz nos telhados (`passoFeixe5`):** linha, depois coluna. Só mira em quem está parado ou andando num telhado, nunca em sacada ou andaime.
+- **Máquina:** tipo com passo próprio em `PASSOS`. `frio` tira sombra e olho roxo; `firme` impede que golpe leve cancele o ataque. Demora a virar. Mata bestas na linha: dá para usar isso.
+- **Capataz:** *mira* (sair de baixo), *risca* (atravessar com teleporte ou estar no alto), *pisa* (a pata prende: bater nela). Dos andaimes se pula para a lança (`LANCA`, piso que anda com ele) e se bate na lente; depois de `CZ.sacode` golpes ou `CZ.cansa` segundos ele sacode. Esforço cheio: as pernas dobram e a lente desce. Fase 2: golpes repetidos, ondas na pisada e máquinas chamadas, uma por vez; a luz dele também as corta.
+- **Desenho rápido de cenário:** `pinta5(w,h,f)` pinta por pixel direto na memória, bem mais barato que `R` ponto a ponto.
+- **Verificado no Chrome, sem erros de JS:** subida do andaime e do Edifício Central só com pulo, caminho inteiro com robô, conversa, entrada, luta inteira (105 s batendo, 76 s com R), R nos estágios 1, 3 e 4, golpe na lente, morte e volta, execução, fim e salvamento. Entre 2 e 5 ms por quadro. **Falta:** uma pessoa jogar, controle físico e ouvir o som.
 
 ## Próximos passos sugeridos, em ordem
 

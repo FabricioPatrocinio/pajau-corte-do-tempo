@@ -7,7 +7,7 @@ const TIPOS={
 // Nada de inimigo antes da igreja: o começo é para aprender (pedido do usuário).
 const ORIGEM=[['lobo',2180],['lobo',2270],['cangaceiro',2330],['lobo',2385],['lobo',2570],['cangaceiro',2690],['lobo',2800],['cangaceiro',2960],['lobo',3040],['cangaceiro',3180],['lobo',3290],['cangaceiro',3370],
   ['lobo',5130],['cangaceiro',5420],['penitente',5640],['penitente',5930],['lobo',5990],['carpideira',6420],['lobo',6480],['carpideira',6600],['penitente',6680],['cangaceiro',7000],['carpideira',7160],['lobo',7240],['penitente',7330],['lobo',7480],['carpideira',7540],['cangaceiro',7650]];
-const inimigos=[];
+const inimigos=[],PASSOS={};                                // PASSOS: tipo novo que anda do seu jeito se registra aqui
 function nasce(tipo,x0){const T=TIPOS[tipo];return{tipo,T,x0,x:x0,z:0,vx:0,vz:0,f:-1,hp:T.hp,est:'livre',t:rand(1),esp:rand(.3,1),bateu:false,branco:0,barra:0,corte:0,ang:0};}
 function povoa(){inimigos.length=0;const daqui=x=>capDe(x)===hist.cap;for(const[t,x]of ORIGEM)if(daqui(x))inimigos.push(nasce(t,x));for(const[x,guarda]of ESPANTALHOS)if(daqui(x))inimigos.push(Object.assign(nasce('boneco',x),{guarda,t:9}));}
 const vivo=e=>e.est!=='morto';
@@ -17,15 +17,15 @@ function fere(e,{dano=1,dir=1,ang=0,kb=90,sobe=0,forca=1,mudo=false,para=.055}={
   if(!mudo)toca('impacto',.75);sfx.peso();bate(para,1.5+forca,dir);somaEstilo(10+forca*6);
   if(e.tipo==='boneco'){bateEspantalho(e,dir);return true;}
   if(e.hp<=0){e.est='morto';e.t=0;e.vx=dir*30;e.dir=dir;toca('divide',.8);bate(ultAtiva()?0:para+.06,4,dir);somaEstilo(18);}
-  else{const firme=e.tipo==='cangaceiro'&&e.est==='aviso'&&e.t>.38&&forca<2;          // golpe leve tarde demais não cancela o cangaceiro
+  else{const firme=(e.tipo==='cangaceiro'||e.T.firme)&&e.est==='aviso'&&e.t>.38&&forca<2;          // golpe leve tarde demais não cancela o cangaceiro
     e.vx=dir*kb;if(sobe){e.vz=sobe;e.z=Math.max(e.z,.1);}if(!firme){e.est='dor';e.t=0;}}
   return true;}
 function passoInimigos(dt){if(tempoParado()){for(const e of inimigos)e.branco=Math.max(0,e.branco-dt);return;}                 // no corte final o mundo segura a respiração
   const ocupado=inimigos.some(e=>e.est==='aviso'||e.est==='ataca');let vez=!ocupado;
   for(const e of inimigos){const T=e.T;e.t+=dt;e.branco=Math.max(0,e.branco-dt);e.barra=Math.max(0,e.barra-dt);if(e.tipo==='boneco'||e.marca)continue;if(e.T.chefe){passoChefe(e,dt);continue;}
-    if(e.est==='morto'){e.x+=e.vx*dt;e.vx*=Math.pow(.05,dt);if(e.t<.9&&Math.random()<dt*70)solta(e.x+rand(-T.corpo,T.corpo),chao(e.x)-rand(T.alt*2),rand(-14,14),rand(-50,-12),rand(.5,1.1),['#6a4fa6','#33254f','#100b1c'],{g:-20,s:rand()<.5?3:2,onda:14});
+    if(e.est==='morto'){e.x+=e.vx*dt;e.vx*=Math.pow(.05,dt);if(e.t<.9&&e.T.frio){if(Math.random()<dt*40)solta(e.x+rand(-T.corpo,T.corpo),chao(e.x)-e.z-rand(T.alt*2),rand(-60,60),rand(-90,-10),rand(.2,.6),FAISCA,{g:300,risco:1});}else if(e.t<.9&&Math.random()<dt*70)solta(e.x+rand(-T.corpo,T.corpo),chao(e.x)-rand(T.alt*2),rand(-14,14),rand(-50,-12),rand(.5,1.1),['#6a4fa6','#33254f','#100b1c'],{g:-20,s:rand()<.5?3:2,onda:14});
       continue;}
-    if(e.tipo==='carpideira'){passoCarpideira(e,dt);continue;}if(passoMedo(e,dt))continue;bateNaPorta(e,dt);
+    if(PASSOS[e.tipo]){PASSOS[e.tipo](e,dt);continue;}if(e.tipo==='carpideira'){passoCarpideira(e,dt);continue;}if(passoMedo(e,dt))continue;bateNaPorta(e,dt);
     const dx=pj.x-e.x,ad=Math.abs(dx),visto=ad<(e.vigia?140:230)&&pj.hp>0&&pj.z-e.z<92&&!emConversa();
     if(e.z>0||e.vz>0){e.z+=e.vz*dt;e.vz-=760*dt;if(e.z<=0){e.z=0;e.vz=0;poeira(e.x,chao(e.x),4);}}
     if(e.est==='livre'){const alvo=visto?dx-Math.sign(dx)*(vez?T.perto*.8:104):e.x0-e.x;e.esp-=dt;if(visto){const f=dx<0?-1:1;if(e.tipo!=='penitente'||f===e.f)e.vira=0;else e.vira=(e.vira||0)+dt;if(e.tipo!=='penitente'||e.vira>.75)e.f=f;}
@@ -54,7 +54,7 @@ function desenhaInimigos(cx){for(const e of inimigos){if(e.x<cx-90||e.x>cx+W+90)
   if(CORPO[e.tipo])CORPO[e.tipo](g,e,x+treme,y,e.branco>0?'#d9c8ff':null);else desenhaQuadro(e.tipo,an,q,x+treme,y,e.f,g,e.branco>0?'#d9c8ff':null);
   const ol=CORPO[e.tipo]?e.tipo==='penitente'?[10,-46]:[2,-50-(e.voo||0)]:e.tipo==='lobo'?SPR.lobo[an][q]:SPR.cangaceiro[an][q].c,ox=x+ol[0]*e.f,oy=y+ol[1]+1;
   if(e.tonto){for(let i=0;i<3;i++){const a=amb.t*7+i*2.1;R(g,x+Math.cos(a)*11,y-e.T.alt*2-8+Math.sin(a)*3,2,2,'#9fe8ff');}}
-  if(e.est==='aviso'){const k=e.t/e.T.aviso;luz(ox,oy,9+k*9,'#ff2f5c',.55+.35*Math.sin(e.t*40));R(g,ox-1,oy,3,1,'#ffd9e2');if(k>.55){const r=(k-.55)*22;R(g,ox-r,oy,r*2,1,'#ff6f8f');R(g,ox,oy-r*.7,1,r*1.4,'#ff6f8f');}}
+  if(e.T.frio){}else if(e.est==='aviso'){const k=e.t/e.T.aviso;luz(ox,oy,9+k*9,'#ff2f5c',.55+.35*Math.sin(e.t*40));R(g,ox-1,oy,3,1,'#ffd9e2');if(k>.55){const r=(k-.55)*22;R(g,ox-r,oy,r*2,1,'#ff6f8f');R(g,ox,oy-r*.7,1,r*1.4,'#ff6f8f');}}
   else if(vivo(e)){luz(ox,oy,9,'#8a5cff',.7);const v=e.vx*.05;for(let i=1;i<9;i++){g.globalAlpha=.75-i*.085;R(g,ox-v*i-e.f*i*.8,oy-i*.35+Math.sin(amb.t*9-i*.8+e.x0)*1.2,1,1,i<3?'#f4e8ff':'#a06bff');}g.globalAlpha=1;}          // o olho deixa rastro
-  if(vivo(e)&&!ultAtiva()&&!corr.on&&Math.random()<.16)solta(e.x+rand(-T0(e),T0(e)),y-rand(e.T.alt*.4,e.T.alt*1.9),rand(-8,8)-e.vx*.2,rand(-34,-10),rand(.5,1.1),['#1c1230','#0c0814','#050409'],{g:-14,s:rand()<.5?3:2,onda:12});
+  if(vivo(e)&&!e.T.frio&&!ultAtiva()&&!corr.on&&Math.random()<.16)solta(e.x+rand(-T0(e),T0(e)),y-rand(e.T.alt*.4,e.T.alt*1.9),rand(-8,8)-e.vx*.2,rand(-34,-10),rand(.5,1.1),['#1c1230','#0c0814','#050409'],{g:-14,s:rand()<.5?3:2,onda:12});
   if(e.barra>0&&vivo(e)){const l=24,yb=y-e.T.alt*2-14;R(g,x-l/2-1,yb-1,l+2,3,'#0a0812');R(g,x-l/2,yb,Math.ceil(l*e.hp/e.T.hp),1,'#c79bff');}}}
