@@ -6,6 +6,19 @@ Sensação do corte: limpo, preciso e elegante, na pegada dos cortes do Vergil (
 
 A ult começa com a espada embainhada. A implementação simplificada da V10 serve apenas de referência; a sequência abaixo registra o comportamento atual da V12 e os pontos que ainda podem ser refinados.
 
+## Direção nova: corte fino e sutil (usuário, 2026-12-19), esboço aguardando aprovação
+
+**Do usuário:** o R ficou legal, porém exagerado, explosivo e com pouco estilo. "Pajau é um corte fino e sutil, mas com poder terrível, como o corte que fez na lua."
+
+Esboço: [ultimate-corte-fino.png](conceitos/ultimate-corte-fino.png). Vale para todos os estágios, se aprovado:
+
+- O mundo para e **perde a cor**. O pano dela é a única cor que fica.
+- **Uma linha de 1 px** atravessa a tela. Sem clarão, sem explosão, sem raio.
+- O que está acima da linha **escorrega alguns pixels**, como a lua. Só no clique da bainha os corpos se partem.
+- Proposta para os estágios: cresce o que foi cortado, nunca o brilho (1, o inimigo; 2, todos na linha; 3, poucos cortes em silêncio; 4, a paisagem inteira).
+
+O texto abaixo descreve o que está no jogo hoje.
+
 ## Quatro golpes, um por estágio (em `jogo/`, 2026-12-19; vale sobre o resto deste arquivo)
 
 Pedido do usuário: o R estava "jogado"; cada etapa um golpe diferente, com estilo e prazer de usar (referência: as ultimates do Vergil no DMC5, só a sensação), com raios negros e, em alguns casos, chamas negras. Os fios que prendiam os inimigos eram feios: **corrente só se sair do chão e fizer sentido**; na dúvida, só espadas.

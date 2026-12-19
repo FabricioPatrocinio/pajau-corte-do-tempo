@@ -2,6 +2,18 @@
 
 **Já no jogo:** personagem, espada e bainha menores, pano na bainha, teleporte para cima, recuo, Corrente do Instante e monstros redesenhados. **Ainda não:** avanço carregado, guarda lenta, estágios do R e finalizações por monstro. Imagem: [pajau-conceitos-1.png](conceitos/pajau-conceitos-1.png). Desenho: `ferramentas/conceito_pajau.py`.
 
+## Terceira rodada: issue 13 (2026-12-19), esboço aguardando escolha
+
+Imagem: [pajau-conceitos-3.png](conceitos/pajau-conceitos-3.png). Desenho: `ferramentas/esbocos/pajau3.py`; cena: `ferramentas/esbocos/cena3.js`. **Ainda não está no jogo.**
+
+**Do usuário:** o atual parece infantil. Ombros caídos, cabelo mais curto, preto e branco. Ele é um **magro forte**: ombro forte, **braços longos**, **1,84 m** (53 px na régua do jogo). Referência de acabamento: Blasphemous e jogos 2D bonitos de hoje (nível de detalhe, sem copiar).
+
+**Opções de cabelo:** A, preto com a mecha da frente branca; B, branco por cima e raspado preto dos lados. Recomendação do Claude: A.
+
+**Como foi desenhado:** luz calculada pela distância até a borda de cada peça, vincos no pano, fio de lua só em cima e na frente. Parado, o corpo pesa; em golpe, deve ficar firme.
+
+**Falta se aprovado:** refazer todas as poses em `desenhar_pajau.py`, tirar o cabelo comprido em movimento (`passoCabelo`, `desenhaCabelo`), ajustar o braço desenhado pelo jogo (`desenhaBraco`), a sombra do R e as fotos do README.
+
 ## Pedido do usuário (2026-12-18)
 
 O boneco atual está "animado e redondo demais". Quer algo sério e adulto, com o estilo de DMC e o peso de Blasphemous: mais dark, calça preta, sapato, **sem capa**. A espada é boa, mas exagerada. Raios e efeitos ficam como estão. Fazer o conceito junto, com calma.

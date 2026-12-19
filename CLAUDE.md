@@ -56,6 +56,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - `assets/inspiracoes/` (arte de terceiros) e `assets/audio/sword-swing-samsterbirdies.mp3` estão fora do Git de propósito; só versionar se o usuário pedir.
 - A V10 válida é a local (decisão do usuário em 2026-12-18). A variante do commit `b09a0c6`, com lagos de pântano e golpe com a bainha, ficou só no histórico do Git.
 - **Issues do GitHub são pedidos do usuário:** confira as abertas no começo da conversa e a situação em `docs/05-ideias-abertas.md`. #9 e #10 feitas (ele fecha), #11 (mapas maiores) a fazer, #12 (cavaleiro das trevas) espera decisão dele.
+- **Esboços aguardando "pode" (2026-12-19):** Pajau novo, issue #13 (magro forte, ombro forte e caído, braços longos, 1,84 m, cabelo curto preto e branco; `docs/14-conceito-pajau.md`) e R de corte fino e sutil, sem explosão, como o corte da lua (começo de `docs/04-ult.md`). Não animar antes da escolha.
 - **README é a vitrine** (#10): fotos e animação do jogo atual em `docs/imagens/`, sem segredos da história.
 
 ## Ultimate V12: decisão e implementação
