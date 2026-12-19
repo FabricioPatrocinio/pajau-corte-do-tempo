@@ -3,7 +3,7 @@
 // Chefes são demônios: respondem com mentira e contradição. Nada do que eles dizem confirma a história.
 'use strict';
 const CERCO={desce:.55,gira:1.75,passo:.07,segura:.45,alto:46},JUIZO={pregos:1.2,passo:.26,ergue:2.5,fala:4.3,alto:62,anda:30,anel:10};
-const INTERROGA={luzeiro:[[EU,'POR QUE VOCÊS VIERAM?',2.2],[LUZEIRO,'DEUS MANDOU. ELE CANSOU DE VOCÊS.',3],[EU,'MENTIRA.',1.5],[LUZEIRO,'ENTÃO PENSE. TUDO COMEÇOU DEPOIS QUE TE ENTERRARAM.',3.8],[EU,'O QUE EU TENHO COM ISSO?',2.4],[LUZEIRO,'DESCUBRA SOZINHO.',2.2]]};
+const INTERROGA={luzeiro:[[EU,'POR QUE VOCÊS VIERAM?',2.2],[LUZEIRO,'DEUS MANDOU. ELE CANSOU DE VOCÊS.',3],[EU,'MENTIRA.',1.5],[LUZEIRO,'ENTÃO PENSE. TUDO COMEÇOU DEPOIS QUE TE ENTERRARAM.',3.8]]};
 const SUPLICA={luzeiro:[[LUZEIRO,'ESPERA! SE EU MORRER, VÃO CAIR OUTROS!',3],[EU,'QUE CAIAM.',1.8]]};
 // espada do anel: deitada em volta do alvo, ponta para dentro. Metade passa por trás dele
 function anelNegro(x,y,n,rot,raio,surge,frente,entra=()=>0){for(let i=0;i<n;i++){const a=rot+i/n*TAU,s=Math.sin(a),tr=s<0;if(tr===frente)continue;const k=entra(i),r=lerp(raio,15,k),c=Math.cos(a),px=x+c*(r+46),py=y+s*(r+46)*.42-(1-surge)*210,an=Math.atan2(-s*.42,-c);

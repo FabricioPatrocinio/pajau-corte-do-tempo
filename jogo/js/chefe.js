@@ -38,7 +38,7 @@ function passoQueda(dt){const t=hist.t,Q=QUEDA,x=ARENA.cai,y=chao(x),uma=(id,q,f
   uma('e',Q.sorri,()=>{nasceChefe();chefe.acesas=0;sfx.metal(30,4,.45);sfx.riso();vibra([0,.15,.5,.5]);});
   for(let i=0;i<5;i++)uma('f'+i,Q.espadas+i*.46,()=>{chefe.acesas=i+1;const s=chefe.espadas[i];sfx.acende(i);sfx.abalo(.2+i*.04);vibra([0,.3+i*.08,.5,.12]);fx.treme=Math.max(fx.treme,2);for(let k=0;k<12;k++)solta(s.x,s.y+rand(-18,22),rand(-50,50),rand(-60,30),rand(.2,.6),BRASA,{risco:1});});
   uma('g',Q.levanta,()=>{sfx.abalo(.6);sfx.metal(35,3.2,.6);vibra([0,.8,.4,.35],[.5,.35,.1,.2]);fx.treme=7;poeira(x,y,30);});
-  uma('h',Q.fala,()=>{diz(LUZEIRO,'ENTÃO É VOCÊ O MORTO QUE LEVANTOU.',3);diz(EU,'E VOCÊ, O QUE É?',2);diz(LUZEIRO,'O PRIMEIRO QUE CAIU.',2.4);});
+  uma('h',Q.fala,()=>{diz(LUZEIRO,'ENTÃO É VOCÊ O MORTO QUE LEVANTOU.',3);diz(LUZEIRO,'EU FUI O PRIMEIRO QUE CAIU.',2.6);});
   if(chefe.e)passoPose(chefe.e,dt);passoEspadas(dt);
   if(chefe.feitos.has('h')&&!legendas.length)comecaLuta();}
 aoApertar.push(c=>{if(hist.cena!=='queda'||c==='KeyF'||c==='KeyM')return;if(jaViu()&&hist.t>.6){for(const k of[...'abcdefgh','b2','b3','v0','v1','v2',...LASCAS.map((_,i)=>'l'+i)])chefe.feitos.add(k);vib.fila.length=0;fx.lento=0;for(let i=0;i<5;i++)chefe.feitos.add('f'+i);legendas.length=0;balao=null;fx.p.length=0;comecaLuta();}

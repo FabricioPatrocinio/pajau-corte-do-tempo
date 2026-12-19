@@ -35,6 +35,8 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - **Morte de chefe é execução** (`juizo.js`): espadas negras o prendem no ar, Pajau vai embora e elas terminam. **Interrogatório só no Luzeiro** (usuário, 2026-12-19, achou repetitivo); cada outro chefe termina do seu jeito. Chefe novo precisa de `INTERROGA` e `SUPLICA`, que podem ser `[]`.
 - **Sem estereótipo nordestino** (usuário, 2026-12-19): o Nordeste fica no cenário, nunca em nome ou jeito de falar. A cidade grande fica a 120 km; antes dela, casas afastadas.
 - **Não repetir a moça** nas falas. Como o Pajau morreu é segredo, está em `docs/13-historia.md`.
+- **Pajau é sério e calado** (usuário, 2026-12-19): não ri, pensa antes de agir, frase curta ou silêncio. Nada de pergunta óbvia. Provocação curta em luta ("lento", "não tinha chance") pode, o usuário gosta.
+- **O submundo é do capítulo final** (usuário, 2026-12-19): cena guardada em `docs/13-historia.md`. Não usar nem insinuar antes.
 - **Símbolos proibidos (usuário):** nada de pentagrama, estrela de Davi ou símbolo religioso/esotérico no poder do Pajau; ele não acredita nos falsos mestres.
 - **Pajau ficou três semanas enterrado** (usuário, 2026-12-18): magro, desnutrido e tomado de ódio; quem o conheceu diz que era um bom rapaz. A fumaça tapou o sol no dia seguinte ao enterro (DIA 1 dos relatos). Não existe mais o mistério dos "três dias".
 - **O sol quase nunca aparece** (usuário, 2026-12-18): céu coberto de fumaça e cinza. Só há duas frestas, a abertura e o pé da serra do capítulo 3. Nada de "a noite venceu", "amanheceu" ou contar noites. Quantidade por céu em `FUMACA` (`fumaca.js`); céu novo precisa de um valor lá.

@@ -10,12 +10,11 @@ ORIGEM.push(['lobo',11070],['cangaceiro',11190],['lobo',11390],['carpideira',115
 FINAIS[3]=['ALGUÉM DEIXOU AS LUZES ACESAS.'];
 GATILHOS.push(
   ['c3dia',C3.ini+70,()=>{fala('O SOL.');}],
-  ['c3sol',9300,()=>diz(EU,'A FUMAÇA ABRIU AQUI.')],
-  ['c3riso',9560,()=>{diz(EU,'NENHUM MONSTRO. ESTÁ CALMO DEMAIS.');}],
+  ['c3riso',9560,()=>{diz(EU,'ESTÁ CALMO DEMAIS.');}],
   ['c3vem',9900,()=>{diz(LAVA,'QUEM ESTÁ AÍ?',1.6);diz(EU,'NÃO VOU TE MACHUCAR.',2);diz(LAVA,'AQUI SÓ TEM EU. TODO MUNDO SE ESCONDEU NO MATO.',3.4);diz(LAVA,'ENTRA NA ÁGUA. VOCÊ ESTÁ COBERTO DE TERRA.',3);}],
   ['c3seca',11010,()=>diz(EU,'A FUMAÇA VOLTOU.')],
-  ['c3cid',C3.cidade+10,()=>diz(EU,'A VILA FOI TOMADA. MAS AS LUZES ESTÃO ACESAS.')],
-  ['c3reto',11860,()=>{diz(EU,'ESSE CORTE NA PAREDE É RETO DEMAIS.');diz(EU,'NENHUM MONSTRO FAZ ISSO.');}]);
+  ['c3cid',C3.cidade+10,()=>diz(EU,'AS LUZES ESTÃO ACESAS.')],
+  ['c3reto',11860,()=>{diz(EU,'ESSE CORTE NA PAREDE É RETO DEMAIS.');}]);
 DICAS.push([10040,10760,'repele','CORTE OU DEFENDA TODAS AS FLECHAS: VOCÊ SURGE ATRÁS DELE']);
 const b3={pano:0,tinge:0,fase:0,depois:0,frase:0,texto:'',avisou:0};
 
@@ -60,13 +59,13 @@ function passoCap3(dt){hist.entra=Math.max(0,hist.entra-dt);b3.frase=Math.max(0,
   const alvo=(hist.cena==='desce'&&desc.t>=DS.tiro)||naArena()&&hist.cena!=='desce'&&hist.chefe!=='nada'?.22:1;brejo.luz=lerp(brejo.luz,alvo,1-Math.pow(alvo<1?.08:.45,dt));
   while(hist.marco<MARCOS3.length-1&&pj.x>MARCOS3[hist.marco+1]&&(hist.marco>0||hist.banho)&&(hist.marco>1||hist.chefe==='vencido')&&!emLuta())hist.marco++;
   // perto de gente ele não saca (combinado antigo do usuário)
-  hist.paz=!['luta','queda','morre'].includes(hist.chefe)&&povo.est!=='dentro'&&pj.x>9960&&pj.x<10720;b3.avisou=Math.max(0,b3.avisou-dt);if(hist.paz&&(fila.golpe>0||fila.lamina>0)){fila.golpe=fila.lamina=0;if(!b3.avisou&&!legendas.length&&!balao){b3.avisou=7;fala('AQUI NÃO. VOU ASSUSTAR ELA.');}}
+  hist.paz=!['luta','queda','morre'].includes(hist.chefe)&&povo.est!=='dentro'&&pj.x>9960&&pj.x<10720;b3.avisou=Math.max(0,b3.avisou-dt);if(hist.paz&&(fila.golpe>0||fila.lamina>0)){fila.golpe=fila.lamina=0;if(!b3.avisou&&!legendas.length&&!balao){b3.avisou=7;fala('AQUI NÃO.');}}
   if(hist.cena!=='livre')return;
   if(!hist.banho&&pj.x>=C3.pedra+30&&apoiado()&&pj.est==='livre'&&!legendas.length){Object.assign(hist,{cena:'lava',t:0,trava:true});b3.fase=0;balao=null;pj.vx=0;return;}
   if(!hist.banho&&pj.x>C3.queda+20)pj.x=C3.queda+20;
   if(hist.banho&&hist.chefe==='nada'){pj.x=clamp(pj.x,ARENA.a,ARENA.b);if(!legendas.length)b3.depois+=dt;if(b3.depois>2.4&&apoiado()&&pj.est==='livre')comecaDescida();return;}
   if(hist.chefe==='vencido'&&povo.est==='dentro'&&hist.t>1.6){povo.est='volta';povo.t=0;hist.silencio=false;}
-  if(hist.chefe==='vencido'&&povo.est==='volta'&&povo.t>2.6&&!hist.visto.has('c3fim')&&!emLuta()){hist.visto.add('c3fim');diz(LAVA,'VOCÊ MATOU UM ANJO.',2.4);diz(EU,'ANJO NÃO ATIRA EM GENTE.',2.4);diz(EU,'A CIDADE GRANDE FICA LONGE?',2.4);diz(LAVA,'CENTO E VINTE QUILÔMETROS. PASSANDO A VILA, PEGUE A ESTRADA.',4);}
+  if(hist.chefe==='vencido'&&povo.est==='volta'&&povo.t>2.6&&!hist.visto.has('c3fim')&&!emLuta()){hist.visto.add('c3fim');diz(LAVA,'VOCÊ MATOU UM ANJO.',2.4);diz(EU,'ANJO NÃO ATIRA EM GENTE.',2.4);diz(EU,'E A CIDADE GRANDE?',2.2);diz(LAVA,'CENTO E VINTE QUILÔMETROS. PASSANDO A VILA, PEGUE A ESTRADA.',4);}
   if(pj.x>C3.portao-30&&apoiado()&&!emLuta()&&!legendas.length)entraNaBruma(1);}
 // ---------- o banho e o pano ----------
 function passoCenas3(dt){const t=hist.t,uma=(id,q,f)=>{if(hist.t>=q&&!hist.visto.has(id)){hist.visto.add(id);f();}};

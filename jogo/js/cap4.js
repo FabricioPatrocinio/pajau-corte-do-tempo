@@ -6,11 +6,9 @@ LUGARES.push([CAP4,'ATALHO NO MATO'],[13290,'RIACHO SECO'],[13560,'PONTO DE ÔNI
 ORIGEM.push(['lobo',12830],['lobo',13215],['cangaceiro',13250],['lobo',13930],['cangaceiro',14010],['penitente',14250],['lobo',14330],['carpideira',14520],['penitente',14600],['cangaceiro',14660],['lobo',14700]);
 FINAIS[3]=['A VILA ESTAVA VAZIA. SÓ AS LUZES FICARAM.'];FINAIS[4]=['A LUZ VEIO DO LADO DA CIDADE.'];
 GATILHOS.push(
-  ['c4ini',C4.ini+30,()=>{diz(EU,'A ESTRADA FICA LONGE. VOU CORTAR CAMINHO.',2.8);}],
-  ['c4torre',12850,()=>diz(EU,'DE CIMA DA TORRE DÁ PRA VER A ESTRADA.')],
-  ['c4asf',C4.asfalto+30,()=>diz(EU,'TODO MUNDO FUGIU PRO MESMO LADO.')],
-  ['c4corte',14400,()=>diz(EU,'DE NOVO ESSE CORTE RETO.')],
-  ['c4ponte',C4.pa-60,()=>diz(EU,'OS CARROS ACABAM NA PONTE.')]);
+  ['c4ini',C4.ini+30,()=>{diz(EU,'VOU CORTAR CAMINHO.',2.8);}],
+  ['c4torre',12850,()=>diz(EU,'LÁ DE CIMA DÁ PRA VER A ESTRADA.')],
+  ['c4corte',14400,()=>diz(EU,'DE NOVO ESSE CORTE RETO.')]);
 DICAS.push([CAP4,14200,'comida','S   DIVIDIR A COMIDA',()=>e4.comida>0&&!!perto4()],[C4.pa,C4.pb,'fardo1','QUANDO A MÃO PRENDER, BATA NELA OU SUBA PELO BRAÇO',()=>hist.chefe==='luta'&&chefe.e?.est==='crava'],[C4.pa,C4.pb,'fardo2','CORTE O CARRO NO AR',()=>hist.chefe==='luta'&&chefe.e?.g==='carro']);
 DICAS_PAD.comida=()=>'PARA BAIXO   DIVIDIR A COMIDA';
 // ---------- comida: três bocas no caminho, quatro porções escondidas ----------
@@ -20,8 +18,8 @@ const BICHOS=[{id:'caramelo',x:C4.caramelo,f:-1,C:['#5a3a20','#a8713a','#d9a35c'
 const BOCAS=[['caramelo',C4.caramelo],['mae',C4.mae],['rafael',C4.rafael]];
 const perto4=()=>BOCAS.find(([id,x])=>!e4.fome[id]&&Math.abs(pj.x-x)<(id==='rafael'?66:44)&&pj.z<24&&(id!=='rafael'||viu('b4')));
 function divide(id,x){if(id!=='rafael'){pj.est='da';pj.t=0;pj.vx=0;}e4.comida--;e4.fome[id]=.01;hist.feitos.add('comida');pj.f=x>=pj.x?1:-1;sfx.embrulho();vibra([0,.2,.2,.12]);for(let i=0;i<12;i++)solta(x+rand(-6,6),chao(x)-rand(6,20),rand(-30,30),rand(-60,-10),rand(.4,.9),['#f0e2b4','#c98a45','#7a4a30'],{g:120});
-  if(id==='caramelo'){diz(EU,'COME. VOCÊ TAMBÉM ESTÁ SÓ OSSO.',2.8);diz(EU,'BOA SORTE.',1.6);}
-  else if(id==='mae'){diz(EU,'DIVIDE COM O PEQUENO.',2.2);diz(EU,'BOA SORTE PRA VOCÊS DOIS.',2.2);soltaAmuleto(C4.mae-34,'patua',30);}
+  if(id==='caramelo'){diz(EU,'COME.',1.8);diz(EU,'BOA SORTE.',1.6);}
+  else if(id==='mae'){diz(EU,'DIVIDE COM O PEQUENO.',2.2);diz(EU,'BOA SORTE.',2.2);soltaAmuleto(C4.mae-34,'patua',30);}
   else{Object.assign(hist,{cena:'come',t:0,trava:true});pj.vx=0;diz(RAFAEL,'OBRIGADO. FAZ DIAS QUE NINGUÉM PARA.',3);diz(RAFAEL,'VOCÊ LEMBRA UM AMIGO MEU. ELE MORREU FAZ POUCO TEMPO.',3.8);diz(EU,'COMO ELE MORREU?',2);diz(RAFAEL,'ENTROU NA FRENTE DE UM TIRO. SALVOU GENTE QUE ELE NEM CONHECIA.',4.2);diz(EU,'BOA SORTE, RAFAEL.',2.4);diz(RAFAEL,'EU NÃO DISSE MEU NOME.',2.8);}}
 
 // ---------- começo, volta e progresso ----------
@@ -39,11 +37,11 @@ function passoCap4(dt){e4.t+=dt;hist.entra=Math.max(0,hist.entra-dt);e4.aviso=Ma
   ACHADOS.forEach((a,i)=>{if(e4.pegou.includes(i)||Math.abs(pj.x-a.x)>16||Math.abs(pj.z-a.z)>20||pj.hp<=0)return;e4.pegou.push(i);e4.comida++;sfx.embrulho();grito('COMIDA','#f0cf94');if(e4.pegou.length===1)fala('AINDA DÁ PRA COMER.');});
   const aqui=Math.abs(pj.x-C4.rafael)<130&&!emLuta();hist.paz=aqui;if(aqui&&(fila.golpe>0||fila.lamina>0))fila.golpe=fila.lamina=0;
   if(!viu('b4')&&Math.abs(pj.x-C4.rafael)<48&&apoiado()&&pj.est==='livre'&&!emLuta()){hist.visto.add('b4');Object.assign(hist,{cena:'come',t:0,trava:true});pj.vx=0;pj.f=C4.rafael>pj.x?1:-1;legendas.length=0;balao=null;
-    diz(RAFAEL,'MOÇO... VOCÊ TEM ALGUMA COISA DE COMER?',3);diz(EU,'É O RAFAEL. ELE NÃO ME RECONHECEU.',3);diz(EU,'O QUE VOCÊ FAZ POR AQUI?',2.2);diz(RAFAEL,'EU FUGI DA CIDADE GRANDE. NA PONTE, TUDO PAROU.',3.4);diz(RAFAEL,'QUEM FICOU NO CARRO NÃO VOLTOU.',2.8);if(!e4.comida)diz(EU,'NÃO TENHO NADA AQUI. VOU PROCURAR.',2.6);return;}
+    diz(RAFAEL,'MOÇO... VOCÊ TEM ALGUMA COISA DE COMER?',3);diz(EU,'É O RAFAEL. ELE NÃO ME RECONHECEU.',3);diz(RAFAEL,'EU FUGI DA CIDADE GRANDE. NA PONTE, TUDO PAROU.',3.4);diz(RAFAEL,'QUEM FICOU NO CARRO NÃO VOLTOU.',2.8);if(!e4.comida)diz(EU,'NÃO TENHO NADA AQUI. VOU PROCURAR.',2.6);return;}
   const p=perto4();if(p&&apoiado()&&pj.est==='livre'&&!emLuta()&&fila.desce>0){fila.desce=0;if(e4.comida>0&&!legendas.length)divide(p[0],p[1]);else if(!e4.comida&&!e4.aviso){e4.aviso=4;fala('NÃO TENHO NADA PRA DAR.');}}
   if(hist.chefe==='nada'&&pj.x>C4.pa+190&&apoiado()&&pj.est==='livre'&&!legendas.length){if(restam(C4.asfalto,C4.pa+100)){pj.x=C4.pa+190;if(!hist.aviso){hist.aviso=5;fala('AINDA TEM MONSTRO ATRÁS DE MIM.');}}else{comecaErgue();return;}}
   if(hist.chefe==='vencido'&&hist.t>3&&!viu('c4fim')){hist.visto.add('c4fim');hist.silencio=false;e4.toque=1.4;if(e4.fome.rafael)fala('ALGUÉM ESTÁ TOCANDO.');}
-  if(hist.chefe==='vencido'&&pj.x>C4.pb+70&&!viu('c4luz')){hist.visto.add('c4luz');e4.luzReta=1.5;sfx.raioReto();vibra([0,.1,.7,.4]);diz(EU,'ISSO NÃO É RAIO.',2.2);diz(EU,'VEIO DO LADO DA CIDADE.',2.4);}
+  if(hist.chefe==='vencido'&&pj.x>C4.pb+70&&!viu('c4luz')){hist.visto.add('c4luz');e4.luzReta=1.5;sfx.raioReto();vibra([0,.1,.7,.4]);diz(EU,'ISSO NÃO É RAIO.',2.4);}
   if(hist.chefe==='vencido'&&viu('c4luz')&&pj.x>C4.fim-150&&apoiado()&&!legendas.length)entraNaBruma(1);}
 // a música que ele tocaria no casamento: o tema dela, no violão, de longe. Só para quem dividiu a comida
 function violao(){if(!mus.bus||!som.musicaOn)return;let p=som.ctx.currentTime+.2;for(const[m,d]of TEMA){for(const[k,v]of[[1,.07],[2,.03],[3,.014]])voz('triangle',hz(m-12)*k,p,.02,v,{at:.004,corte:3200,fim:.55/k});if(d>=1.5)voz('triangle',hz(m-28),p+.03,.02,.045,{at:.004,corte:1500,fim:.9});p+=d*.62;}mus.ate=p+1;}

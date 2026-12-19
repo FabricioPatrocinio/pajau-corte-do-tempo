@@ -52,6 +52,10 @@ Regra: anotar aqui o que ele disser, com a data, separando o que é dele do que 
 - **A cidade grande fica a 120 km (do usuário, 2026-12-19).** Antes dela, cenário simples e casas afastadas umas das outras. O capítulo 5 é a entrada na cidade, com lugar e monstros mais complexos. Serras e cachoeiras na divisa do Piauí com o Ceará.
 - **Não ficar citando a moça (do usuário, 2026-12-19).** O jogador já sabe que ele busca algo. Os próximos capítulos servem para lapidar e reaproveitar o que existe, sem nada desconexo.
 
+- **Quem é o Pajau (do usuário, 2026-12-19):** sério e calado. Não ri e pensa antes de fazer qualquer coisa. Perguntar ao velho quem deixou o pano na cova soava infantil e foi **tirado**. Com monstro, frase curta de provocação **pode** (chamar de lento, dizer que não tinham chance): o usuário gosta e pediu para manter.
+- **O submundo (do usuário, 2026-12-19). GUARDADO PARA O CAPÍTULO FINAL, não usar antes:** antes de acordar na cova ele estava no abismo, sendo torturado, pendurado em um madeiro, com lâminas atravessando o corpo. De repente viu uma espada fincada no chão, perto dele. Estendeu a mão, a espada foi até ele, e ele destruiu tudo de uma vez. Depois saiu destruindo todos no inferno, um a um. Não zomba, não ri; só pensa antes de agir. O usuário disse que é "só um gostinho" para entender quem ele é, e que ainda demora.
+  *Cuidados (Claude):* explica o "O que estou fazendo aqui?" e por que só confia na espada. Ninguém no jogo deve contar isso antes da hora. O madeiro é instrumento de tortura na cena, não símbolo do poder dele.
+
 **Perguntas em aberto (propostas do Claude, decidir com o usuário)**
 
 - A morte dele foi a causa ou só coincidiu? "Tudo indica" é mais forte que uma resposta: cada pessoa pode contar uma data que bate com o enterro, sem ninguém ligar os pontos.
@@ -61,6 +65,7 @@ Regra: anotar aqui o que ele disser, com a data, separando o que é dele do que 
 ## Como escrever as falas (do usuário, 2026-12-18)
 
 - **Pé no chão:** a pessoa precisa conseguir acompanhar. Nada de fala aleatória ou enigma solto.
+- **Pajau fala pouco (2026-12-19).** Uma frase curta, ou silêncio. Não pergunta o óbvio, não comenta o que a tela já mostra. Provocação em luta pode.
 - **Menos legenda.** Se a fala não dá informação nem muda a cena, sai.
 - **Português simples.** Sem inventar linguajar do Piauí. Todos dizem "você"; o único "tu" é a frase do Pajau, "Descansa. Tu também."
 - **Anjos caídos e monstros não falam da mulher.** No máximo, um deles dá pista sobre a cidade que vem a seguir (feito com o Serafim).
@@ -91,12 +96,12 @@ Cada capítulo responde uma pergunta.
 
 - **Do usuário:** um chupa-cabra ou monstro da cultura nordestina, misturado com monstro, sem ser literal demais.
 - **Proposta:** ela imita a voz de quem a pessoa conhece para que abram a porta. É a voz que chamou "PAJAU..." no começo do capítulo e o motivo de o padre não abrir ("eles imitam voz de gente"). Tenta a irmã morta do padre, depois a voz do próprio Pajau.
-- **Redesenho proposto (2026-12-19), aguarda aprovação:** 5 m, pele no osso, sem chifres, boca que rasga até o peito com bocas menores dentro. Esboço em `docs/imagens/esboco-cabriola.png`.
+- **Redesenho aprovado pelo usuário (2026-12-19):** 5 m, pele no osso, sem chifres, boca que rasga até o peito com bocas menores dentro. Esboço em `docs/imagens/esboco-cabriola.png`.
 
 ## Rafael e Fardo, capítulo 4
 
 - **Do usuário:** o conhecido faminto que não o reconhece, os cães, as pontes, e um chefe inspirado nos jogos que ele citou. O nome Rafael foi aprovado em 2026-12-19.
-- **Fardo, redesenho proposto (2026-12-19), aguarda aprovação:** magro e curvado, feito de ferragem, asfalto e cintos de segurança, puxando os carros por correntes. Esboço em `docs/imagens/esboco-fardo.png`. A luta e a escalada continuam.
+- **Fardo, redesenho aprovado pelo usuário (2026-12-19):** magro e curvado, feito de ferragem, asfalto e cintos de segurança, puxando os carros por correntes. Esboço em `docs/imagens/esboco-fardo.png`. A luta e a escalada continuam.
 - **Feixe reto no céu (proposta):** primeiro sinal das máquinas, depois da ponte.
 
 ## Cenas de cada capítulo

@@ -21,7 +21,6 @@ const DF={alarme:.7,olhos:2.3,sobe:4,mao:[5.1,6.2],ruge:7.6,fim:9.6};
 function comecaErgue(){Object.assign(hist,{cena:'ergue',t:jaViu()?DF.sobe-.4:0,trava:true,chefe:'queda',silencio:true});chefe.feitos.clear();if(jaViu())for(const k of['a','b','c'])chefe.feitos.add(k);legendas.length=0;balao=null;pj.vx=0;pj.f=fd.gx>pj.x?1:-1;for(const k in fila)fila[k]=0;nasceFardo();}
 function passoErgue(dt){const t=hist.t,uma=(id,q,f)=>{if(hist.t>=q&&!chefe.feitos.has(id)){chefe.feitos.add(id);f();}};pj.vx=0;if(pj.hp>0&&t>.4)pj.est='livre';pj.f=fd.gx>pj.x?1:-1;
   uma('a',DF.alarme,()=>sfx.alarme(.5));uma('b',DF.olhos,()=>{sfx.farol();vibra([0,.3,.3,.15]);});fd.luz=lerp(fd.luz,t>DF.olhos?1:t>DF.alarme&&(t*5|0)%2?.35:0,dt*9);
-  uma('c',DF.olhos+.5,()=>{fala('ISSO NÃO É SÓ CARRO.');});
   uma('s',DF.sobe,()=>{sfx.abalo(1);sfx.metal(26,6,.8);sfx.lataria(1);vibra([0,.8,.6,2.4]);});if(t>DF.sobe){const k=smooth((t-DF.sobe)/2.9);fd.gy=150*(1-k);fd.hz=lerp(40,FD.nuca,k);if(t<DF.sobe+3){fx.treme=Math.max(fx.treme,4+k*3);if(Math.random()<dt*70)solta(fd.gx+rand(-130,130),PISTA-rand(0,120*k),rand(-20,20),rand(-30,40),rand(.6,1.4),PO,{g:160,s:2});if(Math.random()<dt*3)sfx.lataria(.4);}}
   for(let s=0;s<2;s++){const q=DF.mao[s],m=fd.M[s],x=fd.gx+(s?1:-1)*138;if(t>q-.9){const k=clamp((t-q+.9)/.9,0,1);m.x=x;m.z=k<.7?lerp(-60,90,smooth(k/.7)):90*(1-Math.pow((k-.7)/.3,2))+8;}uma('m'+s,q,()=>bateNaPonte(x,.8));}
   uma('r',DF.ruge,()=>{sfx.urro();sfx.alarme(.35);vibra([0,1,.9,.9],[.9,.6,.4,.5]);fx.treme=13;fx.ondas.push({x:fd.gx,y:PISTA-FD.nuca,r:220,l:.9,L:.9,c:'#ffe9a0'});});
