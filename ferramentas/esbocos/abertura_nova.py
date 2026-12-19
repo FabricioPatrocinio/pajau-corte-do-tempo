@@ -118,9 +118,9 @@ def viva(m, k=1.5):
     a = m.getchannel('A'); c = ImageEnhance.Color(m.convert('RGB')).enhance(k).convert('RGBA'); c.putalpha(a); return c
 def baixo():
     src = (R/'ferramentas/gerar_pajau3.py').read_text().split('# ---------- composição')[0]; ns = {'__file__': str(R/'ferramentas/gerar_pajau3.py'), '__name__': 'x'}; exec(src, ns); return clareia(ns['BAIXO'][0], .66)
-def cena(sx, sy, sem, gx=-140, hz=262):
+def cena(sx, sy, sem, gx=-140, hz=262, sol=62):
     """fundo comum: céu com cor, sol pequeno, serras roxas, cemitério e névoa"""
-    C = ceu(sx, sy, 62, .96, sem=sem); brilho(C, sx, sy, 330, (190, 96, 60), .8)
+    C = ceu(sx, sy, sol, .96, sem=sem); brilho(C, sx, sy, 330, (190, 96, 60), .8)
     for i, x in enumerate((-60, 324, 708)): poe(C, tinge(x2(abre('mountains')), (58, 36, 72), (150, 78, 96), .95, 2), x, hz-18+(i*37) % 26)
     g = tinge(x2(abre('graveyard')), (26, 20, 44), (112, 104, 96), .75, 2.4); poe(C, g, gx, hz+20); poe(C, g, gx+768, hz+20); neblina(C, hz+34, hz+180, (196, 112, 112), .6, sem+3); return C
 def pedra(n, g=1.5): return tinge(x2(abre(n)), (14, 11, 24), (190, 140, 120), .6, g)

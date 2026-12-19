@@ -161,8 +161,11 @@ Esboços: `docs/conceitos/abertura-nova.png` e `docs/conceitos/roupas-pajau.png`
 - Ordem: ele sai da terra; vê a espada; o pano cai sobre ela enquanto ele pensa; ele ergue; depois se lava na poça e a roupa ganha cor.
 - Roupa: ou ele se lava, ou tira a camisa e segue em frente. Mais adiante acha uma roupa e decide se usa; a aparência muda, com uma camisa mais preta ou parecida.
 
+- **Nada de Pajau gigante no começo:** ele sai do túmulo dele, no tamanho do jogo (`docs/conceitos/saida-do-tumulo.png`, feito por `tumulo.py`; substitui o primeiro quadro da folha).
+- Ritmo: caprichar em uma coisa forte por dia, só no capítulo 1.
+
 **Proposta (não é dele):**
-- Close do rosto ao sair da terra e, no fim, ele de costas diante do sol com a espada na mão.
+- No fim, ele de costas diante do sol com a espada na mão.
 - A escolha (lavar ou tirar a camisa) fica com o jogador, sem texto de explicação, e só muda a aparência. O lugar da roupa preta ainda não foi decidido.
 
 **Falta decidir:** se "ergue" é levantar o corpo, a espada ou os dois (o esboço supõe os dois). Para o jogo, o corpo sem camisa precisa de arte própria: no esboço só a cor da camisa foi trocada, com o casaco aberto.
