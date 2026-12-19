@@ -145,7 +145,8 @@ Pedido do usuário: chupa-cabra ou monstro da cultura nordestina, misturado, nad
 - **Garra** (brilho vermelho): defesa perfeita e Corte do Instante valem. Na fase 2 vem dupla.
 - **Bote:** salto com marca no chão. Na fase 2 levanta duas ondas de terra (pular) e pode repetir.
 - **Língua:** linha vermelha avisa. Se acerta, tira vida e cura `CB.bebe`. Cortar no ar ou defender na hora corta a língua e a deixa aberta por `CB.tonto` s; ela fica `CB.cresce` s sem usar.
-- **Vozes (fase 2):** escurece e três vultos chamam. O verdadeiro tem casco, papo aceso e chocalho (som para o lado dele). Acertar abre a guarda; errar traz um bote.
+- **Vozes (fase 2):** escurece e três vultos chamam. O verdadeiro tem os braços até o chão e bate os dentes. Acertar abre a guarda; errar traz um bote.
+- **Corpo novo (2026-12-19, esboço aprovado):** `ossada.js` pinta cada osso uma vez na pose do esboço e só gira em volta da junta (`peca`, `poe`, `dobra`); `corpo2.js` tem o corpo e as poses dela. Use o mesmo caminho em chefe novo.
 - **Fase 2** com metade da vida. Ela pula para trás para abrir distância.
 - **Chefe novo daqui em diante:** registre em `CHEFOES` (nome, sub, passo, posa, fere, desenha, aparou, sangue), em `ARENAS`, `VIRADAS`, `INTERROGA` e `SUPLICA`.
 - `chefe.viu` agora guarda o número do capítulo (`jaViu()`). Antes, quem vencia o Luzeiro perdia a conversa antes do Serafim.
