@@ -8,7 +8,7 @@ Revisado em 2026-12-19. As issues são do usuário, que as fecha depois de confe
 | [#10](https://github.com/FabricioPatrocinio/pajau-corte-do-tempo/issues/10) Melhorar a documentação | **Feita.** README novo com fotos e animação atuais; contexto e índice refeitos |
 | [#11](https://github.com/FabricioPatrocinio/pajau-corte-do-tempo/issues/11) Aumentar os mapas | **A fazer.** Ver abaixo |
 | [#12](https://github.com/FabricioPatrocinio/pajau-corte-do-tempo/issues/12) Trocar o chefe do capítulo 4 por um cavaleiro das trevas | **Depende do usuário.** Aberta antes do corpo novo do Fardo, que ele aprovou em 2026-12-19. Proposta: manter o Fardo e usar o cavaleiro como chefe do capítulo 6 |
-| [#13](https://github.com/FabricioPatrocinio/pajau-corte-do-tempo/issues/13) Refazer o Pajau | **Esboço pronto, aguardando escolha do cabelo.** Ver [14](14-conceito-pajau.md) |
+| [#13](https://github.com/FabricioPatrocinio/pajau-corte-do-tempo/issues/13) Refazer o Pajau | **Prioridade.** Método novo em 3D, estudo aguardando aprovação. Ver [15](15-pajau-3d.md) |
 
 ## Aumentar os mapas (#11)
 

@@ -2,7 +2,9 @@
 
 **Já no jogo:** personagem, espada e bainha menores, pano na bainha, teleporte para cima, recuo, Corrente do Instante e monstros redesenhados. **Ainda não:** avanço carregado, guarda lenta, estágios do R e finalizações por monstro. Imagem: [pajau-conceitos-1.png](conceitos/pajau-conceitos-1.png). Desenho: `ferramentas/conceito_pajau.py`.
 
-## Terceira rodada: issue 13 (2026-12-19), esboço aguardando escolha
+## Terceira rodada: issue 13 (2026-12-19), REPROVADA
+
+**O usuário achou o cabelo e o aspecto horríveis.** Substituída pelo modelo 3D: [15-pajau-3d.md](15-pajau-3d.md). O pedido abaixo continua valendo; o desenho, não.
 
 Imagem: [pajau-conceitos-3.png](conceitos/pajau-conceitos-3.png). Desenho: `ferramentas/esbocos/pajau3.py`; cena: `ferramentas/esbocos/cena3.js`. **Ainda não está no jogo.**
 

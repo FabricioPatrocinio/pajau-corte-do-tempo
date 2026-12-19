@@ -15,7 +15,7 @@ const [file,out,script='w1500;s:inicio']=process.argv.slice(2);
 if(!file||!out){console.error('uso: node ferramentas/foto.mjs <html> <saida> "<roteiro>"');process.exit(2);}
 mkdirSync(out,{recursive:true});
 const [path,hash='']=file.split('#'),perfil=mkdtempSync(join(tmpdir(),'pajau-'));
-const chrome=spawn(process.env.CHROME||'google-chrome',['--headless=new','--remote-debugging-port=0',`--user-data-dir=${perfil}`,'--window-size=1280,720','--hide-scrollbars','--mute-audio','--no-first-run','--allow-file-access-from-files','about:blank'],{stdio:['ignore','ignore','pipe']});
+const chrome=spawn(process.env.CHROME||'google-chrome',['--headless=new','--remote-debugging-port=0',`--user-data-dir=${perfil}`,'--window-size=1280,720','--hide-scrollbars','--mute-audio',...(process.env.GL?['--use-angle='+process.env.GL,'--enable-unsafe-swiftshader','--ignore-gpu-blocklist']:[]),'--no-first-run','--allow-file-access-from-files','about:blank'],{stdio:['ignore','ignore','pipe']});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let erros=0;const vistos=new Set();
 try{
