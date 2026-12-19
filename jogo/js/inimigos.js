@@ -57,4 +57,4 @@ function desenhaInimigos(cx){for(const e of inimigos){if(e.x<cx-90||e.x>cx+W+90)
   if(e.T.frio){}else if(e.est==='aviso'){const k=e.t/e.T.aviso;luz(ox,oy,9+k*9,'#ff2f5c',.55+.35*Math.sin(e.t*40));R(g,ox-1,oy,3,1,'#ffd9e2');if(k>.55){const r=(k-.55)*22;R(g,ox-r,oy,r*2,1,'#ff6f8f');R(g,ox,oy-r*.7,1,r*1.4,'#ff6f8f');}}
   else if(vivo(e)){luz(ox,oy,9,'#8a5cff',.7);const v=e.vx*.05;for(let i=1;i<9;i++){g.globalAlpha=.75-i*.085;R(g,ox-v*i-e.f*i*.8,oy-i*.35+Math.sin(amb.t*9-i*.8+e.x0)*1.2,1,1,i<3?'#f4e8ff':'#a06bff');}g.globalAlpha=1;}          // o olho deixa rastro
   if(vivo(e)&&!e.T.frio&&!ultAtiva()&&!corr.on&&Math.random()<.16)solta(e.x+rand(-T0(e),T0(e)),y-rand(e.T.alt*.4,e.T.alt*1.9),rand(-8,8)-e.vx*.2,rand(-34,-10),rand(.5,1.1),['#1c1230','#0c0814','#050409'],{g:-14,s:rand()<.5?3:2,onda:12});
-  if(e.barra>0&&vivo(e)){const l=24,yb=y-e.T.alt*2-14;R(g,x-l/2-1,yb-1,l+2,3,'#0a0812');R(g,x-l/2,yb,Math.ceil(l*e.hp/e.T.hp),1,'#c79bff');}}}
+  if(e.barra>0&&vivo(e)){const l=24,yb=y-e.T.alt*2-14;fita(x-l/2-1,yb-1,l+2,3.5,'#07050c',2);fita(x-l/2,yb-.5,l*e.hp/e.T.hp,2.5,SANGUEH);}}}

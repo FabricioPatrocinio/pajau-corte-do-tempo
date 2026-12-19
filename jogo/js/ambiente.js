@@ -97,8 +97,6 @@ function montaAmbiente(){
 function fazMundo(){const[c,q]=novo(MUNDO,H+TOPO),r=semente(2718),n=ruido(101);q.translate(0,TOPO);
   const T='#33253a',TL='#6f5570',F='#2a2438',FL='#5f5a7a';
   const pe=x=>Math.round(chao(x))+1;
-  for(const[x,h]of[[478,258],[540,214],[660,236],[735,284],[1000,226],[1195,262],[1410,288],[1480,232],[1985,276],[2440,262],[3400,240],[3462,268],[3968,252]])carnauba(q,x,pe(x),h,T,TL,F,FL,r,2);       // 7 a 10 m
-  for(const[x,h]of[[640,96],[960,82],[1300,118],[1835,92],[2572,110],[2780,86],[3340,98],[3420,78],[3985,104]])mandacaru(q,x,pe(x),h,'#1e2233','#4c5a78',r);
   const cerca=(a,b)=>{for(let x=a;x<b;x+=13){const t=(r()-.5)*4,h=30+r()*7;if(r()<.12)continue;linha(q,x,pe(x),x+t,pe(x)-h,'#2c1f2c',2);linha(q,x+2,pe(x),x+t+2,pe(x)-h,'#6b5160');}for(const d of[12,25])for(let x=a;x<b-6;x++){const y=pe(x)-d+Math.sin(x*.09)*1.2;if(n(x/17,d)>.2)R(q,x,y,1,1,x%9<5?'#5d4654':'#3a2a38');}};
   cerca(330,440);cerca(1418,1550);ROCADOS.forEach(([a,b],i)=>rocado(q,a,b,pe,i+1));cerca(1925,1975);
   cemiterio(q,14,440,pe,n,{sem:4021,vaos:[[76,150],[222,252],[268,364],[412,440]]});mausoleu(q,316,pe(316),n);portao(q,456,pe(456),66);for(const x of[90,97,172,258])vela(q,x,pe(x),3+x%3);
@@ -140,7 +138,7 @@ function desenhaCeu(cx,cy=0){if(hist.cap===3){desenhaCeu3(cx,cy);return;}if(hist
   luz(lx,LUA.y+s0(.04),112,'#3a2a78',.24+.03*Math.sin(t*.4));
   desenhaPoente(cx,cy);desenhaEstrela(cx);desenhaEstrelas2(cx);desenhaRaioCeu(cy);}
 function desenhaCamadas(cx,cy=0){if(hist.cap===3){desenhaCamadas3(cx,cy);return;}if(hist.cap===4){desenhaCamadas4(cx,cy);return;}if(hist.cap===5){desenhaCamadas5(cx,cy);return;}const t=amb.t,oy=H-AB,s0=f=>Math.round(oy-(cy+oy)*f);
-  const nev=[amb.nevoa1,amb.nevoa2,amb.nevoa3,amb.nevoa4];amb.camadas.forEach((c,i)=>{g.drawImage(c.c,-Math.round(cx*c.f),s0(c.f));
+  const nev=[amb.nevoa1,amb.nevoa2,amb.nevoa3,amb.nevoa4];amb.camadas.forEach((c,i)=>{g.drawImage(c.c,-Math.round(cx*c.f),s0(c.f),c.c.width/(c.d||1),c.c.height/(c.d||1));
     if(i===1)for(const[x,f,e]of incendios){const X=x-cx*f;if(X<-80||X>W+80)continue;if(i===1&&x===610)desenhaVulto(cx,s0(f));luz(X,202+s0(f),54,'#c43a1e',.34*e+.07*Math.sin(t*5+x));luz(X,205+s0(f),18,'#ff9a45',.5+.14*Math.sin(t*9+x));for(let k=0;k<26;k++){const y=k*5+(t*7%5);g.globalAlpha=.3*(1-k/26);R(g,X+Math.sin(k*.35+t*.4)*k*.5+k*.7,198-y+s0(f),3+k*.5,4,'#1c1228');}g.globalAlpha=1;}      // vilas queimando no horizonte
     if(i===3)for(const p of fuga){const L=1900,x=((p.x-t*p.v)%L+L)%L+300-cx*c.f,y=211+s0(c.f),b=Math.abs(Math.sin(t*9+p.p));if(x<-20||x>W+20)continue;R(g,x,y-9-b,3,3,'#0e0918');R(g,x,y-6-b,3,4,'#0e0918');R(g,x+(b>.5?-1:2),y-2,1,2,'#0e0918');R(g,x+1,y-2,1,2,'#0e0918');if(p.o){R(g,x-2,y-10-b,1,3,'#ffd68c');luz(x-2,y-9-b,11,'#ff8a3d',.6);}}                       // gente fugindo com tochas
     for(let x=0;x<W;x+=LB)g.drawImage(nev[i],x,Math.round(Math.sin(t*.21+i*1.7)*2)+s0(c.f));});}

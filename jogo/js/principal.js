@@ -21,4 +21,4 @@ function desenha(){const tr=fx.treme,cx=clamp(Math.round(cam.x+(tr>.4?(Math.rand
   saida.drawImage(buf,0,0,tela.width,tela.height);saida.drawImage(hudB,0,0,tela.width,tela.height);}
 let antes=0;
 function laco(agora){requestAnimationFrame(laco);const dt=Math.min(1/30,(agora-antes)/1000||0);antes=agora;if(prontos<totalImg)return;atualiza(dt);desenha();}
-montaAmbiente();povoa();requestAnimationFrame(laco);
+(function inicia(){if(prontos<totalImg){setTimeout(inicia,15);return;}montaAmbiente();povoa();requestAnimationFrame(laco);})();
