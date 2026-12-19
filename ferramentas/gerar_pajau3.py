@@ -128,97 +128,152 @@ def onda(fase, x1, y0, alc, f=.045, horiz=False):
                 if s and d: o.paste((0, 0, 0, 0), (0, y, e, y+1)); l = im.crop((0, y, e, y+1)); o.paste(l, (s, y), l)
         return o
     return g
-# ---------- animações
-TAU = math.tau; A = {}
-def add(n, q): A.setdefault(n, []).append(q)
-def em_pe(i=None):
-    q = Quadro(); q.poe(EM_PE, (166, CHAO), (0, 0), onda=None if i is None else onda(i/6*TAU, 146, 868, 4)); r = 0 if i is None else math.sin(i/6*TAU)
+# ---------- animações: cada quadro é uma função do tempo, então a quantidade de quadros é só um número em N
+TAU = math.tau; FILA = []; MARCAS = 'cmopqsb'
+def add(n, f): FILA.append((n, f))
+mix = lambda a, b, k: tuple(mix(x, y, k) for x, y in zip(a, b)) if isinstance(a, tuple) else a+(b-a)*k
+suave = lambda k: (lambda k: k*k*(3-2*k))(max(0., min(1., k)))
+def chaves(u, L):
+    """L = [(momento, valores...)]: passa de uma chave à outra com partida e chegada macias"""
+    for a, b in zip(L, L[1:]):
+        if u <= b[0]: return mix(a[1:], b[1:], suave((u-a[0])/(b[0]-a[0])))
+    return L[-1][1:]
+def ciclo(v, u):
+    """curva fechada e lisa que passa pelos valores de v"""
+    n = len(v); x = u*n; i = int(x) % n; t = x-int(x); a, b, c, d = v[i-1], v[i], v[(i+1) % n], v[(i+2) % n]
+    return b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)))
+def ponto(p, H, g): c, s = math.cos(rad(g)), math.sin(rad(g)); return H[0]+p[0]*c-p[1]*s, H[1]+p[0]*s+p[1]*c
+def em_pe(f=None):
+    q = Quadro(); q.poe(EM_PE, (166, CHAO), (0, 0), onda=None if f is None else onda(f*TAU, 146, 868, 4))
     for k, p in (('c', (10, -212)), ('m', (-30, -108)), ('o', (-28, -172)), ('p', (6, -190)), ('q', (0, -118)), ('s', (-22, -122)), ('b', (-20, -120))): q.marca(k, p)
     return q
-for i in range(6): add('Idle', em_pe(i).fecha())
+def parado(u): q = em_pe(u); r = math.sin(u*TAU); q.dobra(2+r*1.5, 1+.007*r); return q.fecha()
+CORPO = {'R': (CORPO_R, (672, 874), 664, ((60, -58), (-46, -40), (20, -50), (44, -56)), (-6, -20)), 'A': (None, (404, 868), 384, ((34, -106), (-34, -10), (-10, -80), (20, -84)), (-12, -18))}
+CORPO['A'] = (CORPO_A,)+CORPO['A'][1:]
+def corre(u, coxas, joelhos, ar=0., alc=8, vira=0., tipo='R', giro=0.):
+    q = Quadro(); H = (0, -114); peca, junta, x1, P, w = CORPO[tipo]; v = (u+.5) % 1; vira += giro*math.sin(u*2*TAU)
+    y0 = q.perna((-5, H[1]), ciclo(coxas, v), ciclo(joelhos, v), .62); T = Quadro(); T.poe(peca, junta, H, 0, onda=onda(u*TAU, x1, 0, alc, .03, True)); T.im = T.im.rotate(-vira, Image.BICUBIC, center=(T.o[0], T.o[1]+H[1]))
+    F = Quadro(); y1 = F.perna((4, H[1]), ciclo(coxas, u), ciclo(joelhos, u)); q.im.alpha_composite(T.im); q.im.alpha_composite(F.im)
+    for k, p in zip('cmop', P): q.marca(k, ponto(p, H, vira))
+    q.marca('q', H); q.marca('s', ponto(w, H, vira)); q.marca('b', ponto(w, H, vira)); return q.fecha(max(y0, y1)+ar)
 CX = [34, 18, -4, -24, -34, -14, 24, 52]; JO = [8, 22, 12, 8, 34, 92, 104, 62]
-def pernas(q, H, i, j, coxas, joelhos, am=1.):
-    return q.perna((H[0]-5, H[1]), coxas[j]*am, joelhos[j]*am, .62), lambda: q.perna((H[0]+4, H[1]), coxas[i]*am, joelhos[i]*am)
-def corre(i, n, coxas, joelhos, ar=0., am=1., alc=8, vira=0, corpo=None):
-    q = Quadro(); H = (0, -114); j = (i+n//2) % n; f = i/n*TAU; corpo = corpo or (CORPO_R, (672, 874), 664)
-    y0, frente = pernas(q, H, i, j, coxas, joelhos, am); T = Quadro(); T.o = q.o
-    T.poe(corpo[0], corpo[1], H, 0, onda=onda(f, corpo[2], 0, alc, .03, True)); T.im = T.im.rotate(-vira, Image.BICUBIC, center=(T.o[0], T.o[1]+H[1])); y1 = frente(); q.im.alpha_composite(T.im)
-    c, s = math.cos(rad(vira)), math.sin(rad(vira)); R = lambda p: (H[0]+p[0]*c-p[1]*s, H[1]+p[0]*s+p[1]*c)
-    P = ((60, -58), (-46, -40), (20, -50), (44, -56)) if corpo[0] is CORPO_R else ((34, -106), (-34, -10), (-10, -80), (20, -84))
-    for k, p in zip('cmop', P): q.marca(k, R(p))
-    q.marca('q', H); w = (-6, -20) if corpo[0] is CORPO_R else (-12, -18); q.marca('s', R(w)); q.marca('b', R(w)); return q.fecha(max(y0, y1)+ar)
-for i in range(8): add('Run', corre(i, 8, CX, JO, ar=(0, 2, 0, 9, 0, 2, 0, 9)[i]))
-AN = (CORPO_A, (404, 868), 384)
-for i in range(8): add('Manca', corre(i, 8, [20, 12, 0, -14, -20, -8, 8, 22], [6, 14, 8, 6, 22, 48, 46, 22], alc=3, corpo=AN))
-for i in range(2): add('Jump', corre(0, 2, [66, -6], [96, 44], ar=6, vira=-16, alc=5+i*4))
-for i in range(2): add('Fall', corre(0, 2, [30, -18], [44, 30], ar=6, vira=-24, alc=10+i*5))
-GRAUS = list(range(-135, 91, 15))
-def golpe(g, i=None):
-    q = Quadro(); q.poe(CORPO_S, (905, CHAO), (0, 0), onda=None if i is None else onda(i/4*TAU, 890, 0, 3, .03, True)); a = rad(g); O = (976-905, 850-CHAO); q.poe(BRACO, (976, 850), O, g-5); q.marca('m', (O[0]+math.cos(a)*56, O[1]+math.sin(a)*56)); q.marca('o', O)
+MX = [20, 12, 0, -14, -20, -8, 8, 22]; MJ = [6, 14, 8, 6, 22, 48, 46, 22]
+def no_ar(u, sobe):
+    a = (mix((40, 60), (66, 96), suave(u*1.6)), mix((-24, 20), (-6, 44), suave(u*1.6)), -8-8*u) if sobe else (mix((60, 88), (22, 16), suave(u)), mix((-8, 44), (-20, 26), suave(u)), -16-8*u)
+    return corre(0, [a[0][0], a[0][0], a[0][0], a[1][0], a[1][0], a[1][0], a[1][0], a[0][0]], [a[0][1], a[0][1], a[0][1], a[1][1], a[1][1], a[1][1], a[1][1], a[0][1]], ar=6, vira=a[2], alc=5+u*8)
+GRAUS = list(range(-135, 93, 4))
+def golpe(g, f=None):
+    """o corpo vai junto com a lâmina: para trás e mais alto com ela erguida, para a frente e mais baixo quando ela desce"""
+    q = Quadro(); q.poe(CORPO_S, (905, CHAO), (0, 0), onda=None if f is None else onda(f*TAU, 890, 0, 3, .03, True)); a = rad(g); O = (976-905, 850-CHAO); q.poe(BRACO, (976, 850), O, g-5); q.marca('m', (O[0]+math.cos(a)*56, O[1]+math.sin(a)*56)); q.marca('o', O)
     for k, p in (('c', (74, -148)), ('p', (60, -136)), ('q', (20, -84)), ('s', (18, -104)), ('b', (12, -104))): q.marca(k, p)
-    return q
-for g in GRAUS: add('Golpe', golpe(g).fecha())
-for i in range(4): add('Base', golpe(58, i).fecha())
-for g in (-14, -20, -16, -8): q = em_pe(); q.gira(g); add('Take Hit', q.fecha(6 if g < -15 else 3))
-def joelho(i=0):
-    q = Quadro(); q.poe(BAIXO, (1350, CHAO), (0, 0), onda=onda(i/3*TAU, 1290, 0, 3, .03, True))
+    k = suave((g+120)/165); q.dobra(-40+74*k, 1.07-.13*k) if f is None else q.dobra(10+3*math.sin(f*TAU), .97+.012*math.sin(f*TAU)); return q.fecha()
+def leva(u): g, = chaves(u, [(0, -3), (.25, -22), (.5, -18), (1, -2)]); q = em_pe(u); q.gira(g); return q.fecha(-g*.28)
+def joelho(u):
+    q = Quadro(); q.poe(BAIXO, (1350, CHAO), (0, 0), onda=onda(u*TAU, 1290, 0, 3, .03, True))
     for k, p in (('c', (74, -116)), ('m', (-50, -82)), ('o', (6, -104)), ('p', (54, -108)), ('q', (0, -50)), ('s', (-14, -74)), ('b', (-14, -74))): q.marca(k, p)
     return q
-for i in range(3): add('Ajoelha', joelho(i).fecha())
-def sai(ang, fundo, mao):
-    """sobe da cova: gira o agachado, some `fundo` para baixo do chão; `mao` = onde a mão apoia, em pontos do quadro"""
-    q = Quadro(); q.poe(BAIXO, (1350, CHAO), (0, 0))
-    for k, p in (('c', (74, -116)), ('m', (-50, -82)), ('o', (6, -104)), ('p', (54, -108)), ('q', (0, -50)), ('s', (-14, -74)), ('b', (-14, -74))): q.marca(k, p)
-    q.gira(-ang); b = q.im.getbbox(); return q.fecha(b[3]-q.o[1]-fundo, b[2]-q.o[0]-mao/K)
+def agachado(u): q = joelho(u); q.dobra(6+6*math.sin(u*TAU), 1+.02*math.sin(u*TAU)); return q.fecha()
+def sai(u):
+    """sobe da cova: gira o agachado e some `fundo` para baixo do chão; `mao` = onde a mão apoia, em pontos do quadro"""
+    ang, fundo, mao = chaves(u, [(0, 56, 262, 57), (.2, 52, 232, 58), (.4, 44, 196, 60), (.6, 36, 158, 62), (.8, 30, 130, 62), (1, 24, 104, 64)])
+    q = joelho(.3); q.gira(-ang); b = q.im.getbbox(); return q.fecha(b[3]-q.o[1]-fundo, b[2]-q.o[0]-mao/K)
 ante = poli([(1406, 896), (1424, 900), (1436, 930), (1446, 960), (1458, 972), (1458, 978), (1435, 978), (1430, 960), (1416, 936)]); ANTE = parte(BAIXO, lambda x, y, c: ante(x, y))
 def braco(ang, altura):
     """só o antebraço, virado para cima, furando a terra"""
     q = Quadro(); im, b = ANTE; v = im.transpose(Image.FLIP_TOP_BOTTOM); q.poe((v, b), (1414, b[1]+b[3]-896), (0, 0), ang)
-    for k in 'cmopqsb': q.marca(k, (0, -20))
+    for k in MARCAS: q.marca(k, (0, -20))
     return q.fecha(-altura)
-for g, a in ((-18, 66), (-6, 38), (8, 22), (20, 18)): add('Mao', braco(g, a))
-for g, f, m in ((52, 232, 58), (44, 196, 60), (36, 158, 62), (30, 130, 62), (24, 104, 64)): add('Sai', sai(g, f, m))
-# ---------- rastejar: um braço agarra a terra e puxa, o outro vai morto ao lado; uma perna empurra, a outra arrasta
+# ---------- boneco baixo: o mesmo corpo rasteja, apoia, se lava e levanta, sem trocar de figura no meio
 punhoR = poli([(686, 842), (700, 838), (722, 846), (752, 846), (752, 884), (686, 884)]); TRONCO = parte(CORPO_R, lambda x, y, c: not punhoR(x, y) and y < 918 and not (y > 874 and 600 < x < 640))
 bsup = poli([(970, 830), (1006, 830), (1006, 870), (970, 870)]); BSUP = parte(BRACO, lambda x, y, c: bsup(x, y)); BINF = parte(BRACO, lambda x, y, c: x >= 996)
 def braco_ik(q, O, M, esc=1., L1=42., L2=54., k=1.18):
     """ombro em O, mão em M: acha o cotovelo (sempre para cima e para trás) e põe as duas peças"""
-    dx, dy = M[0]-O[0], M[1]-O[1]; D = max(abs(L1-L2)+1, min(L1+L2-.5, math.hypot(dx, dy))); b = math.atan2(dy, dx); c = math.acos((L1*L1+D*D-L2*L2)/(2*L1*D)); a = b-c; C_ = (O[0]+math.cos(a)*L1, O[1]+math.sin(a)*L1); f = math.atan2(M[1]-C_[1], M[0]-C_[0])
+    dx, dy = M[0]-O[0], M[1]-O[1]; D = max(abs(L1-L2)+1, min(L1+L2-.5, math.hypot(dx, dy))); b = math.atan2(dy, dx); c = math.acos((L1*L1+D*D-L2*L2)/(2*L1*D)); a = b-c; C_ = (O[0]+math.cos(a)*L1, O[1]+math.sin(a)*L1); d = (O[0]+math.cos(b)*D, O[1]+math.sin(b)*D); f = math.atan2(d[1]-C_[1], d[0]-C_[0])
     for (im, b), j, em, g in ((BSUP, (978, 846), O, math.degrees(a)-38), (BINF, (1002, 861), C_, math.degrees(f)+6)):
         g2 = im.resize((round(im.width*k), round(im.height*k)), Image.LANCZOS); q.poe((g2, (j[0]-(j[0]-b[0])*k, j[1]-(j[1]-b[1])*k)), j, em, g, esc)
-    return C_[0]+math.cos(f)*L2, C_[1]+math.sin(f)*L2
-def rasteja(i, n=12, olha=0.):
-    q = Quadro(); u = i/n; puxa = u >= .42; v = (u-.42)/.58 if puxa else u/.42; s = v*v*(3-2*v)
-    alto = 5*math.sin(v*math.pi) if puxa else 0; H = (-36, -11-alto*.3-olha*14); vira = 9-olha*17-(7*math.sin(v*math.pi) if puxa else -4*math.sin(v*math.pi)); c_, s_ = math.cos(rad(vira)), math.sin(rad(vira)); R = lambda p: (H[0]+p[0]*c_-p[1]*s_, H[1]+p[0]*s_+p[1]*c_); O = R((46, -35))
-    X = (O[0]+86-74*s, 5) if puxa else (O[0]+12+74*s, 5-20*math.sin(v*math.pi))                 # a mão volta pelo ar, crava e fica; é o corpo que anda
-    if olha: X = (O[0]+20, 5)
-    cx = -88+(34*(1-s) if puxa else 34*s); jo = 0+(40*(1-s) if puxa else 40*s)
-    if olha: cx, jo = -52, 34
-    q.perna((H[0]-12, H[1]-10), -88-2*math.sin(u*TAU), 2+4*math.sin(u*TAU), .6); q.perna((H[0]-4, H[1]-9+olha*6), cx, jo, .85)
-    T = Quadro(); T.o = q.o; T.poe(TRONCO, (672, 874), H, 0, onda=onda(u*TAU, 650, 0, 3, .03, True)); T.im = T.im.rotate(-vira, Image.BICUBIC, center=(T.o[0]+H[0], T.o[1]+H[1])); q.im.alpha_composite(T.im)
-    mao = braco_ik(q, O, X)
-    for k, p in zip('cmopqsb', ((60, -58), (-46, -40), (20, -50), (44, -56), (0, 0), (-6, -20), (-6, -20))): q.marca(k, R(p))
-    q.marca('m', mao); q.enterra(); return q.fecha(1)      # o jogo anda o corpo por esta marca: a mão não pode escorregar
-for i in range(12): add('Rasteja', rasteja(i))
-for i in range(2): add('Escora', rasteja(i*2, olha=.82+.1*i))
-# ---------- levantar: mão no chão, joelho, corpo curvado, de pé
-def ergue(corpo, junta, lado, alt, marca=((74, -116), (0, -60))):
-    q = Quadro(); q.poe(corpo, junta, (0, 0))
-    for k in 'cmopqsb': q.marca(k, marca[0] if k in 'cp' else marca[1])
-    q.dobra(lado, alt); return q.fecha()
-for l, h in ((40, .72), (26, .86), (10, 1.), (4, 1.12)): add('Ergue', ergue(BAIXO, (1350, CHAO), l, h))
-for l, h in ((58, .74), (44, .84), (24, .93)): add('Ergue', ergue(ANDA, (392, CHAO), l, h, ((34, -206), (-20, -112))))
-for l, h in ((16, .95), (6, .985), (0, 1.)): add('Ergue', ergue(EM_PE, (166, CHAO), l, h, ((10, -212), (-30, -108))))
-# ---------- lavar: abaixa até a água, volta com ela no rosto, joga a cabeça para trás
-for l, h in ((0, 1.), (26, .9), (56, .74), (30, .88), (-14, 1.04), (-34, 1.08)): add('Lava', ergue(BAIXO, (1350, CHAO), l, h))
-for d, g in ((3, -12), (5, -24)): q = em_pe(); q.gira(g); add('Death', q.fecha(d))
-for i in range(2): add('Death', joelho(i).fecha())
-for g, c in ((-50, 24), (-84, -52), (-88, -62)): q = em_pe(); q.gira(g); add('Death', q.fecha(c))
+    return d
+def baixo(H, vira, tras, frente, mao, f=0., solta=False):
+    """H quadril; tras/frente = (coxa, joelho); mao = onde a mão vai, ou a partir do ombro se `solta`"""
+    q = Quadro(); O = ponto((46, -35), H, vira); q.perna((H[0]-10, H[1]-4), *tras, .6); q.perna((H[0], H[1]), *frente, .85)
+    T = Quadro(); T.poe(TRONCO, (672, 874), H, 0, onda=onda(f*TAU, 650, 0, 3, .03, True)); T.im = T.im.rotate(-vira, Image.BICUBIC, center=(T.o[0]+H[0], T.o[1]+H[1])); q.im.alpha_composite(T.im)
+    m = braco_ik(q, O, (O[0]+mao[0], O[1]+mao[1]) if solta else mao)
+    for k, p in zip('cmopqsb', ((60, -58), (-46, -40), (20, -50), (44, -56), (0, 0), (-6, -20), (-6, -20))): q.marca(k, ponto(p, H, vira))
+    q.marca('m', m); q.enterra(); return q.fecha(1)      # o jogo anda o corpo por esta marca: a mão não pode escorregar
+CRAVA = .42
+def rasteja(u):
+    """um ciclo: o braço volta pelo ar e crava (até CRAVA); depois fica preso e é o corpo que anda"""
+    puxa = u >= CRAVA; v = (u-CRAVA)/(1-CRAVA) if puxa else u/CRAVA; s = suave(v); b = math.sin(v*math.pi)
+    H = (-36, -11-(4*b if puxa else 0)); vira = 9+(-7*b if puxa else 4*b); O = ponto((46, -35), H, vira); perto = 10; longe = 84
+    M = (O[0]+mix(longe, perto, s), 5) if puxa else (O[0]+mix(perto, longe, s), 5-26*b)
+    k = 1-s if puxa else s; return baixo(H, vira, (-88-2*math.sin(u*TAU), 2+4*math.sin(u*TAU)), (-88+34*k, 40*k), M, u)
+APOIO = ((-36, -25), -6., (-80., 10.), (-52., 34.), (20., 5.))
+def escora(u): r = math.sin(u*TAU); H, g, a, b, m = APOIO; H = (H[0], H[1]-r); g -= r*1.2; O = ponto((46, -35), H, g); return baixo(H, g, a, b, (O[0]+m[0]-r, m[1]), u)
+AJ = ((-30, -50), -14., (-45., 45.), (62., 104.))            # ajoelhado: joelho de trás no chão, o da frente dobrado
+def lava(u):
+    """a mão desce na água, sobe ao rosto, esfrega e volta; o corpo acompanha"""
+    H, g, a, b = AJ; k, rosto = chaves(u, [(0, 0., 0.), (.2, 1., 0.), (.34, 1., 0.), (.58, 0., 1.), (.82, .1, 1.), (1, 0., 0.)]); g += 24*k-9*rosto; H = (H[0]+4*k, H[1]+5*k); O = ponto((46, -35), H, g)
+    M = mix(mix((O[0]+44, O[1]+58), (O[0]+50, 4), k), (O[0]+25+3*math.sin(u*TAU*5)*rosto, O[1]+1+6*math.sin(u*TAU*5)*rosto), rosto); return baixo(H, g, a, b, M, u)
+def mistura(a, b, k):
+    """passagem de um desenho para outro em grão fino, sem transparência"""
+    (x, m), (y, n) = a, b; d = [(n['c'][i]-m['c'][i])*2 for i in (0, 1)]      # as duas cabeças ficam no mesmo lugar: só o resto se troca
+    anda = lambda im, dx, dy: im.transform(im.size, Image.AFFINE, (1, 0, -round(dx), 0, 1, -round(dy))); x = anda(x, d[0]*k, d[1]*k*.5); y = anda(y, -d[0]*(1-k), -d[1]*(1-k)*.5); X, Y = x.load(), y.load(); o = x.copy(); O = o.load(); B = (0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5)
+    for j in range(CH):
+        for i in range(CW):
+            if (B[j % 4*4+i % 4]+.5)/16 < k: O[i, j] = Y[i, j]
+    return o, {q: list(mix(tuple(m[q]), tuple(n[q]), k)) for q in m}
+def curvado(H, vira, tras, frente, tam, f=0.):
+    q = Quadro(); peca, junta, x1, P, w = CORPO['A']; y0 = q.perna((H[0]-5, H[1]), *tras, .62); F = Quadro(); y1 = F.perna((H[0]+4, H[1]), *frente); T = Quadro(); T.poe(peca, junta, H, 0, onda=onda(f*TAU, x1, 0, 3, .03, True)); c = (T.o[0]+H[0], T.o[1]+H[1]); T.im = T.im.rotate(-vira, Image.BICUBIC, center=c)
+    if tam != 1: T.im = T.im.transform(T.im.size, Image.AFFINE, (1/tam, 0, c[0]-c[0]/tam, 0, 1/tam, c[1]-c[1]/tam), Image.BICUBIC)
+    q.im.alpha_composite(T.im); q.im.alpha_composite(F.im)
+    for k, p in zip('cmop', P): q.marca(k, ponto((p[0]*tam, p[1]*tam), H, vira))
+    for k in 'qsb': q.marca(k, H)
+    return q.fecha(max(y0, y1))
+def ergue(u):
+    """apoiado -> puxa um joelho -> falha -> sobe curvado -> endireita"""
+    if u < .56:
+        H, g, a, b, m, sol = chaves(u, [(0, *APOIO[:4], (20., 5.), 0.), (.2, (-34, -40), -8., (-60., 30.), (30., 100.), (34., 5.), 0.), (.3, (-32, -50), -12., (-45., 45.), (62., 104.), (40., 5.), 0.), (.38, (-32, -43), 4., (-52., 38.), (58., 110.), (34., 5.), 0.), (.46, (-30, -54), -14., (-42., 48.), (62., 100.), (36., 5.), 0.), (.6, (-20, -84), -24., (-34., 52.), (44., 62.), (38., -8.), 0.)])
+        O = ponto((46, -35), H, g); return baixo(H, g, a, b, (O[0]+m[0], m[1]), u)
+    k = (u-.56)/.44
+    if k < .84: return curvado((0, -114), *chaves(k, [(0, 30., (-30., 48.), (42., 60.), .9), (.35, 22., (-22., 30.), (28., 36.), 1.), (.6, 10., (-14., 14.), (16., 14.), 1.), (.84, 0., (-8., 4.), (8., 4.), 1.)]), k)
+    q = em_pe(k); q.dobra(10*(1-(k-.84)/.16), .985+.015*(k-.84)/.16); return q.fecha()
+def ergue2(u):
+    for m, l in ((.56, .034), (.56+.44*.84, .034)):
+        if abs(u-m) < l: return mistura(ergue(m-l), ergue(min(1, m+l)), (u-m+l)/(2*l))
+    return ergue(u)
+def cai(u): g = -88*min(1., (u/.62)**2)+(5*math.sin((u-.62)/.38*math.pi) if u > .62 else 0); q = em_pe(u); q.gira(g); b = q.im.getbbox(); return q.fecha(b[3]-q.o[1]-1)
+N = [('Idle', 24, parado, 0), ('Run', 24, lambda u: corre(u, CX, JO, ciclo((0, 2, 0, 9, 0, 2, 0, 9), u), giro=2.5), 0), ('Manca', 28, lambda u: corre(u, MX, MJ, alc=3, tipo='A', giro=2.), 0),
+     ('Jump', 8, lambda u: no_ar(u, True), 1), ('Fall', 8, lambda u: no_ar(u, False), 1), ('Base', 16, lambda u: golpe(58, u), 0), ('Take Hit', 10, leva, 1), ('Ajoelha', 12, agachado, 0),
+     ('Mao', 16, lambda u: braco(*chaves(u, [(0, -18, 84), (.5, -10, 40), (1, 8, 22)])), 1), ('Agarra', 20, lambda u: braco(8+13*math.sin(u*TAU), 20+4*math.sin(2*u*TAU)), 0), ('Sai', 41, sai, 1),
+     ('Rasteja', 40, rasteja, 0), ('Escora', 16, escora, 0), ('Ergue', 60, ergue2, 1), ('Lava', 36, lava, 0), ('Death', 22, cai, 1)]
+for nome, n, f, ate in N:                                    # ate=1: vai de ponta a ponta; 0: ciclo que fecha
+    for i in range(n): add(nome, lambda f=f, u=i/(n-1 if ate else n): f(u))
+for g in GRAUS: add('Golpe', lambda g=g: golpe(g))
+def limpa(im):
+    """pontos soltos, longe do corpo, saem"""
+    d = im.load(); visto = set()
+    for j in range(CH):
+        for i in range(CW):
+            if not d[i, j][3] or (i, j) in visto: continue
+            g = [(i, j)]; visto.add((i, j))
+            for a, b in g:
+                for e in ((a+X, b+Y) for X in (-1, 0, 1) for Y in (-1, 0, 1)):
+                    if 0 <= e[0] < CW and 0 <= e[1] < CH and e not in visto and d[e][3]: visto.add(e); g.append(e)
+            if len(g) < 45:
+                for e in g: d[e] = (0, 0, 0, 0)
+def faz(i):
+    im, m = FILA[i][1](); limpa(im); b = im.getbbox() or (0, 0, 1, 1); return im.crop(b), b, m
 def salva():
-    n = max(len(v) for v in A.values()); folha = Image.new('RGBA', (CW*n, CH*len(A))); D = {}
-    for l, (k, v) in enumerate(A.items()):
-        D[k] = {'l': l, 'q': [m for _, m in v]}
-        for i, (im, _) in enumerate(v): folha.paste(im, (i*CW, l*CH))
+    """folha compacta: cada quadro recortado e encaixado em prateleiras. r = [x, y, larg, alt, desvio x, desvio y]"""
+    from multiprocessing import Pool
+    with Pool(4) as p: Q = p.map(faz, range(len(FILA)), 8)
+    W = 2048; x = y = h = 0; lugar = {}
+    for i in sorted(range(len(Q)), key=lambda i: -Q[i][0].height):
+        w, a = Q[i][0].size
+        if x+w+1 > W: x = 0; y += h+1; h = 0
+        lugar[i] = (x, y); x += w+1; h = max(h, a)
+    folha = Image.new('RGBA', (W, y+h)); D = {}
+    for i, (im, b, m) in enumerate(Q):
+        folha.paste(im, lugar[i]); D.setdefault(FILA[i][0], {'q': []})['q'].append({**{k: [round(v*4)/4 for v in p] for k, p in m.items()}, 'r': [*lugar[i], *im.size, b[0]-PX, b[1]-PY]})
     p = folha.quantize(220, method=Image.Quantize.FASTOCTREE, dither=0); b = io.BytesIO(); p.save(b, 'PNG', optimize=True); (RAIZ/'assets/gerados/pajau2.png').write_bytes(b.getvalue())
-    (RAIZ/'jogo/js/pajau2-dados.js').write_text("// Gerado por ferramentas/gerar_pajau3.py. Não edite à mão.\n'use strict';\nconst PJ2={w:%d,h:%d,x:%d,y:%d,graus:%s,a:%s,src:'data:image/png;base64,%s'};\n" % (CW, CH, PX, PY, json.dumps(GRAUS), json.dumps(D, separators=(',', ':')), base64.b64encode(b.getvalue()).decode())); print(folha.size, len(b.getvalue())//1024, 'KB', {k: len(v) for k, v in A.items()})
+    (RAIZ/'jogo/js/pajau2-dados.js').write_text("// Gerado por ferramentas/gerar_pajau3.py. Não edite à mão.\n'use strict';\nconst PJ2={crava:%s,graus:%s,a:%s,src:'data:image/png;base64,%s'};\n" % (CRAVA, json.dumps(GRAUS), json.dumps(D, separators=(',', ':')), base64.b64encode(b.getvalue()).decode())); print(folha.size, len(b.getvalue())//1024, 'KB', len(Q), 'quadros')
 if __name__ == '__main__': salva()

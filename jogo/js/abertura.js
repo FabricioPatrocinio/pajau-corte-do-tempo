@@ -29,24 +29,22 @@ function passoAbertura(dt){const t=ab.t+=dt,A=ABRE,x=TUMULO,y=chao(x),F=ab.fase,
     if(Math.random()<dt*(6+ab.puxao*3))solta(pj.x+rand(-10,14),y-rand(8,12+ab.puxao*5),rand(-8,8),rand(-6,10),rand(.5,.9),barro,{g:360,s:2});if(ab.puxao>=PUXOES&&ab.forca<=.1)segueAbertura();}
   else if(F==='cai'){pj.x=lerp(x,SAI_EM,outCubic(t/.9));ab.fim=pj.x;ab.espera=0;uma('c1',.05,()=>{som2.lama(1.4);poeira(x+30,y,6);jorra(12,.6);fx.treme=4;vibra([0,.8,.5,.16]);});uma('c2',.9,()=>som2.folego(1.3));uma('c3',1.3,()=>fala('...AR.'));uma('c4',2.5,()=>som2.folego());if(t>A.cai){ab.puxa=0;segueAbertura();hist.trava=true;}}
   else if(F==='rasteja'){const quer=!!(teclas.KeyD||teclas.ArrowRight);if(quer)ab.espera=0;else ab.espera+=dt;const anda1=quer||ab.espera>14;               // sem ninguém no controle, ele vai sozinho
-    if(anda1||ab.puxa%1>.06){const a=ab.puxa;ab.puxa+=dt*.7;const k=ab.puxa%1;pj.x=Math.min(PARA_EM,pj.x+Math.max(0,puxada(ab.puxa)-puxada(a)));if(a%1<CRAVA/12&&k>=CRAVA/12){som2.lama(.55);vibra([0,.22,.3,.1]);for(let i=0;i<5;i++)solta(pj.x+34,y-1,rand(-22,14),rand(-46,-10),.45,barro,{g:300,s:i%2+1});if(((ab.gemido+=1)%4)===0)som2.folego(.8);}}
+    if(anda1||ab.puxa%1>.06){const a=ab.puxa;ab.puxa+=dt*.7;const k=ab.puxa%1;pj.x=Math.min(PARA_EM,pj.x+Math.max(0,puxada(ab.puxa)-puxada(a)));if(a%1<CRAVA&&k>=CRAVA){som2.lama(.55);vibra([0,.22,.3,.1]);for(let i=0;i<5;i++)solta(pj.x+34,y-1,rand(-22,14),rand(-46,-10),.45,barro,{g:300,s:i%2+1});if(((ab.gemido+=1)%4)===0)som2.folego(.8);}}
     uma('r1',4,()=>canta(7,11,1.3,.12));ab.fim=Math.max(ab.fim,pj.x);if(pj.x>=PARA_EM-.5)segueAbertura();}
   else if(F==='lava'){const molha=(id,q)=>uma(id,q,()=>{som2.gota();chiado(.5,.2,'bandpass',900,2600);ondaNaPoca(POCA_ABRE-6,1.3);vibra([0,.2,.4,.12]);for(let i=0;i<24;i++)solta(pj.x+rand(-4,18),peY()-rand(4,40),rand(-46,50),rand(-90,10),rand(.3,.8),i%3?['#fff0d8','#9fb4e0','#5f6fa8']:barro,{g:420,s:i%4?1:2});});     // a lama sai com a água
     uma('a1',.9,()=>{som2.gota();ondaNaPoca(POCA_ABRE-8,1);});uma('a2',1.7,()=>{som2.gota();ondaNaPoca(POCA_ABRE-4,.8);});uma('a3',2.3,()=>fala('ESSE ROSTO...'));uma('a4',3.4,()=>{sfx.pulso();hist.pontada=1.2;canta(7,11,1.2,.13);});
-    molha('b1',4);molha('b2',5);molha('b3',6);molha('b4',7);pj.lama=1-[4,5,6,7].reduce((s,q)=>s+smooth((t-q)/.8),0)/4;if(t>A.lava){ab.lavou=true;pj.lama=0;fechaAbertura();}}
+    molha('b1',4.2);molha('b2',5.4);molha('b3',6.6);molha('b4',7.8);pj.lama=1-[4.2,5.4,6.6,7.8].reduce((s,q)=>s+smooth((t-q)/.8),0)/4;if(t>A.lava){ab.lavou=true;pj.lama=0;fechaAbertura();}}
   else if(F==='aroma'){uma('o1',.2,()=>{sfx.vento();sopraCapim(x,200,5);});uma('o2',1.6,()=>{som2.folego(.7);fala('ESSE CHEIRO...');});uma('o3',3,()=>{canta(0,11,1,.16);sfx.vento();sopraCapim(x,240,7);});ab.voo=smooth((t-3)/3.2);uma('o4',6.2,()=>{aco(660,.03,2.6);vibra([0,.15,.5,.3]);const[a,b]=CABO_NO_CHAO();fx.ondas.push({x:a,y:b,r:54,l:.9,L:.9,c:'#ffe0a0',ach:1});for(let i=0;i<18;i++){const q=rand(TAU);solta(a,b,Math.cos(q)*rand(20,90),Math.sin(q)*rand(20,90),rand(.5,1.2),['#ffffff','#ffd27a','#a85a2a'],{a:.95});}});if(t>A.aroma)segueAbertura();}
   else if(F==='levanta'){uma('l1',.1,()=>som2.folego(.9));uma('l2',1.75,()=>{som2.lama(.9);vibra([0,.4,.4,.14]);poeira(pj.x+20,peY(),4);});uma('l3',2.5,()=>som2.folego(.6));if(t>A.levanta)fechaAbertura();}}
-// quanto o corpo já andou: só na segunda parte do ciclo, e exatamente o que a mão cravada fica para trás em cada quadro
-const CRAVA=5;
-function puxada(p){const m=i=>PJ2.a.Rasteja.q[i].m[0],u=clamp((p%1)*12-.5,CRAVA,11),i=Math.min(10,u|0),total=m(CRAVA)-m(11);return(p|0)*total+m(CRAVA)-lerp(m(i),m(i+1),u-i);}
-// levantar: demora com a mão no chão, falha uma vez, e só então sobe
-const SOBE=[0,.75,1.35,1.75,2.5,2.95,3.3,3.75,4.15,4.5];
-function quadroSobe(t){if(t>1.75&&t<2.15)return 1;let i=0;while(i<9&&t>=SOBE[i+1])i++;return i;}
-// lavar: cada mergulho das mãos (4, 5, 6 e 7 s) abaixa, molha e volta; no fim joga a cabeça para trás
-function quadroLava(t){if(t<3.6)return t%2.4<1.5?0:1;if(t<7.6){const u=(t-3.6)%1;return u<.16?1:u<.5?2:u<.72?3:0;}return t<7.9?4:5;}
-// qual quadro do corpo em cada parte
-function quadroAbertura(){const F=ab.fase,t=ab.t;if(F==='mao')return['Mao',t<1.5?0:t<2.1?1:Math.sin(t*5)>.2?2:3];if(F==='sai')return['Sai',clamp(ab.puxao-1,0,4)];if(F==='cai')return['Rasteja',t>1.6&&t<2.4?1:0];if(F==='rasteja')return['Rasteja',(ab.puxa%1)*12|0];
-  if(F==='lava')return t<8.8?['Lava',quadroLava(t)]:['Ergue',quadroSobe(t-8.8+.75)];if(F==='aroma')return t<1?['Rasteja',0]:['Escora',t*.9%2|0];if(F==='levanta')return['Ergue',quadroSobe(t)];return['Emerge',0];}
+// quanto o corpo já andou: só depois de cravar, e exatamente o que a mão cravada fica para trás em cada quadro
+const CRAVA=.42;                                            // o mesmo valor de gerar_pajau3.py
+function puxada(p){const Q=PJ2.a.Rasteja.q,n=Q.length,c=Math.ceil(CRAVA*n),m=i=>Q[i].m[0],u=clamp(p%1*n,c,n-1),i=Math.min(n-2,u|0),total=m(c)-m(n-1);return(p|0)*total+m(c)-lerp(m(i),m(i+1),u-i);}
+// qual pose em cada parte; o segundo número é o andamento, de 0 a 1 (ou voltas, nos ciclos)
+function quadroAbertura(){const F=ab.fase,t=ab.t;if(F==='mao')return t<2.2?['Mao',(t-1.15)/.9]:['Agarra',(t-2.2)/1.3];
+  if(F==='sai'){const n=PUXOES,k=ab.puxao?outCubic(clamp(ab.puxa/.7,0,1)):0;return['Sai',clamp((Math.max(0,ab.puxao-1)+k)/n-(ab.puxa>.7&&ab.puxao<n?.018*smooth((ab.puxa-.7)/.4):0),0,1)];}
+  if(F==='cai')return['Rasteja',.02*Math.sin(t*3)+.02];if(F==='rasteja')return['Rasteja',ab.puxa%1];
+  if(F==='aroma')return t<.5?['Rasteja',ab.puxa%1]:['Escora',t/2.6];if(F==='levanta')return['Ergue',t/(ABRE.levanta-.3)];
+  if(F==='lava')return t<3.5?['Lava',.03*Math.sin(t*1.6)+.03]:t<8.3?['Lava',(t-3.5)/1.2]:['Ergue',.3+.7*(t-8.3)/4.6];return['Emerge',0];}
 // câmera da cena: devolve [x do foco, largura da vista]
 function cameraAbertura(){if(hist.cena==='pega')return[ESPADA-6,hist.t<.2?320:LB];if(hist.cena!=='cova')return null;const F=ab.fase,t=ab.t;if(F==='preto'||F==='sol')return[TUMULO+lerp(130,24,smooth((t-2)/5.4)*(F==='sol'?1:0)),LB];
   if(F==='aroma')return[lerp(pj.x+20,ESPADA-22,smooth((t-3.4)/2.8)),320];if(F==='lava'&&t>8)return[pj.x+46,LB];if(F==='levanta')return[lerp(ESPADA-22,pj.x+30,smooth(t/2)),t>1.6?LB:320];return[pj.x+(F==='lava'?20:F==='aroma'?20:F==='mao'||F==='sai'?26:14),320];}
