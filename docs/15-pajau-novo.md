@@ -1,12 +1,12 @@
 # Pajau novo, cenário e barra de vida (no jogo desde 2026-12-19)
 
-O modelo 3D e os esboços feitos por código foram **reprovados**. O que vale é a folha de 8 poses que o usuário trouxe (gerada por IA): `assets/personagens/pajau2/referencia.png`. Nunca redesenhar o personagem do zero por código: recortar e animar a arte dele.
+O modelo 3D e os esboços feitos por código foram **reprovados**. O que vale é a prancha que o usuário escolheu (camisa rasgada, casaco em tiras, feita por IA): `assets/personagens/pajau3/referencia.png`. Nunca redesenhar o personagem do zero por código: recortar e animar a arte dele.
 
 ## Como funciona
 
 | Parte | Gerador | Jogo |
 |---|---|---|
-| Pajau | `ferramentas/gerar_pajau2.py` (recorta a folha e gira cada peça em volta da junta) | `pajau2-dados.js`, `heroi2.js` |
+| Pajau | `ferramentas/gerar_pajau3.py` (recorta a folha e gira cada peça em volta da junta) | `pajau2-dados.js`, `heroi2.js` |
 | Espada | desenhada em `fazLamina` (`heroi2.js`) | `LAMINA=88` em `efeitos.js` |
 | Cenário dos capítulos 1 e 2 | `ferramentas/gerar_cenario1.py` | `cenario1-dados.js`, `cenario1.js` |
 | Barra de vida e dos chefes | nenhum | `hud2.js` |
@@ -32,3 +32,9 @@ O modelo 3D e os esboços feitos por código foram **reprovados**. O que vale é
 - A folha do Pajau veio de IA: conferir se os termos da ferramenta usada permitem vender.
 - A Steam tem perguntas sobre uso de IA no conteúdo: conferir a regra vigente ao preencher e responder a verdade.
 - Escolher a licença do código. Tirar do texto do jogo e da loja nomes de outros jogos.
+
+## Aguardando escolha do usuário (2026-12-19)
+
+- Opções de cenário dos capítulos 2 a 5, com letras: `docs/conceitos/opcoes-cenario-1.png` e `opcoes-cenario-2.png`. Nada disso está no jogo. Packs, scripts e licenças (todas CC0) em `opcoes-arte/`, só nesta máquina, fora do Git.
+- Regra de cor: vida e sangue são roxos nos inimigos e vermelhos no Pajau. Tons em `ROXOS` (`sangue.js`), hoje no A.
+- Espada: comprida, fina, reta e escura, com raios leves (`fazLamina`). K solta rajada que cruza a tela; dois golpes matam inimigo comum.

@@ -1,4 +1,4 @@
-// Pajau novo, feito da folha de referência do usuário (ferramentas/gerar_pajau2.py), e a espada que surge do nada.
+// Pajau novo, feito da folha de referência do usuário (ferramentas/gerar_pajau3.py), e a espada que surge do nada.
 // Entra por cima do desenho antigo: escolheQuadro continua mandando; aqui só se troca o quadro, a âncora e a lâmina.
 'use strict';
 const imgPJ2=new Image();totalImg++;imgPJ2.onload=()=>prontos++;imgPJ2.src=PJ2.src;
@@ -60,9 +60,9 @@ desenhaHeroi=function(cx){passoPostura();const x=pj.x-cx,y=chao(pj.x)-pj.z,k=pj.
   const r=laminaAgora(),viva=r&&r.L>LAMINA*.3,m=ancora('m'),[a,q]=quadro2(pj.anim,pj.q,viva?r.e:null),al=g.globalAlpha;
   if(pj.contra>0)luz(x,y-26,30,'#5cc8ff',.5+.3*Math.sin(amb.t*30));if(pj.est==='defesa'&&pj.t<DUELO.perfeita)luz(m[0]-cx,m[1]-14,26,'#ff8fd0',.8);
   const buraco=pj.est==='cova'&&pj.z<0;if(buraco){g.save();g.beginPath();g.rect(x-60,-TOPO,120,chao(pj.x)+TOPO-1);g.clip();}
-  let ang=0;if(r){ang=pj.f>0?r.e:Math.PI-r.e;some2.k=some2.t<.02||some2.viva?Math.min(1,some2.k+dt/.05):.35;some2.viva=true;const cabe=(chao(pj.x)+5-m[1])/LAMINA;if(Math.sin(ang)>cabe){const b=Math.asin(clamp(cabe,-1,1));ang=Math.cos(ang)<0?Math.PI-b:b;}      /* a ponta risca o chão em vez de sumir nele */if(viva)Object.assign(some2,{t:0,x:m[0],y:m[1],a:ang});}else{some2.viva=false;}
+  let ang=0;if(r){ang=pj.f>0?r.e:Math.PI-r.e;some2.k=some2.t<.02||some2.viva?Math.min(1,some2.k+dt/.05):.35;some2.viva=true;const cabe=(chao(pj.x)+5-m[1])/LAMINA;if(Math.sin(ang)>cabe){const b=Math.asin(clamp(cabe,-1,1));ang=Math.cos(ang)<0?Math.PI-b:b;}      /* a ponta risca o chão em vez de sumir nele */if(viva)Object.assign(some2,{t:0,x:m[0]-pj.x,y:m[1]-peY(),a:ang});}else{some2.viva=false;}
   const espada=()=>{g.save();g.beginPath();g.rect(-9,-TOPO5-400,W+18,TOPO5+400+chao(pj.x)+4);g.clip();
-    if(viva)lamina(m[0]-cx-Math.cos(ang)*2.5,m[1]-Math.sin(ang)*2.5+1.5,ang,Math.min(r.L,LAMINA*some2.k));else if(some2.t<.24&&!ultAtiva())lamina(some2.x-cx,some2.y,some2.a,LAMINA*(1-some2.t/.24)*.95);g.restore();};
+    if(viva)lamina(m[0]-cx-Math.cos(ang)*2.5,m[1]-Math.sin(ang)*2.5+1.5,ang,Math.min(r.L,LAMINA*some2.k));else if(some2.t<.24&&!ultAtiva())lamina(some2.x+pj.x-cx,some2.y+peY(),some2.a,LAMINA*(1-some2.t/.24)*.95);g.restore();};
   const tras=true;                                       // a espada passa por trás da mão, que fecha em volta do cabo
   if(tras)espada();
   if(temPano())desenhaPanos(cx,'dela');g.globalAlpha=al;
