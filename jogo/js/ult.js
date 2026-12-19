@@ -38,9 +38,9 @@ function desenhaUlt(cx){if(!ultAtiva())return;desenhaAto(cx);const[mx,my]=ancora
   if(['corte','pausa'].includes(ult.fase)&&ult.cortes.length){const c=ult.cortes[0],o=ancora('o'),h=desenhaBraco(o[0]-cx,o[1],o[0]-cx+Math.cos(c.a)*17,o[1]+Math.sin(c.a)*17);riscoFino(c.x-cx,c.y,c.a,c.t*c.k,2.6,'#ffffff','#1c0f3a');lamina(h[0],h[1],c.a,LAMINA);}
   else if(ult.fase==='chuva')desenhaGuardando(cx);}
 // Fecha a ult: a tela inteira se parte ao longo da mira e volta.
-const[cvR,qR]=novo(LB*2,AB*2);
+const[cvR,qR]=novo(LB*2*DP,AB*2*DP);
 function desenhaRacha(cx,cy=0){if(ult.racha<=0)return;const k=ult.racha/ult.parte,n=ult.nivel,a=LUNA.ang*ult.dir*(n===3?1.6:1),c=Math.cos(a),s=Math.sin(a),px=astro.x-cx,py=-cy+chao(astro.x)-LUNA.alto,L=800,v=(k>.8?(1-k)/.2:Math.pow(k/.8,2))*[6,7,15,20][n-1];      // abre de uma vez, fecha devagar
-  qR.clearRect(0,0,LB*2,AB*2);qR.drawImage(buf,0,0);R(g,0,0,W,H,'#07030f');const d=n===3?[-L,-104,-58,-22,16,62,108,L]:[-L,0,L];
-  for(let j=0;j<d.length-1;j++){const l=j%2?1:-1,d0=d[j],d1=d[j+1];g.save();g.beginPath();[[-L,d0],[L,d0],[L,d1],[-L,d1]].forEach(([u,w],i)=>g[i?'lineTo':'moveTo'](px+c*u-s*w,py+s*u+c*w));g.closePath();g.clip();g.drawImage(cvR,Math.round(c*l*v-s*l*v*(n===3?.1:.5)),Math.round(s*l*v+c*l*v*(n===3?.1:.5)));g.restore();}
+  qR.clearRect(0,0,LB*2*DP,AB*2*DP);qR.drawImage(buf,0,0);R(g,0,0,W,H,'#07030f');const d=n===3?[-L,-104,-58,-22,16,62,108,L]:[-L,0,L];
+  for(let j=0;j<d.length-1;j++){const l=j%2?1:-1,d0=d[j],d1=d[j+1];g.save();g.beginPath();[[-L,d0],[L,d0],[L,d1],[-L,d1]].forEach(([u,w],i)=>g[i?'lineTo':'moveTo'](px+c*u-s*w,py+s*u+c*w));g.closePath();g.clip();g.drawImage(cvR,Math.round(c*l*v-s*l*v*(n===3?.1:.5)),Math.round(s*l*v+c*l*v*(n===3?.1:.5)),LB*2,AB*2);g.restore();}
   for(const w of d)if(Math.abs(w)<L)riscoFino(px-s*w,py+c*w,a,520,(n===3?1:2)+k*3,'#ffffff','#8f7dff');}
 aoApertar.push(c=>{if(c==='KeyR'&&jogo.comecou)carregaUlt();});aoSoltar.push(c=>{if(c==='KeyR')soltaUlt();});

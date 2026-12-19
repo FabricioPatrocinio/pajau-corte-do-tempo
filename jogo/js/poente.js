@@ -57,7 +57,7 @@ function ondaNaPoca(x,f=1){ondas2.push({x,t:0,f});}
 function passoPocas(dt){for(let i=ondas2.length-1;i>=0;i--)if((ondas2[i].t+=dt)>2.2)ondas2.splice(i,1);if(clima.chuva>.15&&hist.cap===1)for(const p of POCAS)if(Math.abs(p[0]-cam.x-W/2)<W&&Math.random()<dt*7*clima.chuva)ondaNaPoca(p[0]+rand(-.8,.8)*p[1],.35);
   if(apoiado()&&Math.abs(pj.vx)>20)for(const p of POCAS)if(Math.abs(pj.x-p[0])<p[1]&&Math.random()<dt*9){ondaNaPoca(pj.x,.7);solta(pj.x,chao(pj.x),rand(-40,40),rand(-70,-30),.3,['#ffffff','#9fb4e0'],{g:380});}}
 function desenhaPocas(cx,cy){if(hist.cap!==1)return;const t=amb.t;for(const[px,rx,h]of POCAS){const x0=Math.round(px-cx);if(x0+rx<-4||x0-rx>W+4)continue;const y0=Math.round(chao(px))+3+cy,L=rx*2+24,E=1.45,alt=Math.ceil(h*E)+4;if(y0>H||y0-alt<1-alt)continue;
-    qP.clearRect(0,0,120,140);qP.drawImage(buf,x0-rx-12,y0-3-alt,L,alt,0,0,L,alt);
+    qP.clearRect(0,0,120,140);qP.drawImage(buf,(x0-rx-12)*DP,(y0-3-alt)*DP,L*DP,alt*DP,0,0,L,alt);
     for(let j=0;j<h;j++){const u=(j+.5)/h*2-1,w=Math.round(rx*Math.sqrt(1-u*u)*(1+(acaso(j+px)-.5)*.1));if(w<1)continue;let d=Math.sin(t*1.3+j*.45)*.8;for(const o of ondas2){const r=o.t*30;if(Math.abs(o.x-px)<rx+8)d+=Math.sin((r-j*2.2)*.5)*2*o.f*Math.exp(-o.t*1.6);}
       R(g,x0-w-1,y0+j,w*2+2,1,'#1b1017');g.drawImage(cvP,12+rx-w+Math.round(d),Math.max(0,alt-1-j*E|0),w*2,1,x0-w,y0+j,w*2,1);g.globalAlpha=.1+.16*j/h;R(g,x0-w,y0+j,w*2,1,poente.k>.3?'#3a1430':'#101030');g.globalAlpha=1;}
     const brilho=poente.k>.3?'#ffe2a6':'#b9c4ff';for(let i=0;i<7;i++){const j=2+(i*5)%(h-3),a=Math.sin(t*1.1+i*2.3);if(a>.25){g.globalAlpha=(a-.25)*.8;const w=rx*Math.sqrt(1-((j+.5)/h*2-1)**2)*.8;R(g,x0+(acaso(i+px)*2-1)*w,y0+j,3+a*5,1,brilho);}}

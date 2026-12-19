@@ -25,7 +25,7 @@ function desenhaArco(o,cx){const k=1-o.l/o.L,cab=outCubic(k/.42),cau=smooth((k-.
     const z=d/e+(1-q)*.3,w=z;if(w>1.12)continue;g.fillStyle=o.cor[w<.3?0:w<.56?1:w<.84?2:3];g.fillRect(bx+x*o.f,by+y,1,1);}}
 // Espada do Pajau: lâmina negra e fina, só o fio brilha; veio violeta, guarda pequena de aço. Sem ouro: o único enfeite é o pano dela.
 // sombra=true desenha a lâmina simples dos inimigos.
-const LAMINA=48;                                  // comprimento da lâmina na mão; a bainha (BAINHA, em desenhar_pajau.py) acompanha
+const LAMINA=88;                                  // comprimento da lâmina na mão; a bainha (BAINHA, em desenhar_pajau.py) acompanha
 function lamina(x,y,a,L,al=1,sombra=false){const c=Math.cos(a),s=Math.sin(a),nx=-s,ny=c,lado=c<0?-1:1;if(L<3)return;g.globalAlpha=al;
   const P=(i,o,cor,l=1)=>R(g,x+c*i+nx*o*lado,y+s*i+ny*o*lado,l,l,cor),curva=i=>-Math.sin(i/L*Math.PI*.9)*L*.05;
   if(sombra){for(let i=0;i<=L;i++){const v=curva(i);P(i,v+1.5,'#1c162d');P(i,v+.5,'#6b5a9c');P(i,v-.5,'#b98af0');}for(let i=-3;i<=3;i++)P(1,i,'#6b5a9c');g.globalAlpha=1;return;}

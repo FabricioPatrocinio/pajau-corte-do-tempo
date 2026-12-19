@@ -3,11 +3,11 @@
 const pj={x:110,z:0,vx:0,vz:0,f:1,hp:6,hpMax:6,est:'livre',t:0,anim:'Idle',q:0,clk:0,passo:0,combo:-1,janela:0,bateu:false,imune:0,esfria:0,arEsq:true,cabelo:[],tEco:0,piso:null,desce:0,guarda:4,gEspera:0,contra:0};
 // prep → ativo → rec, em segundos. arco: ver efeitos.js. Encadeia a partir de "liga".
 const GOLPES=[
-  {nome:'saque',prep:.07,ativo:.1,rec:.17,liga:.2,q:[['Attack1',3],['Attack1',4],['Attack1',5]],avanca:120,alc:64,dano:1,kb:70,ang:-.75,forca:1,a:{dx:6,dy:-25,rx:60,ry:38,rot:-.3,a0:1.15,a1:-2.2,e:.4,L:.23}},
-  {nome:'descida',prep:.06,ativo:.1,rec:.17,liga:.19,q:[['Attack2',1],['Attack2',4],['Attack2',5]],avanca:130,alc:66,dano:1,kb:80,ang:.7,forca:1,a:{dx:8,dy:-27,rx:60,ry:42,rot:.28,a0:-2.5,a1:.8,e:.42,L:.23}},
-  {nome:'ceifa',prep:.07,ativo:.1,rec:.18,liga:.22,q:[['Attack1',3],['Attack1',4],['Attack1',5]],avanca:170,alc:76,dano:1,kb:100,ang:-.08,forca:1.4,a:{dx:8,dy:-23,rx:72,ry:17,rot:-.1,a0:2.7,a1:-1.5,e:.62,L:.25}},
-  {nome:'racha-chão',prep:.17,ativo:.12,rec:.3,liga:.5,q:[['Attack2',0],['Attack2',4],['Attack2',5]],avanca:210,alc:84,dano:2,kb:210,ang:1.15,forca:2.4,final:true,a:{dx:12,dy:-30,rx:74,ry:60,rot:.1,a0:-2.8,a1:.78,e:.36,L:.32}}];
-const AEREO={nome:'meia-lua',prep:.04,ativo:.12,rec:.12,liga:9,q:[['Attack2',1],['Attack2',4],['Attack2',5]],avanca:40,alc:60,dano:1,kb:60,ang:.5,forca:1.2,ar:true,a:{dx:4,dy:-24,rx:56,ry:52,rot:.2,a0:-2.6,a1:1.6,e:.34,L:.24}};
+  {nome:'saque',prep:.07,ativo:.1,rec:.17,liga:.2,q:[['Attack1',3],['Attack1',4],['Attack1',5]],avanca:120,alc:88,dano:1,kb:70,ang:-.75,forca:1,a:{dx:6,dy:-25,rx:87,ry:51,rot:-.3,a0:1.15,a1:-2.2,e:.4,L:.23}},
+  {nome:'descida',prep:.06,ativo:.1,rec:.17,liga:.19,q:[['Attack2',1],['Attack2',4],['Attack2',5]],avanca:130,alc:90,dano:1,kb:80,ang:.7,forca:1,a:{dx:8,dy:-27,rx:87,ry:56,rot:.28,a0:-2.5,a1:.8,e:.42,L:.23}},
+  {nome:'ceifa',prep:.07,ativo:.1,rec:.18,liga:.22,q:[['Attack1',3],['Attack1',4],['Attack1',5]],avanca:170,alc:100,dano:1,kb:100,ang:-.08,forca:1.4,a:{dx:8,dy:-23,rx:104,ry:22,rot:-.1,a0:2.7,a1:-1.5,e:.62,L:.25}},
+  {nome:'racha-chão',prep:.17,ativo:.12,rec:.3,liga:.5,q:[['Attack2',0],['Attack2',4],['Attack2',5]],avanca:210,alc:108,dano:2,kb:210,ang:1.15,forca:2.4,final:true,a:{dx:12,dy:-30,rx:107,ry:81,rot:.1,a0:-2.8,a1:.78,e:.36,L:.32}}];
+const AEREO={nome:'meia-lua',prep:.04,ativo:.12,rec:.12,liga:9,q:[['Attack2',1],['Attack2',4],['Attack2',5]],avanca:40,alc:84,dano:1,kb:60,ang:.5,forca:1.2,ar:true,a:{dx:4,dy:-24,rx:81,ry:70,rot:.2,a0:-2.6,a1:1.6,e:.34,L:.24}};
 // Teleporte: some, cruza dist em dur segundos sem ser tocado e reaparece. espera = recarga.
 // Para cima: surge sobre o inimigo mais perto e paira. Para trás: recua sem tirar os olhos dele.
 const TELE={dist:104,dur:.12,espera:.45,imune:.27,sobe:92,acima:16,paira:.42,caca:185,recuo:78,teto:300};

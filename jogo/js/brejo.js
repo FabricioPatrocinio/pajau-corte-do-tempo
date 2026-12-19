@@ -100,7 +100,7 @@ function passoBrejo(dt){if(hist.cap!==3)return;const t=amb.t;for(let i=ondas3.le
   if(Math.random()<dt*2){const a=AGUAS[Math.random()*4|0];ondaNaAgua(rand(a.a,a.b),.3);}
   passoSomDagua(dt);}
 const GOTA=['#ffffff','#d4f5ee','#8fd0c8'];
-function desenhaAguas3(cx,cy){if(hist.cap!==3)return;const t=amb.t;for(const w of AGUAS){if(w.b<cx-60||w.a>cx+W+60)continue;const y0=w.n+cy,h=H-y0;if(h<=0||y0<8)continue;const E=1.25,alt=Math.min(y0,Math.ceil(h*E)+2,420);qA.clearRect(0,0,W,alt);qA.drawImage(buf,0,y0-alt,W,alt,0,0,W,alt);
+function desenhaAguas3(cx,cy){if(hist.cap!==3)return;const t=amb.t;for(const w of AGUAS){if(w.b<cx-60||w.a>cx+W+60)continue;const y0=w.n+cy,h=H-y0;if(h<=0||y0<8)continue;const E=1.25,alt=Math.min(y0,Math.ceil(h*E)+2,420);qA.clearRect(0,0,W,alt);qA.drawImage(buf,0,(y0-alt)*DP,W*DP,alt*DP,0,0,W,alt);
     const pal=1-brejo.luz;for(let j=0;j<h;j++){const abre=Math.pow(j,1.12)*.9,a=Math.round(w.a-cx-abre+Math.sin(j*.7+w.a)*3),b=Math.round(w.b-cx+abre+Math.sin(j*.6+w.b)*3),x0=Math.max(0,a),x1=Math.min(W,b);if(x1<=x0)continue;const u=j/Math.max(52,h);let d=Math.sin(t*1.5+j*.5)*(.7+j*.05)+Math.sin(t*.8-j*.23)*.9;
       g.globalAlpha=.3;R(g,x0,y0+j,x1-x0,1,pal>.5?'#3d6670':'#3fa598');g.globalAlpha=lerp(.66,.3,u);const s=Math.round(d),sx=clamp(x0+s,0,W-1),l=Math.min(x1-x0,W-sx);const sy=alt-1-Math.round(j*E);if(sy>=0)g.drawImage(cvA,sx,sy,l,1,x0,y0+j,l,1);
       if(a>=0&&a<W){g.globalAlpha=.5;R(g,a,y0+j,3,1,'#f4ffe9');}if(b>0&&b<=W){g.globalAlpha=.5;R(g,b-3,y0+j,3,1,'#f4ffe9');}}

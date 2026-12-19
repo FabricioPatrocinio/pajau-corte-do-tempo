@@ -5,8 +5,9 @@ const CAP3=8840,CAP4=12440,CAP5=16100,capDe=x=>x<=CAP1?1:x<CAP3?2:x<CAP4?3:x<CAP
 const CHAO=218,CAP1=4150,MUNDO=8700,TOPO=270,TOPO5=560,TX=CAP1-82;   // TOPO = céu extra para escalar, TOPO5 = o da cidade, com prédio alto; TX = túnel
 // 1080p = escala 4 exata
 const tela=document.getElementById('jogo'),saida=tela.getContext('2d',{alpha:false});
-const buf=document.createElement('canvas');buf.width=W;buf.height=H;
-const G=buf.getContext('2d',{alpha:false});G.imageSmoothingEnabled=false;
+const buf=document.createElement('canvas');const DP=2;                                                // pontos por unidade do mundo: o Pajau novo tem o dobro de detalhe
+function medeBuf(){buf.width=W*DP;buf.height=H*DP;G.setTransform(DP,0,0,DP,0,0);G.imageSmoothingEnabled=false;}
+const G=buf.getContext('2d',{alpha:false});medeBuf();
 let g=G;                                                   // g = onde se desenha agora: mundo, céu ou HUD
 
 const margem={a:0,b:CAP1};                                // trecho do mundo que o capítulo atual usa
@@ -36,7 +37,7 @@ function ruido(s,px=1e9){const t=new Float32Array(4096),r=semente(s);for(let i=0
   return(x,y)=>{const i=Math.floor(x),j=Math.floor(y),a=smooth(x-i),b=smooth(y-j);return lerp(lerp(v(i,j),v(i+1,j),a),lerp(v(i,j+1),v(i+1,j+1),a),b);};}
 
 // ---------- tela: amplia em escala inteira e só depois encaixa, para o pixel ficar uniforme ----------
-function ajusta(){const dpr=window.devicePixelRatio||1,e=Math.min(innerWidth/LB,innerHeight/AB),k=Math.max(1,Math.ceil(e*dpr-.01));
+function ajusta(){const dpr=window.devicePixelRatio||1,e=Math.min(innerWidth/LB,innerHeight/AB),k=DP*Math.max(1,Math.ceil(e*dpr/DP-.01));
   tela.width=LB*k;tela.height=AB*k;tela.style.width=Math.floor(LB*e)+'px';tela.style.height=Math.floor(AB*e)+'px';saida.imageSmoothingEnabled=false;}
 addEventListener('resize',ajusta);ajusta();
 
