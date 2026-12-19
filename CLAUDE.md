@@ -2,6 +2,14 @@
 
 Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistema que pretende alterar. Este arquivo resume o estado mais recente; os documentos em `docs/` são a referência detalhada.
 
+## Como trabalhar (combinado com o usuário em 2026-12-19, para gastar menos tokens)
+
+1. **Esboço antes de construir.** Chefe, cenário ou personagem novo: primeiro uma imagem parada na cena real (`ferramentas/esbocos/`). Só animar e programar a luta depois do "pode".
+2. **Olhar para trás antes de entregar.** Conferir a foto contra o pedido e contra as regras deste arquivo. Se parecer preguiçoso, genérico ou desconexo, refazer antes de mostrar.
+3. **Reaproveitar** peças do jogo antes de criar outras. Nada desconexo só porque é bonito.
+4. O usuário escreve mensagens simples, sem comando pronto. Entender a intenção, perguntar só o que muda o resultado.
+5. Uma conversa nova por capítulo ou tema: o contexto fica aqui e em `docs/`.
+
 ## Estado agora
 
 - **A versão jogável atual é `jogo/index.html`.** Leia `docs/12-jogo-base.md`: mapa dos arquivos, decisões, como testar e próximos passos. Evolua essa base.
@@ -9,9 +17,9 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - Controles: J = combo, K = saques (iaidô), L ou Shift = teleporte, Q = defesa, S = descer, R = ult; mouse opcional. Detalhes em `docs/12-jogo-base.md`.
 - **100% teclado e 100% controle** (pedido do usuário): toda ação e todo menu precisam funcionar nos dois, sem mouse. Menus em `jogo/js/menu.js`; Start ou Esc pausa. No online futuro não haverá pausa (`jogo.online`).
 - **Capítulo 2 pronto** (`cap2.js`, `penitentes.js`, `progresso.js`): estrada, capela e vigília. Leia "Capítulo 2 e mundo único" em `docs/12-jogo-base.md` antes de mexer em limites ou salvamento.
-- **Chefe do capítulo 2 pronto** (`cabriola.js`): Cabriola, chupa-cabra misturado com a Cabra Cabriola. Vem depois da terceira onda. Leia "Chefe do capítulo 2" em `docs/12-jogo-base.md`. Aguarda retorno. Chefe novo se registra em `CHEFOES`.
+- **Chefe do capítulo 2 pronto** (`cabriola.js`): Cabriola, chupa-cabra misturado com a Cabra Cabriola. Vem depois da terceira onda. Leia "Chefe do capítulo 2" em `docs/12-jogo-base.md`. Vai ser redesenhada (esboço em `docs/imagens/esboco-cabriola.png`). Chefe novo se registra em `CHEFOES`.
 - **Capítulo 3 pronto** (`brejo.js`, `cap3.js`, `arqueiro.js`): brejo, cachoeira, Serafim e cidade. Leia "Capítulo 3" em `docs/12-jogo-base.md`. Aguarda retorno do usuário.
-- **Capítulo 4 pronto** (`estrada.js`, `cap4.js`, `fardo.js`): atalho, cães e Bento com fome, estrada parada, ponte e o Fardo, gigante escalável. Leia "Capítulo 4" em `docs/12-jogo-base.md`. Aguarda retorno; o nome Bento e a ligação dele com o casamento são proposta.
+- **Capítulo 4 pronto** (`estrada.js`, `cap4.js`, `fardo.js`): atalho, cães e Rafael com fome, estrada parada, ponte e o Fardo, gigante escalável. Leia "Capítulo 4" em `docs/12-jogo-base.md`. O Fardo vai ser redesenhado (esboço em `docs/imagens/esboco-fardo.png`).
 - **Som inspirado em Shadow of the Colossus** (usuário, 2026-12-18): caminho quase em silêncio, orquestra só no chefe, música que vira quando o jogador abre a guarda, morte triste. Regras e código em "Trilha dos gigantes" (`colosso.js`). Só o clima, nunca citar melodia.
 - **Escala real:** 1 m = 29 px (`METRO` em `jogo/js/construcoes.js`). Toda construção, árvore ou objeto novo segue essa régua.
 - Um commit por implementação, documentado, para poder regredir.
@@ -24,10 +32,12 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - **Abertura ao pôr do sol** (cena do usuário, `abertura.js` + `poente.js`): lenta, melódica, o jogador arrasta o Pajau. Não encurtar. Pular pede dois toques. O céu dourado é só dela; vermelho-sangue continua reservado.
 - **Chefes são pesados, lentos e cinematográficos** (pedido do usuário): use `jogo/js/peso.js` em todo chefe novo. O usuário gostou muito da vibração; manter e caprichar.
 - **História pé no chão:** demônios iniciaram o fim do mundo e pouco se sabe. Capítulos se ligam por névoa (`bruma.js`), nunca por portal.
-- **Morte de chefe é execução com interrogatório** (`juizo.js`): espadas negras o prendem no ar, ele mente, Pajau vai embora e elas terminam. Todo chefe novo precisa de falas em `INTERROGA` e `SUPLICA`.
+- **Morte de chefe é execução** (`juizo.js`): espadas negras o prendem no ar, Pajau vai embora e elas terminam. **Interrogatório só no Luzeiro** (usuário, 2026-12-19, achou repetitivo); cada outro chefe termina do seu jeito. Chefe novo precisa de `INTERROGA` e `SUPLICA`, que podem ser `[]`.
+- **Sem estereótipo nordestino** (usuário, 2026-12-19): o Nordeste fica no cenário, nunca em nome ou jeito de falar. A cidade grande fica a 120 km; antes dela, casas afastadas.
+- **Não repetir a moça** nas falas. Como o Pajau morreu é segredo, está em `docs/13-historia.md`.
 - **Símbolos proibidos (usuário):** nada de pentagrama, estrela de Davi ou símbolo religioso/esotérico no poder do Pajau; ele não acredita nos falsos mestres.
 - **Pajau ficou três semanas enterrado** (usuário, 2026-12-18): magro, desnutrido e tomado de ódio; quem o conheceu diz que era um bom rapaz. A fumaça tapou o sol no dia seguinte ao enterro (DIA 1 dos relatos). Não existe mais o mistério dos "três dias".
-- **O sol quase nunca aparece** (usuário, 2026-12-18): céu coberto de fumaça e cinza. Só há duas frestas, a abertura e o buritizal do capítulo 3. Nada de "a noite venceu", "amanheceu" ou contar noites. Quantidade por céu em `FUMACA` (`fumaca.js`); céu novo precisa de um valor lá.
+- **O sol quase nunca aparece** (usuário, 2026-12-18): céu coberto de fumaça e cinza. Só há duas frestas, a abertura e o pé da serra do capítulo 3. Nada de "a noite venceu", "amanheceu" ou contar noites. Quantidade por céu em `FUMACA` (`fumaca.js`); céu novo precisa de um valor lá.
 - **Falas (usuário, 2026-12-18):** poucas, pé no chão, português simples, sem linguajar inventado; a pessoa precisa acompanhar. Monstros e anjos caídos não falam da mulher. Cada fase tem um chefe diferente. Leia "Como escrever as falas" e "A linha da história" em `docs/13-historia.md` antes de escrever qualquer legenda.
 - **Corte final (usuário, 2026-12-18, `bainha.js`):** K ou triângulo com monstro ferido. Corte com eles vivos, espada entrando devagar, e o clique da bainha os parte. Guardar a espada nunca é gesto solto. Aguarda retorno.
 - **"Descansa. Tu também."** é a frase principal do Pajau: matar a besta é livrá-la do tormento. É o único "tu" do jogo.
@@ -62,7 +72,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 1. Pedir ao usuário para jogar `jogo/index.html` e colher feedback de ritmo, peso, dificuldade e ult.
 2. Ajustar pelas tabelas `GOLPES` e `TIPOS`, sem mudar controles ou níveis da ult sem registrar a decisão.
    Novidades que aguardam retorno (2026-12-18): abertura ao pôr do sol, R de um corte só, menus e pausa, mata em chamas (`mata.js`).
-3. O primeiro boss (Luzeiro, `jogo/js/chefe.js`) está pronto; falta retorno sobre dificuldade. O capítulo 2 também aguarda retorno, principalmente a vigília. O capítulo 3 e o Serafim também aguardam retorno. Fatia seguinte: capítulo 5, o destino da estrada (perguntar ao usuário qual é) e as primeiras máquinas.
+3. O primeiro boss (Luzeiro, `jogo/js/chefe.js`) está pronto; falta retorno sobre dificuldade. O capítulo 2 também aguarda retorno, principalmente a vigília. O capítulo 3 e o Serafim também aguardam retorno. Fatia seguinte: Cabriola e Fardo novos, se os esboços forem aprovados; depois o capítulo 5, entrada na cidade grande, com as primeiras máquinas.
 4. Seguir a lista de próximos passos de `docs/12-jogo-base.md`, uma fatia por vez.
 
 ## Direção do projeto e colaboração

@@ -43,18 +43,18 @@ Pedido do usuário: chamas intensas e coisas que caem **sobre ele ou sobre os in
 | `chefe.js` | Luzeiro: queda, luta, morte, cratera | `QUEDA` (tempos da cena), `GL` (golpes), `POSE` |
 | `penitentes.js` | bestas do capítulo 2: penitente e carpideira, e os lamentos | `TIPOS.penitente`, `TIPOS.carpideira`, `aparaPorta()` |
 | `cap2.js` | capítulo 2: mapa, capela, vigília, cenas finais | `ONDAS`, `C2`, `MARCOS`, `bateNaPorta()` |
-| `brejo.js` | cenário do capítulo 3: brejo, buritis, cachoeira, reflexo, som de água | `C3` (posições), `AGUAS`, `DEGRAUS` |
+| `brejo.js` | cenário do capítulo 3: serra, mata, cachoeira em véu, reflexo, som de água | `C3` (posições), `AGUAS`, `DEGRAUS` |
 | `cap3.js` | capítulo 3: povo, banho, pano branco, estrada, cidade | `POVO`, `passoCenas3()`, `MARCOS3` |
 | `cabriola.js` | Cabriola, chefe do capítulo 2: cena da voz, luta, vultos, música | `CB` (língua, vozes, abertura), `EC` (tempos da cena), `CHAMA` |
 | `estrada.js` | cenário do capítulo 4: torre, pinguela, ponto de ônibus, carros, ponte, céu de enxofre | `C4` (posições), `FILA` (carros), `carro()` |
-| `cap4.js` | capítulo 4: comida, cães, Bento, feixe de luz, fim | `ACHADOS`, `BICHOS`, `BOCAS`, `divide()`, `MARCOS4` |
+| `cap4.js` | capítulo 4: comida, cães, Rafael, feixe de luz, fim | `ACHADOS`, `BICHOS`, `BOCAS`, `divide()`, `MARCOS4` |
 | `fardo.js` | Fardo, chefe do capítulo 4: entrada, luta, subida pelo braço, música | `FD` (tempos e alcance), `DF` (entrada), `GL.soco/varre/carro` |
 | `arqueiro.js` | Serafim, o arqueiro vendado: descida, flechas, luta | `SF` (ritmo, abertura, fuga), `DS` (tempos da cena) |
 | `colosso.js` | trilha dos gigantes: caçada, virada, lamento, vazio | `COLOSSO` (tempos), `VIRADA`, `LAMENTO` |
 | `progresso.js` | salvamento, nota do capítulo, menu do título | `resultado()`, `CHAVE` |
 | `menu.js` | título, pausa, controles, fim de capítulo | `TELAS`, `ONDE` |
 | `abertura.js` | nascimento de Pajau: fases, câmera, lama, mãos, corvos, aroma | `ABRE`, `ORDEM` |
-| `poente.js` | pôr do sol, contraluz, sombras compridas e **poças com reflexo** (servem em qualquer fase) | `SOL`, `POCAS`, `poente.k` |
+| `poente.js` | pôr do sol, contraluz, sombras compridas e **poças com reflexo** (servem em qualquer fase) | `SOL`, `POCAS`, `poente.k`, `fazCampo()` |
 | `mata.js` | mata em chamas (cap. 2, x 5560 a 6820): troncos que caem, árvore que tomba | `MATA`, `ARDE`, `RASTEIRO` |
 | `corrente.js` | Corrente do Instante: matar em cadeia | `CORR` (tempos e janela) |
 | `cratera.js` | borda em fogo da arena do Luzeiro e aura rosa | `fazCratera()`, `aura(seg, força)` |
@@ -279,15 +279,24 @@ Código em `juizo.js`; todo chefe novo reutiliza.
 
 Pedido do usuário: ele vai a pé até a estrada, longe, cortando caminho; acha um conhecido faminto que não o reconhece; cães famintos para alimentar; desejar boa sorte e seguir; pontes; um chefe diferente; o destino fica para o próximo capítulo.
 
-- **Ordem:** mato com torre de alta tensão (dá para subir), cão caramelo, riacho seco com pinguela, cadela com filhote, ponto de ônibus com o Bento, estrada parada, ponte, Fardo, feixe de luz, névoa. Nenhum carro anda.
-- **Comida:** quatro porções (`ACHADOS`) e três bocas (`BOCAS`). Sobra uma. S ou para baixo divide. Ninguém é obrigado a dividir, e nada trava. Alimentar a cadela rende um amuleto; o caramelo passa a seguir Pajau e para antes da ponte, com medo; o Bento conta da noiva e, depois do chefe, toca violão de longe (tema dela).
-- **Perto do Bento ele não saca** (`hist.paz`), como no capítulo 3.
+- **Ordem:** mato com torre de alta tensão (dá para subir), cão caramelo, riacho seco com pinguela, cadela com filhote, ponto de ônibus com o Rafael, estrada parada, ponte, Fardo, feixe de luz, névoa. Nenhum carro anda.
+- **Comida:** quatro porções (`ACHADOS`) e três bocas (`BOCAS`). Sobra uma. S ou para baixo divide. Ninguém é obrigado a dividir, e nada trava. Alimentar a cadela rende um amuleto; o caramelo passa a seguir Pajau e para antes da ponte, com medo; o Rafael conta como o amigo morreu e, depois do chefe, toca violão de longe.
+- **Perto do Rafael ele não saca** (`hist.paz`), como no capítulo 3.
 - **Fardo só se fere em dois momentos:** com a mão presa na ponte (`crava`) ou caído (`tonto`). Fora disso `e.oco` e `e.z=-500` o deixam fora de alcance; o R alcança sempre.
   - *soco:* a mão prende. Bater nela enche o esforço; subir pelo braço (`ESCADA`, pisos que só existem nessa hora) leva à nuca, que fere mais. Enquanto Pajau está no braço, o tempo corre mais devagar. Depois de `FD.sacode` golpes ele sacode e derruba Pajau.
   - *varre:* pular. *carro:* cortar no ar parte o carro ao meio e enche muito o esforço.
   - Esforço cheio: ele desaba e a cabeça fica no chão por `FD.tonto`.
 - O corpo é pintado atrás da ponte (`desenhaPlano4`); mãos, cabeça e carros no ar, na frente.
 - **Verificado no Chrome, sem erros de JS:** luta inteira com robô (cerca de 100 s batendo só na mão), subida até a nuca, carro cortado, fase 2, R, execução, morte e volta, as três bocas, fim, passagem do 3 para o 4 e salvamento; desenho e lógica em cerca de 3 ms por quadro. **Falta:** uma pessoa jogar, com teclado e controle. O som não foi ouvido.
+
+## Revisão de 2026-12-19
+
+- **Textos:** linha da história e regras novas em `docs/13-historia.md`. `INTERROGA` ou `SUPLICA` vazios (`[]`) fazem a execução seguir em silêncio; só o Luzeiro é interrogado.
+- **Cachoeira (`brejo.js`):** referência, Bica do Ipu, na serra da Ibiapaba. `paredao()` passa da altura da tela, `copa()` desenha árvore de mata, `chapada()` a serra ao fundo. Os degraus e as águas não mudaram de lugar.
+- **Abertura (`poente.js`):** `fazCampo()` pinta quatro planos de campo até um horizonte fixo (`HORIZ`), onde o sol se põe. Os planos mais longe e o capim colado na câmera são desfocados. Some junto com `poente.k`.
+- **Capítulo 4:** saiu a silhueta de prédios (a cidade está a 120 km); a placa diz a distância.
+- **Esboços de chefe:** `ferramentas/esbocos/chefes.js` desenha a Cabriola e o Fardo novos, parados, na cena real. `membro()` é reaproveitável no jogo. **Só animar depois que o usuário aprovar.**
+- **Verificado no Chrome, sem erros de JS:** falas em cena, execuções do Serafim, da Cabriola e do Fardo sem interrogatório, abertura e sol caindo. Cerca de 4 ms por quadro na abertura.
 
 ## Próximos passos sugeridos, em ordem
 

@@ -42,11 +42,15 @@ Regra: anotar aqui o que ele disser, com a data, separando o que é dele do que 
 
 - **Capítulo 4 (2026-12-18):** ele acha um homem em situação de rua e faminto, que não o reconhece e só pede ajuda; Pajau o conhece e pergunta o que ele faz por essas bandas. Ele está na estrada, a pé, no meio do caos, sem carro nem moto que funcione. A estrada fica a alguns quilômetros, então ele corta caminho. Há pontes e animais famintos, como cães, que dá para alimentar; depois ele deseja boa sorte e segue. O destino fica para o capítulo seguinte.
 
-- **Revisão do enredo pedida (2026-12-19), ainda sem implementar:**
+- **Revisão do enredo pedida (2026-12-19), textos e enredo feitos; faltam os chefes:**
   - Sem estereótipo: o Nordeste fica no cenário e na construção, e só longe da cidade, onde é mais humilde. Nada de nome ou jeito de falar "de sertanejo". O nome Bento foi sugestão do Claude e foi **recusado**.
   - Rever todos os textos: mais claros e fáceis de entender.
   - O mistério da Menina Esquecida está repetitivo, e o interrogatório depois de todo chefe também. Não precisa seguir sempre assim.
   - Chefes: o Luzeiro está sinistro (manter). A Cabriola está mal trabalhada. O Fardo parece uma tartaruga e está sem sentido. Melhorar os dois, com inspirações de fora.
+
+- **Como o Pajau morreu (do usuário, 2026-12-19). SEGREDO, não revelar ainda:** protegendo outras pessoas. Pode ter sido entrando na frente de uma mulher com a filha, para salvá-las num roubo. No jogo só há duas pistas: o velho da igreja ("Atiraram em você. É só o que eu sei.") e o Rafael ("Entrou na frente de um tiro. Salvou gente que ele nem conhecia.", sem saber com quem fala).
+- **A cidade grande fica a 120 km (do usuário, 2026-12-19).** Antes dela, cenário simples e casas afastadas umas das outras. O capítulo 5 é a entrada na cidade, com lugar e monstros mais complexos. Serras e cachoeiras na divisa do Piauí com o Ceará.
+- **Não ficar citando a moça (do usuário, 2026-12-19).** O jogador já sabe que ele busca algo. Os próximos capítulos servem para lapidar e reaproveitar o que existe, sem nada desconexo.
 
 **Perguntas em aberto (propostas do Claude, decidir com o usuário)**
 
@@ -60,22 +64,26 @@ Regra: anotar aqui o que ele disser, com a data, separando o que é dele do que 
 - **Menos legenda.** Se a fala não dá informação nem muda a cena, sai.
 - **Português simples.** Sem inventar linguajar do Piauí. Todos dizem "você"; o único "tu" é a frase do Pajau, "Descansa. Tu também."
 - **Anjos caídos e monstros não falam da mulher.** No máximo, um deles dá pista sobre a cidade que vem a seguir (feito com o Serafim).
+- **Sem estereótipo (2026-12-19).** O Nordeste está no cenário, não em nome engraçado nem em jeito de falar.
+- **A moça:** no máximo uma menção por capítulo, e só se trouxer informação nova.
 - **Cada fase tem um chefe diferente.** Capítulo 1, Luzeiro; capítulo 2, Cabriola; capítulo 3, Serafim; capítulo 4, Fardo.
 - *Regra de trabalho do Claude:* cada conversa responde uma pergunta e abre outra. Pajau não repete nem ecoa a fala do outro.
 
-## A linha da história (revisão de 2026-12-18; falas são proposta, ajustar com o usuário)
+## A linha da história (revisão de 2026-12-19, aprovada pelo usuário)
 
-Pergunta central: **quem é a moça que deixou o pano, e para onde ela foi?**
+Cada capítulo responde uma pergunta.
 
-| Capítulo | O que o jogador fica sabendo | O que fica em aberto |
-|---|---|---|
-| 1 | Pajau foi enterrado há três semanas. No dia seguinte a fumaça cobriu o céu e os monstros chegaram. Uma moça deixou o pano na cova e seguiu pela estrada | Como ele está vivo? Quem é ela? |
-| Luzeiro | Tudo começou depois que ele foi enterrado. Se este morrer, caem outros | O que ele tem com isso? |
-| 2 | Ela passou na capela com sangue na manga e foi para o buritizal e a cidade. Outros começam a cair, como o Luzeiro avisou | Por que ninguém lembra o nome dela? Quem chamou o nome dele na névoa? (o padre diz que eles imitam voz de gente) |
-| 3 | O pano era branco, pedaço de um vestido de noiva. Eles iam se casar. Ela foi à cidade atrás de alguém | De quem é o sangue? Quem ela procura? |
-| Serafim | Não foram os monstros que queimaram a cidade, foi coisa feita por homens (prepara os robôs) | O que os homens fizeram? |
-| 4 | Todo mundo fugiu de carro para o mesmo lado e parou na ponte. O Bento tocaria no casamento; a noiva deu a ele o último pão e foi para a ponte | Por que ela está indo para o perigo? |
-| Fardo | Na frente há "coisa de ferro" que apaga gente, feita por homens | Quem fez, e quem manda nelas? |
+| Capítulo | O que fica claro |
+|---|---|
+| 1 | Ele morreu há três semanas, com um tiro. No dia seguinte o céu fechou e os monstros chegaram. Uma moça deixou o pano e seguiu pela estrada |
+| Luzeiro | Tudo começou depois do enterro. Outros vão cair. **Único chefe interrogado** |
+| 2 | Ela passou pela capela e foi para o lado da serra e da cidade grande. Ninguém consegue lembrar o nome (só se fala disso aqui) |
+| Cabriola | Morre sem conversa. Uma das vozes presas nela agradece |
+| 3 | O pano era de um vestido de noiva. Eles iam se casar. A cidade grande fica a 120 km |
+| Serafim | Uma frase só: não foram eles que queimaram a vila, foram os homens |
+| 4 | Rafael, amigo dele, não o reconhece e conta como o amigo morreu. Todos fugiram e pararam na ponte |
+| Fardo | Morre em silêncio |
+| 5 | Entrada na cidade grande, as primeiras máquinas (a fazer) |
 
 **Continua valendo:** ela é a Menina Esquecida e nunca tem nome; ninguém confirma de quem é o sangue; antes do capítulo 3 ninguém diz que o pano era branco; o começo é lento de propósito.
 
@@ -83,21 +91,20 @@ Pergunta central: **quem é a moça que deixou o pano, e para onde ela foi?**
 
 - **Do usuário:** um chupa-cabra ou monstro da cultura nordestina, misturado com monstro, sem ser literal demais.
 - **Proposta:** ela imita a voz de quem a pessoa conhece para que abram a porta. É a voz que chamou "PAJAU..." no começo do capítulo e o motivo de o padre não abrir ("eles imitam voz de gente"). Tenta a irmã morta do padre, depois a voz do próprio Pajau.
-- **No interrogatório:** chamou "pra ver se morto responde"; as vozes são "de quem me abriu a porta". Mente que nunca matou ninguém. Não fala da noiva.
+- **Redesenho proposto (2026-12-19), aguarda aprovação:** 5 m, pele no osso, sem chifres, boca que rasga até o peito com bocas menores dentro. Esboço em `docs/imagens/esboco-cabriola.png`.
 
-## Bento e Fardo, capítulo 4 (2026-12-18)
+## Rafael e Fardo, capítulo 4
 
-- **Do usuário:** o conhecido faminto que não o reconhece, os cães, as pontes, e um chefe inspirado nos jogos que ele citou.
-- **Proposta, confirmar com o usuário:** o nome Bento; ele ser o violeiro do casamento ("o noivo morreu antes", sem saber com quem fala); a noiva ter dado a ele o último pão; a última fala, "Como você sabe meu nome?", sem resposta.
-- **Fardo (proposta):** um gigante que carrega nas costas os carros de quem fugiu e chama isso de ajuda. Tamanho e escalada lembram Shadow of the Colossus; a penitência, Blasphemous; cortar o que ele atira, DMC.
+- **Do usuário:** o conhecido faminto que não o reconhece, os cães, as pontes, e um chefe inspirado nos jogos que ele citou. O nome Rafael foi aprovado em 2026-12-19.
+- **Fardo, redesenho proposto (2026-12-19), aguarda aprovação:** magro e curvado, feito de ferragem, asfalto e cintos de segurança, puxando os carros por correntes. Esboço em `docs/imagens/esboco-fardo.png`. A luta e a escalada continuam.
 - **Feixe reto no céu (proposta):** primeiro sinal das máquinas, depois da ponte.
 
 ## Cenas de cada capítulo
 
-1. **Cova sem dono:** pôr do sol numa fresta da fumaça. O jogador arrasta Pajau para fora da lama até a poça, ele vê o próprio rosto, o pano se enrola na espada. "Você ficou." Depois: carnaubal, casa de taipa (a voz manda para a igreja), primeira luta, o velho da igreja, estrada da fuga, Luzeiro e a névoa.
+1. **Cemitério:** o sol se põe no horizonte, atrás de um campo verde cheio de cruzes. O jogador arrasta Pajau para fora da lama até a poça, ele vê o próprio rosto, o pano se enrola na espada. "Você ficou." Depois: carnaubal, casa na estrada (a voz manda para a igreja), primeira luta, o velho da igreja, estrada da fuga, Luzeiro e a névoa.
 2. **Quem reza:** estrada com sinais de quem fugiu; a capela não abre a porta; três ataques, com as velas como fé deles; a porta abre, uma mulher reconhece Pajau e foi ao enterro dele; céu caindo.
-3. **Água clara:** buritizal com sol; uma lavadeira sozinha; ele sente a água fria, depois de dizer no capítulo 1 que não sentia frio; lava o pano; "O fim veio antes"; a flecha corta a frase "Aqui é seguro"; Serafim; estrada e cidade acesa, com cortes retos demais nas paredes.
-4. **Cortando caminho:** mato seco, um cão só osso; pinguela; Bento no ponto de ônibus; carros abandonados e um caminhão cortado reto; a ponte; o monte de carros acende os faróis e se levanta; do outro lado, uma luz reta corta o céu.
+3. **Água clara:** pé da serra, mata e uma cachoeira alta em véu de noiva; uma lavadeira sozinha; ele sente a água fria, depois de dizer no capítulo 1 que não sentia frio; lava o pano; "O fim veio antes"; a flecha corta a frase "Aqui é seguro"; Serafim; estrada e vila acesa, com cortes retos demais nas paredes.
+4. **Cortando caminho:** mato seco, um cão só osso; pinguela; Rafael no ponto de ônibus; carros abandonados e um caminhão cortado reto; a ponte; o monte de carros acende os faróis e se levanta; do outro lado, uma luz reta corta o céu.
 
 ## Chegada dos chefes (ideia do usuário; implementado com o Luzeiro em `chefe.js`, falas são proposta)
 
