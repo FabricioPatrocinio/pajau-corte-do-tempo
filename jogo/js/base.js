@@ -55,7 +55,8 @@ addEventListener('keyup',e=>{const c=ATALHO[e.code]||e.code;teclas[c]=false;aoSo
 addEventListener('blur',()=>{for(const k in teclas)teclas[k]=false;aoSoltar.forEach(f=>f('KeyR'));});
 function aponta(e){const r=tela.getBoundingClientRect();rato.x=(e.clientX-r.left)*W/r.width;rato.y=(e.clientY-r.top)*H/r.height;}
 addEventListener('pointermove',e=>{aponta(e);if(Math.hypot(e.movementX,e.movementY)>2)rato.usa=true;});
-tela.addEventListener('pointerdown',e=>{e.preventDefault();aponta(e);rato.usa=true;aperta('Mouse'+e.button);});
+tela.addEventListener('pointerdown',e=>{e.preventDefault();aponta(e);rato.usa=true;if(aperta('Mouse'+e.button))teclas['Mouse'+e.button]=true;});
+addEventListener('pointerup',e=>{teclas['Mouse'+e.button]=false;});
 addEventListener('contextmenu',e=>e.preventDefault());
 
 // ---------- fonte 3x5 ----------

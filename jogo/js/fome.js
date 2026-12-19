@@ -8,7 +8,7 @@ const tetoR=()=>Math.min(4,ult.max+1),estagio=()=>{let n=1;for(let i=1;i<4;i++)i
 function ganhaFome(tag,n=1){if(ultAtiva())return;const a=estagio(),lim=tetoR()<4?FOME.passos[tetoR()]-.5:FOME.passos[3]+4;fome.v=Math.min(lim,fome.v+n+(tag&&tag!==fome.ultimo?1:0));if(tag)fome.ultimo=tag;fome.calma=8;const b=estagio();
   if(b>a){fome.pisca=1.6;sfx.nivel(Math.min(3,b-1));aco(330*b,.04,1.6);fx.ondas.push({x:pj.x,y:peY()-26,r:34+b*10,l:.5,L:.5,c:FOME.cores[b-1],ach:1});}}
 function perdeFome(){const n=estagio();fome.v=n>1?FOME.passos[n-2]:0;fome.ultimo='';}
-const golpeAtual=()=>pj.est==='golpe'?pj.golpe.nome:pj.est==='iaido'||laminas.length?'saque'+iai.i:'outro';
+const golpeAtual=()=>avn.fila.length?'avanco':pj.est==='golpe'?pj.golpe.nome:pj.est==='iaido'||laminas.length?'saque'+iai.i:'outro';
 function passoFome(dt){fome.pisca=Math.max(0,fome.pisca-dt);fome.calma=Math.max(0,fome.calma-dt);if(fome.calma<=0&&!haPerigo())fome.v=Math.max(0,fome.v-dt*.8);
   const n=estagio();if(n>1&&hist.espada&&Math.random()<dt*(n-1)*9){const[x,y]=naBainha(Math.random());solta(x,y,rand(-12,12),rand(-40,-12),rand(.25,.6),ROXO_A,{g:-12,s:n>3?2:1});}}
 const naBainha=k=>{const s=ancora('s'),b=ancora('b'),d=Math.hypot(b[0]-s[0],b[1]-s[1])||1;return[s[0]+(b[0]-s[0])/d*45*k,s[1]+(b[1]-s[1])/d*45*k];};

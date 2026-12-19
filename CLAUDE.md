@@ -14,7 +14,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 
 - **A versão jogável atual é `jogo/index.html`.** Leia `docs/12-jogo-base.md`: mapa dos arquivos, decisões, como testar e próximos passos. Evolua essa base.
 - Controle (Xbox e PlayStation) em `jogo/js/controle.js`; mapa em `docs/12-jogo-base.md`.
-- Controles: J = combo, K = saques (iaidô), L ou Shift = teleporte, Q = defesa, S = descer, R = ult; mouse opcional. Detalhes em `docs/12-jogo-base.md`.
+- Controles: J = combo, K = saques (iaidô), segurar K e soltar = avanço, L ou Shift = teleporte, Q = defesa, S = descer, R = ult; mouse opcional. Detalhes em `docs/12-jogo-base.md`.
 - **100% teclado e 100% controle** (pedido do usuário): toda ação e todo menu precisam funcionar nos dois, sem mouse. Menus em `jogo/js/menu.js`; Start ou Esc pausa. No online futuro não haverá pausa (`jogo.online`).
 - **Capítulo 2 pronto** (`cap2.js`, `penitentes.js`, `progresso.js`): estrada, capela e vigília. Leia "Capítulo 2 e mundo único" em `docs/12-jogo-base.md` antes de mexer em limites ou salvamento.
 - **Chefe do capítulo 2 pronto** (`cabriola.js`): Cabriola, chupa-cabra misturado com a Cabra Cabriola. Vem depois da terceira onda. Leia "Chefe do capítulo 2" em `docs/12-jogo-base.md`. Corpo novo no jogo desde 2026-12-19 (`corpo2.js`, peças em `ossada.js`). Chefe novo se registra em `CHEFOES`.
@@ -46,7 +46,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - **Nunca há paz** (usuário): ele busca a noiva; monstros em todo lugar, cidades tomadas há dias, quem sobrou se esconde no mato. Gente em cena é exceção, e lugar calmo é interrompido sem aviso.
 - **Eles eram noivos; o fim veio antes do casamento** (usuário). Ninguém confia no Pajau de cara. Conversa nunca durante a luta (`conversaEspera`, em `historia.js`).
 - **Música avisa a situação:** lugar desconhecido, monstro perto e todos mortos têm sons diferentes (`musica.js`).
-- **Falta fazer, já combinado:** avanço segurando triângulo. Perto de gente ele não saca: feito no capítulo 3 (`hist.paz`).
+- **Avanço pronto (2026-12-19, `avanco.js`):** segurar K ou triângulo e soltar atravessa todos. Aguarda retorno. Perto de gente ele não saca: feito no capítulo 3 (`hist.paz`).
 - Nunca ponha comentário `//` no meio de uma linha longa de JS; rode `node --check` em `jogo/js/*.js` após editar.
 - V10, V11 e V12 em `prototipos/` são referências; não apague nem altere sem pedido explícito.
 - Sprites em `assets/gerados/` saem de `python3 ferramentas/gerar_sprites.py`; não edite à mão.

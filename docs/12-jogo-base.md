@@ -303,6 +303,10 @@ Pedido do usuário: ele vai a pé até a estrada, longe, cortando caminho; acha 
 - **Verificado no Chrome, sem erros de JS:** falas em cena, execuções do Serafim, da Cabriola e do Fardo sem interrogatório, abertura e sol caindo. Cerca de 4 ms por quadro na abertura.
 - **Chefes novos verificados com robô (2026-12-19):** lutas inteiras da Cabriola (50 s com R) e do Fardo (135 s só batendo, 73 s com R), execuções e fim, sem erros de JS.
 
+- **Vila do capítulo 3 (2026-12-19):** duas casas térreas (`casaTerrea` em `cap3.js`), longe uma da outra, com cerca e postes. A segunda queimou e tem o corte reto. Saiu o portão de cidade.
+- **Avanço (`avanco.js`, 2026-12-19):** segurar K, botão direito ou triângulo e soltar. O toque curto continua sendo o saque, sem atraso. Depois de `AVN.segura` ele se abaixa com a mão no cabo; carga cheia dá clique, luz e vibração. Solto cedo: 125 px e 2 cortes; cheio: 215 px e 4 cortes. Os cortes abrem um a um enquanto ele guarda a espada, o último no clique. Andar vira o corpo; pular, sumir, defender, bater ou apanhar cancela. Vale contra chefe. `ateOnde()` (`bainha.js`) limita o corte que atravessa. O mouse agora marca `teclas.Mouse0/2` como pressionado.
+- **R conferido em todos os chefes (2026-12-19):** Luzeiro, Cabriola, Serafim e Fardo, sem erros de JS. O nome do chefe some da tela durante o R.
+
 ## Próximos passos sugeridos, em ordem
 
 1. Feedback do usuário: janelas do Instante e do brilho, dificuldade, ritmo das falas. O violeta com três extensões limpa a igreja inteira; avaliar se é recompensa justa.

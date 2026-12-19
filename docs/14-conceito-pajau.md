@@ -36,7 +36,7 @@ Imagem: [pajau-conceitos-2.png](conceitos/pajau-conceitos-2.png). Continua fora 
 ### Golpes pedidos pelo usuário (ainda não implementados)
 
 - **Recuo:** dash para trás.
-- **Avanço:** segurar o triângulo (Y / botão direito) e soltar.
+- **Avanço:** segurar o triângulo (Y / botão direito) e soltar. Feito em 2026-12-19 (`jogo/js/avanco.js`).
 - **R totalmente carregado:** finalização especial, com uma execução própria para cada monstro. Exemplos do usuário: cortar ao meio; espadas negras no céu descendo com raios.
 
 ### Finalizações, uma por monstro (proposta do Claude)

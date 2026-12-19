@@ -41,7 +41,7 @@ const DICAS=[
   [600,760,'boneco','O ESPANTALHO GUARDA ALGUMA COISA. BATA NELE'],
   [820,960,'sobe','PULE DE GALHO EM GALHO.  S   DESCE'],[1200,1440,'esquiva','L OU SHIFT   SUMIR E SURGIR ADIANTE'],[1440,1600,'acima','W + L OU W + SHIFT   SURGIR EM CIMA DELES'],[1620,1760,'ult','SEGURE  R  E SOLTE   CORTE DO TEMPO'],
   [3500,3940,'chefe','Q NA HORA CERTA DEVOLVE AS ESPADAS.  PULE O FOGO'],
-  [1990,2200,'defesa','Q   DEFENDER NA HORA CERTA ABRE O CONTRA-ATAQUE'],[2120,2420,'instante','ATAQUE NO MESMO INSTANTE QUE ELES: CORTE DO INSTANTE']];
+  [1990,2200,'defesa','Q   DEFENDER NA HORA CERTA ABRE O CONTRA-ATAQUE'],[2430,2900,'avanco','SEGURE  K  E SOLTE   ATRAVESSAR TODOS'],[2120,2420,'instante','ATAQUE NO MESMO INSTANTE QUE ELES: CORTE DO INSTANTE']];
 const feito=id=>hist.feitos.add(id);
 function comecaHistoria(){zeraConta();Object.assign(hist,{branco:0,banho:false,silencio:false,paz:false,cap:1,res:null,entra:0,nome:0,cena:'cova',t:0,trava:true,espada:false,preto:1,luta:false,igreja:false,fim:0,aviso:0,abre:0,pontada:0,pano:false});clima.raio=null;clima.trovoes.length=0;clima.prox=9;clima.chuva=1;mus.trecho=0;hist.visto.clear();hist.lidos.clear();hist.feitos.clear();legendas.length=0;balao=null;pj.x=TUMULO;pj.est='cova';pj.f=1;hud.lugar=0;hud.t=9;comecaAbertura();}
 // Morreu? Volta ao último lugar seguro, com a história no ponto em que estava.
