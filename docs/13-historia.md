@@ -42,6 +42,12 @@ Regra: anotar aqui o que ele disser, com a data, separando o que é dele do que 
 
 - **Capítulo 4 (2026-12-18):** ele acha um homem em situação de rua e faminto, que não o reconhece e só pede ajuda; Pajau o conhece e pergunta o que ele faz por essas bandas. Ele está na estrada, a pé, no meio do caos, sem carro nem moto que funcione. A estrada fica a alguns quilômetros, então ele corta caminho. Há pontes e animais famintos, como cães, que dá para alimentar; depois ele deseja boa sorte e segue. O destino fica para o capítulo seguinte.
 
+- **Revisão do enredo pedida (2026-12-19), ainda sem implementar:**
+  - Sem estereótipo: o Nordeste fica no cenário e na construção, e só longe da cidade, onde é mais humilde. Nada de nome ou jeito de falar "de sertanejo". O nome Bento foi sugestão do Claude e foi **recusado**.
+  - Rever todos os textos: mais claros e fáceis de entender.
+  - O mistério da Menina Esquecida está repetitivo, e o interrogatório depois de todo chefe também. Não precisa seguir sempre assim.
+  - Chefes: o Luzeiro está sinistro (manter). A Cabriola está mal trabalhada. O Fardo parece uma tartaruga e está sem sentido. Melhorar os dois, com inspirações de fora.
+
 **Perguntas em aberto (propostas do Claude, decidir com o usuário)**
 
 - A morte dele foi a causa ou só coincidiu? "Tudo indica" é mais forte que uma resposta: cada pessoa pode contar uma data que bate com o enterro, sem ninguém ligar os pontos.
