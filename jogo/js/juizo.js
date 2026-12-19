@@ -2,13 +2,13 @@
 // cerco: o R no chefe. Elas não caem: erguem, circulam e entram todas. juízo: a execução, com interrogatório.
 // Chefes são demônios: respondem com mentira e contradição. Nada do que eles dizem confirma a história.
 'use strict';
-const CERCO={desce:.55,gira:1.75,passo:.07,segura:.45,alto:46},JUIZO={pregos:1.2,passo:.26,ergue:2.5,fala:4.3,alto:62,anda:30,anel:10};
+const CERCO={desce:.55,gira:1.75,passo:.07,segura:.45,alto:46},ANEL_L=30,JUIZO={pregos:1.2,passo:.26,ergue:2.5,fala:4.3,alto:62,anda:30,anel:10};
 const TORCE='TOLICE. QUEM CAI DO CÉU NÃO FALA POR ELE.';          // nesta frase as lâminas torcem
 const INTERROGA={luzeiro:[[EU,'QUEM MANDOU VOCÊS?',2.2],[LUZEIRO,'DEUS. ELE CANSOU DE VOCÊS.',3],[EU,TORCE,3],[LUZEIRO,'ENTÃO PENSE. TUDO COMEÇOU DEPOIS QUE TE ENTERRARAM.',3.8],[EU,'DEVIAM TER CAVADO MAIS FUNDO.',2.8]]};
 const SUPLICA={luzeiro:[[LUZEIRO,'ESPERA! SE EU MORRER, VÃO CAIR OUTROS!',3],[EU,'TEM CHÃO PRA TODOS.',2.2]]};
 // espada do anel: deitada em volta do alvo, ponta para dentro. Metade passa por trás dele
-function anelNegro(x,y,n,rot,raio,surge,frente,entra=()=>0){for(let i=0;i<n;i++){const a=rot+i/n*TAU,s=Math.sin(a),tr=s<0;if(tr===frente)continue;const k=entra(i),r=lerp(raio,15,k),c=Math.cos(a),px=x+c*(r+46),py=y+s*(r+46)*.42-(1-surge)*210,an=Math.atan2(-s*.42,-c);
-    g.globalAlpha=Math.min(1,surge*2)*(tr?.75:1);luz(px-c*20,py-s*8,20,'#6a3cc0',.3);for(let j=1;j<7;j++){const b=a-j*.055;R(g,x+Math.cos(b)*(r+30),y+Math.sin(b)*(r+30)*.42-(1-surge)*210,2,1,j<3?'#d9a0ff':'#5a1fb0');}espadaNegra(px,py,an,46);}g.globalAlpha=1;}
+function anelNegro(x,y,n,rot,raio,surge,frente,entra=()=>0){for(let i=0;i<n;i++){const a=rot+i/n*TAU,s=Math.sin(a),tr=s<0;if(tr===frente)continue;const k=entra(i),r=lerp(raio,15,k),c=Math.cos(a),px=x+c*(r+ANEL_L),py=y+s*(r+ANEL_L)*.42-(1-surge)*210,an=Math.atan2(-s*.42,-c);
+    g.globalAlpha=Math.min(1,surge*2)*(tr?.75:1);luz(px-c*14,py-s*6,15,'#6a3cc0',.3);for(let j=1;j<7;j++){const b=a-j*.055;R(g,x+Math.cos(b)*(r+ANEL_L*.65),y+Math.sin(b)*(r+ANEL_L*.65)*.42-(1-surge)*210,2,1,j<3?'#d9a0ff':'#5a1fb0');}espadaNegra(px,py,an,ANEL_L);}g.globalAlpha=1;}
 // ---------- R no chefe ----------
 const cerco={on:false,e:null,n:0,t:0,rot:0,foi:0,z:0,fim:false};
 function abreCerco(e){Object.assign(cerco,{on:true,e,n:[0,5,8,12][ult.nivel-1],t:0,rot:0,foi:0,z:e.z,fim:false});ult.fase='chuva';ult.t=0;raioNoCeu(false,true);sfx.trovao(.9);sfx.metal(34,3.2,.7);vibra([0,.6,.4,.3],[.5,.3,.3,.8]);}
