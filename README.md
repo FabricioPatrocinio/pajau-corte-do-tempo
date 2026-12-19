@@ -12,7 +12,7 @@ Roda direto no navegador, sem instalar nada. É open source e feito em live no c
 
 ![Pajau para o tempo: fogo negro, correntes saem do chão e a sombra dele corta a tela inteira](docs/imagens/golpe-fome.gif)
 
-Segure, espere e solte. O mundo para, os cortes ficam suspensos no ar e **nada acontece até a espada voltar à bainha**. No clique, tudo se parte.
+Segure, espere e solte. O mundo para, os cortes ficam suspensos no ar e **nada acontece até a espada sumir da mão dele**. No clique, tudo se parte.
 
 O golpe tem quatro estágios. Eles sobem quando você luta variado e sem apanhar, e um só golpe levado derruba um estágio.
 
@@ -124,5 +124,6 @@ As versões antigas, só para referência, estão em [prototipos/](prototipos/).
 
 A licença do código ainda vai ser definida. Artes e sons de terceiros mantêm as licenças próprias, que a do código não cobre.
 
+- Cenário dos capítulos 1 e 2: *Gothicvania Cemetery*, de Luis Zuno (@ansimuz), domínio público, com as cores do jogo.
 - Parte da música: *Pale Breath*, de Elie Automata. Detalhes em [assets/audio](assets/audio/README.md).
 - Pacotes de personagem e inimigo: origem em [docs/09](docs/09-personagem-inimigo-assets.md).

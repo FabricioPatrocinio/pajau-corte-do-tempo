@@ -17,7 +17,7 @@ Ponto de entrada para qualquer pessoa ou assistente. Leia este arquivo e depois 
 | História, falas, o que é do usuário e o que é proposta | [13-historia.md](13-historia.md) |
 | Golpe do R e seus estágios | [04-ult.md](04-ult.md) (o começo vale sobre o resto) |
 | Visual do Pajau | [14-conceito-pajau.md](14-conceito-pajau.md) |
-| **Pajau novo em 3D para pixel (tarefa atual)** | [15-pajau-3d.md](15-pajau-3d.md) |
+| **Pajau novo, cenário e barra (tarefa atual)** | [15-pajau-novo.md](15-pajau-novo.md) |
 | Issues abertas e ideias | [05-ideias-abertas.md](05-ideias-abertas.md) |
 | Online | [07-multiplayer-e-ults.md](07-multiplayer-e-ults.md) |
 | Origem de arte e licenças | [09-personagem-inimigo-assets.md](09-personagem-inimigo-assets.md) |

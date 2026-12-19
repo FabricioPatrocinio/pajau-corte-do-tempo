@@ -56,9 +56,9 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - `assets/inspiracoes/` (arte de terceiros) e `assets/audio/sword-swing-samsterbirdies.mp3` estão fora do Git de propósito; só versionar se o usuário pedir.
 - A V10 válida é a local (decisão do usuário em 2026-12-18). A variante do commit `b09a0c6`, com lagos de pântano e golpe com a bainha, ficou só no histórico do Git.
 - **Issues do GitHub são pedidos do usuário:** confira as abertas no começo da conversa e a situação em `docs/05-ideias-abertas.md`. #9 e #10 feitas (ele fecha), #11 (mapas maiores) a fazer, #12 (cavaleiro das trevas) espera decisão dele.
-- **PRIORIDADE (usuário, 2026-12-19): refazer o personagem principal antes de qualquer outra coisa.** Método novo: corpo em 3D convertido em pixel (`ferramentas/escultura/`). Guia e próximos passos em `docs/15-pajau-3d.md`. Estudo pronto, fora do jogo, aguardando "pode". Os cabelos de `pajau-conceitos-3.png` foram reprovados.
+- **Pajau, cenário e barra novos no jogo (2026-12-19):** arte da folha do usuário e pack CC0, dobro de pontos, espada enorme sem bainha que surge no golpe. Como funciona e próximos passos em `docs/15-pajau-novo.md`. Nunca redesenhar personagem por código: foi reprovado três vezes. Nada pago.
 - **R novo (esboço aguardando "pode"):** corte fino e sutil, sem explosão, como o corte da lua; começo de `docs/04-ult.md`. Só depois do Pajau.
-- **Meta:** publicar grátis e vender por valor simbólico na Steam; ele fará vídeos e lives. Pendências de licença no fim de `docs/15-pajau-3d.md`.
+- **Meta:** publicar grátis e vender por valor simbólico na Steam; ele fará vídeos e lives. Pendências de licença no fim de `docs/15-pajau-novo.md`.
 - **README é a vitrine** (#10): fotos e animação do jogo atual em `docs/imagens/`, sem segredos da história.
 
 ## Ultimate V12: decisão e implementação

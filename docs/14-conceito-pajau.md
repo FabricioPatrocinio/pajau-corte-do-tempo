@@ -4,7 +4,7 @@
 
 ## Terceira rodada: issue 13 (2026-12-19), REPROVADA
 
-**O usuário achou o cabelo e o aspecto horríveis.** Substituída pelo modelo 3D: [15-pajau-3d.md](15-pajau-3d.md). O pedido abaixo continua valendo; o desenho, não.
+**O usuário achou o cabelo e o aspecto horríveis.** Substituída pela folha do usuário: [15-pajau-novo.md](15-pajau-novo.md). O pedido abaixo continua valendo; o desenho, não.
 
 Imagem: [pajau-conceitos-3.png](conceitos/pajau-conceitos-3.png). Desenho: `ferramentas/esbocos/pajau3.py`; cena: `ferramentas/esbocos/cena3.js`. **Ainda não está no jogo.**
 
