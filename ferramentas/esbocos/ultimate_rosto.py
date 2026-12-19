@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Esboço de enquadramento para a ultimate, usando o retrato aprovado sem redesenhá-lo."""
 from pathlib import Path
+from math import hypot
 
-from PIL import Image, ImageDraw, ImageEnhance, ImageOps
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
 RAIZ = Path(__file__).resolve().parents[2]
 REF = RAIZ / "assets/personagens/pajau3/referencia.png"
 FUNDO = RAIZ / "docs/conceitos/ultimate-corte-fino.png"
 SAIDA = Path(__file__).with_name("ultimate-rosto.png")
 SEQUENCIA = Path(__file__).with_name("ultimate-sequencia.png")
+LINHA_BASE = Path(__file__).with_name("corte-raio-base.png")
 TAM = (1280, 720)
 
 GLIFOS = {
@@ -36,6 +38,57 @@ def texto_pixel(im, texto, centro, y, escala=6):
             d.rectangle((ax, ay, ax + 2 * escala - 1, ay + escala - 1), fill=(8, 7, 12))
             d.rectangle((ax - 1, ay - 1, ax + 2 * escala - 2, ay + escala - 2), fill=(236, 231, 244))
         x += 4 * escala
+
+
+def gerar_linha_corte(tamanho, inicio, fim):
+    """Gera uma camada alfa reaproveitável: corte limpo com poucos raios controlados."""
+    w, h = tamanho
+    escala = 2
+    pequeno = (w // escala, h // escala)
+    p0 = (inicio[0] / escala, inicio[1] / escala)
+    p1 = (fim[0] / escala, fim[1] / escala)
+    dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+    comprimento = hypot(dx, dy) or 1
+    normal = (-dy / comprimento, dx / comprimento)
+    tangente = (dx / comprimento, dy / comprimento)
+    curva = [0, 1, -2, 1, 0, 2, -1, 1, -2, 1, 0]
+    caminho = []
+    for i, desvio in enumerate(curva):
+        t = i / (len(curva) - 1)
+        caminho.append((round(p0[0] + dx * t + normal[0] * desvio),
+                        round(p0[1] + dy * t + normal[1] * desvio)))
+    base = Image.new("RGBA", pequeno, (0, 0, 0, 0))
+    # A névoa larga fica desfocada; os três contornos nítidos mantêm o corte legível.
+    aura = Image.new("RGBA", pequeno, (0, 0, 0, 0))
+    ImageDraw.Draw(aura).line(caminho, fill=(123, 74, 255, 125), width=15, joint="curve")
+    base = Image.alpha_composite(base, aura.filter(ImageFilter.GaussianBlur(5)))
+    d = ImageDraw.Draw(base)
+    d.line(caminho, fill=(15, 8, 34, 245), width=10, joint="curve")
+    d.line(caminho, fill=(131, 87, 255, 245), width=7, joint="curve")
+    d.line(caminho, fill=(225, 211, 255, 255), width=3, joint="curve")
+    d.line(caminho, fill=(255, 255, 255, 255), width=1, joint="curve")
+
+    # Quatro ramificações assimétricas, em pontos diferentes e com pontas finas.
+    def ponto(t, lado=0):
+        return (round(p0[0] + dx * t + normal[0] * lado),
+                round(p0[1] + dy * t + normal[1] * lado))
+
+    for t, lado in [(0.19, -1), (0.38, 1), (0.64, -1), (0.82, 1)]:
+        raiz = ponto(t)
+        meio = ponto(t + .022, lado * 7)
+        cotovelo = ponto(t + .044, lado * 7)
+        ponta = ponto(t + .078, lado * 17)
+        pts = [raiz, meio, cotovelo, ponta]
+        d.line(pts, fill=(145, 106, 255, 225), width=3, joint="curve")
+        d.line(pts[1:3], fill=(242, 232, 255, 230), width=1)
+
+    # Pequeno pico de energia no centro do corte, sem flare circular genérico.
+    cx, cy = ponto(.5)
+    d.polygon([(cx - 3, cy), (cx - 1, cy - 4), (cx + 1, cy - 1),
+               (cx + 5, cy - 2), (cx + 2, cy + 1), (cx + 3, cy + 4),
+               (cx, cy + 2), (cx - 3, cy + 4)], fill=(245, 236, 255, 235))
+    efeito = base.resize((w, h), Image.Resampling.NEAREST)
+    return efeito
 
 
 def principal():
@@ -84,20 +137,12 @@ def gerar_sequencia(ref):
     ImageDraw.Draw(mascara).polygon([(0, 0), (920, 0), (200, 720), (0, 720)], fill=255)
     placa.paste(camada_rosto, (0, 0), mascara)
 
-    # Linha de 45 graus no centro, com um raio branco e ramificações violeta.
-    raios = Image.new("RGBA", TAM, (0, 0, 0, 0))
-    d = ImageDraw.Draw(raios)
-    linha = [(200, 720), (276, 630), (330, 600), (388, 522), (451, 475), (520, 390),
-             (585, 358), (650, 276), (714, 238), (790, 135), (850, 95), (920, 0)]
-    for cor, largura in [((102, 67, 255, 75), 34), ((196, 166, 255, 245), 9), ((255, 250, 255, 255), 3)]:
-        d.line(linha, fill=cor, width=largura, joint="curve")
-    for x, y in [(330, 600), (451, 475), (585, 358), (714, 238), (850, 95)]:
-        d.line((x, y, x + 36, y - 15, x + 20, y - 43, x + 62, y - 87), fill=(221, 207, 255, 235), width=4)
-        d.line((x - 4, y + 4, x - 40, y + 20, x - 22, y + 48, x - 70, y + 78), fill=(144, 104, 255, 210), width=3)
-    placa = Image.alpha_composite(placa, raios)
+    # Corte removível: o mesmo overlay pode ser reposicionado e reaproveitado.
+    raio = gerar_linha_corte(TAM, (200, 720), (920, 0))
+    raio.save(LINHA_BASE)
+    placa = Image.alpha_composite(placa, raio)
 
     d = ImageDraw.Draw(placa)
-    d.line((200, 720, 920, 0), fill=(255, 248, 255, 255), width=2)
     # A legenda fica discreta sobre a parte de jogo, no rodapé.
     d.rectangle((790, 637, 1190, 688), fill=(4, 4, 8, 180))
     texto_pixel(placa, "SILÊNCIO.", 990, 652, escala=4)
