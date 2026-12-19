@@ -2,9 +2,11 @@
 
 Pesquisa e protótipo técnico feitos pelo **Codex**, em 2026-12-19, a pedido do usuário. A ideia é compartilhar ferramentas e arquivos nativos entre assistentes, sem reescrever o jogo antes de provar que isso melhora o personagem.
 
-## Recomendação inicial
+**Status atualizado após o retorno do usuário:** o protótipo OpenBone moveu uma única pose como malha e não foi aprovado para animar o corpo. Não continuar a trilha de deformação. A direção atual, com frames completos e revisão de detalhes, está em [docs/18-animacao-por-frames.md](18-animacao-por-frames.md).
 
-Testar **OpenBone** como editor de animação, mantendo `jogo/` em Canvas 2D. O editor salva o rig em `.obone`, tem servidor MCP para um agente editar e renderizar o projeto, e permite conectar o editor para acompanhar as mudanças. O código e os runtimes são MIT; o pacote atual oferece filtros `nearest` para pixel art e exporta quadros, GIF, página web e sprite sheet. Consulte [o repositório OpenBone](https://github.com/UXCentury/open-bone), [o guia MCP](https://openbone.io/reference/mcp/) e [o guia de exportação](https://openbone.io/guides/exporting/).
+## Pesquisa inicial (experimento encerrado)
+
+OpenBone pareceu útil para compartilhar rigs e editar pelo MCP, mantendo `jogo/` em Canvas 2D. O teste confirmou que exporta GIF, quadros, página web e sprite sheet. Mas o corpo era uma pose única dobrada numa malha; isso não desenha novas mãos, rosto, peito ou roupa. O teste está arquivado e **não é o método de animação escolhido**. Consulte o [repositório OpenBone](https://github.com/UXCentury/open-bone) e os [guias antigos de MCP](https://openbone.io/reference/mcp/) e [exportação](https://openbone.io/guides/exporting/) se um dia houver motivo para reabrir esse experimento.
 
 O OpenBone é a hipótese de trabalho, ainda não uma escolha definitiva. O [Bone 2D](https://github.com/iamgatz/Bone-2D), já citado no `docs/16-plano-lancamento.md`, continua como alternativa para comparação.
 
@@ -22,32 +24,6 @@ Pasta: [`ferramentas/esbocos/pajau-rig-openbone/`](../ferramentas/esbocos/pajau-
 
 O projeto passou pela validação do OpenBone sem avisos. A página exportada abriu no Chrome e não apresentou erro de JavaScript. O teste mostra que dá para criar, revisar e exportar uma animação fora do jogo e levar os quadros para o Canvas atual. **Não** prova que a malha preserva o desenho numa luta: este protótipo usa uma pose parada inteira como uma imagem só, e o movimento não acrescenta novas poses desenhadas. Nada foi integrado a `jogo/`.
 
-## Como continuar com Claude
+## Estado
 
-O `.obone` é o arquivo compartilhado. No OpenBone, abra esse arquivo e conecte o MCP. Para o Claude Code, a configuração documentada pelo projeto é:
-
-```json
-{
-  "mcpServers": {
-    "openbone": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@openbone/mcp",
-        "--project",
-        "ferramentas/esbocos/pajau-rig-openbone/pajau.obone"
-      ]
-    }
-  }
-}
-```
-
-Com o editor ligado ao servidor, um assistente pode alterar o mesmo rig, gerar um GIF, validar e exportar. Aponte o Claude para este documento e para `docs/16-plano-lancamento.md`; trabalhem no `.obone` um assistente por vez para evitar sobrescrever mudanças. A ferramenta pode ler e escrever qualquer arquivo acessível ao usuário — `--project` escolhe o projeto aberto, mas não limita o acesso do processo. Por isso a configuração MCP não foi ativada automaticamente no repositório.
-
-## Próximas etapas sugeridas
-
-1. O usuário avalia `comparacao.png` e o GIF; decide se o movimento sutil combina com o Pajau.
-2. Se aprovar o fluxo, fazer outro esboço de um golpe desenhado ou uma animação curta de alerta e exportar um sprite sheet.
-3. Comparar no mesmo tamanho com a prancha e a animação atual. Rejeitar qualquer deformação que amasse rosto, cabelo, roupa ou espada.
-4. Só depois adaptar a saída para o jogo e medir o tempo por quadro. Manter a versão Canvas até o protótipo provar que o runtime do OpenBone oferece uma melhora necessária.
-5. Claude e Codex registram suas partes no contexto e fazem um commit pequeno por etapa.
+Este material registra um teste técnico anterior, não uma etapa a continuar. O usuário pediu quadros com poses completas; o processo e o empacotador reutilizável estão em [docs/18-animacao-por-frames.md](18-animacao-por-frames.md). Não carregar o MCP do OpenBone na sessão normal de Claude ou Codex.

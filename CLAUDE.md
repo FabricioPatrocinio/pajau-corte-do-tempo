@@ -4,7 +4,9 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 
 ## Agora (usuário, 2026-12-19)
 
-**PRÓXIMO PASSO: seguir `docs/16-plano-lancamento.md`, etapa 1.** Lançar só o capítulo 1 no navegador. A régua é a prancha `referencia.png`: comparar lado a lado antes de mostrar qualquer coisa.
+**Meta de publicação:** seguir `docs/16-plano-lancamento.md`, etapa 1, só o capítulo 1. Antes disso, cumprir a prioridade atual abaixo. A régua visual é `referencia.png`.
+
+**Prioridade atual (usuário, 2026-12-19):** resolver animação com poses e frames completos gerados por IA, não deformar uma imagem. Leia `docs/18-animacao-por-frames.md`. O teste OpenBone não serve para animar o corpo porque só estica uma pose. Fazer primeiro uma ação do Pajau, revisar detalhes numa prancha e só depois integrar.
 
 Pesquisa e protótipo de animação feitos pelo Codex em 2026-12-19: OpenBone foi testado fora do jogo; `.obone`, comparação e exports ficam em `ferramentas/esbocos/pajau-rig-openbone/`. Nada foi integrado. Leia `docs/17-fluxo-animacao-com-ia.md` antes de continuar o teste ou configurar MCP para Claude.
 

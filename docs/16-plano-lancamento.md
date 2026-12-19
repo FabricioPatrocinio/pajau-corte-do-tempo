@@ -8,16 +8,17 @@
 
 ## Por que está longe da prancha
 
-1. **Metade do detalhe se perde.** Na prancha ele tem 223 pontos de altura; o jogo reduz para 114 (`K=114/223`) e a câmera da abertura estica.
-2. **Boneco de recortes.** São só 5 poses de origem; as outras nascem girando peças rígidas. Mais quadros não criam desenho novo: casaco, cabelo e dobras continuam duros.
+1. **Metade do detalhe se perde.** Na prancha ele tem 223 pontos de altura; o jogo reduz para 114 (`K=114/223`). O zoom de 1,5× da abertura foi removido em 2026-12-19, mas o desenho do personagem ainda tem metade do detalhe.
+2. **Boneco de recortes.** Há poucas poses de origem; muitas nascem girando peças rígidas. Mais quadros calculados não criam desenho novo: mão, rosto, peito, casaco e cabelo continuam parados.
 3. **Luz e lama** apagam o contraste da arte.
 
 ## Etapa 1: o Pajau igual à prancha (nada mais antes disso)
 
-- [ ] **Teste A, arte nova no PC dele, de graça.** Ver se uma IA de imagem local roda na AMD RX 6600 por Vulkan (candidato a conferir: stable-diffusion.cpp), usando a prancha como referência e os esqueletos de `movimentos.json` como pose. Conferir antes: licença do modelo para venda, tamanho, e o disco (6,6 GB livres em 2026-12-19). Pedir o "pode" dele antes de baixar e rodar programa. Limite: uma sessão. Sem rosto e roupa iguais entre quadros, descartar.
-- [ ] **Teste B, reserva.** Ele gera na IA que fez a prancha, uma imagem por vez, 4 poses por imagem, de perfil, fundo verde, sem espada. Pedido pronto abaixo.
-- [ ] **Teste C, sem arte nova.** Peças em malha que dobra (casaco, cabelo, joelho, cotovelo) em vez de recorte rígido, com os movimentos CC0 de `pajau_movido.py`. Ver Bone 2D (MIT) antes de escrever do zero.
-- [ ] Comparar os testes num golpe só, animado, e **ele escolhe**.
+- [ ] **Teste A (prioridade atual):** usar a prancha aprovada na mesma IA que a criou; gerar uma animação curta de 6 a 8 quadros completos para uma ação. Revisar a folha com o usuário antes de pôr no jogo. Processo e critérios em `docs/18-animacao-por-frames.md`.
+- [ ] Converter e revisar com `ferramentas/animacao/monta_folha.py`; corrigir somente os quadros que falham. O script não redesenha nem estica os pixels.
+- [ ] Se o gerador só produzir vídeo, avaliar o conversor MIT `ai-sprite-animator`; rosto e contorno ainda podem tremular e exigem revisão manual.
+- [ ] **Não continuar o teste OpenBone como animação corporal:** ele deformou uma pose única e não trouxe movimento desenhado às mãos, ao rosto ou ao peito.
+- [ ] Se uma sessão local for necessária no futuro, reavaliar espaço, suporte à RX 6600 e licença do modelo antes de baixar pesos. O usuário já autorizou trabalho no projeto, mas o limite de não pagar continua valendo.
 - [ ] Full HD: `DP=4` (1920x1080) e `K=1`. Com 57 unidades de altura, o Pajau fica com 228 pontos, quase o tamanho exato da prancha. Medir o tempo por quadro; meta abaixo de 12 ms.
 - [ ] Poses, nesta ordem: parado, correr, combo de 3, tomar golpe, defender, pular, rastejar, levantar, lavar, morrer.
 
@@ -43,8 +44,10 @@
 - [ ] Cinco amigos jogam sem explicação; corrigir onde travarem.
 - [ ] itch.io, GitHub e 3 vídeos curtos: túmulo, espada com o pano, Luzeiro.
 
-## Pedido pronto para a IA que fez a prancha (Teste B)
+## Pedido-base para a IA que fez a prancha (Teste A)
 
-Anexar `referencia.png` e colar:
+Anexar `referencia.png` e completar a ação, mantendo um único movimento por geração:
 
-> Use a imagem anexada como referência exata do personagem: mesmo rosto, cabelo, casaco rasgado, camisa, botas e mesmo estilo de pixel art. Crie UMA imagem larga com 4 poses do MESMO personagem, lado a lado, de perfil, virado para a direita, do mesmo tamanho, pés na mesma linha: 1. preparando o golpe, corpo para trás, as duas mãos acima do ombro; 2. meio do corte, passo longo, braços esticados para a frente; 3. fim do corte, corpo baixo, braços para baixo e para trás; 4. voltando à postura, joelhos dobrados, mãos na cintura. Sem espada: mãos fechadas, como se segurassem um cabo. Corpo inteiro, espaço vazio entre as poses. Fundo liso verde puro (#00FF00). Sem cenário, sombra, texto ou efeitos.
+> Preserve o mesmo Pajau da imagem: rosto, cabelo claro, terno preto rasgado, camisa, botas, proporções e estilo. Crie uma folha com 6 quadros completos da ação [DESCREVER A AÇÃO], de perfil, virado para a direita, mesmo tamanho e câmera fixa. Cada quadro precisa mostrar a pose correspondente e mudar de verdade as partes que executam o movimento: rosto e cabeça, ombros e peito, mãos e braços, cabelo e tiras do casaco. Mantenha a linha dos pés estável quando estiver no chão. Sem cenário, sombra, texto, efeitos ou personagem extra. Fundo transparente; se não for possível, verde puro (#00FF00). Espaço regular entre quadros. Não repetir a mesma pose nem simular movimento ampliando ou inclinando a figura inteira.
+
+Não enviar o pedido até substituir `[DESCREVER A AÇÃO]` por momentos concretos e curtos da ação. Para corrida, especificar apoio, passagem e troca das pernas; para golpe, preparo, contato, continuação e recuperação.
