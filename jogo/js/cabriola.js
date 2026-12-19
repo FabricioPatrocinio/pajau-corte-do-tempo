@@ -28,7 +28,7 @@ const EC={voz:2.6,pula:60,bate:60.62,berra:61.3,fim:62.9},IRMA='VOZ DE MULHER',F
 function comecaVoz(){vig.est='chefe';vig.fe=10;Object.assign(hist,{cena:'cabra',t:0,trava:true,chefe:'queda',silencio:true});chefe.feitos.clear();legendas.length=0;balao=null;lamentos.length=0;pj.vx=0;for(const k in fila)fila[k]=0;nasceCabriola(C2.porta+60,172);chefe.e.f=-1;if(jaViu()){for(const k of['s1','s2','v'])chefe.feitos.add(k);hist.t=EC.pula;}}
 function passoVoz(dt){const e=chefe.e,uma=(id,q,f)=>{if(hist.t>=q&&!chefe.feitos.has(id)){chefe.feitos.add(id);f();}};pj.vx=0;if(pj.hp>0&&apoiado()&&pj.est!=='livre'&&hist.t>.5)pj.est='livre';if(hist.t<EC.pula)pj.f=(hist.t>EC.voz?C2.porta:pj.x+pj.f)<pj.x?-1:1;
   uma('s1',.9,()=>sfx.chocalho(.35));uma('s2',1.9,()=>sfx.chocalho(.5));
-  uma('v',EC.voz,()=>{diz(LONGE,'PAJAU...',2.2);diz(EU,'DE NOVO ESSA VOZ.',2);diz(IRMA,'INÁCIO, ABRE A PORTA. É SUA IRMÃ.',3.2);diz(PADRE,'EU ENTERREI MINHA IRMÃ.',2.8);diz(FALSO,'ENTÃO ABRE PRA MIM, PADRE. É O PAJAU.',3.4);diz(EU,'ESSA VOZ NÃO É MINHA.',2.2);});
+  uma('v',EC.voz,()=>{diz(LONGE,'PAJAU...',2.2);diz(EU,'DE NOVO ESSA VOZ.',2);diz(IRMA,'PADRE, ABRE A PORTA. SOU EU, SUA IRMÃ.',3.2);diz(PADRE,'EU ENTERREI MINHA IRMÃ.',2.8);diz(FALSO,'ENTÃO ABRE PRA MIM, PADRE. É O PAJAU.',3.4);diz(EU,'ESSA VOZ NÃO É MINHA.',2.2);});
   const l=legendas[0],fala1=hist.t<EC.pula&&l&&[LONGE,IRMA,FALSO].includes(l.quem);e.papo=lerp(e.papo,fala1?.8+.2*Math.sin(amb.t*16):0,dt*9);e.boca=lerp(e.boca,fala1?.35+.3*Math.sin(amb.t*13):0,dt*12);
   if(chefe.feitos.has('v')&&l!==chefe.ouviu){chefe.ouviu=l;if(fala1)sfx.vozes(l.quem===FALSO?.6:1);}
   if(hist.t<EC.pula){if(chefe.feitos.has('v')&&!legendas.length)hist.t=EC.pula;else hist.t=Math.min(hist.t,EC.pula-1);}
@@ -97,9 +97,10 @@ function posaCabriola(e,dt){let P=POSE.cLivre,v=.0006,boca=.08,cab=.28,papo=0;co
   else if(A||K){if(e.g==='garra')P=e.dobro?(A?POSE.cVoltaA:POSE.cVoltaB):A?POSE.cGarraA:POSE.cGarraB;else if(e.g==='bote'){P=A?POSE.cAgacha:POSE.cVoa;cab=A?-.1:.35;boca=K?.9:.2;}else if(e.g==='lingua'){P=POSE.cLingua;boca=A?.2+k*.7:.95;papo=A?k:.4;cab=.02;}else{P=POSE.cErgue;papo=1;boca=.5;cab=-.3;}if(K)v=1e-10;}
   else if(e.est==='rec'){P=e.g==='garra'?(e.dobro?POSE.cVoltaB:POSE.cGarraB):e.g==='bote'?POSE.cAgacha:POSE.cLivre;boca=.35;}
   misturaPose(e,P,v,dt);const q=1-Math.pow(.0002,dt);e.boca=lerp(e.boca,boca,q);e.cab=lerp(e.cab,cab,q);e.papo=lerp(e.papo,papo,q);}
-CHEFOES.cabriola={nome:CABRIOLA,sub:'A QUE CHAMA PELO NOME',passo:passoCabriola,posa:posaCabriola,fere:fereCabriola,desenha:desenhaCabriola,aparou:e=>{if(e.g!=='lingua')return false;cortaLingua(e,3);return true;},sangue:SANGUE_C};
-INTERROGA.cabriola=[[EU,'POR QUE ME CHAMOU NA ESTRADA?',2.4],[CABRIOLA,'PRA VER SE MORTO RESPONDE.',2.6],[EU,'DE QUEM SÃO ESSAS VOZES?',2.2],[CABRIOLA,'DE QUEM ME ABRIU A PORTA. EU NUNCA MATEI NINGUÉM.',3.8],[EU,'MENTIRA.',1.5],[CABRIOLA,'TEM COISA PIOR QUE EU NO CAMINHO.',2.8],[EU,'EU SEI.',1.4]];
-SUPLICA.cabriola=[[CABRIOLA,'NÃO! EU SOU SÓ UMA CRIANÇA!',2.6],[EU,'A CRIANÇA ESTÁ LÁ DENTRO.',2.2]];
+CHEFOES.cabriola={nome:CABRIOLA,sub:'A QUE ROUBA VOZES',passo:passoCabriola,posa:posaCabriola,fere:fereCabriola,desenha:desenhaCabriola,aparou:e=>{if(e.g!=='lingua')return false;cortaLingua(e,3);return true;},sangue:SANGUE_C};
+// sem interrogatório (usuário, 2026-12-19): uma das vozes presas nela se solta e agradece
+INTERROGA.cabriola=[];
+SUPLICA.cabriola=[[IRMA,'OBRIGADA.',2.4]];
 DICAS.push([7540,8640,'cabra','CORTE A LÍNGUA DELA NO AR, OU DEFENDA NA HORA CERTA',()=>hist.chefe==='luta']);
 
 // ---------- desenho ----------

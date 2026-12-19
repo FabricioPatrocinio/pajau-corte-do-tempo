@@ -1,7 +1,7 @@
 // O mapa do capítulo 4: mato seco, riacho com pinguela, ponto de ônibus, a estrada parada e a ponte grande.
 // Mundo próprio, como o brejo: só é desenhado quando o capítulo começa. x vai de CAP4 em diante. Arte urbana, sem carro que ande.
 'use strict';
-const C4={a:CAP4+40,ini:CAP4+150,torre:12930,caramelo:13110,riacho:13390,mae:13520,bento:13668,onibus:13800,asfalto:14060,corte:14470,pa:14860,pb:15640,fim:15940};
+const C4={a:CAP4+40,ini:CAP4+150,torre:12930,caramelo:13110,riacho:13390,mae:13520,rafael:13668,onibus:13800,asfalto:14060,corte:14470,pa:14860,pb:15640,fim:15940};
 const EX=CAP4,EL=3500,PISTA=213;
 PLANOS.push([C4.asfalto,EX+EL+200,PISTA]);
 COLINAS.push([12760,110,12],[C4.riacho,120,-34],[13960,60,8]);
@@ -55,9 +55,9 @@ function fazPlano4(){const[c,q]=novo(EL,AB+TOPO),r=semente(4242),n=ruido(414);q.
   torre4(q,C4.torre,pe(C4.torre));
   for(const[x,h]of[[12560,90],[12700,118],[13030,84],[13210,132],[13545,106],[13740,92]]){const b=pe(x)+2;for(let y=0;y<h*.5;y++)R(q,x+Math.sin(y*.12)*2-2,b-y,Math.max(2,6-y*.08),1,y%7?'#2c2822':'#453d31');for(const a of[-2.3,-1.9,-1.45,-1.1,-.7])galhoSeco(q,x+Math.sin(h*.06)*2,b-h*.48,a,h*.5,3,'#2c2822','#8a7a52',r);}
   for(const[x,h]of[[12650,74],[12846,58],[13180,96],[13610,66]])mandacaru(q,x,pe(x),h,'#24302a','#7e8a56',r);
-  for(let x=EX+10;x<C4.asfalto-30;x+=20+r()*52){if(Math.abs(x-C4.bento)<60||Math.abs(x-C4.mae)<46||Math.abs(x-C4.caramelo)<34||(x>C4.onibus-30&&x<C4.onibus+245))continue;arbusto(q,x,pe(x),7+r()*15,6+r()*13,n,['#23251f','#3f3f2c','#8f8450']);}
+  for(let x=EX+10;x<C4.asfalto-30;x+=20+r()*52){if(Math.abs(x-C4.rafael)<60||Math.abs(x-C4.mae)<46||Math.abs(x-C4.caramelo)<34||(x>C4.onibus-30&&x<C4.onibus+245))continue;arbusto(q,x,pe(x),7+r()*15,6+r()*13,n,['#23251f','#3f3f2c','#8f8450']);}
   cerca(q,12500,12900,pe);pedra(q,13010,pe(13010),18,10,n);pedra(q,13250,pe(13250),22,13,n);pedra(q,13520,pe(13520),18,12,n);
-  ponte(q,PINGUELA[0],PINGUELA[1],PINGUELA[2]);pontoOnibus(q,C4.bento+2,pe(C4.bento),n);onibus(q,C4.onibus,pe(C4.onibus+100),n);
+  ponte(q,PINGUELA[0],PINGUELA[1],PINGUELA[2]);pontoOnibus(q,C4.rafael+2,pe(C4.rafael),n);onibus(q,C4.onibus,pe(C4.onibus+100),n);
   // chão: terra rachada até o asfalto
   for(let x=EX;x<EX+EL;x++){const y0=pe(x),rua=x>C4.asfalto;for(let y=y0;y<AB;y++){const d=y-y0,v=n(x/11,y/5)*.6+n(x/3,y/3)*.4;if(naPonte(x)){if(d>23)break;R(q,x,y,1,1,d<1?'#d9d0ae':d<3?'#8d8a7c':d>20?'#23252a':d===4||(x-C4.pa)%130<2?'#33353a':v>.62?'#6f6d64':v<.34?'#43454a':'#585952');continue;}
       R(q,x,y,1,1,rua?(d<1?'#bdb593':d<13?(v>.66?'#4a4b4d':v<.32?'#2b2d31':'#393b3e'):d<15?'#1b1c1f':v>.6?'#5a4c36':'#3d3426'):d<1?'#e0cb8c':d<3?'#a88f58':v>.63?'#75603e':v<.34?'#2f281d':d>26?'#40362a':'#57482f');}}
@@ -66,7 +66,7 @@ function fazPlano4(){const[c,q]=novo(EL,AB+TOPO),r=semente(4242),n=ruido(414);q.
   for(let i=0;i<230;i++){const x=EX+r()*1600,y=pe(x)+4+r()*40;let a=x,e=y;for(let k=0;k<7;k++){R(q,a,e,2,1,'#2f281d');a+=r()*5-2;e+=r()*2-.5;}}
   for(const[x,l,a]of[[12600,12,7],[13345,14,6],[13440,11,7],[14030,16,9]])pedra(q,x,pe(x),l,a,n);
   // estrada: postes, placa, carros parados e o que ficou para trás
-  const ps=[14100,14330,14650,14840];for(const x of ps)poste(q,x,pe(x),1);fios(q,ps,pe);placa4(q,14186,pe(14200),118,'PONTE  1 KM','RETORNO  4 KM');
+  const ps=[14100,14330,14650,14840];for(const x of ps)poste(q,x,pe(x),1);fios(q,ps,pe);placa4(q,14186,pe(14200),118,'PONTE  1 KM','CIDADE  120 KM');
   FILA.forEach(([x,k])=>carro(q,x,PISTA+1,k,n));caminhao4(q,CAMINHAO4,PISTA+1,n);
   for(const[x,c1]of[[14286,'#7a4a30'],[14570,'#4d5a6a'],[14703,'#6a6040'],[14846,'#7a4a30']]){R(q,x-7,PISTA-11,15,12,c1);R(q,x-7,PISTA-11,15,1,'#d8cba2');R(q,x-2,PISTA-14,5,3,'#1d2025');R(q,x-1,PISTA-11,1,12,'#1d2025');}       // malas
   // ponte: pilares, mureta e cabos. O vão fica vazado para o gigante aparecer atrás
@@ -85,7 +85,7 @@ function fazFundo4(){const T=['#14171c','#1c2026','#282b2e','#3b3a35','#57503b',
   faz(.5,(p,L)=>{const r=semente(79),m=ruido(24);perfil(p,L,212,17,30,'#272620','#4a4534',24);for(let x=20;x<L;x+=30+r()*80){const h=22+r()*40;for(let y=0;y<h*.5;y++)R(p,x,208-y,2,1,'#1e1d19');for(const a of[-2.2,-1.6,-1])galhoSeco(p,x,209-h*.5,a,h*.5,1.6,'#1e1d19',null,r);}for(let x=0;x<L;x+=2)if(m(x/5,8)>.45)R(p,x,203-m(x/7,2)*14,2,12,'#23221d');});
   estrada.nevoas=[nevoa(150,208,'#a98e4b',.42),nevoa(168,214,'#7d6c41',.4),nevoa(180,220,'#57503b',.4),nevoa(194,228,'#3b3a35',.4)];}
 function fazEstrada(){if(estrada.c)return;const w=W,h=H;W=LB;H=AB;fazFundo4();estrada.c=fazPlano4();estrada.carros=[0,1,2].map(k=>{const[c,q]=novo(LC+4,AC+6);carro(q,2,AC+3,k);return c;});W=w;H=h;const r=semente(6161);
-  for(let x=EX+10;x<C4.asfalto+20;x+=4+r()*13){if(Math.abs(x-C4.bento)<52||Math.abs(x-C4.mae)<34||Math.abs(x-C4.caramelo)<24)continue;const l=[];for(let i=0;i<2+(r()*3|0);i++)l.push({d:(r()-.5)*8|0,h:4+r()*(r()<.2?15:7),f:r()*TAU,c:['#c2a860','#8f8450','#e0cb8c'][r()*3|0],b:'#57482f'});amb.capim.push({x,l,e:0});}
+  for(let x=EX+10;x<C4.asfalto+20;x+=4+r()*13){if(Math.abs(x-C4.rafael)<52||Math.abs(x-C4.mae)<34||Math.abs(x-C4.caramelo)<24)continue;const l=[];for(let i=0;i<2+(r()*3|0);i++)l.push({d:(r()-.5)*8|0,h:4+r()*(r()<.2?15:7),f:r()*TAU,c:['#c2a860','#8f8450','#e0cb8c'][r()*3|0],b:'#57482f'});amb.capim.push({x,l,e:0});}
   for(let x=C4.asfalto+20;x<EX+EL;x+=40+r()*90)amb.capim.push({x,l:[{d:0,h:6+r()*6,f:r()*TAU,c:'#8f8450',b:'#3f3f2c'},{d:3,h:4+r()*5,f:r()*TAU,c:'#c2a860',b:'#57482f'}],e:0});
   amb.luzes.push({x:14296+LC-4,y:PISTA-18,r:36,c:'#ffe9a0',f:3.1},{x:CAMINHAO4,y:PISTA-24,r:30,c:'#ffe9a0',f:4.3},{x:14650+16,y:PISTA-132,r:40,c:'#ffdf8a',f:5.2});}
 function desenhaCeu4(cx,cy){g.drawImage(estrada.ceu,0,0);const t=amb.t;for(let i=0;i<3;i++){const x=90+i*150-(cx-EX)*.012,b=206;for(let k=0;k<34;k++){const y=b-k*5-(t*4+i*3)%5;g.globalAlpha=.34*(1-k/34);R(g,x+Math.sin(k*.3+t*.25+i)*k*.4+k*(.9+i*.2),y,4+k*.6,5,'#1c1d1f');}g.globalAlpha=1;luz(x,b-4,26,'#ff9a45',.3+.06*Math.sin(t*6+i));}desenhaRaioCeu(cy);}

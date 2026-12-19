@@ -79,8 +79,8 @@ function posaFardo(e,dt){const t=amb.t,cena=hist.cena==='ergue',caido=['tonto','
   if(e.est==='preso'||e.est==='cai'){for(let s=0;s<2;s++){fd.M[s].x=lerp(fd.M[s].x,fd.gx+(s?1:-1)*122,k);fd.M[s].z=lerp(fd.M[s].z,0,k);}if(hist.cena==='apaga')e.x=fd.hx;e.z=0;}}
 const pregoFardo=(e,i)=>{const s=i%2,[x,y,a]=i<2?[fd.M[s].x,PISTA-14-fd.M[s].z,Math.PI/2+(s?1:-1)*.34]:[fd.hx+(s?22:-22),PISTA-fd.hz-12,Math.PI/2+(s?1:-1)*.8];return{x,y,ang:a};};
 CHEFOES.fardo={nome:FARDO,sub:'O QUE CARREGA QUEM FUGIU',passo:passoFardo,posa:posaFardo,fere:fereFardo,desenha:desenhaFardo,prego:pregoFardo,alto:0,tonto:FD.tonto};
-INTERROGA.fardo=[[EU,'QUEM ESTAVA NESSES CARROS?',2.4],[FARDO,'GENTE CANSADA. EU CARREGO.',2.8],[EU,'ELES PEDIRAM?',1.8],[FARDO,'TODOS PEDIRAM.',2],[EU,'MENTIRA.',1.5],[FARDO,'NA FRENTE TEM COISA DE FERRO. ELA NÃO CARREGA NINGUÉM. ELA APAGA.',4.2],[EU,'QUEM FEZ ELA?',1.8],[FARDO,'VOCÊS.',2]];
-SUPLICA.fardo=[[FARDO,'SE EU CAIR, ELES CAEM JUNTO!',2.6],[EU,'ELES JÁ PODEM DESCER.',2.4]];
+INTERROGA.fardo=[];
+SUPLICA.fardo=[];
 
 // ---------- arte: peças pintadas uma vez ----------
 function fazFardo(){const n=ruido(808),rocha=(q,x,y,u,bord)=>{const v=n(x/9,y/7)*.6+n(x/3.2,y/3)*.4;return bord?BARRO[4]:u>.62&&v>.42?BARRO[3]:v>.66?BARRO[3]:v<.32?BARRO[0]:u>.1?BARRO[2]:BARRO[1];};

@@ -3,7 +3,7 @@
 // calma e curta = o fim do corte final (bainha.js): sacode, gira, desliza devagar, para... e o clique parte os monstros.
 'use strict';
 // A frase dele (usuário): matar a besta é livrá-la do tormento de viver fazendo o mal. É a primeira da partida e a que mais volta; as outras só variam o mesmo sentido.
-const PAZ=['DESCANSA. TU TAMBÉM.','ACABOU O TEU TORMENTO.','PRONTO. NÃO PRECISA MAIS FAZER O MAL.','DESCANSA. JÁ PASSOU.'],paz={ultima:-1};
+const PAZ=['DESCANSA. TU TAMBÉM.','ACABOU O SEU TORMENTO.','PRONTO. NÃO PRECISA MAIS FAZER O MAL.','DESCANSA. JÁ PASSOU.'],paz={ultima:-1};
 function fraseDaPaz(){let i=0;if(paz.ultima===0&&Math.random()<.65||paz.ultima>0&&Math.random()<.15)do i=1+(Math.random()*(PAZ.length-1)|0);while(i===paz.ultima);paz.ultima=i;return PAZ[i];}
 const GUA={seca:{gira:.17,entra:.22,clique:.44,fim:.56},calma:{saca:.2,sacode:.46,gira:1.12,entra:1.24,para:2.3,clique:2.72,fim:3.3},curta:{saca:0,sacode:.12,gira:.4,entra:.46,para:.86,clique:1,fim:1.25},raio:340,boca:16};
 const gua={modo:'',t:0,de:0,foi:0,veu:0};
