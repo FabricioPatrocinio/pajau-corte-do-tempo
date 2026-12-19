@@ -17,7 +17,7 @@ Pasta: [`ferramentas/esbocos/pajau-rig-openbone/`](../ferramentas/esbocos/pajau-
 - `parado-cansado.gif`: ciclo sutil de respiração, com 4 ossos e malha de 153 vértices.
 - `parado-cansado-spritesheet.zip`: sprite sheet genérico, JSON e metadados; 36 quadros a 24 fps.
 - `parado-cansado.html`: página independente exportada e aberta no Chrome.
-- `comparacao.png`: prancha, sprite atual do jogo ampliado por vizinho mais próximo e quadro do protótipo, todos com 224 pixels de altura.
+- `comparacao.png`: prancha, sprite atual do jogo ampliado por vizinho mais próximo e quadro do protótipo, todos com 224 pixels de altura. A linha de chão foi removida para não cruzar as solas; o painel deixa margem visível sob os sapatos.
 - `prepara_prototipo.py`: refaz o recorte e a comparação a partir dos arquivos do jogo e do GIF.
 
 O projeto passou pela validação do OpenBone sem avisos. A página exportada abriu no Chrome e não apresentou erro de JavaScript. O teste mostra que dá para criar, revisar e exportar uma animação fora do jogo e levar os quadros para o Canvas atual. **Não** prova que a malha preserva o desenho numa luta: este protótipo usa uma pose parada inteira como uma imagem só, e o movimento não acrescenta novas poses desenhadas. Nada foi integrado a `jogo/`.

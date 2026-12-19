@@ -90,14 +90,13 @@ def monta_comparacao():
     teste = teste.crop(caixa).resize((118, 224), Image.Resampling.NEAREST)
 
     rotulos = ("PRANCHA", "JOGO ATUAL", "TESTE OPENBONE")
-    painel_w, painel_h = 190, 270
+    painel_w, painel_h = 190, 280
     folha = Image.new("RGBA", (painel_w * 3, painel_h), FUNDO)
     draw = ImageDraw.Draw(folha)
     f = fonte()
     for i, imagem in enumerate((Image.open(ATIVOS / "pajau-em-pe.png").convert("RGBA"), atual, teste)):
         ox = painel_w * i
         draw.text((ox + painel_w // 2, 16), rotulos[i], font=f, fill=(239, 225, 205, 255), anchor="mm")
-        draw.line((ox + 18, 256, ox + painel_w - 18, 256), fill=(153, 127, 107, 255), width=1)
         folha.alpha_composite(imagem, (ox + (painel_w - imagem.width) // 2, 32))
     folha.convert("RGB").save(PASTA / "comparacao.png")
 
