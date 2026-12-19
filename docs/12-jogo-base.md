@@ -33,7 +33,9 @@ Pedido do usuário: chamas intensas e coisas que caem **sobre ele ou sobre os in
 | `inimigos.js` | lobo e cangaceiro sombra | tabela `TIPOS`, posições em `ORIGEM` |
 | `pajau.js` | movimento, combo, teleporte, lâmina, cabelo | tabelas `GOLPES`, `AEREO` e `TELE` |
 | `ult.js` | ultimate | `nivelCarga()`, fases em `passoUlt()` |
-| `issen.js` | R: lua, passadas espelhadas, asas de espadas negras, dano no clique, forma oni. Simetria, nunca símbolo | `ISSEN`, `ASAS`, `LUNA` |
+| `issen.js` | R: centro, dano que espera o clique, bainha, espada negra, presença dele | `LUNA`, `oni` |
+| `chama.js`, `atos.js` | O que é negro no R (fogo, raio, corrente, lâminas, sombra) e os quatro golpes | `ATOS`, `PASSO_ATO` |
+| `ossada.js`, `corpo2.js`, `corpo4.js` | Corpo de chefe em peças com juntas; corpo da Cabriola; corpo do Fardo | `peca`, `poe`, `dobra`, `POSE.c*`, `PF` |
 | `musica.js` | Música por situação: lugar desconhecido (`tensao`), monstro em cima (`luta`), todos mortos (`venceu`, `alivio`) | `PERTO`, `LUGAR_CALMO` |
 | `duelo.js` | defesa, contra-corte, Corte do Instante | janelas de tempo em `DUELO` |
 | `iaido.js` | botão direito: combo de saques, ondas, bainha | `IAI` (tempos) e `SAQUES` (cortes) |
@@ -287,7 +289,8 @@ Pedido do usuário: ele vai a pé até a estrada, longe, cortando caminho; acha 
   - *soco:* a mão prende. Bater nela enche o esforço; subir pelo braço (`ESCADA`, pisos que só existem nessa hora) leva à nuca, que fere mais. Enquanto Pajau está no braço, o tempo corre mais devagar. Depois de `FD.sacode` golpes ele sacode e derruba Pajau.
   - *varre:* pular. *carro:* cortar no ar parte o carro ao meio e enche muito o esforço.
   - Esforço cheio: ele desaba e a cabeça fica no chão por `FD.tonto`.
-- O corpo é pintado atrás da ponte (`desenhaPlano4`); mãos, cabeça e carros no ar, na frente.
+- **Corpo novo (2026-12-19, esboço aprovado), `corpo4.js`:** ferragem, asfalto e cintos. Ele tem lado (`fd.f`) e se vira quando Pajau passa para trás. Um braço luta (`fd.M[0]`); o outro nunca larga as correntes dos três carros que ele arrasta (`ARRASTA`). O monte de carros onde ele dorme (`MONTE`) despenca quando ele levanta.
+- O corpo é pintado atrás da ponte (`desenhaPlano4`); o braço que luta, a cabeça caída e os carros no ar, na frente.
 - **Verificado no Chrome, sem erros de JS:** luta inteira com robô (cerca de 100 s batendo só na mão), subida até a nuca, carro cortado, fase 2, R, execução, morte e volta, as três bocas, fim, passagem do 3 para o 4 e salvamento; desenho e lógica em cerca de 3 ms por quadro. **Falta:** uma pessoa jogar, com teclado e controle. O som não foi ouvido.
 
 ## Revisão de 2026-12-19
@@ -298,6 +301,7 @@ Pedido do usuário: ele vai a pé até a estrada, longe, cortando caminho; acha 
 - **Capítulo 4:** saiu a silhueta de prédios (a cidade está a 120 km); a placa diz a distância.
 - **Esboços de chefe:** `ferramentas/esbocos/chefes.js` desenha a Cabriola e o Fardo novos, parados, na cena real. `membro()` é reaproveitável no jogo. **Só animar depois que o usuário aprovar.**
 - **Verificado no Chrome, sem erros de JS:** falas em cena, execuções do Serafim, da Cabriola e do Fardo sem interrogatório, abertura e sol caindo. Cerca de 4 ms por quadro na abertura.
+- **Chefes novos verificados com robô (2026-12-19):** lutas inteiras da Cabriola (50 s com R) e do Fardo (135 s só batendo, 73 s com R), execuções e fim, sem erros de JS.
 
 ## Próximos passos sugeridos, em ordem
 
