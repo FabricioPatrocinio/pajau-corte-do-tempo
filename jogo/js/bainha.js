@@ -2,7 +2,7 @@
 // eles ficam vivos e parados, ele guarda a espada devagar e só no clique da bainha se partem.
 // Último grupo da luta = guarda lenta (GUA.calma), com a frase dele. Ainda tem gente em volta = guarda curta (GUA.curta).
 'use strict';
-const BAI={alcance:175,atras:34,ferido:.5,prep:.17,corre:.13,sobra:40,sao:3},bai={fase:'',t:0,vit:[],x0:0,x1:0,fim:false,vezes:0};
+const BAI={alcance:86,atras:34,ferido:.5,prep:.17,corre:.13,sobra:40,sao:3},bai={fase:'',t:0,vit:[],x0:0,x1:0,fim:false,vezes:0};
 const alvoBainha=e=>vivo(e)&&!e.T.chefe&&e.tipo!=='boneco'&&!e.marca&&Math.abs(e.z-pj.z)<46,ferido=e=>e.hp<=e.T.hp*BAI.ferido;
 const tempoParado=()=>bai.fase!=='';
 function feridoPerto(){if(bai.fase||!hist.espada||hist.trava||hist.paz||hist.chefe==='luta'||ultAtiva()||corr.on||corr.solta>0||rev.fase||pj.hp<=0||!apoiado())return null;let m=null,d=BAI.alcance;for(const e of inimigos){const a=Math.abs(e.x-pj.x);if(a<d&&alvoBainha(e)&&ferido(e)){d=a;m=e;}}return m;}

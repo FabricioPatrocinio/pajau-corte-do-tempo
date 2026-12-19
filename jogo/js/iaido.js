@@ -23,11 +23,16 @@ function passoIaido(dt){iai.brilho=Math.max(0,iai.brilho-dt);
 const bocaBainha=()=>{return ancora('s');};
 // clac: faísca na boca da bainha. Também fecha o combo do botão esquerdo.
 function encaixa(f=1,calma=false){iai.brilho=.16*f;sfx.encaixa(f,calma);const[x,y]=bocaBainha();for(let i=0;i<7*f;i++)solta(x,y,pj.f*rand(10,90),rand(-70,20),rand(.12,.3),['#ffffff','#e2bd6c','#8a5cff'],{g:200,risco:1});}
-function lancaOnda(S){const x=pj.x+pj.f*14,y=peY()-28;let dx=rato.x+cam.x-x,dy=rato.y+cam.y-y;if(dx*pj.f<12)dx=12*pj.f;const a=Math.atan2(clamp(dy,-Math.abs(dx)*1.6,Math.abs(dx)*1.6),dx),v=S.final?560:500;
-  laminas.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,a,l:.46,r:[],S,n:S.final?Math.max(1,iai.nivel):iai.nivel});}
+function lancaOnda(S){const x=pj.x+pj.f*14,y=peY()-28;let dx=rato.x+cam.x-x,dy=rato.y+cam.y-y;if(dx*pj.f<12)dx=12*pj.f;const a=Math.atan2(clamp(dy,-Math.abs(dx)*1.6,Math.abs(dx)*1.6),dx),n=S.final?5:3;      // rajada de cortes que viaja pelo vento e cruza a tela inteira (usuário, 2026-12-19)
+  for(let j=0;j<n;j++){const b=a+(j%2?1:-1)*(j?.025:0),v=780+j*26;laminas.push({x:x-pj.f*j*3,y:y+[0,-9,7,-4,11][j],vx:Math.cos(b)*v,vy:Math.sin(b)*v,a:b,l:(W+90)/v,r:[],S,j,esp:j*.045,ja:new Set(),L:j?S.L*(.8+acaso(j*5+iai.i)*.5):S.L*1.25,ex:S.eixo+[0,.9,-.8,1.5,-.35][j],n:S.final?Math.max(1,iai.nivel):iai.nivel});}}
+// cada corte do vento tira um sexto; a rajada inteira vale um golpe. No último saque, cada um vale meio inimigo
+function fatiaLonge(l,e){const d=l.vx<0?-1:1;fere(e,{dano:e.T.hp/(l.S.final?2:6)+.001,vento:true,dir:d,ang:d>0?l.a+l.ex*.4:Math.PI-l.a-l.ex*.4,kb:26,forca:l.j?.8:1.3,para:l.j?.012:.04});}
+// riscos de ar em volta do corte
+function desenhaVento(l,cx){const c=Math.cos(l.a),s=Math.sin(l.a);for(let i=0;i<5;i++){const o=(acaso(i*3+l.j)-.5)*l.L*1.7,n=16+acaso(i+l.j*7)*34,t=6+((amb.t*90+i*13)%14);g.globalAlpha=.16+.2*acaso(i*9);for(let k=0;k<n;k+=2)R(g,l.x-cx-c*(t+k)-s*o,l.y-s*(t+k)+c*o+Math.sin(k*.12+i)*1.2,2,1,k<n*.4?'#cfc4ff':'#5c4aa0');}g.globalAlpha=1;}
 function acertaOnda(l,e){const d=l.vx<0?-1:1;fere(e,{dano:0,dir:d,ang:d>0?l.a:Math.PI-l.a,kb:0,forca:1.1,para:.03});abreSelo(e.x,meioY(e)-4,l.n,l.S.ang*d,l.S.cruz);}
-function desenhaOnda(l,cx,x=l.x,y=l.y,al=1,k=1){const c=Math.cos(l.a),s=Math.sin(l.a),L=l.S.L*k;for(const m of l.S.cruz?[1,-1]:[1]){const a=l.a+(c<0?-1:1)*l.S.eixo*m,ax=Math.cos(a),ay=Math.sin(a);g.globalAlpha=al;
-    for(let i=-L;i<=L;i+=.8){const u=i/L,p=1-u*u,e=p*5*k,b=p*11;for(let o=0;o<=e;o+=.9){const q=o/(e||1);R(g,x-cx+ax*i+c*(b-o)-ay*0,y+ay*i+s*(b-o),1,1,q<.25?'#ffffff':q<.5?'#d9a0ff':q<.8?'#5a1fb0':'#0b0616');}}}g.globalAlpha=1;}
+// corte fino e comprido: um fio branco, borda violeta e o vazio negro logo atrás
+function desenhaOnda(l,cx,x=l.x,y=l.y,al=1,k=1){const c=Math.cos(l.a),s=Math.sin(l.a),L=l.L*k;for(const m of l.S.cruz&&!l.j?[1,-1]:[1]){const a=l.a+(c<0?-1:1)*l.ex*m,ax=Math.cos(a),ay=Math.sin(a),nx=-ay*(-ay*c+ax*s<0?-1:1),ny=ax*(-ay*c+ax*s<0?-1:1);
+    for(let i=-L;i<=L;i+=.5){const u=i/L,p=1-u*u,X=x-cx+ax*i+nx*p*L*.22,Y=y+ay*i+ny*p*L*.22;for(const[o,q,A]of[[-1.4-p,'#0b0616',.9],[-.7,'#6a3fe0',.9],[0,'#ffffff',1]]){g.globalAlpha=al*A*(q==='#ffffff'?1:p);g.fillStyle=q;const e=q==='#0b0616'?.5+p*1.8:q==='#ffffff'?.5+p*.6:1;g.fillRect(Math.round((X+nx*o)*2)/2,Math.round((Y+ny*o)*2)/2,e,e);}}}g.globalAlpha=1;}
 // mão, ângulo e comprimento visível da lâmina em cada fase (usado por desenhaHeroi)
 function laminaIaido(){const I=IAI,S=SAQUES[iai.i],t=iai.t,y=peY();if(t<I.saca)return null;const giro=k=>lerp(S.a0,S.a1,outCubic(k)),f=pj.f,mao=e=>[pj.x+f*(8+Math.cos(e)*12),y-32+Math.sin(e)*13];
   if(t<I.saca+I.corta+I.segura){const e=giro((t-I.saca)/(I.corta+.03));return{e,m:mao(e),L:LAMINA};}

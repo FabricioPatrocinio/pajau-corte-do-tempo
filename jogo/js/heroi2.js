@@ -9,10 +9,13 @@ function grauMaisPerto(a){let d=a*180/Math.PI;d=((d+180)%360+360)%360-180;let m=
 function quadro2(a,q,esp=null){const n=k=>PJ2.a[k].q.length,c=(k,i)=>[k,clamp(i,0,n(k)-1)];
   if(esp!==null&&a!=='Death')return['Golpe',grauMaisPerto(esp)];
   if(a==='Attack1'||a==='Attack2')return['Golpe',grauMaisPerto(GOLPE2[clamp(q,0,5)]*Math.PI/180)];
-  if(a==='Idle'||a==='Emerge')return['Idle',(amb.t*5|0)%6];
+  if(a==='Idle'||a==='Emerge')return alerta2.k>0?['Base',(amb.t*5|0)%4]:['Idle',(amb.t*5|0)%6];
   if(a==='Death')return c('Death',Math.round(q/Math.max(1,SPR.pajau.Death.length-1)*(n('Death')-1)));
   if(['Run','Jump','Fall','Manca'].includes(a))return['Run','Manca'].includes(a)?[a,q%8]:[a,q%2];
   if(a==='Take Hit')return c(a,q);if(a==='Apoia')return['Base',(amb.t*5|0)%4];return['Ajoelha',(amb.t*2|0)%3];}
+// Postura: com inimigo por perto ele fica armado, joelhos dobrados; quando o último some, endireita o corpo (usuário, 2026-12-19)
+const alerta2={k:0,antes:0};
+function passoPostura(){const dt=clamp(amb.t-alerta2.antes,0,.1);alerta2.antes=amb.t;const perigo=jogo.comecou&&!hist.paz&&hist.espada&&(hist.chefe==='luta'||inimigos.some(e=>vivo(e)&&!e.T.chefe&&e.tipo!=='boneco'&&Math.abs(e.x-pj.x)<250));alerta2.k=perigo?.45:Math.max(0,alerta2.k-dt);}
 // Que lâmina está na mão agora: {e ângulo, m mão (ou null), L}, ou null
 let medindo=false;
 function laminaAgora(){if(medindo||ultAtiva())return null;medindo=true;let r=null;
@@ -28,25 +31,30 @@ const fatia2=novo(340,190);
 desenhaSumico=function(e,cx){const k=1-e.l/e.L,a=e.volta?1-k:k,q=fatia2[1];q.setTransform(2,0,0,2,0,0);q.clearRect(0,0,170,95);desenhaQuadro('pajauEco',e.anim,e.q,85,87,e.f,q);g.globalAlpha=e.volta?.85:(1-k)*.95;
   for(let y=20;y<95;y++){const s=.35+dither(y,e.x|0)*1.5,d=Math.round(e.f*(e.volta?-1:1)*a*a*s*34),h=a>.65&&dither(y>>1,3)<(a-.5)?0:1;if(h)g.drawImage(fatia2[0],0,y*2,340,2,Math.round(e.x-cx)-85+d,Math.round(e.y)-87+y,170,1);}g.globalAlpha=1;};
 
-// ---------- a espada: larga, negra, só o fio branco; a fenda reta é a mesma do corte da lua ----------
+// ---------- a espada: muito comprida e bem fina (usuário, 2026-12-19), negra, só o fio branco; a fenda reta é a mesma do corte da lua ----------
 // x,y = mão; a = ângulo; L menor que LAMINA = ainda se formando (ou sumindo), da mão para a ponta
 const laminas2=new Map();
 function fazLamina(a,k,sombra){const n=LAMINA+20,c=Math.cos(a),s=Math.sin(a),lado=c<0?-1:1,[cv,q]=novo(n*4,n*4),im=q.createImageData(n*4,n*4),d=im.data,L=LAMINA;
   const x0=Math.max(0,Math.floor((n+Math.min(0,c*L)-20)*2)),x1=Math.min(n*4,Math.ceil((n+Math.max(0,c*L)+20)*2)),y0=Math.max(0,Math.floor((n+Math.min(0,s*L)-20)*2)),y1=Math.min(n*4,Math.ceil((n+Math.max(0,s*L)+20)*2));
-  for(let Y=y0;Y<y1;Y++)for(let X=x0;X<x1;X++){const px=(X+.5)/2-n,py=(Y+.5)/2-n,u=px*c+py*s,v=(-px*s+py*c)*lado;let o=null;
-    if(u<-17||u>L)continue;const t=u/L,larg=3.6+t*1.7,ponta=u>L-15?(u-(L-15))/15:0,ini=-larg+ponta*larg*2,fim=larg;          // a ponta nasce do lado do fio
-    if(u>=3){if(v<ini||v>fim)continue;const b=v-ini,f=fim-v;o=f<.55?[246,249,255]:f<1.15?[168,180,208]:f<1.7?[62,66,86]:b<.55?[92,98,124]:[11+((X*7+Y*3)%11<1?9:0),11,18];
-      if(t>.16&&t<.74&&Math.abs(v+.6)<.8)o=Math.abs(v+.6)<.35?[205,190,255]:[58,36,110];}
-    else if(u>=0){if(Math.abs(v)<6.4)o=Math.abs(v)>5.4||u>2.4?[150,156,178]:[40,40,52];}
-    else if(Math.abs(v)<1.5)o=u<-15.6?[150,156,178]:((u*1.1+v*.6)%3+3)%3<1?[92,88,104]:[16,14,22];
+  for(let Y=y0;Y<y1;Y++)for(let X=x0;X<x1;X++){const px=(X+.5)/2-n,py=(Y+.5)/2-n,u=px*c+py*s-10,v=(-px*s+py*c)*lado;let o=null;
+    if(u<-25||u>L)continue;const t=u/L,larg=1.55-t*.25,ponta=u>L-13?(u-(L-13))/13:0,ini=-larg+ponta*larg*2,fim=larg;          // a ponta nasce do lado do fio
+    if(u>=3){if(v<ini||v>fim)continue;const b=v-ini,f=fim-v;o=f<.5?(t>.82?[214,216,236]:[112,112,140]):b<.5?[44,42,60]:[11+((X*7+Y*3)%11<1?9:0),11,18];
+      if(t>.08&&t<.8&&Math.abs(v+.35)<.3)o=[46,30,92];}
+    // cabo: a mão fecha no meio dele. Guarda em meia-lua, colar de aço, trançado em losangos e ponta de prata
+    const V=Math.abs(v);if(u>=2.5&&u<7&&V<1.9)o=V>1.4?[196,200,220]:u>6.4?[196,200,220]:[84,84,108];
+    const asa=u-V*V*.11;if(asa>=0&&asa<1.9&&V<6.6)o=asa<.5?[222,224,240]:asa<1.3?[134,134,160]:[52,50,70];if(V<1&&u>-.2&&u<2)o=[150,110,255];
+    if(u<0&&!o){if(u>-20&&V<1.75){const z=((u%3.4)+3.4)%3.4,lo=Math.abs(z-1.7)/1.7+V/1.75;o=lo<.55?[122,110,150]:lo<.85?[14,11,20]:[46,40,62];if(V>1.3)o=[9,7,14];}
+      else if(u<=-20&&u>-25){const f=(u+25)/5,m=u>-21?2.5:2*f+.2;if(V<m)o=u>-21?[206,208,226]:V>m-.6?[84,84,108]:[168,168,194];}}
     if(!o)continue;if(k<1){const m=dither(X>>1,Y>>1)*.35+t*.65;if(m>k)continue;if(m>k-.14)o=[190,170,255];}
     if(sombra)o=[o[0]*.5+90,o[1]*.4+50,Math.min(255,o[2]*.5+150)];const i=(Y*n*4+X)*4;d[i]=o[0];d[i+1]=o[1];d[i+2]=o[2];d[i+3]=255;}
   q.putImageData(im,0,0);return cv;}
 lamina=function(x,y,a,L,al=1,sombra=false){if(L<5)return;const A=((Math.round(a/TAU*120)%120)+120)%120,k=L>=LAMINA?1:Math.max(1,Math.round(L/LAMINA*8))/8,id=A+'_'+k+(sombra?'s':'');let c=laminas2.get(id);if(!c){c=fazLamina(A/120*TAU,k,sombra);laminas2.set(id,c);if(laminas2.size>60)laminas2.delete(laminas2.keys().next().value);}
-  const n=LAMINA+20;g.globalAlpha=al;g.drawImage(c,Math.round(x*2)/2-n,Math.round(y*2)/2-n,n*2,n*2);g.globalAlpha=1;};
+  const n=LAMINA+20;g.globalAlpha=al;g.drawImage(c,Math.round(x*2)/2-n,Math.round(y*2)/2-n,n*2,n*2);g.globalAlpha=1;if(!sombra&&k>.4)raiosNaLamina(x,y,A/120*TAU,k,al);};
+// raios bem leves que correm pela lâmina (usuário, 2026-12-19): finos, curtos, trocam de forma 14 vezes por segundo
+function raiosNaLamina(x,y,a,k,al){const c=Math.cos(a),s=Math.sin(a),q=Math.floor(amb.t*14);g.save();g.globalCompositeOperation='lighter';for(let r=0;r<3;r++){const z=q+r*37;if(acaso(z)<.38)continue;const u0=18+acaso(z+1)*LAMINA*.62,n=14+acaso(z+2)*26;let v=(acaso(z+3)-.5)*3;for(let i=0;i<n;i+=.5){const u=u0+i;if(u>LAMINA*k)break;if((i*2|0)%5===0)v=clamp(v+(acaso(z+i*9)-.5)*4.4,-4.5,4.5);const e=1-Math.abs(i/n*2-1);g.globalAlpha=al*(.12+.42*e);g.fillStyle=i/n>.35&&i/n<.65?'#d8ccff':'#7a56f0';g.fillRect(Math.round((x+c*u-s*v)*2)/2,Math.round((y+s*u+c*v)*2)/2,.5,.5);}}g.restore();luz(x+c*LAMINA*.5*k,y+s*LAMINA*.5*k,24,'#4a2ac0',.1+.06*acaso(q));}
 desenhaBraco=function(ox,oy,mx,my){return[mx,my];};          // o braço já vem no quadro
 const some2={t:9,x:0,y:0,a:0,k:0,antes:0};                  // a última lâmina, que se desfaz sozinha
-desenhaHeroi=function(cx){const x=pj.x-cx,y=chao(pj.x)-pj.z,k=pj.piso?.8:clamp(1-pj.z/90,.3,1),dt=clamp(amb.t-some2.antes,0,.05);some2.antes=amb.t;some2.t+=dt;if(ultAtiva())some2.t=9;
+desenhaHeroi=function(cx){passoPostura();const x=pj.x-cx,y=chao(pj.x)-pj.z,k=pj.piso?.8:clamp(1-pj.z/90,.3,1),dt=clamp(amb.t-some2.antes,0,.05);some2.antes=amb.t;some2.t+=dt;if(ultAtiva())some2.t=9;
   if((pj.est==='cova'&&pj.z<=-55)||pj.est==='esquiva'||ult.some)return;if(pj.z>=0)R(g,x-14*k,pj.piso?y+1:chao(pj.x)+1,28*k,2,'#0b0711');
   if(pj.imune>0&&pj.esqCd<=0&&pj.hp>0&&!ultAtiva()&&(amb.t*18|0)%2)g.globalAlpha=.45;
   const r=laminaAgora(),viva=r&&r.L>LAMINA*.3,m=ancora('m'),[a,q]=quadro2(pj.anim,pj.q,viva?r.e:null),al=g.globalAlpha;
@@ -54,8 +62,9 @@ desenhaHeroi=function(cx){const x=pj.x-cx,y=chao(pj.x)-pj.z,k=pj.piso?.8:clamp(1
   const buraco=pj.est==='cova'&&pj.z<0;if(buraco){g.save();g.beginPath();g.rect(x-60,-TOPO,120,chao(pj.x)+TOPO-1);g.clip();}
   let ang=0;if(r){ang=pj.f>0?r.e:Math.PI-r.e;some2.k=some2.t<.02||some2.viva?Math.min(1,some2.k+dt/.05):.35;some2.viva=true;const cabe=(chao(pj.x)+5-m[1])/LAMINA;if(Math.sin(ang)>cabe){const b=Math.asin(clamp(cabe,-1,1));ang=Math.cos(ang)<0?Math.PI-b:b;}      /* a ponta risca o chão em vez de sumir nele */if(viva)Object.assign(some2,{t:0,x:m[0],y:m[1],a:ang});}else{some2.viva=false;}
   const espada=()=>{g.save();g.beginPath();g.rect(-9,-TOPO5-400,W+18,TOPO5+400+chao(pj.x)+4);g.clip();
-    if(viva)lamina(m[0]-cx,m[1],ang,Math.min(r.L,LAMINA*some2.k));else if(some2.t<.24&&!ultAtiva())lamina(some2.x-cx,some2.y,some2.a,LAMINA*(1-some2.t/.24)*.95);g.restore();};
-  const tras=viva&&Math.sin(r.e)<-.5;if(tras)espada();
+    if(viva)lamina(m[0]-cx-Math.cos(ang)*2.5,m[1]-Math.sin(ang)*2.5+1.5,ang,Math.min(r.L,LAMINA*some2.k));else if(some2.t<.24&&!ultAtiva())lamina(some2.x-cx,some2.y,some2.a,LAMINA*(1-some2.t/.24)*.95);g.restore();};
+  const tras=true;                                       // a espada passa por trás da mão, que fecha em volta do cabo
+  if(tras)espada();
   if(temPano())desenhaPanos(cx,'dela');g.globalAlpha=al;
   pintaPajau(a,q,x,y+1,pj.f,g,pj.est==='dor'&&pj.t<.07?'#ffffff':pj.brota>.1?'#dfe8ff':null);
   if(pj.brota>0)luz(x,y-28,34,'#6f8fff',pj.brota*4);if(temPano())desenhaNo(cx);if(!tras)espada();

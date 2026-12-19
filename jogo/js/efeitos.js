@@ -20,12 +20,12 @@ function passoEfeitos(dt){
 function arco(o){fx.arcos.push(Object.assign({rx:50,ry:34,rot:0,e:.42,L:.2,cor:CORTE,f:1},o,{l:o.L||.2}));}
 function desenhaArco(o,cx){const k=1-o.l/o.L,cab=outCubic(k/.42),cau=smooth((k-.22)/.78),vao=cab-cau;if(vao<=.01)return;
   const bx=Math.round((o.ref?o.ref.x+o.dx*o.f:o.x)-cx),by=Math.round(o.ref?chao(o.ref.x)-o.ref.z+o.dy:o.y),M=Math.ceil(Math.max(o.rx,o.ry))+1,cs=Math.cos(o.rot),sn=Math.sin(o.rot),vai=o.a1>o.a0?1:-1,span=Math.abs(o.a1-o.a0);
-  for(let y=-M;y<=M;y++)for(let x=-M;x<=M;x++){const u=(x*cs+y*sn)/o.rx,v=(-x*sn+y*cs)/o.ry,d2=u*u+v*v;if(d2>1||d2<.12)continue;
-    const t=((((Math.atan2(v,u)-o.a0)*vai)%TAU+TAU)%TAU)/span;if(t>cab||t<cau)continue;const q=(t-cau)/vao,e=o.e*.74*Math.pow(q,.8)*(q>.93?(1-q)/.07*.6+.4:1)*(1-k*.45),d=1-Math.sqrt(d2);if(d>e)continue;
-    const z=d/e+(1-q)*.3,w=z;if(w>1.12)continue;g.fillStyle=o.cor[w<.3?0:w<.56?1:w<.84?2:3];g.fillRect(bx+x*o.f,by+y,1,1);}}
+  const fundo=Math.pow(1-o.e*.32,2);for(let y=-M;y<=M;y+=.5)for(let x=-M;x<=M;x+=.5){const u=(x*cs+y*sn)/o.rx,v=(-x*sn+y*cs)/o.ry,d2=u*u+v*v;if(d2>1||d2<fundo)continue;
+    const t=((((Math.atan2(v,u)-o.a0)*vai)%TAU+TAU)%TAU)/span;if(t>cab||t<cau)continue;const q=(t-cau)/vao,e=o.e*.3*Math.pow(q,.8)*(q>.93?(1-q)/.07*.6+.4:1)*(1-k*.45),d=1-Math.sqrt(d2);if(d>e)continue;
+    const z=d/e+(1-q)*.3,w=z;if(w>1.12)continue;g.fillStyle=o.cor[w<.3?0:w<.56?1:w<.84?2:3];g.fillRect(bx+x*o.f,by+y,.5,.5);}}
 // Espada do Pajau: lâmina negra e fina, só o fio brilha; veio violeta, guarda pequena de aço. Sem ouro: o único enfeite é o pano dela.
 // sombra=true desenha a lâmina simples dos inimigos.
-const LAMINA=88;                                  // comprimento da lâmina na mão; a bainha (BAINHA, em desenhar_pajau.py) acompanha
+const LAMINA=112;                                  // comprimento da lâmina na mão; a bainha (BAINHA, em desenhar_pajau.py) acompanha
 function lamina(x,y,a,L,al=1,sombra=false){const c=Math.cos(a),s=Math.sin(a),nx=-s,ny=c,lado=c<0?-1:1;if(L<3)return;g.globalAlpha=al;
   const P=(i,o,cor,l=1)=>R(g,x+c*i+nx*o*lado,y+s*i+ny*o*lado,l,l,cor),curva=i=>-Math.sin(i/L*Math.PI*.9)*L*.05;
   if(sombra){for(let i=0;i<=L;i++){const v=curva(i);P(i,v+1.5,'#1c162d');P(i,v+.5,'#6b5a9c');P(i,v-.5,'#b98af0');}for(let i=-3;i<=3;i++)P(1,i,'#6b5a9c');g.globalAlpha=1;return;}
