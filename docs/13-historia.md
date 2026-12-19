@@ -105,6 +105,15 @@ Cada capítulo responde uma pergunta.
 - **Fardo, redesenho aprovado pelo usuário (2026-12-19):** magro e curvado, feito de ferragem, asfalto e cintos de segurança, puxando os carros por correntes. Esboço em `docs/imagens/esboco-fardo.png`. A luta e a escalada continuam.
 - **Feixe reto no céu (proposta):** primeiro sinal das máquinas, depois da ponte.
 
+## Entrada na cidade grande, capítulo 5 (esboço de 2026-12-19, AGUARDA o usuário)
+
+Imagem: `docs/imagens/esboco-cidade.png`, feita por `ferramentas/esbocos/cidade.js`. **Nada disso está no jogo.** Do usuário: entrada na cidade, lugar e monstros mais complexos, primeiras máquinas. O resto é proposta do Claude:
+
+- **Lugar:** rua de prédios vazios, lojas fechadas, topos cortados retos e escorregados. Céu de chumbo, frio. Uma única janela acesa: alguém se esconde ali.
+- **Primeira máquina:** quatro patas, 2,3 m, placas claras e limpas, sem rosto, só uma fenda de luz. É silenciosa, o contrário dos monstros.
+- **De que lado estão:** o lobo partido ao meio mostra que elas cortam monstro também. Cortam tudo.
+- **Chefe possível:** ao fundo, parece um guindaste de obra, até se ver que tem pernas. É dele a luz reta que cortou o caminhão (capítulo 4) e as paredes (capítulo 3).
+
 ## Cenas de cada capítulo
 
 1. **Cemitério:** o sol se põe no horizonte, atrás de um campo verde cheio de cruzes. O jogador arrasta Pajau para fora da lama até a poça, ele vê o próprio rosto, o pano se enrola na espada. "Você ficou." Depois: carnaubal, casa na estrada (a voz manda para a igreja), primeira luta, o velho da igreja, estrada da fuga, Luzeiro e a névoa.

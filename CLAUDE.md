@@ -48,6 +48,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - **Música avisa a situação:** lugar desconhecido, monstro perto e todos mortos têm sons diferentes (`musica.js`).
 - **Avanço pronto (2026-12-19, `avanco.js`):** segurar K ou triângulo e soltar atravessa todos. Aguarda retorno. Perto de gente ele não saca: feito no capítulo 3 (`hist.paz`).
 - Nunca ponha comentário `//` no meio de uma linha longa de JS; rode `node --check` em `jogo/js/*.js` após editar.
+- **Capítulo 5 só tem esboço** (`docs/imagens/esboco-cidade.png`, `ferramentas/esbocos/cidade.js`): aguarda o "pode" do usuário. Não programar antes.
 - V10, V11 e V12 em `prototipos/` são referências; não apague nem altere sem pedido explícito.
 - Sprites em `assets/gerados/` saem de `python3 ferramentas/gerar_sprites.py`; não edite à mão.
 - Antes de entregar, rode `ferramentas/foto.mjs`, olhe as fotos e confirme que não há erros de JS.
