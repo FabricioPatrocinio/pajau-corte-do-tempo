@@ -3,15 +3,15 @@
 'use strict';
 const poente={k:0,desce:0},SOL={x:334,y:146,r:19};
 // o fundo da tarde vem pronto em CT1 (gerar_cenario1.py): céu, campo com morro e carnaubal, cerca com postes
-const imgCT1=new Image();totalImg++;imgCT1.onload=()=>prontos++;imgCT1.src=CT1.src;
-const[cvSol,qSol]=novo(SOL.r*2+2,SOL.r*2+2);
-{const r=SOL.r;for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){const d=Math.hypot(x,y);if(d>r)continue;const v=(y+r)/(2*r)+(dither(x+40,y+40)-.5)*.2;R(qSol,x+r+1,y+r+1,1,1,v<.55?'#fff4d2':v<.85?'#ffe6a8':'#ffcf86');}}
+const imgCT1=new Image();totalImg++;imgCT1.onload=()=>prontos++;imgCT1.src=CT1.src;const imgCEU=new Image();totalImg++;imgCEU.onload=()=>prontos++;imgCEU.src=CT1.ceu;
+const[cvSol,qSol]=novo(SOL.r*8+8,SOL.r*8+8);
+{const r=SOL.r*4,d=qSol.createLinearGradient(0,0,0,r*2);d.addColorStop(.3,'#fff4d2');d.addColorStop(.75,'#ffe6a8');d.addColorStop(1,'#ffcf86');qSol.fillStyle=d;qSol.beginPath();qSol.arc(r+4,r+4,r,0,TAU);qSol.fill();}
 function passoPoente(dt){if(!jogo.comecou||hist.cap!==1){poente.k=0;return;}if(hist.espada&&ab.lavou){poente.desce=Math.min(1,poente.desce+dt/7);poente.k=Math.max(0,1-smooth((poente.desce-.25)/.75));}}
 const solNaTela=(cx,cy=0)=>[SOL.x-cx*.018,SOL.y+poente.desce*52-Math.round(cy*.04)];
 // ---------- o campo: o cemitério continua por um campo aberto até o horizonte, onde o sol se põe ----------
 function desenhaTomPoente(cx,vy){const k=poente.k;if(k<=0)return;const oy=H-AB,s0=f=>Math.round(oy-(vy+oy)*f),t=amb.t,mx=Math.round((LB-W)/2),X=SOL.x-mx-cx*.018,Y=SOL.y+s0(.02)+poente.desce*52,u=s0(.02),br=1-poente.desce*.6;
-  const P=(n,x,y)=>{const[a,b,w,h]=CT1.p[n];g.drawImage(imgCT1,a,b,w,h,Math.round(x),Math.round(y),w,h);};
-  g.globalAlpha=k;R(g,0,0,W,H,'#1c1a38');P('ceu',-mx-(W>LB?(W-LB)/2:0),u);if(W>LB){const[a,b]=CT1.p.ceu;g.drawImage(imgCT1,a,b,LB,AB,0,u,W,AB);}luz(X,Y,120,'#ff9a5a',.3*k*br);g.globalAlpha=k;g.drawImage(cvSol,Math.round(X-SOL.r),Math.round(Y-SOL.r));
+  const P=(n,x,y)=>{const[a,b,w,h]=CT1.p[n];g.drawImage(imgCT1,a,b,w,h,Math.round(x*DP)/DP,Math.round(y*DP)/DP,w/4,h/4);},ceu=(x,y,w)=>{g.imageSmoothingEnabled=true;g.drawImage(imgCEU,x,y,w,AB);g.imageSmoothingEnabled=false;};
+  g.globalAlpha=k;R(g,0,0,W,H,'#1c1a38');ceu(W>LB?0:-mx,u,Math.max(W,LB));luz(X,Y,120,'#ff9a5a',.3*k*br);g.globalAlpha=k;g.imageSmoothingEnabled=true;g.drawImage(cvSol,X-SOL.r-1,Y-SOL.r-1,SOL.r*2+2,SOL.r*2+2);g.imageSmoothingEnabled=false;
   g.globalCompositeOperation='lighter';for(let i=0;i<7;i++){const a=-Math.PI+(i+.5)/7*Math.PI+Math.sin(t*.07+i)*.07,w=.03+.03*acaso(i*4.4);g.globalAlpha=k*br*(.03+.02*Math.sin(t*.5+i*2.1));g.fillStyle='#ffb765';g.beginPath();g.moveTo(X,Y);g.lineTo(X+Math.cos(a-w)*340,Y+Math.sin(a-w)*340);g.lineTo(X+Math.cos(a+w)*340,Y+Math.sin(a+w)*340);g.fill();}g.globalCompositeOperation='source-over';
   g.globalAlpha=k;const x0=-mx-cx*.03,y0=128+s0(.04);P('longe',x0,y0);if(x0+540<W)P('longe',x0+540,y0);if(y0+142<H)R(g,0,y0+142,W,H-y0-142,'#5a3c30');g.globalAlpha=k;for(let x=-mx-cx*.16-40;x<W;x+=612)if(x>-612)P('meio',x,100+s0(.16));luz(X,HORIZ+s0(.04)+8,150,'#ffb45a',.16*k*br);g.globalAlpha=1;}
 const HORIZ=176;

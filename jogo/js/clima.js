@@ -30,7 +30,7 @@ function desenhaChuvaPerto(cx,cy){const k=clima.chuva;if(k<=.03)return;gotas(cx,
 function desenhaRespingos(cx){const k=clima.chuva,t=amb.t*2.1;if(k<=.03)return;for(let i=0;i<30*k;i++){const s=t+acaso(i+90)*7,n=Math.floor(s),q=s-n;if(q>.3)continue;const base=acaso(i*3.7+n*1.3)*LB,a=q/.3*3|0;for(let x=((base-cx)%LB+LB)%LB;x<W;x+=LB){const y=Math.round(chao(x+cx));R(g,x-a,y-1-a%2,1,1,'#aab4ea');R(g,x+a,y-1-a%2,1,1,'#aab4ea');if(!a)R(g,x,y-2,1,2,'#dfe4ff');}}}
 
 // Neblina rente ao chão: duas faixas que se repetem e correm em velocidades diferentes.
-function fazNeblina(sem,alt){const L=960,[c,q]=novo(L,alt),a=ruido(sem,12),b=ruido(sem+5,32);for(let x=0;x<L;x++)for(let y=0;y<alt;y++){const v=a(x/80,y/18)*.65+b(x/30,y/8)*.35,k=clamp((v-.34)*2.4,0,1)*Math.sin(Math.min(1,y/(alt*.62))*Math.PI/2)*Math.min(1,(alt-y)/14),n=Math.floor(k*5+dither(x,y)*.95)/5;if(n>0){q.globalAlpha=n*.72;R(q,x,y,1,1,y<alt*.4?'#a79ad0':'#7c6aa6');}}return c;}
+function fazNeblina(sem,alt){const L=960,[c,q]=novo(L,alt),a=ruido(sem,12),b=ruido(sem+5,32);for(let x=0;x<L;x++)for(let y=0;y<alt;y++){const v=a(x/80,y/18)*.65+b(x/30,y/8)*.35,k=clamp((v-.34)*2.4,0,1)*Math.sin(Math.min(1,y/(alt*.62))*Math.PI/2)*Math.min(1,(alt-y)/14),n=k;if(n>0){q.globalAlpha=n*.72;R(q,x,y,1,1,y<alt*.4?'#a79ad0':'#7c6aa6');}}return c;}
 const neblina=[fazNeblina(303,74),fazNeblina(404,56),fazNeblina(505,104)];
 // densidade por lugar: cemitério fechado, resto do caminho mais limpo. Novos lugares com bruma: acrescente [centro, alcance, força].
 const BRUMAS=[[200,420,1],[2180,330,.6]],densidade=x=>BRUMAS.reduce((m,[c,a,f])=>Math.max(m,f*(1-smooth((Math.abs(x-c)-a*.5)/(a*.5)))),.18);

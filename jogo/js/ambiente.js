@@ -52,7 +52,7 @@ function mandacaru(q,x,base,h,c,luz,r){const col=(px,y0,y1,l)=>{for(let y=y0;y<=
 function galhoSeco(q,x,y,a,L,e,c,luz,r){if(L<4)return;const x1=x+Math.cos(a)*L,y1=y+Math.sin(a)*L;linha(q,x,y,x1,y1,c,e>1.4?2:1);if(luz&&e>1.4)linha(q,x+1,y,x1+1,y1,luz);
   const n=L>14?3:2;for(let i=0;i<n;i++)galhoSeco(q,x1,y1,a+(i-(n-1)/2)*.75+(r()-.5)*.5,L*(.58+r()*.18),e*.6,c,luz,r);}
 function perfil(q,larg,alt,f,cor,luz){for(let x=0;x<larg;x++){const y=Math.round(f(x));R(q,x,y,1,alt-y,cor);if(luz){const s=f(x+3)-f(x-3);if(s>-.6)R(q,x,y,1,1,luz);}}}
-function nevoa(y0,y1,c,max){const[cv,q]=novo(W,H);for(let y=y0;y<y1;y++){const k=Math.sin((y-y0)/(y1-y0)*Math.PI/1.15)*max;for(let x=0;x<W;x++){const v=Math.floor(k*6+dither(x,y))/6;if(v>0){q.globalAlpha=v;R(q,x,y,1,1,c);}}}return cv;}
+function nevoa(y0,y1,c,max){const[cv,q]=novo(W,H);for(let y=y0;y<y1;y++){const k=Math.sin((y-y0)/(y1-y0)*Math.PI/1.15)*max;for(let x=0;x<W;x++){const v=Math.max(0,k);if(v>0){q.globalAlpha=v;R(q,x,y,1,1,c);}}}return cv;}
 
 function camada(f,desenha,extra=0){const L=W+(MUNDO-W)*f+extra+LB*(1-f),[c,q]=novo(L,H);desenha(q,L);amb.camadas.push({c,f});}
 
@@ -89,7 +89,7 @@ function montaAmbiente(){
     for(let x=0;x<LF;x+=2){const d=n(x/46,3);if(d>.52){const h=8+r()*(d-.4)*62,c=(r()-.5)*10;linha(qf,x,48,x+c*.4,48-h*.6,COR.frente,r()<.3?2:1);linha(qf,x+c*.4,48-h*.6,x+c,48-h,COR.frente);}}
     for(let x=180;x<LF;x+=330+r()*260)mandacaru(qf,x|0,56,30+r()*10|0,COR.frente,'#15101f',r);}
   amb.frente=cf;
-  const[v,qv]=novo(W,H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const d=Math.hypot((x-W/2)/(W*.62),(y-H*.5)/(H*.72)),a=Math.floor(clamp((d-.72)*2.1,0,.75)*7+dither(x,y)*.9)/7;if(a>0){qv.globalAlpha=a*.8;R(qv,x,y,1,1,'#04030a');}}amb.vinheta=v;
+  const[v,qv]=novo(W,H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const d=Math.hypot((x-W/2)/(W*.62),(y-H*.5)/(H*.72)),a=clamp((d-.72)*2.1,0,.75);if(a>0){qv.globalAlpha=a*.8;R(qv,x,y,1,1,'#04030a');}}amb.vinheta=v;
   const rc=semente(7319);for(let x=8;x<MUNDO-70;x+=3+rc()*15){if(Math.sin(x*.021)+Math.sin(x*.008+2)<-.55)continue;const n=2+(rc()*4|0),l=[];for(let i=0;i<n;i++)l.push({d:(rc()-.5)*8|0,h:4+rc()*(rc()<.16?17:8),f:rc()*TAU,c:['#6f5a4c','#85694f','#a5875c','#5c4750'][rc()*4|0]});amb.capim.push({x,l,e:0});}
 }
 
@@ -125,8 +125,8 @@ function passoAmbiente(dt){amb.t+=dt;amb.proxCadente-=dt;if(amb.proxCadente<=0){
   if(amb.cadente){amb.cadente.v+=dt;if(amb.cadente.v>.7)amb.cadente=null;}for(const c of amb.capim)c.e*=Math.pow(.02,dt);passoClima(dt);}
 function sopraCapim(x,raio,forca){for(const c of amb.capim){const d=c.x-x;if(Math.abs(d)<raio)c.e=clamp(c.e+forca*(1-Math.abs(d)/raio),-7,7);}}
 const halos={};
-function luz(x,y,r,c,a){r=Math.max(2,Math.round(r));const k=r+c;if(!halos[k]){const[cv,q]=novo(r*2,r*2);for(let j=0;j<r*2;j++)for(let i=0;i<r*2;i++){const d=Math.hypot(i-r,j-r)/r,v=Math.floor((1-d)**1.6*6+dither(i,j)*.9)/6;if(d<1&&v>0){q.globalAlpha=v;R(q,i,j,1,1,c);}}halos[k]=cv;}
-  g.globalCompositeOperation='lighter';g.globalAlpha=clamp(a,0,1);g.drawImage(halos[k],Math.round(x-r),Math.round(y-r));g.globalAlpha=1;g.globalCompositeOperation='source-over';}
+function luz(x,y,r,c,a){r=Math.max(2,Math.round(r));const k=r+c;if(!halos[k]){const[cv,q]=novo(r*2,r*2),d=q.createRadialGradient(r,r,0,r,r,r),p=hex(c.length>4?c:'#'+[...c.slice(1)].map(v=>v+v).join(''));for(let i=0;i<=10;i++)d.addColorStop(i/10,`rgba(${p},${(1-i/10)**1.6})`);q.fillStyle=d;q.fillRect(0,0,r*2,r*2);halos[k]=cv;}
+  g.globalCompositeOperation='lighter';g.globalAlpha=clamp(a,0,1);g.imageSmoothingEnabled=true;g.drawImage(halos[k],Math.round(x-r),Math.round(y-r));g.imageSmoothingEnabled=false;g.globalAlpha=1;g.globalCompositeOperation='source-over';}
 function nuvem(c,y,v,cam){const L=c.width,x=-(((amb.t*v+cam)%L+L)%L);g.drawImage(c,Math.round(x),y);if(x+L<W)g.drawImage(c,Math.round(x+L),y);}
 const incendios=[[70,.16,1],[335,.16,1.4],[610,.16,.8]],fuga=Array.from({length:9},(_,i)=>({x:1100+i*57+(i%3)*19,v:15+i%4*4,o:i%3===0,p:i*1.3}));
 // céu: na tela base. Quando a câmera recua, o que está no infinito não muda de tamanho.
