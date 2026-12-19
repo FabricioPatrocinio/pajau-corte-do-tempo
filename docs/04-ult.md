@@ -62,6 +62,7 @@ Vale sobre o texto da V12 abaixo. Código em `jogo/js/fome.js`; números na tabe
 
 2. **Níveis:** soltar R antes de 0,68 s executa o nível 1 (duas passagens); entre 0,68 s e 1,30 s, nível 2 (quatro); a partir de 1,30 s, nível 3 (seis).
 3. **Passagens:** após o saque, Pajau avança pela linha da mira até o alvo alinhado e dentro do alcance, ou percorre a distância fixa na direção escolhida. Cada passagem seguinte inverte o sentido, alternando ida e volta.
+   **Atualização (usuário, 2026-12-19):** enquanto atravessa, o corpo vira espectro e deixa o mesmo sumiço em fatias do dash, mais ecos curtos ao longo do percurso. No fim da passagem, ele reaparece; a espada e o risco continuam legíveis.
 4. **Pausas e efeito:** cada passagem dura cerca de 0,42 s e termina com 0,15 s de hit-stop. A tela escurece durante a execução e cada movimento deixa um corte fino.
 5. **Retorno:** ao fim da sequência, Pajau volta exatamente às coordenadas em que começou, com uma breve pose de conclusão.
 
