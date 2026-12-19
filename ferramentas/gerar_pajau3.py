@@ -99,6 +99,16 @@ class Quadro:
     def gira(s, ang):
         c = (s.o[0], s.o[1]-100); s.im = s.im.rotate(-ang, Image.BICUBIC, center=c); a = rad(ang)
         for k, (x, y) in s.m.items(): X, Y = x-c[0], y-c[1]; s.m[k] = (c[0]+X*math.cos(a)-Y*math.sin(a), c[1]+X*math.sin(a)+Y*math.cos(a))
+    def dobra(s, lado, alt):
+        """curva o corpo com os pés no lugar: quanto mais alto o ponto, mais ele anda para `lado`; `alt` achata ou estica"""
+        o = Image.new('RGBA', s.im.size); b = s.o[1]; h = lambda y: lado*(max(0, y)/200)**1.6
+        for y in range(b):
+            v = b-y; w = v/alt
+            if w < b: o.paste(s.im.crop((0, round(b-w), s.Z, round(b-w)+1)), (round(h(v)), y))
+        s.im = o
+        for k, (x, y) in s.m.items(): v = (b-y)*alt; s.m[k] = (x+h(v), b-v)
+    def enterra(s, y=2):
+        s.im.paste((0, 0, 0, 0), (0, s.o[1]+y, s.Z, s.Z))
     def fecha(s, chao=0., dx=0.):
         """chao: y da sola; o quadro sai com ela na linha do pé"""
         w, hh = CW/K, CH/K; x0 = s.o[0]+dx-PX/K; y0 = s.o[1]+chao-PY/K; t = s.im.convert('RGBa').transform((CW*4, CH*4), Image.AFFINE, (w/CW/4, 0, x0, 0, hh/CH/4, y0), Image.BILINEAR).resize((CW, CH), Image.BOX).convert('RGBA')
@@ -168,6 +178,39 @@ def braco(ang, altura):
     return q.fecha(-altura)
 for g, a in ((-18, 66), (-6, 38), (8, 22), (20, 18)): add('Mao', braco(g, a))
 for g, f, m in ((52, 232, 58), (44, 196, 60), (36, 158, 62), (30, 130, 62), (24, 104, 64)): add('Sai', sai(g, f, m))
+# ---------- rastejar: um braço agarra a terra e puxa, o outro vai morto ao lado; uma perna empurra, a outra arrasta
+punhoR = poli([(686, 842), (700, 838), (722, 846), (752, 846), (752, 884), (686, 884)]); TRONCO = parte(CORPO_R, lambda x, y, c: not punhoR(x, y) and y < 918 and not (y > 874 and 600 < x < 640))
+bsup = poli([(970, 830), (1006, 830), (1006, 870), (970, 870)]); BSUP = parte(BRACO, lambda x, y, c: bsup(x, y)); BINF = parte(BRACO, lambda x, y, c: x >= 996)
+def braco_ik(q, O, M, esc=1., L1=42., L2=54., k=1.18):
+    """ombro em O, mão em M: acha o cotovelo (sempre para cima e para trás) e põe as duas peças"""
+    dx, dy = M[0]-O[0], M[1]-O[1]; D = max(abs(L1-L2)+1, min(L1+L2-.5, math.hypot(dx, dy))); b = math.atan2(dy, dx); c = math.acos((L1*L1+D*D-L2*L2)/(2*L1*D)); a = b-c; C_ = (O[0]+math.cos(a)*L1, O[1]+math.sin(a)*L1); f = math.atan2(M[1]-C_[1], M[0]-C_[0])
+    for (im, b), j, em, g in ((BSUP, (978, 846), O, math.degrees(a)-38), (BINF, (1002, 861), C_, math.degrees(f)+6)):
+        g2 = im.resize((round(im.width*k), round(im.height*k)), Image.LANCZOS); q.poe((g2, (j[0]-(j[0]-b[0])*k, j[1]-(j[1]-b[1])*k)), j, em, g, esc)
+    return C_[0]+math.cos(f)*L2, C_[1]+math.sin(f)*L2
+def rasteja(i, n=12, olha=0.):
+    q = Quadro(); u = i/n; puxa = u >= .42; v = (u-.42)/.58 if puxa else u/.42; s = v*v*(3-2*v)
+    alto = 5*math.sin(v*math.pi) if puxa else 0; H = (-36, -11-alto*.3-olha*14); vira = 9-olha*17-(7*math.sin(v*math.pi) if puxa else -4*math.sin(v*math.pi)); c_, s_ = math.cos(rad(vira)), math.sin(rad(vira)); R = lambda p: (H[0]+p[0]*c_-p[1]*s_, H[1]+p[0]*s_+p[1]*c_); O = R((46, -35))
+    X = (O[0]+86-74*s, 5) if puxa else (O[0]+12+74*s, 5-20*math.sin(v*math.pi))                 # a mão volta pelo ar, crava e fica; é o corpo que anda
+    if olha: X = (O[0]+20, 5)
+    cx = -88+(34*(1-s) if puxa else 34*s); jo = 0+(40*(1-s) if puxa else 40*s)
+    if olha: cx, jo = -52, 34
+    q.perna((H[0]-12, H[1]-10), -88-2*math.sin(u*TAU), 2+4*math.sin(u*TAU), .6); q.perna((H[0]-4, H[1]-9+olha*6), cx, jo, .85)
+    T = Quadro(); T.o = q.o; T.poe(TRONCO, (672, 874), H, 0, onda=onda(u*TAU, 650, 0, 3, .03, True)); T.im = T.im.rotate(-vira, Image.BICUBIC, center=(T.o[0]+H[0], T.o[1]+H[1])); q.im.alpha_composite(T.im)
+    mao = braco_ik(q, O, X)
+    for k, p in zip('cmopqsb', ((60, -58), (-46, -40), (20, -50), (44, -56), (0, 0), (-6, -20), (-6, -20))): q.marca(k, R(p))
+    q.marca('m', mao); q.enterra(); return q.fecha(1)      # o jogo anda o corpo por esta marca: a mão não pode escorregar
+for i in range(12): add('Rasteja', rasteja(i))
+for i in range(2): add('Escora', rasteja(i*2, olha=.82+.1*i))
+# ---------- levantar: mão no chão, joelho, corpo curvado, de pé
+def ergue(corpo, junta, lado, alt, marca=((74, -116), (0, -60))):
+    q = Quadro(); q.poe(corpo, junta, (0, 0))
+    for k in 'cmopqsb': q.marca(k, marca[0] if k in 'cp' else marca[1])
+    q.dobra(lado, alt); return q.fecha()
+for l, h in ((40, .72), (26, .86), (10, 1.), (4, 1.12)): add('Ergue', ergue(BAIXO, (1350, CHAO), l, h))
+for l, h in ((58, .74), (44, .84), (24, .93)): add('Ergue', ergue(ANDA, (392, CHAO), l, h, ((34, -206), (-20, -112))))
+for l, h in ((16, .95), (6, .985), (0, 1.)): add('Ergue', ergue(EM_PE, (166, CHAO), l, h, ((10, -212), (-30, -108))))
+# ---------- lavar: abaixa até a água, volta com ela no rosto, joga a cabeça para trás
+for l, h in ((0, 1.), (26, .9), (56, .74), (30, .88), (-14, 1.04), (-34, 1.08)): add('Lava', ergue(BAIXO, (1350, CHAO), l, h))
 for d, g in ((3, -12), (5, -24)): q = em_pe(); q.gira(g); add('Death', q.fecha(d))
 for i in range(2): add('Death', joelho(i).fecha())
 for g, c in ((-50, 24), (-84, -52), (-88, -62)): q = em_pe(); q.gira(g); add('Death', q.fecha(c))

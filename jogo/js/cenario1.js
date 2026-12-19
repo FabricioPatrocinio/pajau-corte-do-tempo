@@ -11,7 +11,7 @@ const FUNDO1=[['caju',14,1,1.15],['carn',300,1,1.1],['carn',338,-1,.86],['velha'
 const FRENTE1=[['tuma',62,1],['dele',97,1],['tumc',176,1],['tumb',282,-1],['cruz',376,1],['tuma',418,1],['tumb',462,1],['cerca',500,1],['cerca',534,1],['moita',604,1],['cupim',722,1],['tufo',795,1],['moita',905,1],['tufo',980,1],['cupim',1165,1],['moita',1300,-1],['tufo',1345,-1],['cruz',1445,1],['moita',1890,-1],['tufo',1935,1],['cupim',2405,1],['moita',2560,1],['tufo',2655,1],['moita',2735,1],['cruz',3140,1],['moita',3215,1],['cupim',3300,1],['tufo',3395,-1],['moita',3530,-1],['tufo',3610,1],['cupim',3720,-1],['moita',3830,1],['tufo',3905,1]];
 const PT=512,pt1=new Map(),FIM1=6850;                 // o barro vai até a entrada da rua do capítulo 2
 const FUNDO2=[['carn',4480,1,1.1],['carn',4530,-1,.9],['caju',4890,1,1.1],['velha',5230,-1,1],['carn',5560,1,1],['carn',5960,1,1.15],['caju',6330,-1,1]],FRENTE2=[['moita',4380,1],['cruz',4740,-1],['cupim',5090,1],['moita',5490,1],['tufo',5890,1],['cupim',6030,1],['moita',6720,1]];
-const TARDE_ATE=1024;                                      // só este trecho é visto com o sol ainda no céu
+const TARDE_ATE=1536;                                      // só este trecho é visto com o sol ainda no céu
 function tiraDeChao(q,x,y,u){const[a,b,w]=CN1.p.chao,t=Math.floor(u/64),s=t%2?63.5-((u%64)+64)%64:((u%64)+64)%64;q.drawImage(folha1,a+Math.min(w-1,Math.round(s*2)),b,1,96,x,y-22,.5,48);}
 function fazParte1(i,tarde){folha1=tarde?imgCN1:noite1();const x0=i*PT,[c,q]=novo(PT*2,(AB+250)*2),fundo=tarde?'#0d080c':'#060409';q.scale(2,2);q.translate(-x0,250);
   if(tarde)fundoDe1(q,x0+PT/2,PT/2+130,0);

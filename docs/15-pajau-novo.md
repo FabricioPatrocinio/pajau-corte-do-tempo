@@ -7,7 +7,7 @@ O modelo 3D e os esboços feitos por código foram **reprovados**. O que vale é
 | Parte | Gerador | Jogo |
 |---|---|---|
 | Pajau | `ferramentas/gerar_pajau3.py` (recorta a folha e gira cada peça em volta da junta) | `pajau2-dados.js`, `heroi2.js` |
-| Espada | desenhada em `fazLamina` (`heroi2.js`) | `LAMINA=88` em `efeitos.js` |
+| Espada | `ferramentas/gerar_espada.py` (recorta a da prancha, endireita, afina e escurece) | `espada-dados.js`; `fazLamina` em `heroi2.js` só gira a textura |
 | Cenário dos capítulos 1 e 2 | `ferramentas/gerar_cenario1.py` | `cenario1-dados.js`, `cenario1.js` |
 | Barra de vida e dos chefes | nenhum | `hud2.js` |
 
@@ -15,6 +15,16 @@ O modelo 3D e os esboços feitos por código foram **reprovados**. O que vale é
 - `heroi2.js` troca `ancora`, `desenhaQuadro`, `desenhaHeroi`, `lamina` e `desenhaSumico`. `escolheQuadro` segue igual, e `quadro2` traduz o quadro antigo para o novo. No golpe, o braço segue o ângulo da lâmina.
 - **Espada sem bainha (usuário):** enorme, surge do nada no golpe e se desfaz depois. Os tempos antigos de embainhar agora são a espada sumindo. O alcance dos golpes subiu junto (`GOLPES`).
 - **Cenário:** pack Gothicvania Cemetery, CC0, com a paleta fria do jogo. Listas `FUNDO1`, `FRENTE1`, `FUNDO2`, `FRENTE2` dizem onde fica cada peça. A lua vermelha do pack não é usada (vermelho é do capítulo final).
+
+## Animações da abertura (refeitas em 2026-12-19)
+
+O usuário reprovou o rastejar (era uma pose parada deslizando) e a espada feita por código. Agora:
+
+- `Rasteja` (12 quadros): estica o braço, crava a mão, puxa o corpo. `braco_ik` acha o cotovelo. **O corpo só anda enquanto a mão está cravada, e anda o que a marca `m` de cada quadro diz** (`puxada` em `abertura.js`): a mão nunca escorrega.
+- `Escora` (2): apoiado, olhando a espada. `Ergue` (10): mão no chão, falha uma vez, curvado, de pé. `Lava` (6): mergulha, volta, joga a cabeça para trás.
+- `dobra(lado, alt)` curva o corpo com os pés no lugar. Usar isso em vez de girar a figura inteira, que tira o pé do chão.
+- A lama é crosta de barro sobre roupa escura; a sombra é mole (`sombraMole`).
+- **Limite do método:** há poucas poses na prancha. Golpes ainda usam uma base só. O próximo salto vem de mais poses desenhadas dele, no mesmo estilo.
 
 ## Próximos passos, um de cada vez
 
