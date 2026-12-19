@@ -6,6 +6,8 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 
 **PRÓXIMO PASSO: seguir `docs/16-plano-lancamento.md`, etapa 1.** Lançar só o capítulo 1 no navegador. A régua é a prancha `referencia.png`: comparar lado a lado antes de mostrar qualquer coisa.
 
+Pesquisa e protótipo de animação feitos pelo Codex em 2026-12-19: OpenBone foi testado fora do jogo; `.obone`, comparação e exports ficam em `ferramentas/esbocos/pajau-rig-openbone/`. Nada foi integrado. Leia `docs/17-fluxo-animacao-com-ia.md` antes de continuar o teste ou configurar MCP para Claude.
+
 **Um capítulo por vez, e a abertura primeiro.** Não adiantar arte nem opções de capítulos futuros. Pedidos e esboço em "Abertura nova", no fim de `docs/13-historia.md`; **abertura e cenário do capítulo 1 já estão no jogo (2026-12-19), aguardando retorno.** Não passar para outro capítulo antes disso. 
 
 **O mundo do jogo é igual ao mundo de hoje** (usuário, 2026-12-19). Lugar, árvore, casa, roupa, túmulo e objeto têm de existir na vida real. Os tokens vão para detalhe realista, não para invenção. De fantástico, só o que já faz parte da história: os demônios e o poder do Pajau. Antes de mostrar uma cena, perguntar: "isso existe num lugar de verdade?" Se não, trocar.

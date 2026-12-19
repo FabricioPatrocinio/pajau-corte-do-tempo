@@ -18,6 +18,7 @@ Ponto de entrada para qualquer pessoa ou assistente. Leia este arquivo e depois 
 | Golpe do R e seus estágios | [04-ult.md](04-ult.md) (o começo vale sobre o resto) |
 | Visual do Pajau | [14-conceito-pajau.md](14-conceito-pajau.md) |
 | **Pajau novo, cenário e barra (tarefa atual)** | [15-pajau-novo.md](15-pajau-novo.md) |
+| Fluxo de animação compartilhado por Claude e Codex | [17-fluxo-animacao-com-ia.md](17-fluxo-animacao-com-ia.md) |
 | Issues abertas e ideias | [05-ideias-abertas.md](05-ideias-abertas.md) |
 | Online | [07-multiplayer-e-ults.md](07-multiplayer-e-ults.md) |
 | Origem de arte e licenças | [09-personagem-inimigo-assets.md](09-personagem-inimigo-assets.md) |
