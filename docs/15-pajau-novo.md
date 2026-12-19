@@ -24,6 +24,7 @@ O usuário reprovou o rastejar (era uma pose parada deslizando) e a espada feita
 - `Escora` (2): apoiado, olhando a espada. `Ergue` (10): mão no chão, falha uma vez, curvado, de pé. `Lava` (6): mergulha, volta, joga a cabeça para trás.
 - `dobra(lado, alt)` curva o corpo com os pés no lugar. Usar isso em vez de girar a figura inteira, que tira o pé do chão.
 - A lama é crosta de barro sobre roupa escura; a sombra é mole (`sombraMole`).
+- **Câmera da abertura (Codex, 2026-12-19):** removido o recorte de 320 px que ampliava o mundo em 1,5× e deixava os pixels irregulares. A abertura mantém o foco narrativo, mas usa a vista base de 480 px.
 - **Limite do método:** há poucas poses na prancha. Golpes ainda usam uma base só. O próximo salto vem de mais poses desenhadas dele, no mesmo estilo.
 
 ## Animação contínua (2026-12-19)
@@ -32,7 +33,7 @@ O usuário reprovou o rastejar (era uma pose parada deslizando) e a espada feita
 - `quadro2(a, q)` recebe o andamento (0 a 1, ou voltas nos ciclos), não mais o número do quadro. Corrida e passo manco seguem a distância andada (`passo2`), e a troca de pose some em 80 ms (`troca2`).
 - `baixo()` é um boneco só para rastejar, apoiar, se lavar e levantar.
 - **Movimentos 3D livres (CC0), ainda fora do jogo:** `ferramentas/movimentos.py` tira as juntas e `ferramentas/pajau_movido.py` veste com as peças do Pajau (combo de espada, avanço, levantar, zumbi para monstros). Falta: cabo da espada menor, braço que falha em alguns quadros, casaco com balanço.
-- **Próximo salto de qualidade:** desenhar em Full HD. Hoje o Pajau usa metade do detalhe da prancha e a câmera da abertura estica tudo.
+- **Próximo salto de qualidade:** desenhar em Full HD. Hoje o Pajau usa metade do detalhe da prancha.
 
 ## Próximos passos, um de cada vez
 

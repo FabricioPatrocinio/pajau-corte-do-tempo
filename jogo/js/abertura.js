@@ -46,8 +46,8 @@ function quadroAbertura(){const F=ab.fase,t=ab.t;if(F==='mao')return t<2.2?['Mao
   if(F==='aroma')return t<.5?['Rasteja',ab.puxa%1]:['Escora',t/2.6];if(F==='levanta')return['Ergue',t/(ABRE.levanta-.3)];
   if(F==='lava')return t<3.5?['Lava',.03*Math.sin(t*1.6)+.03]:t<8.3?['Lava',(t-3.5)/1.2]:['Ergue',.3+.7*(t-8.3)/4.6];return['Emerge',0];}
 // câmera da cena: devolve [x do foco, largura da vista]
-function cameraAbertura(){if(hist.cena==='pega')return[ESPADA-6,hist.t<.2?320:LB];if(hist.cena!=='cova')return null;const F=ab.fase,t=ab.t;if(F==='preto'||F==='sol')return[TUMULO+lerp(130,24,smooth((t-2)/5.4)*(F==='sol'?1:0)),LB];
-  if(F==='aroma')return[lerp(pj.x+20,ESPADA-22,smooth((t-3.4)/2.8)),320];if(F==='lava'&&t>8)return[pj.x+46,LB];if(F==='levanta')return[lerp(ESPADA-22,pj.x+30,smooth(t/2)),t>1.6?LB:320];return[pj.x+(F==='lava'?20:F==='aroma'?20:F==='mao'||F==='sai'?26:14),320];}
+function cameraAbertura(){if(hist.cena==='pega')return[ESPADA-6,LB];if(hist.cena!=='cova')return null;const F=ab.fase,t=ab.t;if(F==='preto'||F==='sol')return[TUMULO+lerp(130,24,smooth((t-2)/5.4)*(F==='sol'?1:0)),LB];
+  if(F==='aroma')return[lerp(pj.x+20,ESPADA-22,smooth((t-3.4)/2.8)),LB];if(F==='lava'&&t>8)return[pj.x+46,LB];if(F==='levanta')return[lerp(ESPADA-22,pj.x+30,smooth(t/2)),LB];return[pj.x+(F==='lava'?20:F==='aroma'?20:F==='mao'||F==='sai'?26:14),LB];}
 // ---------- desenho ----------
 // a luz da tarde abre um claro atrás dele: a silhueta precisa ler sempre
 function desenhaHaloDoNascido(cx){if(poente.k<=0||pj.z<-50)return;luz(pj.x-cx+4,chao(pj.x)-Math.max(0,pj.z)-18,46,'#ffb45e',.6*poente.k);}
