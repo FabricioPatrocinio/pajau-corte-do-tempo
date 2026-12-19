@@ -2,6 +2,10 @@
 
 Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistema que pretende alterar. Este arquivo resume o estado mais recente; os documentos em `docs/` são a referência detalhada.
 
+## Agora (usuário, 2026-12-19)
+
+**Um capítulo por vez, e a abertura primeiro.** Não adiantar arte nem opções de capítulos futuros. Pedidos e esboço em "Abertura nova", no fim de `docs/13-historia.md`; aguarda retorno dele antes de programar.
+
 ## Como trabalhar (combinado com o usuário em 2026-12-19, para gastar menos tokens)
 
 1. **Esboço antes de construir.** Chefe, cenário ou personagem novo: primeiro uma imagem parada na cena real (`ferramentas/esbocos/`). Só animar e programar a luta depois do "pode".

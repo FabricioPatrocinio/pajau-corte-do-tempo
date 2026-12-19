@@ -150,3 +150,19 @@ Ligação com a história: os chefes podem cair **do corte na lua**. Cada queda 
 - **Final possível:** desfazer o corte abre a fumaça e traz o sol, mas ele volta à cova.
 
 O código está em `jogo/js/historia.js`: `GATILHOS`, `DICAS` e `passoHistoria()`. Relatos e frutos ficam em `terreno.js`.
+
+## Abertura nova (usuário, 2026-12-19) — em esboço, ainda fora do jogo
+
+Esboços: `docs/conceitos/abertura-nova.png` e `docs/conceitos/roupas-pajau.png`, feitos por `ferramentas/esbocos/abertura_nova.py` e `roupas.py`. Só programar depois do "pode".
+
+**Pedido por ele:**
+- Trabalhar um capítulo por vez, começando por esta cena. O Pajau da prancha (`assets/personagens/pajau3/referencia.png`) é a base absoluta.
+- Galhos tortos e detalhados, ambiente com mais cor, sol menor.
+- Ordem: ele sai da terra; vê a espada; o pano cai sobre ela enquanto ele pensa; ele ergue; depois se lava na poça e a roupa ganha cor.
+- Roupa: ou ele se lava, ou tira a camisa e segue em frente. Mais adiante acha uma roupa e decide se usa; a aparência muda, com uma camisa mais preta ou parecida.
+
+**Proposta (não é dele):**
+- Close do rosto ao sair da terra e, no fim, ele de costas diante do sol com a espada na mão.
+- A escolha (lavar ou tirar a camisa) fica com o jogador, sem texto de explicação, e só muda a aparência. O lugar da roupa preta ainda não foi decidido.
+
+**Falta decidir:** se "ergue" é levantar o corpo, a espada ou os dois (o esboço supõe os dois). Para o jogo, o corpo sem camisa precisa de arte própria: no esboço só a cor da camisa foi trocada, com o casaco aberto.
