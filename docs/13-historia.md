@@ -163,6 +163,7 @@ Esboços: `docs/conceitos/abertura-nova.png` e `docs/conceitos/roupas-pajau.png`
 
 - **Nada de Pajau gigante no começo:** ele sai do túmulo dele, no tamanho do jogo (`docs/conceitos/saida-do-tumulo.png`, feito por `tumulo.py`; substitui o primeiro quadro da folha).
 - **Não exagerar no cenário:** nada de árvore com caveira no tronco nem chão de caveiras; cemitério normal, pé no chão. O jogo ainda usa essas peças nos capítulos 1 e 2: trocar pelas de `assets/terceiros/ansimuz-natureza/` quando a abertura for montada.
+- **O mundo é igual ao de hoje:** realista, com detalhes, sem viajar. Neste esboço ainda falta trocar as serras pontudas do fundo por morros comuns e deixar o túmulo com cara de cemitério atual (proposta: cimento, cruz simples, flor velha, vela queimada).
 - Ritmo: caprichar em uma coisa forte por dia, só no capítulo 1.
 
 **Proposta (não é dele):**

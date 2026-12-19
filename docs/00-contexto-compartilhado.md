@@ -31,3 +31,7 @@ Ponto de entrada para qualquer pessoa ou assistente. Leia este arquivo e depois 
 - Mecânica implementada: diga o que existe e o que ainda é plano.
 - Antes de editar, confira o estado do Git e limite a mudança ao combinado.
 - Mudou o visual de algo que aparece no README? Refaça a foto em `docs/imagens/`. O README não conta segredos da história.
+
+## Regra do mundo (usuário, 2026-12-19)
+
+O mundo do jogo é igual ao mundo de hoje, sem viajar. Cenário, objetos e roupas têm de existir na vida real, com detalhe caprichado (desgaste, sujeira, mato, ferrugem). De fantástico, só os demônios e o poder do Pajau. Vale para qualquer arte, pacote ou prancha nova: nada de caveira em árvore, chão de ossos ou castelo gótico.

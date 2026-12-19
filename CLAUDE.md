@@ -4,7 +4,9 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 
 ## Agora (usuário, 2026-12-19)
 
-**Um capítulo por vez, e a abertura primeiro.** Não adiantar arte nem opções de capítulos futuros. Pedidos e esboço em "Abertura nova", no fim de `docs/13-historia.md`; aguarda retorno dele antes de programar. Cenário pé no chão: sem caveiras em árvore nem no chão.
+**Um capítulo por vez, e a abertura primeiro.** Não adiantar arte nem opções de capítulos futuros. Pedidos e esboço em "Abertura nova", no fim de `docs/13-historia.md`; aguarda retorno dele antes de programar. 
+
+**O mundo do jogo é igual ao mundo de hoje** (usuário, 2026-12-19). Lugar, árvore, casa, roupa, túmulo e objeto têm de existir na vida real. Os tokens vão para detalhe realista, não para invenção. De fantástico, só o que já faz parte da história: os demônios e o poder do Pajau. Antes de mostrar uma cena, perguntar: "isso existe num lugar de verdade?" Se não, trocar.
 
 ## Como trabalhar (combinado com o usuário em 2026-12-19, para gastar menos tokens)
 
