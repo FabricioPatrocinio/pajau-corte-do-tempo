@@ -66,39 +66,41 @@ def principal():
 
 
 def gerar_sequencia(ref):
-    """Dois quadros: concentração no rosto e o golpe atravessado por raios."""
-    w, h = 640, 720
-    placa = Image.new("RGB", (w * 2, h), (5, 4, 9))
-
-    rosto = ref.crop((1100, 55, 1410, 460)).resize((w, h), Image.Resampling.LANCZOS)
-    rosto = ImageEnhance.Brightness(rosto).enhance(.72)
-    rosto = ImageEnhance.Contrast(rosto).enhance(1.15)
-    placa.paste(rosto, (0, 0))
-    escuro = Image.new("RGBA", (w, h), (5, 4, 10, 95))
-    placa.paste(Image.alpha_composite(placa.crop((0, 0, w, h)).convert("RGBA"), escuro).convert("RGB"), (0, 0))
-
-    fundo = Image.open(FUNDO).convert("RGB").resize((w, h), Image.Resampling.LANCZOS)
+    """Close em cima/esquerda e gameplay embaixo/direita, separados pelo corte."""
+    w, h = TAM
+    fundo = Image.open(FUNDO).convert("RGB").resize(TAM, Image.Resampling.LANCZOS)
     fundo = ImageOps.grayscale(fundo)
     fundo = ImageOps.colorize(fundo, black="#08070c", white="#51465b").convert("RGB")
-    fundo = ImageEnhance.Brightness(fundo).enhance(.52)
-    placa.paste(fundo, (w, 0))
+    fundo = ImageEnhance.Brightness(fundo).enhance(.62)
+    placa = fundo.convert("RGBA")
 
-    # O clarão acompanha o corte diagonal do conceito, com ramificações curtas.
-    raios = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    # O retrato ocupa o lado superior da diagonal; a cena continua visível abaixo.
+    rosto = ref.crop((1100, 55, 1410, 460)).resize((920, 1200), Image.Resampling.LANCZOS)
+    rosto = ImageEnhance.Brightness(rosto).enhance(.80)
+    rosto = ImageEnhance.Contrast(rosto).enhance(1.12)
+    camada_rosto = Image.new("RGBA", TAM, (5, 4, 9, 255))
+    camada_rosto.paste(rosto, (-45, -170))
+    mascara = Image.new("L", TAM, 0)
+    ImageDraw.Draw(mascara).polygon([(0, 0), (920, 0), (200, 720), (0, 720)], fill=255)
+    placa.paste(camada_rosto, (0, 0), mascara)
+
+    # Linha de 45 graus no centro, com um raio branco e ramificações violeta.
+    raios = Image.new("RGBA", TAM, (0, 0, 0, 0))
     d = ImageDraw.Draw(raios)
-    linha = [(0, 425), (110, 401), (180, 388), (255, 352), (340, 322), (430, 280), (520, 247), (639, 210)]
-    for delta, cor, largura in [(7, (102, 67, 255, 60), 25), (0, (238, 223, 255, 245), 5), (-4, (255, 248, 255, 255), 2)]:
-        d.line([(x, y + delta) for x, y in linha], fill=cor, width=largura, joint="curve")
-    for x, y in [(160, 390), (285, 340), (410, 289), (520, 250)]:
-        d.line((x, y, x + 22, y - 42, x + 10, y - 46, x + 39, y - 95), fill=(210, 198, 255, 225), width=3)
-        d.line((x + 4, y + 3, x - 23, y + 28, x - 14, y + 31, x - 42, y + 62), fill=(146, 111, 255, 190), width=2)
-    placa.paste(Image.alpha_composite(placa.crop((w, 0, w * 2, h)).convert("RGBA"), raios).convert("RGB"), (w, 0))
+    linha = [(200, 720), (276, 630), (330, 600), (388, 522), (451, 475), (520, 390),
+             (585, 358), (650, 276), (714, 238), (790, 135), (850, 95), (920, 0)]
+    for cor, largura in [((102, 67, 255, 75), 34), ((196, 166, 255, 245), 9), ((255, 250, 255, 255), 3)]:
+        d.line(linha, fill=cor, width=largura, joint="curve")
+    for x, y in [(330, 600), (451, 475), (585, 358), (714, 238), (850, 95)]:
+        d.line((x, y, x + 36, y - 15, x + 20, y - 43, x + 62, y - 87), fill=(221, 207, 255, 235), width=4)
+        d.line((x - 4, y + 4, x - 40, y + 20, x - 22, y + 48, x - 70, y + 78), fill=(144, 104, 255, 210), width=3)
+    placa = Image.alpha_composite(placa, raios)
 
-    # Moldura central deixa claro que são dois tempos da mesma ultimate.
     d = ImageDraw.Draw(placa)
-    d.rectangle((w - 2, 0, w + 1, h), fill=(215, 203, 240))
-    d.line((38, 596, w - 38, 596), fill=(220, 211, 238), width=1)
-    texto_pixel(placa, "SILÊNCIO.", w / 2, 636, escala=4)
+    d.line((200, 720, 920, 0), fill=(255, 248, 255, 255), width=2)
+    # A legenda fica discreta sobre a parte de jogo, no rodapé.
+    d.rectangle((790, 637, 1190, 688), fill=(4, 4, 8, 180))
+    texto_pixel(placa, "SILÊNCIO.", 990, 652, escala=4)
     SEQUENCIA.parent.mkdir(parents=True, exist_ok=True)
     placa.save(SEQUENCIA)
 
