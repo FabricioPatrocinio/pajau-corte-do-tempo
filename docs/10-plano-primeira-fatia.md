@@ -1,5 +1,7 @@
 # 10. Plano da primeira fatia jogável
 
+> **Histórico**, da época dos protótipos. O estado atual está em [12-jogo-base.md](12-jogo-base.md) e no [índice](00-contexto-compartilhado.md).
+
 ## Objetivo
 
 Iniciar uma reconstrução pequena e fácil de testar: Pajau, um inimigo sombra e um chão provisório. Validar proporção, silhueta, animação e leitura dos golpes antes de produzir o bioma.

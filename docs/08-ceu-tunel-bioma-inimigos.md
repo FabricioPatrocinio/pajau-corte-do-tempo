@@ -1,5 +1,7 @@
 # 8. Ciclo do céu, túnel, bioma e inimigos
 
+> **Histórico**, da época dos protótipos. O estado atual está em [12-jogo-base.md](12-jogo-base.md) e no [índice](00-contexto-compartilhado.md).
+
 Este documento registra uma direção proposta para expandir o protótipo jogável. Os itens abaixo ainda precisam ser experimentados no jogo antes de virarem decisões finais.
 
 ## Identidade do sertão piauiense

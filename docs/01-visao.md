@@ -1,5 +1,7 @@
 # 1. Visão geral
 
+> **Histórico**, da época dos protótipos. O estado atual está em [12-jogo-base.md](12-jogo-base.md) e no [índice](00-contexto-compartilhado.md).
+
 - Jogo 3D de ação com espada, focado em estilo: golpes bonitos de ver, legíveis e com peso.
 - Referências de sensação (não de conteúdo): Final Fantasy (conceito visual, puxando mais pra cá), Devil May Cry (estilo e combos), Onimusha (corte que congela a tela).
 - Regra de direitos autorais: mecânica e estilo são livres. Personagem, nome, visual específico, música e marcas de outros jogos não entram. Tudo é criação nossa.

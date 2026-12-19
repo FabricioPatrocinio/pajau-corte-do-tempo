@@ -1,5 +1,7 @@
 # 6. Mecânicas centrais e controles
 
+> **Histórico**, da época dos protótipos. O estado atual está em [12-jogo-base.md](12-jogo-base.md) e no [índice](00-contexto-compartilhado.md).
+
 Referência de sensação: jogos de luta em arena 3D estilo anime (como o de Bleach), com mecânicas próprias.
 
 ## Espada embainhada e saque que para o tempo

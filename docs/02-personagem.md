@@ -1,5 +1,7 @@
 # 2. Personagem
 
+> **Histórico**, da época dos protótipos. O estado atual está em [12-jogo-base.md](12-jogo-base.md) e no [índice](00-contexto-compartilhado.md).
+
 > Direção nova do usuário (2026-12-18): ele foi enterrado de **roupa social** e acha a espada ao sair da cova. O casaco azul-noite descrito mais abaixo é a versão anterior.
 
 ## Visual atual no jogo

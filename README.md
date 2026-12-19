@@ -1,24 +1,75 @@
 # Pajau: Corte do Tempo
 
-![Tela de título, com Pajau no cemitério sob uma lua cortada ao meio](docs/imagens/titulo.png)
+![Tela de título: Pajau no cemitério, sob uma lua cortada ao meio](docs/imagens/titulo.png)
 
-Jogo de ação 2D em pixel art, com espada, escuridão e sertão. Roda direto no navegador, sem instalar nada. É open source e feito em live no canal Pajau.
+**Um homem sai da própria cova com uma espada negra e um pano que não é dele.** Jogo de ação 2D em pixel art, sombrio e cinematográfico, com golpes que param o tempo e chefes do tamanho de prédios.
+
+Roda direto no navegador, sem instalar nada. É open source e feito em live no canal Pajau.
+
+**[Jogar](#como-jogar)** · **[Golpes](#o-corte-do-tempo)** · **[Capítulos](#os-capítulos)** · **[Comandos](#comandos)**
+
+## O corte do tempo
+
+![Pajau para o tempo: fogo negro, correntes saem do chão e a sombra dele corta a tela inteira](docs/imagens/golpe-fome.gif)
+
+Segure, espere e solte. O mundo para, os cortes ficam suspensos no ar e **nada acontece até a espada voltar à bainha**. No clique, tudo se parte.
+
+O golpe tem quatro estágios. Eles sobem quando você luta variado e sem apanhar, e um só golpe levado derruba um estágio.
+
+| Chão Negro | Mil Cortes |
+|---|---|
+| ![Lâminas negras rompem o chão e levantam os inimigos](docs/imagens/chao-negro.png) | ![Cortes brancos cruzam a tela enquanto Pajau some](docs/imagens/mil-cortes.png) |
+
+> Aviso: o jogo e a animação acima têm clarões de tela cheia, que podem incomodar quem tem sensibilidade à luz.
+
+## Difícil de acertar, bom de repetir
+
+![Pajau corta um inimigo na estrada, à noite, com outros dois em volta](docs/imagens/combate.png)
+
+Todo inimigo avisa antes de atacar: os olhos ficam vermelhos. O resto é tempo.
+
+- **Corte do Instante:** ataque no mesmo momento que o inimigo e atravesse o golpe dele.
+- **Defesa perfeita:** defenda no último instante e abra a guarda de quem atacou.
+- **Corrente:** depois de uma morte dessas, um anel fecha no próximo inimigo. Ataque quando ele brilhar e siga cortando.
+- **Revide:** corte o tiro que vem de longe e apareça em cima de quem atirou.
+- **Corte final:** atravesse os feridos e guarde a espada devagar. Eles só caem no clique da bainha.
+
+E os chefes não caem de qualquer jeito.
+
+![O primeiro chefe preso no ar por espadas negras, enquanto Pajau vai embora](docs/imagens/execucao.png)
 
 ## A história
 
-A fumaça tapou o sol e chove cinza. Um homem sai da própria cova, de terno, sem lembrar quem era. Na lápide está o nome dele: Pajau. Preso nela, um pano vermelho com o cheiro de alguém que ele não consegue lembrar, e uma mancha que não é de terra.
+![Pôr do sol sobre o cemitério, com a espada cravada na terra](docs/imagens/abertura.png)
 
-As bestas tomaram a estrada, o povo se escondeu nas igrejas e a lua tem um corte no meio.
+Enterraram Pajau de terno. No dia seguinte a fumaça tapou o sol e os monstros chegaram. Três semanas depois, ele sai da cova.
 
-O começo é lento de propósito. Leia as falas, suba nas árvores e olhe para longe: a história está espalhada pelo caminho.
+Na lápide alguém deixou um pano vermelho, com uma mancha que não é de terra. Ele não lembra de quem é. As cidades foram tomadas, quem sobrou se esconde no mato, e só há uma direção para seguir.
+
+O começo é lento de propósito. Suba nas árvores e nos telhados e olhe para longe: a história está espalhada pelo caminho.
+
+## Os capítulos
+
+Cinco capítulos prontos, cada um com seu céu e seu chefe. O progresso fica salvo no navegador, e cada capítulo termina com uma nota.
+
+| | |
+|---|---|
+| **1.** Do cemitério à estrada, até que algo cai do céu. | **2. Quem Reza.** Uma capela cheia de gente, três ataques e uma coisa que imita vozes. |
+| ![Luzeiro, o primeiro chefe, lança espadas em brasa numa arena de fogo](docs/imagens/luzeiro.png) | ![A Cabriola ergue a garra diante da capela](docs/imagens/cabriola.png) |
+| **3. Água Clara.** Um minuto de paz numa cachoeira. Só um. | **4. Cortando Caminho.** Todos os carros pararam na ponte, e o que os arrasta dá para escalar. |
+| ![O arqueiro de asas brancas ao lado da cachoeira](docs/imagens/serafim.png) | ![O Fardo, um gigante que arrasta carros por correntes](docs/imagens/fardo.png) |
+| **5. Corte Reto.** A cidade grande, vista do alto dos prédios. | As máquinas cortam tudo em linha reta. |
+| ![A cidade inteira vista do topo de um prédio](docs/imagens/cap5-vista-do-alto.png) | ![Uma máquina de quatro patas dispara um corte de luz na avenida](docs/imagens/maquina.png) |
+
+![O Capataz, um guindaste com pernas, mira a luz em Pajau](docs/imagens/capataz.png)
 
 ## Como jogar
 
-1. Baixe o projeto: no GitHub, clique em **Code → Download ZIP** e extraia a pasta.
-2. Abra o arquivo `jogo/index.html` com dois cliques. Ele abre no navegador.
-3. Aperte qualquer tecla ou botão para começar e **F** para tela cheia.
+1. No GitHub, clique em **Code → Download ZIP** e extraia a pasta.
+2. Abra o arquivo `jogo/index.html` com dois cliques.
+3. Escolha **Jogar** e aperte **F** para tela cheia.
 
-Dá para jogar com **teclado e mouse** ou com **controle**. Use fone, se puder: o som da tempestade e a música fazem parte do clima.
+Dá para jogar **só no teclado** ou **só no controle**; o mouse é opcional. Use fone, se puder.
 
 ### Jogando com controle
 
@@ -37,42 +88,27 @@ Se ele não responder, confira se está pareado no sistema, clique na janela do 
 | Descer de plataforma | S | Para baixo | Para baixo |
 | Combo de espada | J ou clique esquerdo | X | □ |
 | Saques à distância | K ou clique direito | Y | △ |
-| Corte final | K com o monstro ferido | Y | △ |
+| Avanço que atravessa todos (segure e solte) | K ou clique direito | Y | △ |
+| Corte final, com o monstro ferido | K ou clique direito | Y | △ |
 | Teleporte | L ou Shift | B ou RB | ○ ou R1 |
 | Surgir em cima do inimigo | W + L ou W + Shift | Cima + B | Cima + ○ |
 | Defender | Q | LB ou LT | L1 ou L2 |
 | Corte do Tempo (segure e solte) | R | RT | R2 |
-| Guardar a espada com calma (opcional, depois da luta) | K ou botão direito | Y | Triângulo |
-| Revide: ataque na hora em que o tiro inimigo chega, e ataque de novo | J ou clique | X | Quadrado |
+| Revide: ataque na hora em que o tiro inimigo chega, e ataque de novo | J ou clique esquerdo | X | □ |
 | Mirar | Automático ou mouse | Analógico direito, ou automático | Analógico direito, ou automático |
 | Pausa e menu | Esc ou P | Start | Options |
 | Escolher no menu | W/S ou setas e Enter | Direcional e A (B volta) | Direcional e ✕ (○ volta) |
 | Ajuda rápida | H | Select | Share/Create |
 | Tela cheia / música | F / M | – | – |
 
-## Dicas de combate
+## Dicas
 
-![Pajau cortando uma besta na estrada](docs/imagens/combate.png)
-
-- **Todo ataque avisa antes.** Os olhos do inimigo ficam vermelhos.
-- **Defenda no último instante** para uma defesa perfeita e responda com um contra-ataque.
-- **Ataque no mesmo instante que o inimigo** para soltar o Corte do Instante.
-- **Emende as mortes.** Depois de matar com contra-ataque ou Corte do Instante, um anel fecha no próximo inimigo. Ataque quando brilhar para continuar.
-- **Segure o Corte do Tempo** para carregar mais cortes. Ele começa com dois e cresce ao longo do jogo.
-- **Espantalhos são raros** e guardam amuletos, que aumentam a vida ou os cortes.
+- **Segure o Corte do Tempo** para usar os estágios mais fortes que você já encheu. Os últimos só abrem com as lascas da lua.
+- **Espantalhos são raros** e guardam amuletos, que aumentam a vida ou o Corte do Tempo.
 - **Frutos recuperam vida.** Muitos ficam no alto das árvores e dos telhados.
+- **Ficou cercado?** O teleporte atravessa inimigos e golpes.
 
-## O que já tem
-
-![Pajau diante da capela de Santa Luzia, com velas acesas nas janelas](docs/imagens/capela.png)
-
-- **Capítulo 1:** do cemitério à igreja e à estrada, com o primeiro boss.
-- **Capítulo 2, Quem Reza:** a estrada até a capela onde o povo se esconde, e três ataques seguidos contra a porta. Depois deles vem a Cabriola, que chama pelo nome.
-- **Capítulo 3, Água Clara:** um minuto de paz numa cachoeira, o arqueiro que não olha quem mata e uma cidade tomada.
-- **Capítulo 4, Cortando Caminho:** a estrada onde todos os carros pararam, bocas com fome para dividir a comida e o Fardo, um gigante que dá para escalar.
-- Progresso salvo no próprio navegador e nota no fim de cada capítulo.
-
-O jogo ainda está em desenvolvimento. Se travar em algum ponto ou achar algo estranho, [abra uma issue](https://github.com/FabricioPatrocinio/pajau-corte-do-tempo/issues) contando onde foi e se estava no teclado ou no controle.
+O jogo ainda está em desenvolvimento. Se travar ou achar algo estranho, [abra uma issue](https://github.com/FabricioPatrocinio/pajau-corte-do-tempo/issues) contando onde foi e se estava no teclado ou no controle.
 
 ## Para quem quer mexer no código
 

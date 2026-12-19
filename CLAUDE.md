@@ -55,7 +55,8 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - Cada etapa termina com contexto atualizado, commit e push, para não ficar meio trabalho quando os tokens acabarem.
 - `assets/inspiracoes/` (arte de terceiros) e `assets/audio/sword-swing-samsterbirdies.mp3` estão fora do Git de propósito; só versionar se o usuário pedir.
 - A V10 válida é a local (decisão do usuário em 2026-12-18). A variante do commit `b09a0c6`, com lagos de pântano e golpe com a bainha, ficou só no histórico do Git.
-- Issue da ultimate: [#8](https://github.com/FabricioPatrocinio/pajau-corte-do-tempo/issues/8). Falta o feedback do jogador.
+- **Issues do GitHub são pedidos do usuário:** confira as abertas no começo da conversa e a situação em `docs/05-ideias-abertas.md`. #9 e #10 feitas (ele fecha), #11 (mapas maiores) a fazer, #12 (cavaleiro das trevas) espera decisão dele.
+- **README é a vitrine** (#10): fotos e animação do jogo atual em `docs/imagens/`, sem segredos da história.
 
 ## Ultimate V12: decisão e implementação
 

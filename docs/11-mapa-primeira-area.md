@@ -1,5 +1,7 @@
 # 11. Primeira área do mapa
 
+> **Histórico**, da época dos protótipos. O estado atual está em [12-jogo-base.md](12-jogo-base.md) e no [índice](00-contexto-compartilhado.md).
+
 ## Objetivo
 
 Criar um trecho pequeno e explorável do sertão noturno que dê contexto ao combate. É um protótipo visual em HTML/Canvas; não define a engine final nem exige construir o mapa inteiro.
