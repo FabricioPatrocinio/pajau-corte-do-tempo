@@ -1,6 +1,6 @@
 # Linha de corte com raio
 
-Estudo visual para a ultimate do Pajau. Ainda não está integrado ao jogo.
+Estudo visual para a ultimate do Pajau. **No jogo desde 2026-12-19 (Claude), aguardando retorno do usuário:** `jogo/js/rosto.js`, só nos estágios 3 e 4 do R. O corte treme e os raios se revezam; o retrato desliza, o olho brilha uma vez e tudo fecha antes do golpe. Tempo por estágio na tabela `ROSTO` (0 desliga). Retrato gerado por `ferramentas/gerar_rosto.py`.
 
 ![Close e gameplay separados pelo corte diagonal](../../ferramentas/esbocos/ultimate-sequencia.png)
 

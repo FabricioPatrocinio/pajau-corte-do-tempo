@@ -8,7 +8,7 @@ const ultAtiva=()=>ult.fase!=='nada',nivelCarga=t=>Math.min(estagio(),t>=FOME.ca
 function carregaUlt(){if(ult.cd>0||ultAtiva()||!hist.espada||hist.trava||hist.paz||selo||!['livre','golpe','iaido'].includes(pj.est)||pj.hp<=0)return;laminas.length=0;if(chefe.e?.oco)chefe.e.z=0;Object.assign(ult,{fase:'carga',t:0,nivel:1,cortes:[],ini:[pj.x,pj.z]});pj.est='livre';pj.vx=0;fx.arcos.length=0;sfx.parar();toca('saque',.25,.6);}
 function soltaUlt(){if(ult.fase!=='carga')return;ult.nivel=nivelCarga(ult.t);ult.some=false;ult.vit=new Set();ult.i=0;mira();const[sx,sy]=centro(),c=Math.cos(ult.ang),s=Math.sin(ult.ang);let alvo=null;
   for(const e of inimigos){if(!vivo(e))continue;const ex=e.x-sx,ey=meioY(e)-sy,ao=ex*c+ey*s,lado=Math.abs(-ex*s+ey*c);if(ao>0&&ao<252&&lado<57&&(!alvo||ao<alvo))alvo=ao;}
-  const d=alvo?alvo+52:168;ult.fim=[clamp(sx+c*d,margem.a+30,margem.b-70),clamp(ult.ini[1]-s*d,0,Math.max(78,ult.ini[1]+30))];ult.fase='saque';ult.t=0;preparaIssen();toca('saque',.8);fala(ult.nivel===3?sorte(['NINGUÉM SE MEXE.']):sorte(['PARE.','SILÊNCIO.']));}
+  const d=alvo?alvo+52:168;ult.fim=[clamp(sx+c*d,margem.a+30,margem.b-70),clamp(ult.ini[1]-s*d,0,Math.max(78,ult.ini[1]+30))];ult.fase='saque';ult.t=0;preparaIssen();if(ROSTO[ult.nivel])comecaRosto();else toca('saque',.8);fala(ult.nivel===3?sorte(['NINGUÉM SE MEXE.']):sorte(['PARE.','SILÊNCIO.']));}
 function mira(){const[x,y]=centro();ult.ang=Math.atan2(rato.y+cam.y-y,rato.x+cam.x-x);ult.dir=Math.cos(ult.ang)>=0?1:-1;pj.f=ult.dir;}
 function passagem(){ult.de=[pj.x,pj.z];ult.para=ult.fim;ult.fase='corte';ult.t=0;ult.eco=0;ult.some=true;ult.atingiu=new Set();pj.f=ult.dir;fx.sumicos.push({x:pj.x,y:peY(),f:pj.f,anim:'Attack1',q:4,l:.14,L:.14});toca('corre',.7,1);vibra([0,.5,.4,.12]);
   const[x,y]=centro(),tx=ult.para[0],ty=chao(tx)-ult.para[1]-24;ult.cortes.push({x:(x+tx)/2,y:(y+ty)/2,a:Math.atan2(ty-y,tx-x),t:Math.hypot(tx-x,ty-y)/2+46,k:0});}
@@ -18,6 +18,7 @@ function fechaUlt(){eco(.5);voltaAoInicio();cobra();oni.parte=.001;Object.assign
 function passoUlt(dt){passoOni(dt);ult.cd=Math.max(0,ult.cd-dt);ult.racha=Math.max(0,ult.racha-dt);ult.escuro=clamp(ult.escuro+(ultAtiva()&&ult.fase!=='fim'?dt*5:-dt*4),0,1);if(!ultAtiva())return;ult.t+=dt;for(const e of inimigos)e.branco=Math.max(0,e.branco-dt);
   if(ult.fase==='carga'){mira();const n=nivelCarga(ult.t);if(n>ult.nivel){ult.nivel=n;sfx.nivel(Math.min(3,n));fx.treme=2;fx.ondas.push({x:pj.x,y:chao(pj.x),r:30+n*14,l:.4,L:.4,c:'#a9c4ff'});}
     pj.anim='Attack1';pj.q=Math.min(2,ult.t*10|0);const[x,y]=ancora('m');if(Math.random()<dt*(30+ult.nivel*26)){const a=rand(TAU),r=rand(34,62);solta(x+Math.cos(a)*r,y+Math.sin(a)*r,-Math.cos(a)*r*2.1,-Math.sin(a)*r*2.1,.44,['#3b2f8f','#7d6cff','#dfe8ff'],{a:1,risco:ult.nivel>1});}}
+  else if(ult.fase==='rosto')passoRosto();
   else if(ult.fase==='saque'){pj.anim='Attack1';pj.q=3;if(ult.t>=.32)passagem();}
   else if(ult.fase==='corte'){const k=clamp(ult.t/ULT_CORRE,0,1),e=k*k*(3-2*k);pj.anim='Attack1';pj.q=4;pj.x=lerp(ult.de[0],ult.para[0],e);pj.z=lerp(ult.de[1],ult.para[1],e);ult.cortes[ult.cortes.length-1].k=outCubic(k*1.25);
     ult.eco-=dt;if(ult.eco<=0){ult.eco=.028;eco(.17);}

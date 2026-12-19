@@ -73,6 +73,8 @@ Pesquisa e protótipo de animação feitos pelo Codex em 2026-12-19: OpenBone fo
 - **Pajau, cenário e barra novos no jogo (2026-12-19):** arte da folha do usuário e pack CC0, dobro de pontos, espada enorme sem bainha que surge no golpe. Como funciona e próximos passos em `docs/15-pajau-novo.md`. Nunca redesenhar personagem por código: foi reprovado três vezes. Nada pago.
 - **Espada e animações da abertura refeitas (2026-12-19):** rastejar com a mão cravada, levantar, lavar, e a espada da prancha. Regras em `docs/15-pajau-novo.md`. Aguarda retorno.
 - **438 quadros no Pajau (2026-12-19):** motor contínuo, movimentos 3D livres prontos para usar depois; leia "Animação contínua" em `docs/15-pajau-novo.md`. Aguarda retorno. Meta combinada: só o capítulo 1, curto e muito bem feito. Antes de criar do zero, buscar ferramenta ou pack livre.
+- **Close do rosto no R (2026-12-19):** ideia do Codex levada ao jogo por Claude (`rosto.js`, `docs/conceitos/corte-raio.md`), só nos estágios 3 e 4. Aguarda retorno.
+- **Não emendar ideias sem perguntar** (usuário, 2026-12-19): continuar o que está aberto, e perguntar antes de abrir frente nova.
 - **R novo (esboço aguardando "pode"):** corte fino e sutil, sem explosão, como o corte da lua; começo de `docs/04-ult.md`. Só depois do Pajau.
 - **Meta:** publicar grátis e vender por valor simbólico na Steam; ele fará vídeos e lives. Pendências de licença no fim de `docs/15-pajau-novo.md`.
 - **README é a vitrine** (#10): fotos e animação do jogo atual em `docs/imagens/`, sem segredos da história.
