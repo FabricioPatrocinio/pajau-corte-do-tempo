@@ -13,7 +13,7 @@ const DEGRAUS=[[10452,10512,42],[10520,10584,82],[10446,10514,122],[10524,10590,
 for(const[a,b,h]of DEGRAUS)piso(a,b,Math.round(chao(10370))-h);
 piso(11236,11300,Math.round(chao(11268))-40);piso(11310,11372,Math.round(chao(11340))-80);
 for(const[x,t,z]of[[10556,'vida',164],[11340,'vida',80],[11820,'guarda',4]])frutos.push({x,tipo:t,z:assenta(x,z),espera:0});
-RELATOS.push([10478,204,'AQUI EM CIMA O AR É LIMPO. SE ESCONDAM NA SERRA.'],[11268,40,'PARECIA UM ANJO. QUEM CHEGOU PERTO MORREU.'],[11760,4,'NÃO FORAM OS MONSTROS QUE CORTARAM ESSA PAREDE.']);
+RELATOS.push([10478,204,'AQUI EM CIMA O AR É LIMPO. SE ESCONDAM NA SERRA.'],[11268,40,'PARECIA UM ANJO. QUEM CHEGOU PERTO MORREU.'],[11910,4,'NÃO FORAM OS MONSTROS QUE CORTARAM ESSA PAREDE.']);
 
 // ---------- peças ----------
 // buriti: tronco liso e claro, coroa redonda de leques, saia de folha seca e cachos vermelhos

@@ -14,7 +14,7 @@ GATILHOS.push(
   ['c3vem',9900,()=>{diz(LAVA,'QUEM ESTÁ AÍ?',1.6);diz(EU,'NÃO VOU TE MACHUCAR.',2);diz(LAVA,'AQUI SÓ TEM EU. TODO MUNDO SE ESCONDEU NO MATO.',3.4);diz(LAVA,'ENTRA NA ÁGUA. VOCÊ ESTÁ COBERTO DE TERRA.',3);}],
   ['c3seca',11010,()=>diz(EU,'A FUMAÇA VOLTOU.')],
   ['c3cid',C3.cidade+10,()=>diz(EU,'AS LUZES ESTÃO ACESAS.')],
-  ['c3reto',11860,()=>{diz(EU,'ESSE CORTE NA PAREDE É RETO DEMAIS.');}]);
+  ['c3reto',11950,()=>{diz(EU,'ESSE CORTE NA PAREDE É RETO DEMAIS.');}]);
 DICAS.push([10040,10760,'repele','CORTE OU DEFENDA TODAS AS FLECHAS: VOCÊ SURGE ATRÁS DELE']);
 const b3={pano:0,tinge:0,fase:0,depois:0,frase:0,texto:'',avisou:0};
 
@@ -101,15 +101,14 @@ function desenhaHud3(){if(hist.entra>0){const e=hist.entra;g.globalAlpha=clamp(e
   if(b3.frase>0){const k=b3.frase;g.globalAlpha=clamp(Math.min((5.4-k)*.9,k),0,1);textoS(g,b3.texto,W/2,88,'#ffffff',4,.5);riscoFino(W/2,118,0,90*smooth(5.4-k),1.2,'#ffffff','#d43045');g.globalAlpha=1;}desenhaHudSerafim();}
 
 // ---------- a cidade ----------
-function sobrado(q,x,w,h,C,pe,n,k){const b=pe(x+w/2)+2;for(let j=0;j<h;j++)for(let i=0;i<w;i++){const v=n((x+i)/11,j/26)*.6+n((x+i)/3,j/3)*.4,u=n((x+i)/17+k*9,j/13);R(q,x+i,b-h+j,1,1,i<3?C[0]:i>w-4?C[3]:u>.8&&j>h*.3?(j%5===0||((i+(j/5|0)%2*5)%10===0)?'#7d523a':'#a5714f'):v>.7?mistura(C[2],C[3],.4):v<.34||j>h-14&&v<.55?mistura(C[2],C[1],.4):C[2]);}
-  R(q,x-4,b-h,w+8,7,C[3]);R(q,x-4,b-h,w+8,1,'#fff6de');R(q,x-2,b-h+7,w+4,2,C[0]);R(q,x,b-h*.5,w,3,C[3]);R(q,x,b-h*.5+3,w,1,C[0]);
-  const n1=Math.max(2,w/44|0);for(let i=0;i<n1;i++){const X=x+(i+.5)*w/n1-9;for(const Y of[b-h+22,i===(k%n1)?null:b-h*.5+16]){if(Y===null){R(q,X-5,b-62,30,62,C[0]);R(q,X-2,b-59,24,59,'#5c4232');for(let d=0;d<24;d+=6)R(q,X-2+d,b-59,1,59,'#3a281e');continue;}R(q,X-3,Y-3,24,36,C[0]);R(q,X,Y,18,30,'#2a2420');R(q,X,Y,18,30,(i+k)%3?'#3a322a':'#ffd98a');if((i+k)%3===0)amb.luzes.push({x:X+9,y:Y+15,r:26,c:'#ffcf7a',f:1.1});R(q,X+8,Y,2,30,C[1]);R(q,X,Y+14,18,2,C[1]);R(q,X-4,Y+33,26,3,C[3]);}}}
+// casa térrea de beira de estrada: reboco gasto, tijolo à mostra, telhado de duas águas com telha de barro. 4,6 m até a cumeeira
+function casaTerrea(q,x,w,C,pe,n,k,queimada){const h=88,b=pe(x+w/2)+2,X2=x+w;for(let j=0;j<h;j++)for(let i=0;i<w;i++){const v=n((x+i)/11,j/26)*.6+n((x+i)/3,j/3)*.4,u=n((x+i)/17+k*9,j/13),fogo=queimada&&n((x+i)/15+3,j/20)+j/h*.3>.78;R(q,x+i,b-h+j,1,1,fogo?(v>.5?'#3a2a22':'#251a16'):i<3?C[0]:i>w-4?C[3]:u>.78&&j>h*.35?(j%5===0||((i+(j/5|0)%2*5)%10===0)?'#7d523a':'#a5714f'):v>.7?mistura(C[2],C[3],.4):v<.34||j>h-12&&v<.55?mistura(C[2],C[1],.4):C[2]);}
+  for(let j=0;j<46;j++){const l=w/2+12-j*(w/2+12)/46;for(let i=-l;i<=l;i++){const c=x+w/2+i,y=b-h-j,f=((c|0)%7+7)%7,v=n(c/8,j/5);R(q,c,y,1,1,j<2?'#3a1d16':f===0?'#5c2c1f':f===3?'#c27a52':queimada&&v>.62?'#2c1d18':v>.55?'#a35a3c':'#8a4830');}R(q,x+w/2-l,b-h-j,2,1,'#d99a6c');}R(q,x-12,b-h+1,w+24,3,'#3a1d16');for(let i=-10;i<w+10;i+=13)R(q,x+i,b-h+3,3,4,'#5c4232');
+  const px=x+w*.5-12;R(q,px-3,b-67,30,67,C[0]);R(q,px,b-64,24,64,queimada?'#0d0a0a':'#5c4232');if(!queimada)for(let d=0;d<24;d+=6)R(q,px+d,b-64,1,64,'#3a281e');R(q,px-5,b-3,34,5,'#b59a74');
+  for(const s of[.18,.82]){const X=x+w*s-10,Y=b-62,acesa=!queimada&&s>.5;R(q,X-3,Y-3,26,30,C[0]);R(q,X,Y,20,24,acesa?'#ffd98a':'#1d1815');R(q,X+9,Y,2,24,C[1]);R(q,X,Y+11,20,2,C[1]);R(q,X-4,Y+27,28,3,C[3]);if(acesa)amb.luzes.push({x:X+10,y:Y+12,r:30,c:'#ffcf7a',f:1.1});}}
 function posteLuz(q,x,b){R(q,x-2,b-128,4,128,'#3a3632');R(q,x+1,b-128,1,128,'#8a8072');R(q,x,b-128,22,2,'#3a3632');R(q,x+16,b-126,9,4,'#fff2c0');amb.luzes.push({x:x+20,y:b-122,r:54,c:'#fff0b0',f:.3});}
-function cidade3(q,pe,n,r){const A=['#6f5a46','#a58a68','#c9ae86','#ecd5ac'],B=['#5a6258','#8d9a86','#b5bfa5','#dfe3c8'],D=['#6a4a42','#a3766a','#c9988a','#eec4b0'];
-  sobrado(q,11650,104,132,A,pe,n,0);sobrado(q,11772,122,176,B,pe,n,1);sobrado(q,11920,96,146,D,pe,n,2);
+function cidade3(q,pe,n,r){const B=['#5a6258','#8d9a86','#b5bfa5','#dfe3c8'],D=['#6a4a42','#a3766a','#c9988a','#eec4b0'];
+  casaTerrea(q,11668,124,B,pe,n,0,false);casaTerrea(q,11930,136,D,pe,n,2,true);cerca(q,11806,11920,x=>pe(x)+1);cerca(q,12090,BX+BL,x=>pe(x)+1);
   // o corte reto que atravessa a parede: queimado por dentro, sem nenhuma lasca
-  for(let i=0;i<150;i++){const x=11766+i,y=Math.round(pe(11830)-150+i*.46);for(let j=-3;j<=3;j++)R(q,x,y+j,1,1,Math.abs(j)<2?'#0d0a0a':Math.abs(j)<3?'#5a2c1c':'#b5653a');}
-  const x=C3.portao,b=pe(x)+2;for(const s of[-1,1]){const X=x+s*58-20;for(let j=0;j<214;j++)for(let i=0;i<40;i++){const v=n((X+i)/9,j/6),junta=j%17===0||(i+(j/17|0)%2*10)%20===0;R(q,X+i,b-214+j,1,1,junta?'#7a6650':i>35?'#ecd5ac':v>.6?'#c9ae86':v<.33?'#937a5c':'#b59a74');}R(q,X-4,b-220,48,7,'#ecd5ac');R(q,X-4,b-213,48,2,'#7a6650');}
-  for(let i=-38;i<=38;i++){const h=Math.sqrt(1-(i/39)**2)*34;R(q,x+i,b-214,1,50-h,'#b59a74');R(q,x+i,b-164-h,1,3,'#ecd5ac');}R(q,x-62,b-222,124,9,'#c9ae86');R(q,x-62,b-222,124,1,'#fff6de');texto(q,'SOBROU LUZ',x,b-205,'#5a4636',2,.5);
-  for(const X of[11628,11764,11908,12034])posteLuz(q,X,pe(X));for(let X=C3.portao+64;X<BX+BL;X++){const h=150+n(X/30,4)*18;for(let j=0;j<h;j++){const v=n(X/9,j/6);R(q,X,pe(X)-j,1,1,j>h-3?'#ecd5ac':v>.6?'#c9ae86':'#a58a68');}}
-  for(const X of[11980,12040]){const b1=pe(X);for(let k=0;k<3;k++)for(let i=0;i<4-k;i++){const a=X+i*15+k*7,y=b1-k*8;for(let j=0;j<8;j++){const l=14-Math.abs(j-3.5)*1.2;R(q,a+7-l/2,y-j,l,1,j>6?'#e6d3a8':j<2?'#6f5a46':'#b59a74');}}}}
+  for(let i=0;i<152;i++){const x=11922+i,y=Math.round(pe(11998)-116+i*.42),d=Math.min(x-11918,12078-x);if(d<0||pe(11998)+2-y>88+d*.575)continue;for(let j=-3;j<=3;j++)R(q,x,y+j,1,1,Math.abs(j)<2?'#0d0a0a':Math.abs(j)<3?'#5a2c1c':'#b5653a');}
+  for(const X of[11640,11862,12112])posteLuz(q,X,pe(X));}
