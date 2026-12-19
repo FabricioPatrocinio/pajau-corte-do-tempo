@@ -27,7 +27,7 @@ function passoAbertura(dt){const t=ab.t+=dt,A=ABRE,x=TUMULO,y=chao(x),F=ab.fase,
   else if(F==='sai'){const quer=!!(teclas.KeyD||teclas.ArrowRight),novoAperto=quer&&!ab.aperto;ab.aperto=quer;ab.espera=quer?0:ab.espera+dt;ab.forca=Math.max(0,ab.forca-dt);      // cada toque para a direita é um puxão
     if(!ab.forca&&t>.5&&(novoAperto||quer&&ab.puxa>.9||ab.espera>6)){ab.puxao++;ab.forca=.75;ab.puxa=0;if(ab.espera>6)ab.espera=4.4;som2.lama(1.1);jorra(16,.8);fx.treme=2.5+ab.puxao*.5;vibra([0,.4+ab.puxao*.1,.5,.24]);if(ab.puxao%2===0)som2.folego(1.3);}ab.puxa+=dt;
     if(Math.random()<dt*(6+ab.puxao*3))solta(pj.x+rand(-10,14),y-rand(8,12+ab.puxao*5),rand(-8,8),rand(-6,10),rand(.5,.9),barro,{g:360,s:2});if(ab.puxao>=PUXOES&&ab.forca<=.1)segueAbertura();}
-  else if(F==='cai'){pj.x=lerp(x,SAI_EM,outCubic(t/.9));ab.fim=pj.x;ab.espera=0;uma('c1',.05,()=>{som2.lama(1.4);poeira(x+30,y,6);jorra(12,.6);fx.treme=4;vibra([0,.8,.5,.16]);});uma('c2',.9,()=>som2.folego(1.3));uma('c3',1.3,()=>fala('...AR.'));uma('c4',2.5,()=>som2.folego());if(t>A.cai){ab.puxa=0;segueAbertura();hist.trava=true;}}
+  else if(F==='cai'){pj.x=lerp(x,SAI_EM,queda(t));ab.fim=pj.x;ab.espera=0;uma('c1',.98,()=>{som2.lama(1.4);poeira(x+30,y,6);jorra(12,.6);fx.treme=4;vibra([0,.8,.5,.16]);});uma('c2',1.5,()=>som2.folego(1.3));uma('c3',1.9,()=>fala('...AR.'));uma('c4',2.5,()=>som2.folego());if(t>A.cai){ab.puxa=0;segueAbertura();hist.trava=true;}}
   else if(F==='rasteja'){const quer=!!(teclas.KeyD||teclas.ArrowRight);if(quer)ab.espera=0;else ab.espera+=dt;const anda1=quer||ab.espera>14;               // sem ninguém no controle, ele vai sozinho
     if(anda1||ab.puxa%1>.06){const a=ab.puxa;ab.puxa+=dt*.7;const k=ab.puxa%1;pj.x=Math.min(PARA_EM,pj.x+Math.max(0,puxada(ab.puxa)-puxada(a)));if(a%1<CRAVA&&k>=CRAVA){som2.lama(.55);vibra([0,.22,.3,.1]);for(let i=0;i<5;i++)solta(pj.x+34,y-1,rand(-22,14),rand(-46,-10),.45,barro,{g:300,s:i%2+1});if(((ab.gemido+=1)%4)===0)som2.folego(.8);}}
     uma('r1',4,()=>canta(7,11,1.3,.12));ab.fim=Math.max(ab.fim,pj.x);if(pj.x>=PARA_EM-.5)segueAbertura();}
@@ -39,12 +39,14 @@ function passoAbertura(dt){const t=ab.t+=dt,A=ABRE,x=TUMULO,y=chao(x),F=ab.fase,
 // quanto o corpo já andou: só depois de cravar, e exatamente o que a mão cravada fica para trás em cada quadro
 const CRAVA=.42;                                            // o mesmo valor de gerar_pajau3.py
 function puxada(p){const Q=PJ2.a.Rasteja.q,n=Q.length,c=Math.ceil(CRAVA*n),m=i=>Q[i].m[0],u=clamp(p%1*n,c,n-1),i=Math.min(n-2,u|0),total=m(c)-m(n-1);return(p|0)*total+m(c)-lerp(m(i),m(i+1),u-i);}
+// o tombo: começa devagar, como quem escorrega, e acelera até bater no chão
+const TOMBO=1.05,queda=t=>clamp(t/TOMBO,0,1)**1.7;
 // qual pose em cada parte; o segundo número é o andamento, de 0 a 1 (ou voltas, nos ciclos)
-function quadroAbertura(){const F=ab.fase,t=ab.t;if(F==='mao')return t<2.2?['Mao',(t-1.15)/.9]:['Agarra',(t-2.2)/1.3];
+function quadroAbertura(){const F=ab.fase,t=ab.t;if(F==='mao')return t<2.2?['Mao',(t-1.15)/.9]:['Agarra',(t-2.2)/2.4];
   if(F==='sai'){const n=PUXOES,k=ab.puxao?outCubic(clamp(ab.puxa/.7,0,1)):0;return['Sai',clamp((Math.max(0,ab.puxao-1)+k)/n-(ab.puxa>.7&&ab.puxao<n?.018*smooth((ab.puxa-.7)/.4):0),0,1)];}
-  if(F==='cai')return['Rasteja',.02*Math.sin(t*3)+.02];if(F==='rasteja')return['Rasteja',ab.puxa%1];
-  if(F==='aroma')return t<.5?['Rasteja',ab.puxa%1]:['Escora',t/2.6];if(F==='levanta')return['Ergue',t/(ABRE.levanta-.3)];
-  if(F==='lava')return t<3.5?['Lava',.03*Math.sin(t*1.6)+.03]:t<8.3?['Lava',(t-3.5)/1.2]:['Ergue',.3+.7*(t-8.3)/4.6];return['Emerge',0];}
+  if(F==='cai')return t<TOMBO?['Tomba',queda(t)]:['Rasteja',0];if(F==='rasteja')return['Rasteja',ab.puxa%1];
+  if(F==='aroma')return t<.35?['Rasteja',ab.puxa%1]:t<2.1?['Sobe',(t-.35)/1.75]:['Escora',(t-2.1)/2.6];if(F==='levanta')return['Ergue',t/(ABRE.levanta-.3)];
+  if(F==='lava')return t<1.3?['Ergue',1-.66*smooth(t/1.3)]:t<3.5?['Lava',.03*Math.sin(t*1.6)+.03]:t<8.3?['Lava',(t-3.5)/1.2]:['Ergue',.3+.7*(t-8.3)/4.6];return['Emerge',0];}
 // câmera da cena: devolve [x do foco, largura da vista]
 function cameraAbertura(){if(hist.cena==='pega')return[ESPADA-6,LB];if(hist.cena!=='cova')return null;const F=ab.fase,t=ab.t;if(F==='preto'||F==='sol')return[TUMULO+lerp(130,24,smooth((t-2)/5.4)*(F==='sol'?1:0)),LB];
   if(F==='aroma')return[lerp(pj.x+20,ESPADA-22,smooth((t-3.4)/2.8)),LB];if(F==='lava'&&t>8)return[pj.x+46,LB];if(F==='levanta')return[lerp(ESPADA-22,pj.x+30,smooth(t/2)),LB];return[pj.x+(F==='lava'?20:F==='aroma'?20:F==='mao'||F==='sai'?26:14),LB];}
@@ -57,7 +59,7 @@ const bordaLama=Array.from({length:60},(_,i)=>acaso(i*3.1));
 const covaAberta=()=>hist.cena!=='cova'||!['preto','sol'].includes(ab.fase)&&(ab.fase!=='mao'||ab.t>1.15);
 function pecaDaCova(n,cx,dy){const[a,b,w,h]=CN1.p[n],x=TUMULO-cx-w/4,y=Math.round(chao(TUMULO))+dy,q=imgCN1,k=1-poente.k;g.drawImage(q,a,b,w,h,x,y,w/2,h/2);if(k>.01){g.globalAlpha=k;g.drawImage(noite1(),a,b,w,h,x,y,w/2,h/2);g.globalAlpha=1;}}
 function desenhaLamacal(cx){if(hist.cap!==1||TUMULO-cx<-90||TUMULO-cx>W+90)return;if(covaAberta())pecaDaCova('covat',cx,-9);
-  for(let x=TUMULO+26;x<ab.fim+10;x++){const k=bordaLama[x%60],y=Math.round(chao(x))+1;R(g,x-cx,y+k*2,1,2+k*2,k>.6?'#5a3a2c':'#3a241f');}
+  g.fillStyle='#24130f';for(let x=TUMULO+34;x<ab.fim+6;x+=.5){const m=Math.sin(x*.21)*.5+Math.sin(x*.083+1)*.5,e=Math.min(1,(x-TUMULO-34)/14,(ab.fim+6-x)/10);g.globalAlpha=.42*e;g.fillRect(x-cx,chao(x)+2.2+m*.6,.5,(1.6+m*.7)*e);g.globalAlpha=.26*e;g.fillRect(x-cx,chao(x)+5+m*.8,.5,.75*e);}g.globalAlpha=1;
   const p=TUMULO-cx-66,q=Math.round(chao(TUMULO-60))+1;linha(g,p,q,p+9,q-31,'#3a2430',2);linha(g,p+1,q,p+10,q-31,'#9a6a4c');R(g,p+6,q-33,8,2,'#5c3d33');R(g,p-3,q-5,7,6,'#4a4458');R(g,p-3,q-5,7,1,'#a39ab8');}              // a pá de quem o enterrou
 function desenhaMaos(cx){if(hist.cap!==1||TUMULO-cx<-90||TUMULO-cx>W+90)return;const t=amb.t;
   if(covaAberta())pecaDaCova('covaf',cx,-17);else{const b=Math.round(chao(TUMULO))+1;for(let i=-30;i<=30;i++){const h=Math.sqrt(1-(i/31)**2)*9+bordaLama[i+30]*2,u=i/30;for(let j=0;j<h;j++)R(g,TUMULO-cx+i,b-j+2,1,1,j>h-2?'#a06a4a':bordaLama[(i*7+j*13+400)%60]>.6?'#6a4232':'#4a2c24');}}      // antes: só o monte de terra fofa

@@ -9,7 +9,7 @@ from collections import deque
 from pathlib import Path
 from PIL import Image, ImageDraw
 RAIZ = Path(__file__).resolve().parent.parent
-K = 114/223; CW, CH, PX, PY = 340, 190, 170, 176            # escala, quadro, pé do quadro
+DEN = 4; K = 57*DEN/223; CW, CH, PX, PY = 170*DEN, 95*DEN, 85*DEN, 88*DEN            # pontos por unidade do jogo (4 = Full HD, o tamanho real da prancha), escala, quadro, pé do quadro
 rad = math.radians
 I = Image.open(RAIZ/'assets/personagens/pajau3/referencia.png').convert('RGB'); PI = I.load(); CHAO = 978
 def poli(pts):
@@ -79,7 +79,54 @@ corte = perto([(912, 924), (1060, 884)], 5); tras = perto([(836, 880), (884, 867
 GOLPE = recorta((785, 795, 1045, CHAO), lambda x, y, c: tras(x, y) or (corte(x, y) and (x > 988 or x < 920)) or (x > 992 and 868 < y < 948) or (1006 < x < 1024 and y > 861), segura=poli([(948, 893), (968, 904), (987, 918), (988, 936), (972, 936), (965, 918), (945, 906)]), furos=((930, 966), (905, 966), (962, 966)), risco=corte)
 BRACO = parte(GOLPE, lambda x, y, c: pbr(x, y)); CORPO_S = parte(GOLPE, lambda x, y, c: not (pbr(x, y) and x > 982))
 lab = perto([(1112, 934), (1288, 899)], 7); hb = poli([(1272, 884), (1290, 884), (1290, 908), (1272, 908)]); ha = poli([(1308, 888), (1330, 886), (1330, 900), (1308, 900)])
-BAIXO = recorta((1112, 840, 1470, CHAO), lambda x, y, c: lab(x, y) or hb(x, y) or ha(x, y) or (x < 1200 and y < 885), furos=((1259, 974), (1309, 970), (1230, 974)))
+BAIXO = recorta((1112, 840, 1470, CHAO), lambda x, y, c: lab(x, y) or hb(x, y) or ha(x, y) or (x < 1200 and y < 885), furos=((1259, 974), (1309, 970), (1230, 974), (1425, 965), (1412, 938), (1416, 950), (1335, 970), (1318, 970), (1325, 976), (1400, 960)))
+# ---------- membros inteiros: um desenho só, da raiz à ponta, que dobra por uma linha curva. Não existe emenda para abrir
+class Membro:
+    """partes = [(peça, linha do meio na prancha, até que medida vale)]; comp = medida total no boneco"""
+    A = 3
+    def __init__(s, partes, gordo=1.):
+        s.p = []; de = 0
+        for (im, b), eixo, ate in partes:
+            g = im.convert('RGBa').resize((im.width*s.A, im.height*s.A), Image.BICUBIC).convert('RGBA'); c = [0]
+            for p, q in zip(eixo, eixo[1:]): c.append(c[-1]+math.dist(p, q))
+            s.p.append((g.load(), g.size, b, eixo, c, de, ate)); de = ate
+        s.comp = de; s.gordo = gordo
+    def cor(s, m, d):
+        for px, tam, b, eixo, c, de, ate in s.p:
+            if m <= ate or ate == s.comp: break
+        u = (m-de)/(ate-de)*c[-1]; i = 0
+        while i < len(c)-2 and u > c[i+1]: i += 1
+        (x0, y0), (x1, y1) = eixo[i], eixo[i+1]; L = c[i+1]-c[i]; a, e = (x1-x0)/L, (y1-y0)/L; v = u-c[i]; d /= s.gordo
+        X, Y = int((x0+a*v+e*d-b[0]+.5)*s.A), int((y0+e*v-a*d-b[1]+.5)*s.A)
+        return px[X, Y] if 0 <= X < tam[0] and 0 <= Y < tam[1] else (0, 0, 0, 0)
+    def poe(s, q, pontos, medidas, esc=1., r=14, volta=.32):
+        """pontos = juntas no quadro; medidas = onde cada junta fica no desenho; as dobras são arredondadas"""
+        L = []
+        for i, (p, m) in enumerate(zip(pontos, medidas)):
+            if 0 < i < len(pontos)-1:
+                a, b = mix(p, pontos[i-1], volta), mix(p, pontos[i+1], volta); ma, mb = mix(m, medidas[i-1], volta), mix(m, medidas[i+1], volta)
+                for k in range(9): u = k/8; L.append((mix(mix(a, p, u), mix(p, b, u), u), mix(ma, mb, u)))
+            else: L.append((p, m))
+        o = s_im = q.im.load(); perto_, best = {}, {}
+        for n, ((p, m), (p2, m2)) in enumerate(zip(L, L[1:])):
+            dx, dy = p2[0]-p[0], p2[1]-p[1]; C2 = dx*dx+dy*dy
+            if C2 < .01: continue
+            C1 = math.sqrt(C2); pri, ult = n == 0, n == len(L)-2; folga = 10
+            for y in range(int(min(p[1], p2[1])-r)+q.o[1], int(max(p[1], p2[1])+r)+q.o[1]+2):
+                for x in range(int(min(p[0], p2[0])-r)+q.o[0], int(max(p[0], p2[0])+r)+q.o[0]+2):
+                    vx, vy = x-q.o[0]-p[0], y-q.o[1]-p[1]; t = (vx*dx+vy*dy)/C2
+                    tt = t if (pri and t < 0) or (ult and t > 1) else max(0., min(1., t))
+                    ex, ey = vx-dx*tt, vy-dy*tt; D = ex*ex+ey*ey
+                    if (x, y) not in best or D < best[x, y][0]: best[x, y] = (D, m+(m2-m)*tt, (vx*dy-vy*dx)/C1)
+        for (x, y), (D, m, d) in best.items():
+            if D > r*r or m < -8 or m > s.comp+12 or (m < 4 and (4-m)**2+D > 144): continue      # a raiz é redonda
+            c = s.cor(m, d if D < 1 or abs(abs(d)-math.sqrt(D)) < 2 else math.copysign(math.sqrt(D), d))
+            if c[3] > 110: s_im[x, y] = (int(c[0]*esc), int(c[1]*esc), int(c[2]*esc), 255)
+pcoxa = poli([(384, 858), (408, 858), (409, 916), (394, 916), (387, 890)]); pcan = poli([(415, 890), (440, 890), (442, 952), (441, 956), (426, 956), (418, 930)]); pbota = poli([(425, 951), (446, 951), (447, 957), (470, 957), (470, 978), (426, 978)])
+PERNA = Membro([(parte(ANDA, lambda x, y, c: pcoxa(x, y)), [(397, 862), (400, 906)], 44), (parte(ANDA, lambda x, y, c: pcan(x, y)), [(427, 902), (429, 925), (435, 956)], 98)], 1.06)
+BOTA = parte(ANDA, lambda x, y, c: pbota(x, y))
+pbr2 = poli([(1409, 884), (1422, 884), (1424, 900), (1445, 940), (1460, 978), (1439, 978), (1438, 970), (1428, 962), (1421, 932), (1409, 900)])
+BRACO2 = Membro([(parte(BAIXO, lambda x, y, c: pbr2(x, y)), [(1416, 890), (1426, 922), (1434, 950), (1439, 961)], 80), (parte(BAIXO, lambda x, y, c: pbr2(x, y)), [(1439, 961), (1453, 977)], 101)], 1.12)
 # ---------- composição: cada peça gira em volta de uma junta
 class Quadro:
     Z = 900
@@ -91,10 +138,19 @@ class Quadro:
         t = Image.new('RGBA', (s.Z, s.Z)); X, Y = s.o[0]+em[0], s.o[1]+em[1]; t.paste(im, (round(X-(junta[0]-b[0])), round(Y-(junta[1]-b[1]))))
         if ang: t = t.rotate(-ang, Image.BICUBIC, center=(X, Y))
         s.im.alpha_composite(t)
-    def perna(s, q, coxa, joelho, esc=1.):
-        """coxa: graus à frente da vertical; joelho: quanto dobra para trás. Devolve a altura da sola"""
-        a, b = rad(coxa), rad(coxa-joelho); J = (q[0]+math.sin(a)*52, q[1]+math.cos(a)*52); T = (J[0]+math.sin(b)*44, J[1]+math.cos(b)*44); pe = max(-38, min(26, (coxa-joelho)*.6))
-        s.poe(COXA, (668, 878), q, -(coxa+45), esc); s.poe(BOTA, (181, 954), T, -pe, esc); s.poe(CANELA, (631, 915), J, -(coxa-joelho+43), esc); return T[1]+24*math.cos(rad(pe))+max(0, math.sin(rad(-pe)))*24
+    def perna(s, q, coxa, joelho, esc=1., pe=None):
+        """coxa: graus à frente da vertical; joelho: quanto dobra para trás; pe: giro da bota. Devolve a altura da sola"""
+        a, b = rad(coxa), rad(coxa-joelho); J = (q[0]+math.sin(a)*52, q[1]+math.cos(a)*52); T = (J[0]+math.sin(b)*46, J[1]+math.cos(b)*46)
+        return s.pernas(q, J, T, max(-38, min(26, (coxa-joelho)*.6)) if pe is None else pe, esc)
+    def pernas(s, q, J, T, pe, esc=1.):
+        """bota: 0 = sola no chão; negativo = ponta para baixo e para trás"""
+        s.poe(BOTA, (435, 957), T, -pe+12 if pe > -90 else -pe, esc); c = math.dist(q, J) or 1; q = (q[0]-(J[0]-q[0])*5/c, q[1]-(J[1]-q[1])*5/c); PERNA.poe(s, [q, J, T], [0, 52, 98], esc)
+        a = rad(pe); return T[1]+max(x*math.sin(-a)+y*math.cos(-a) for x, y in ((-7, 20), (6, 20), (29, 18)))
+    def perna_ik(s, q, T, pe, esc=1., chao=True):
+        """tornozelo em T; o joelho vai para a frente e para cima"""
+        dx, dy = T[0]-q[0], T[1]-q[1]; D = max(12, min(97.5, math.hypot(dx, dy))); b = math.atan2(dy, dx); c = math.acos(max(-1, min(1, (52*52+D*D-46*46)/(2*52*D)))); J = (q[0]+math.cos(b-c)*52, q[1]+math.sin(b-c)*52)
+        if chao and J[1] > -10: J = (J[0], -10)              # joelho encosta no chão, nunca entra nele
+        return s.pernas(q, J, (q[0]+math.cos(b)*D, q[1]+math.sin(b)*D), pe, esc)
     def marca(s, n, em): s.m[n] = (s.o[0]+em[0], s.o[1]+em[1])
     def gira(s, ang):
         c = (s.o[0], s.o[1]-100); s.im = s.im.rotate(-ang, Image.BICUBIC, center=c); a = rad(ang)
@@ -113,7 +169,7 @@ class Quadro:
         """chao: y da sola; o quadro sai com ela na linha do pé"""
         w, hh = CW/K, CH/K; x0 = s.o[0]+dx-PX/K; y0 = s.o[1]+chao-PY/K; t = s.im.convert('RGBa').transform((CW*4, CH*4), Image.AFFINE, (w/CW/4, 0, x0, 0, hh/CH/4, y0), Image.BILINEAR).resize((CW, CH), Image.BOX).convert('RGBA')
         al = t.getchannel('A').point(lambda v: 255 if v > 120 else 0); c = Image.eval(t.convert('RGB'), lambda v: int(255*(v/255)**.66)).convert('RGBA'); c.putalpha(al)
-        return c, {k: [round((x-x0)*K-PX)/2, round((y-y0)*K-PY)/2] for k, (x, y) in s.m.items()}
+        return c, {k: [round((x-x0)*K-PX)/DEN, round((y-y0)*K-PY)/DEN] for k, (x, y) in s.m.items()}
 def onda(fase, x1, y0, alc, f=.045, horiz=False):
     """balança o casaco e o cabelo: quanto mais longe do corpo, mais anda"""
     def g(im, b):
@@ -173,53 +229,69 @@ def joelho(u):
     for k, p in (('c', (74, -116)), ('m', (-50, -82)), ('o', (6, -104)), ('p', (54, -108)), ('q', (0, -50)), ('s', (-14, -74)), ('b', (-14, -74))): q.marca(k, p)
     return q
 def agachado(u): q = joelho(u); q.dobra(6+6*math.sin(u*TAU), 1+.02*math.sin(u*TAU)); return q.fecha()
-def sai(u):
-    """sobe da cova: gira o agachado e some `fundo` para baixo do chão; `mao` = onde a mão apoia, em pontos do quadro"""
-    ang, fundo, mao = chaves(u, [(0, 56, 262, 57), (.2, 52, 232, 58), (.4, 44, 196, 60), (.6, 36, 158, 62), (.8, 30, 130, 62), (1, 24, 104, 64)])
-    q = joelho(.3); q.gira(-ang); b = q.im.getbbox(); return q.fecha(b[3]-q.o[1]-fundo, b[2]-q.o[0]-mao/K)
-ante = poli([(1406, 896), (1424, 900), (1436, 930), (1446, 960), (1458, 972), (1458, 978), (1435, 978), (1430, 960), (1416, 936)]); ANTE = parte(BAIXO, lambda x, y, c: ante(x, y))
-def braco(ang, altura):
-    """só o antebraço, virado para cima, furando a terra"""
-    q = Quadro(); im, b = ANTE; v = im.transpose(Image.FLIP_TOP_BOTTOM); q.poe((v, b), (1414, b[1]+b[3]-896), (0, 0), ang)
-    for k in MARCAS: q.marca(k, (0, -20))
-    return q.fecha(-altura)
 # ---------- boneco baixo: o mesmo corpo rasteja, apoia, se lava e levanta, sem trocar de figura no meio
 punhoR = poli([(686, 842), (700, 838), (722, 846), (752, 846), (752, 884), (686, 884)]); TRONCO = parte(CORPO_R, lambda x, y, c: not punhoR(x, y) and y < 918 and not (y > 874 and 600 < x < 640))
 bsup = poli([(970, 830), (1006, 830), (1006, 870), (970, 870)]); BSUP = parte(BRACO, lambda x, y, c: bsup(x, y)); BINF = parte(BRACO, lambda x, y, c: x >= 996)
-def braco_ik(q, O, M, esc=1., L1=42., L2=54., k=1.18):
-    """ombro em O, mão em M: acha o cotovelo (sempre para cima e para trás) e põe as duas peças"""
-    dx, dy = M[0]-O[0], M[1]-O[1]; D = max(abs(L1-L2)+1, min(L1+L2-.5, math.hypot(dx, dy))); b = math.atan2(dy, dx); c = math.acos((L1*L1+D*D-L2*L2)/(2*L1*D)); a = b-c; C_ = (O[0]+math.cos(a)*L1, O[1]+math.sin(a)*L1); d = (O[0]+math.cos(b)*D, O[1]+math.sin(b)*D); f = math.atan2(d[1]-C_[1], d[0]-C_[0])
-    for (im, b), j, em, g in ((BSUP, (978, 846), O, math.degrees(a)-38), (BINF, (1002, 861), C_, math.degrees(f)+6)):
-        g2 = im.resize((round(im.width*k), round(im.height*k)), Image.LANCZOS); q.poe((g2, (j[0]-(j[0]-b[0])*k, j[1]-(j[1]-b[1])*k)), j, em, g, esc)
-    return d
-def baixo(H, vira, tras, frente, mao, f=0., solta=False):
-    """H quadril; tras/frente = (coxa, joelho); mao = onde a mão vai, ou a partir do ombro se `solta`"""
-    q = Quadro(); O = ponto((46, -35), H, vira); q.perna((H[0]-10, H[1]-4), *tras, .6); q.perna((H[0], H[1]), *frente, .85)
+def braco_ik(q, O, M, esc=1., L1=44., L2=42., mao=None):
+    """ombro em O, mão em M (ponta dos dedos): cotovelo para cima e para trás; `mao` = para onde os dedos apontam, em graus"""
+    mao = 52. if mao is None else mao; P = (M[0]-math.cos(rad(mao))*18, M[1]-math.sin(rad(mao))*18); dx, dy = P[0]-O[0], P[1]-O[1]; D = max(16, min(L1+L2-.5, math.hypot(dx, dy))); b = math.atan2(dy, dx)
+    c = math.acos(max(-1, min(1, (L1*L1+D*D-L2*L2)/(2*L1*D)))); a = b-c; C_ = (O[0]+math.cos(a)*L1, O[1]+math.sin(a)*L1); P = (O[0]+math.cos(b)*D, O[1]+math.sin(b)*D); d = (P[0]+math.cos(rad(mao))*18, P[1]+math.sin(rad(mao))*18)
+    BRACO2.poe(q, [O, C_, P, d], [4, 42, 80, 99], esc); return d
+def baixo(H, vira, tras, frente, M, f=0., mao=None, corta=2):
+    """H quadril; vira = inclinação do tronco; tras/frente = (tornozelo, giro da bota); M = onde os dedos tocam.
+    O braço é o de longe: nasce atrás do peito, então o ombro nunca aparece solto"""
+    q = Quadro(); O = ponto((36, -34), H, vira); q.perna_ik((H[0]-8, H[1]+2), *tras, .62, corta < 4); q.perna_ik((H[0]+2, H[1]+2), *frente, .9, corta < 4); m = braco_ik(q, O, M, mao=mao)
     T = Quadro(); T.poe(TRONCO, (672, 874), H, 0, onda=onda(f*TAU, 650, 0, 3, .03, True)); T.im = T.im.rotate(-vira, Image.BICUBIC, center=(T.o[0]+H[0], T.o[1]+H[1])); q.im.alpha_composite(T.im)
-    m = braco_ik(q, O, (O[0]+mao[0], O[1]+mao[1]) if solta else mao)
     for k, p in zip('cmopqsb', ((60, -58), (-46, -40), (20, -50), (44, -56), (0, 0), (-6, -20), (-6, -20))): q.marca(k, ponto(p, H, vira))
-    q.marca('m', m); q.enterra(); return q.fecha(1)      # o jogo anda o corpo por esta marca: a mão não pode escorregar
+    q.marca('m', m); q.enterra(corta); return q.fecha(1)      # o jogo anda o corpo por esta marca: a mão não pode escorregar
 CRAVA = .42
+DEITADO = ((-36, -14), 15., ((-132, -10), -168.), ((-126, -9), -164.))
 def rasteja(u):
-    """um ciclo: o braço volta pelo ar e crava (até CRAVA); depois fica preso e é o corpo que anda"""
+    """um ciclo: o braço volta pelo ar e crava (até CRAVA); depois fica preso e é o corpo que anda, empurrado pela perna da frente"""
     puxa = u >= CRAVA; v = (u-CRAVA)/(1-CRAVA) if puxa else u/CRAVA; s = suave(v); b = math.sin(v*math.pi)
-    H = (-36, -11-(4*b if puxa else 0)); vira = 9+(-7*b if puxa else 4*b); O = ponto((46, -35), H, vira); perto = 10; longe = 84
-    M = (O[0]+mix(longe, perto, s), 5) if puxa else (O[0]+mix(perto, longe, s), 5-26*b)
-    k = 1-s if puxa else s; return baixo(H, vira, (-88-2*math.sin(u*TAU), 2+4*math.sin(u*TAU)), (-88+34*k, 40*k), M, u)
-APOIO = ((-36, -25), -6., (-80., 10.), (-52., 34.), (20., 5.))
-def escora(u): r = math.sin(u*TAU); H, g, a, b, m = APOIO; H = (H[0], H[1]-r); g -= r*1.2; O = ponto((46, -35), H, g); return baixo(H, g, a, b, (O[0]+m[0]-r, m[1]), u)
-AJ = ((-30, -50), -14., (-45., 45.), (62., 104.))            # ajoelhado: joelho de trás no chão, o da frente dobrado
+    H = (-36, -14-(5*b if puxa else 0)); vira = 15+(-9*b if puxa else 4*b); O = ponto((36, -34), H, vira); perto = 22; longe = 88
+    M = (O[0]+mix(longe, perto, s), 3) if puxa else (O[0]+mix(perto, longe, s), 3-22*b)
+    k = 1-s if puxa else s; return baixo(H, vira, ((-132+3*math.sin(u*TAU), -10), -168), ((-126+46*k, -9-5*math.sin(k*math.pi)), -164+30*k), M, u, mao=52 if puxa else 52-30*b)
+def pose(u, L):
+    """cada chave: momento, quadril, tronco, tornozelo e bota de trás, os mesmos da frente, mão"""
+    H, g, ta, tp, fa, fp, M = chaves(u, L); return baixo(H, g, (ta, tp), (fa, fp), M, u)
+APOIO = ((-34, -33), -8., (-112, -9), -164., (-70, -12), -118., (52, 3))
+def escora(u): r = math.sin(u*TAU); H, g, ta, tp, fa, fp, M = APOIO; return baixo((H[0], H[1]-r), g-r*1.5, (ta, tp), (fa, fp), M, u)
+AJ = ((-26, -62), -16., (-76, -10), -150., (26, -22), 0., (58, -22))         # ajoelhado: joelho de trás no chão, pé da frente plantado
+def sobe(u):
+    """do chão ao apoio: a mão não sai do lugar"""
+    H, g, a, b, c, d, M = DEITADO[0], DEITADO[1], *DEITADO[2], *DEITADO[3], None; return pose(u, [(0, H, g, a, b, c, d, (72, 3)), (.35, (-36, -18), 0., a, b, (-110, -10), -140., (68, 3)), (1, *APOIO)])
+BORDA = (104, -24)                                          # onde a mão agarra a beira da cova
+FORA = ((10, -4), -14.)
+def braco_so(O, M, mao):
+    q = Quadro(); m = braco_ik(q, O, M, mao=mao)
+    for k in MARCAS: q.marca(k, m)
+    q.enterra(28); return q.fecha(0)
+def mao(u): O, M, a = chaves(u, [(0, (4, 120), (0, 34), -84.), (.45, (4, 62), (2, -22), -96.), (1, (6, 34), (14, -56), -70.)]); return braco_so(O, M, a)
+def agarra(u):
+    """tateia o ar, bate na beira, firma"""
+    O, M, a = chaves(u, [(0, (6, 34), (14, -56), -70.), (.14, (8, 32), (34, -58), -40.), (.28, (20, 42), BORDA, 52.), (.6, (22, 40), BORDA, 52.), (1, (22, 45), BORDA, 52.)]); return braco_so(O, M, a)
+def sai(u):
+    """a mão fica presa na beira; é o corpo que sobe"""
+    H, g = chaves(u, [(0, (30, 96), -50.), (.2, (28, 80), -46.), (.4, (25, 62), -38.), (.6, (20, 42), -34.), (.8, (15, 20), -24.), (1, *FORA)]); return baixo(H, g, ((H[0]-16, H[1]+92), -30.), ((H[0]+6, H[1]+92), -20.), BORDA, u, corta=28)
+def tomba(u):
+    """passa a beira e cai de bruços; o jogo anda o corpo 30 unidades enquanto isto corre"""
+    H, g, ta, tp, fa, fp, M, c = chaves(u, [(0, *FORA, (-6, 88), -30., (16, 88), -20., BORDA, 28.), (.45, (-10, -26), -6., (-58, 50), -90., (-40, 56), -80., (64, -34), 20.), (.85, (-34, -15), 12., (-126, -4), -160., (-120, -2), -150., (74, 2), 3.), (1, DEITADO[0], DEITADO[1], *DEITADO[2], *DEITADO[3], (72, 3), 2.)])
+    return baixo(H, g, (ta, tp), (fa, fp), M, u, corta=round(c))
 def lava(u):
     """a mão desce na água, sobe ao rosto, esfrega e volta; o corpo acompanha"""
-    H, g, a, b = AJ; k, rosto = chaves(u, [(0, 0., 0.), (.2, 1., 0.), (.34, 1., 0.), (.58, 0., 1.), (.82, .1, 1.), (1, 0., 0.)]); g += 24*k-9*rosto; H = (H[0]+4*k, H[1]+5*k); O = ponto((46, -35), H, g)
-    M = mix(mix((O[0]+44, O[1]+58), (O[0]+50, 4), k), (O[0]+25+3*math.sin(u*TAU*5)*rosto, O[1]+1+6*math.sin(u*TAU*5)*rosto), rosto); return baixo(H, g, a, b, M, u)
+    H, g, ta, tp, fa, fp, M = AJ; k, rosto = chaves(u, [(0, 0., 0.), (.2, 1., 0.), (.34, 1., 0.), (.58, 0., 1.), (.82, .1, 1.), (1, 0., 0.)]); g += 26*k-8*rosto; H = (H[0]+2*k, H[1]+6*k); C_ = ponto((66, -50), H, g); e = math.sin(u*TAU*5)*rosto
+    return baixo(H, g, (ta, tp), (fa, fp), mix(mix(M, (64, 4), k), (C_[0]+12+2*e, C_[1]+2+5*e), rosto), u, mao=mix(52., -70., rosto))
 def mistura(a, b, k):
-    """passagem de um desenho para outro em grão fino, sem transparência"""
-    (x, m), (y, n) = a, b; d = [(n['c'][i]-m['c'][i])*2 for i in (0, 1)]      # as duas cabeças ficam no mesmo lugar: só o resto se troca
-    anda = lambda im, dx, dy: im.transform(im.size, Image.AFFINE, (1, 0, -round(dx), 0, 1, -round(dy))); x = anda(x, d[0]*k, d[1]*k*.5); y = anda(y, -d[0]*(1-k), -d[1]*(1-k)*.5); X, Y = x.load(), y.load(); o = x.copy(); O = o.load(); B = (0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5)
-    for j in range(CH):
+    """passagem de um desenho para outro sem transparência nem pontilhado"""
+    (x, m), (y, n) = a, b; d = [(n['c'][i]-m['c'][i])*DEN for i in (0, 1)]      # as duas cabeças ficam no mesmo lugar: só o resto se troca
+    anda = lambda im, dx, dy: im.transform(im.size, Image.AFFINE, (1, 0, -round(dx), 0, 1, -round(dy))); x = anda(x, d[0]*k, d[1]*k*.5); y = anda(y, -d[0]*(1-k), -d[1]*(1-k)*.5); X, Y = x.load(), y.load(); o = x.copy(); O = o.load()
+    for j in range(CH):                                     # onde os dois têm corpo, as cores se fundem; o contorno troca inteiro no meio
         for i in range(CW):
-            if (B[j % 4*4+i % 4]+.5)/16 < k: O[i, j] = Y[i, j]
+            p, r = O[i, j], Y[i, j]
+            if p[3] and r[3]: O[i, j] = (int(p[0]+(r[0]-p[0])*k), int(p[1]+(r[1]-p[1])*k), int(p[2]+(r[2]-p[2])*k), 255)
+            elif r[3] and k > .5: O[i, j] = r
+            elif p[3] and k > .5: O[i, j] = (0, 0, 0, 0)
     return o, {q: list(mix(tuple(m[q]), tuple(n[q]), k)) for q in m}
 def curvado(H, vira, tras, frente, tam, f=0.):
     q = Quadro(); peca, junta, x1, P, w = CORPO['A']; y0 = q.perna((H[0]-5, H[1]), *tras, .62); F = Quadro(); y1 = F.perna((H[0]+4, H[1]), *frente); T = Quadro(); T.poe(peca, junta, H, 0, onda=onda(f*TAU, x1, 0, 3, .03, True)); c = (T.o[0]+H[0], T.o[1]+H[1]); T.im = T.im.rotate(-vira, Image.BICUBIC, center=c)
@@ -231,19 +303,19 @@ def curvado(H, vira, tras, frente, tam, f=0.):
 def ergue(u):
     """apoiado -> puxa um joelho -> falha -> sobe curvado -> endireita"""
     if u < .56:
-        H, g, a, b, m, sol = chaves(u, [(0, *APOIO[:4], (20., 5.), 0.), (.2, (-34, -40), -8., (-60., 30.), (30., 100.), (34., 5.), 0.), (.3, (-32, -50), -12., (-45., 45.), (62., 104.), (40., 5.), 0.), (.38, (-32, -43), 4., (-52., 38.), (58., 110.), (34., 5.), 0.), (.46, (-30, -54), -14., (-42., 48.), (62., 100.), (36., 5.), 0.), (.6, (-20, -84), -24., (-34., 52.), (44., 62.), (38., -8.), 0.)])
-        O = ponto((46, -35), H, g); return baixo(H, g, a, b, (O[0]+m[0], m[1]), u)
+        return pose(u, [(0, *APOIO), (.14, (-30, -44), -10., (-100, -9), -160., (-8, -28), -20., (54, 3)), (.25, (-28, -50), -14., (-88, -9), -156., (24, -22), 0., (54, 3)), (.34, (-26, -62), -22., (-80, -10), -150., (26, -22), 0., (54, -6)),
+                        (.42, (-28, -50), 0., (-82, -9), -154., (26, -22), 0., (56, 3)), (.48, (-24, -66), -18., (-74, -12), -140., (26, -22), 0., (54, -10)), (.6, (-10, -92), -26., (-58, -26), -62., (26, -22), 0., (56, -40))])
     k = (u-.56)/.44
     if k < .84: return curvado((0, -114), *chaves(k, [(0, 30., (-30., 48.), (42., 60.), .9), (.35, 22., (-22., 30.), (28., 36.), 1.), (.6, 10., (-14., 14.), (16., 14.), 1.), (.84, 0., (-8., 4.), (8., 4.), 1.)]), k)
     q = em_pe(k); q.dobra(10*(1-(k-.84)/.16), .985+.015*(k-.84)/.16); return q.fecha()
 def ergue2(u):
-    for m, l in ((.56, .034), (.56+.44*.84, .034)):
+    for m, l in ((.56, .018), (.56+.44*.84, .012)):
         if abs(u-m) < l: return mistura(ergue(m-l), ergue(min(1, m+l)), (u-m+l)/(2*l))
     return ergue(u)
 def cai(u): g = -88*min(1., (u/.62)**2)+(5*math.sin((u-.62)/.38*math.pi) if u > .62 else 0); q = em_pe(u); q.gira(g); b = q.im.getbbox(); return q.fecha(b[3]-q.o[1]-1)
 N = [('Idle', 24, parado, 0), ('Run', 24, lambda u: corre(u, CX, JO, ciclo((0, 2, 0, 9, 0, 2, 0, 9), u), giro=2.5), 0), ('Manca', 28, lambda u: corre(u, MX, MJ, alc=3, tipo='A', giro=2.), 0),
      ('Jump', 8, lambda u: no_ar(u, True), 1), ('Fall', 8, lambda u: no_ar(u, False), 1), ('Base', 16, lambda u: golpe(58, u), 0), ('Take Hit', 10, leva, 1), ('Ajoelha', 12, agachado, 0),
-     ('Mao', 16, lambda u: braco(*chaves(u, [(0, -18, 84), (.5, -10, 40), (1, 8, 22)])), 1), ('Agarra', 20, lambda u: braco(8+13*math.sin(u*TAU), 20+4*math.sin(2*u*TAU)), 0), ('Sai', 41, sai, 1),
+     ('Mao', 16, mao, 1), ('Agarra', 40, agarra, 1), ('Sai', 41, sai, 1), ('Tomba', 24, tomba, 1), ('Sobe', 24, sobe, 1),
      ('Rasteja', 40, rasteja, 0), ('Escora', 16, escora, 0), ('Ergue', 60, ergue2, 1), ('Lava', 36, lava, 0), ('Death', 22, cai, 1)]
 for nome, n, f, ate in N:                                    # ate=1: vai de ponta a ponta; 0: ciclo que fecha
     for i in range(n): add(nome, lambda f=f, u=i/(n-1 if ate else n): f(u))
@@ -258,7 +330,7 @@ def limpa(im):
             for a, b in g:
                 for e in ((a+X, b+Y) for X in (-1, 0, 1) for Y in (-1, 0, 1)):
                     if 0 <= e[0] < CW and 0 <= e[1] < CH and e not in visto and d[e][3]: visto.add(e); g.append(e)
-            if len(g) < 45:
+            if len(g) < 11*DEN*DEN:
                 for e in g: d[e] = (0, 0, 0, 0)
 def faz(i):
     im, m = FILA[i][1](); limpa(im); b = im.getbbox() or (0, 0, 1, 1); return im.crop(b), b, m
@@ -266,7 +338,7 @@ def salva():
     """folha compacta: cada quadro recortado e encaixado em prateleiras. r = [x, y, larg, alt, desvio x, desvio y]"""
     from multiprocessing import Pool
     with Pool(4) as p: Q = p.map(faz, range(len(FILA)), 8)
-    W = 2048; x = y = h = 0; lugar = {}
+    W = 4096; x = y = h = 0; lugar = {}
     for i in sorted(range(len(Q)), key=lambda i: -Q[i][0].height):
         w, a = Q[i][0].size
         if x+w+1 > W: x = 0; y += h+1; h = 0
@@ -275,5 +347,5 @@ def salva():
     for i, (im, b, m) in enumerate(Q):
         folha.paste(im, lugar[i]); D.setdefault(FILA[i][0], {'q': []})['q'].append({**{k: [round(v*4)/4 for v in p] for k, p in m.items()}, 'r': [*lugar[i], *im.size, b[0]-PX, b[1]-PY]})
     p = folha.quantize(220, method=Image.Quantize.FASTOCTREE, dither=0); b = io.BytesIO(); p.save(b, 'PNG', optimize=True); (RAIZ/'assets/gerados/pajau2.png').write_bytes(b.getvalue())
-    (RAIZ/'jogo/js/pajau2-dados.js').write_text("// Gerado por ferramentas/gerar_pajau3.py. Não edite à mão.\n'use strict';\nconst PJ2={crava:%s,graus:%s,a:%s,src:'data:image/png;base64,%s'};\n" % (CRAVA, json.dumps(GRAUS), json.dumps(D, separators=(',', ':')), base64.b64encode(b.getvalue()).decode())); print(folha.size, len(b.getvalue())//1024, 'KB', len(Q), 'quadros')
+    (RAIZ/'jogo/js/pajau2-dados.js').write_text("// Gerado por ferramentas/gerar_pajau3.py. Não edite à mão.\n'use strict';\nconst PJ2={d:%d,crava:%s,graus:%s,a:%s,src:'data:image/png;base64,%s'};\n" % (DEN, CRAVA, json.dumps(GRAUS), json.dumps(D, separators=(',', ':')), base64.b64encode(b.getvalue()).decode())); print(folha.size, len(b.getvalue())//1024, 'KB', len(Q), 'quadros')
 if __name__ == '__main__': salva()

@@ -35,6 +35,19 @@ O usuário reprovou o rastejar (era uma pose parada deslizando) e a espada feita
 - **Movimentos 3D livres (CC0), ainda fora do jogo:** `ferramentas/movimentos.py` tira as juntas e `ferramentas/pajau_movido.py` veste com as peças do Pajau (combo de espada, avanço, levantar, zumbi para monstros). Falta: cabo da espada menor, braço que falha em alguns quadros, casaco com balanço.
 - **Próximo salto de qualidade:** desenhar em Full HD. Hoje o Pajau usa metade do detalhe da prancha.
 
+## Membros inteiros e Full HD (2026-12-19)
+
+Pedido do usuário: "pontas dos pés e braços desmembrados" na abertura. Causa: pernas cortadas retas na linha do chão e antebraço como peça solta.
+
+- `Membro` em `gerar_pajau3.py`: braço e perna são **um desenho só, da raiz à ponta**, que dobra por uma linha curva. Não há emenda para abrir. A perna vem da pose andando, o braço com mão aberta vem da pose agachada, ambos da prancha. Nunca voltar a peças giradas com corte reto.
+- O braço da cena é o de longe: nasce atrás do peito, o ombro nunca aparece solto. `perna_ik` e `braco_ik` recebem onde o pé e a mão tocam; joelho não entra no chão.
+- Poses novas: `Agarra` (bate na beira), `Sai` (mão presa, o corpo sobe), `Tomba` (passa a beira e cai; o jogo anda o corpo com `queda(t)`), `Sobe` (do chão ao apoio). 506 quadros.
+- `mistura` funde cores e troca o contorno no meio: sem pontilhado.
+- `DP=4` em `base.js` e `DEN=4` no gerador: 1920x1080, Pajau no tamanho real da prancha. Quem desenha em tela própria deve usar `DP`, nunca `2`.
+- Pontilhado removido de `luz`, `nevoa`, vinheta e neblina. Céu da tarde é imagem lisa (`CT1.ceu`); fundo da tarde tem 4 pontos por unidade; peças do chão (`CN1`) continuam com 2.
+- Lama mais clara e rala, para o desenho dele ler.
+- Verificado em Chrome com a placa de vídeo: abertura inteira até se lavar, R estágio 3, capítulos 2 a 5 abrindo, sem erro de JS, 60 quadros por segundo na abertura. Não verificado: som e controle físico. Aguarda retorno.
+
 ## Próximos passos, um de cada vez
 
 1. Retorno do usuário jogando: peso dos golpes, alcance e dificuldade com a espada maior.

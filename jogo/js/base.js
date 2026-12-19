@@ -5,7 +5,7 @@ const CAP3=8840,CAP4=12440,CAP5=16100,capDe=x=>x<=CAP1?1:x<CAP3?2:x<CAP4?3:x<CAP
 const CHAO=218,CAP1=4150,MUNDO=8700,TOPO=270,TOPO5=560,TX=CAP1-82;   // TOPO = céu extra para escalar, TOPO5 = o da cidade, com prédio alto; TX = túnel
 // 1080p = escala 4 exata
 const tela=document.getElementById('jogo'),saida=tela.getContext('2d',{alpha:false});
-const buf=document.createElement('canvas');const DP=2;                                                // pontos por unidade do mundo: o Pajau novo tem o dobro de detalhe
+const buf=document.createElement('canvas');const DP=4;                                                // pontos por unidade do mundo: 4 = Full HD, o Pajau no tamanho real da prancha
 function medeBuf(){buf.width=W*DP;buf.height=H*DP;G.setTransform(DP,0,0,DP,0,0);G.imageSmoothingEnabled=false;}
 const G=buf.getContext('2d',{alpha:false});medeBuf();
 let g=G;                                                   // g = onde se desenha agora: mundo, céu ou HUD
