@@ -2,7 +2,7 @@
 """Valida e monta frames desenhados em uma folha de sprites e prancha de revisão.
 
 Uso:
-  python3 ferramentas/animacao/monta_folha.py <pasta-frames> <pasta-saida> --fps 8
+  python3 ferramentas/animacao/monta_folha.py <pasta-frames-ou-gif> <pasta-saida> --fps 8
 
 Cada PNG é um quadro completo, com o mesmo tamanho e fundo transparente.
 O script não redesenha, interpola, redimensiona nem deforma os quadros.
@@ -20,16 +20,32 @@ def ordem_natural(caminho):
     return [int(p) if p.isdigit() else p.lower() for p in re.split(r"(\d+)", caminho.name)]
 
 
-def carrega(pasta):
-    arquivos = sorted(pasta.glob("*.png"), key=ordem_natural)
+def carrega(origem, fps):
+    if origem.is_file() and origem.suffix.lower() == ".gif":
+        gif = Image.open(origem)
+        arquivos, imagens, tempos = [], [], []
+        for i in range(gif.n_frames):
+            gif.seek(i)
+            arquivos.append(Path(f"{origem.stem}-{i + 1:03}.png"))
+            imagens.append(gif.convert("RGBA").copy())
+            tempos.append(gif.info.get("duration", 125))
+    elif origem.is_dir():
+        arquivos = sorted(origem.glob("*.png"), key=ordem_natural)
+        imagens = [Image.open(p).convert("RGBA") for p in arquivos]
+        tempos = []
+    else:
+        raise ValueError("A entrada deve ser uma pasta de PNGs ou um arquivo GIF.")
     if len(arquivos) < 2:
-        raise ValueError("Coloque ao menos dois quadros PNG na pasta de entrada.")
-    imagens = [Image.open(p).convert("RGBA") for p in arquivos]
+        raise ValueError("Coloque ao menos dois quadros PNG ou use um GIF animado.")
+    if fps:
+        tempos = [1000 / fps] * len(imagens)
+    elif not tempos:
+        tempos = [125] * len(imagens)
     tamanhos = {im.size for im in imagens}
     if len(tamanhos) != 1:
         lista = ", ".join(f"{p.name}={im.width}x{im.height}" for p, im in zip(arquivos, imagens))
         raise ValueError("Todos os quadros devem ter o mesmo tamanho: " + lista)
-    return arquivos, imagens
+    return arquivos, imagens, tempos
 
 
 def analisa(arquivos, imagens):
@@ -87,44 +103,44 @@ def monta_contato(arquivos, imagens, destino):
     folha.save(destino)
 
 
-def monta_folha(arquivos, imagens, destino):
+def monta_folha(arquivos, imagens, tempos, destino):
     largura, altura = imagens[0].size
     folha = Image.new("RGBA", (largura * len(imagens), altura), (0, 0, 0, 0))
     frames = []
     for i, (arquivo, imagem) in enumerate(zip(arquivos, imagens)):
         folha.alpha_composite(imagem, (i * largura, 0))
-        frames.append({"filename": arquivo.name, "frame": {"x": i * largura, "y": 0, "w": largura, "h": altura}})
+        frames.append({"filename": arquivo.name, "frame": {"x": i * largura, "y": 0, "w": largura, "h": altura}, "duration": round(tempos[i])})
     folha.save(destino)
     return frames
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("frames", type=Path, help="pasta com quadros PNG numerados")
+    p.add_argument("frames", type=Path, help="pasta com quadros PNG ou um GIF animado")
     p.add_argument("saida", type=Path, help="pasta para a folha, contato e relatório")
-    p.add_argument("--fps", type=float, default=8, help="quadros por segundo (padrão: 8)")
+    p.add_argument("--fps", type=float, help="substitui o tempo do GIF; para pastas PNG, padrão: 8")
     p.add_argument("--uma-vez", action="store_true", help="marca a animação como não repetida")
     p.add_argument("--pivo-x", type=float, default=0.5, help="pivô horizontal normalizado")
     p.add_argument("--pivo-y", type=float, default=1.0, help="pivô vertical normalizado; 1 = linha do chão")
     args = p.parse_args()
-    if not args.frames.is_dir():
-        p.error(f"pasta de quadros não encontrada: {args.frames}")
-    if args.fps <= 0:
+    if not args.frames.exists():
+        p.error(f"entrada não encontrada: {args.frames}")
+    if args.fps is not None and args.fps <= 0:
         p.error("--fps precisa ser maior que zero")
     args.saida.mkdir(parents=True, exist_ok=True)
     try:
-        arquivos, imagens = carrega(args.frames)
+        arquivos, imagens, tempos = carrega(args.frames, args.fps)
     except (OSError, ValueError) as erro:
         print("ERRO:", erro, file=sys.stderr)
         return 1
     avisos = analisa(arquivos, imagens)
-    folhas = monta_folha(arquivos, imagens, args.saida / "spritesheet.png")
+    folhas = monta_folha(arquivos, imagens, tempos, args.saida / "spritesheet.png")
     monta_contato(arquivos, imagens, args.saida / "contato.png")
     meta = {
         "image": "spritesheet.png",
         "frameWidth": imagens[0].width,
         "frameHeight": imagens[0].height,
-        "fps": args.fps,
+        "fps": round(1000 / (sum(tempos) / len(tempos)), 3),
         "loop": not args.uma_vez,
         "pivot": {"x": args.pivo_x, "y": args.pivo_y},
         "frames": folhas,
