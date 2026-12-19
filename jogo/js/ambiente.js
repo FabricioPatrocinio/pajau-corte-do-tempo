@@ -136,7 +136,7 @@ function desenhaCeu(cx,cy=0){if(hist.cap===3){desenhaCeu3(cx,cy);return;}if(hist
   const lx=LUA.x-cx*.018;g.drawImage(amb.lua,Math.round(lx-LUA.r-30),LUA.y-LUA.r-30+s0(.04));
   nuvem(amb.nuvemLonge,52,2.2,cx*.03);nuvem(amb.nuvemPerto,82,4.6,cx*.05);
   luz(lx,LUA.y+s0(.04),112,'#3a2a78',.24+.03*Math.sin(t*.4));
-  desenhaPoente(cx,cy);desenhaEstrela(cx);desenhaEstrelas2(cx);desenhaRaioCeu(cy);}
+  desenhaEstrela(cx);desenhaEstrelas2(cx);desenhaRaioCeu(cy);}
 function desenhaCamadas(cx,cy=0){if(hist.cap===3){desenhaCamadas3(cx,cy);return;}if(hist.cap===4){desenhaCamadas4(cx,cy);return;}if(hist.cap===5){desenhaCamadas5(cx,cy);return;}const t=amb.t,oy=H-AB,s0=f=>Math.round(oy-(cy+oy)*f);
   const nev=[amb.nevoa1,amb.nevoa2,amb.nevoa3,amb.nevoa4];amb.camadas.forEach((c,i)=>{g.drawImage(c.c,-Math.round(cx*c.f),s0(c.f),c.c.width/(c.d||1),c.c.height/(c.d||1));
     if(i===1)for(const[x,f,e]of incendios){const X=x-cx*f;if(X<-80||X>W+80)continue;if(i===1&&x===610)desenhaVulto(cx,s0(f));luz(X,202+s0(f),54,'#c43a1e',.34*e+.07*Math.sin(t*5+x));luz(X,205+s0(f),18,'#ff9a45',.5+.14*Math.sin(t*9+x));for(let k=0;k<26;k++){const y=k*5+(t*7%5);g.globalAlpha=.3*(1-k/26);R(g,X+Math.sin(k*.35+t*.4)*k*.5+k*.7,198-y+s0(f),3+k*.5,4,'#1c1228');}g.globalAlpha=1;}      // vilas queimando no horizonte

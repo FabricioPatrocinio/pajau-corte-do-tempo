@@ -138,7 +138,7 @@ function desenhaHeroi(cx){const x=pj.x-cx,y=chao(pj.x)-pj.z,k=pj.piso?.8:clamp(1
   const braco=()=>{const o=ancora('o'),h=desenhaBraco(o[0]-cx,o[1],mao[0]-cx,mao[1]);if(frente)lamina(h[0],h[1],ang,LL);};
   if(alto)braco();
   if(temPano())desenhaPanos(cx,'dela');
-  desenhaQuadro('pajau',pj.anim,pj.q,x,y,pj.f,g,pj.est==='dor'&&pj.t<.07?'#ffffff':pj.brota>.1?'#dfe8ff':null);if(pj.lama>0)enlameado(pj.anim,pj.q,x,y,pj.f);if(pj.brota>0)luz(x,y-28,34,'#6f8fff',pj.brota*4);if(pj.est!=='morto'&&!(pj.lama>.7&&pj.est==='cova'))desenhaCabelo(cx);if(temPano())desenhaNo(cx);
+  desenhaQuadro('pajau',pj.anim,pj.q,x,y,pj.f,g,pj.est==='dor'&&pj.t<.07?'#ffffff':pj.brota>.1?'#dfe8ff':null);if(pj.brota>0)luz(x,y-28,34,'#6f8fff',pj.brota*4);if(pj.est!=='morto'&&!(pj.lama>.7&&pj.est==='cova'))desenhaCabelo(cx);if(temPano())desenhaNo(cx);
   if(solto){if(!alto)braco();}
   else if(frente)lamina(mao[0]-cx,mao[1],ang,LL);
   if(iai.brilho>0&&!ultAtiva()){const[bx,by]=bocaBainha();luz(bx-cx,by,15,'#b48aff',iai.brilho*6);riscoFino(bx-cx,by,.3*pj.f,3+iai.brilho*60,1.5,'#ffffff','#c9b4ff');}

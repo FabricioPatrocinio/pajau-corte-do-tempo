@@ -35,3 +35,5 @@ Ponto de entrada para qualquer pessoa ou assistente. Leia este arquivo e depois 
 ## Regra do mundo (usuário, 2026-12-19)
 
 O mundo do jogo é igual ao mundo de hoje, sem viajar. Cenário, objetos e roupas têm de existir na vida real, com detalhe caprichado (desgaste, sujeira, mato, ferrugem). De fantástico, só os demônios e o poder do Pajau. Vale para qualquer arte, pacote ou prancha nova: nada de caveira em árvore, chão de ossos ou castelo gótico.
+
+Lugar (usuário, 2026-12-19): Piauí, em alguma cidade, sem nome inventado nem caricatura. Campo limpo e aberto, árvores de lá (carnaúba, cajueiro), morro baixo de topo reto. Inspiração, não cópia exata.

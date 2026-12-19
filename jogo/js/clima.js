@@ -14,7 +14,7 @@ function raioNoCeu(perto=false,mudo=false){const x0=rand(50,W-50),fim=rand(150,1
 // hora certa: raio ao acaso espera a fala, a lembrança e o tema dela terminarem (no máximo 7 s)
 const horaDeSilencio=()=>!legendas.length&&!balao&&!(som.ctx&&som.ctx.currentTime<mus.ate);
 const brilhoRaio=()=>{const q=clima.raio;return q?q.f*Math.max(Math.exp(-q.t*13),q.t>.12?.75*Math.exp(-(q.t-.12)*7):0):0;};      // dois pulsos curtos
-function passoClima(dt){const alvo=!jogo.comecou?1:hist.cap===1&&!hist.espada?0:forcaChuva(pj.x);clima.chuva=lerp(clima.chuva,alvo,1-Math.pow(.3,dt));
+function passoClima(dt){const alvo=!jogo.comecou?1:hist.cap===1&&(!hist.espada||!ab.lavou)?0:forcaChuva(pj.x);clima.chuva=lerp(clima.chuva,alvo,1-Math.pow(.3,dt));
   if(clima.raio&&(clima.raio.t+=dt)>.9)clima.raio=null;
   for(let i=clima.trovoes.length-1;i>=0;i--){const q=clima.trovoes[i];if((q.t-=dt)<=0){sfx.trovao(q.f,q.p);clima.trovoes.splice(i,1);}}
   if((hist.cena==='livre'&&hist.espada||!jogo.comecou)&&hist.cap<3&&(clima.prox-=dt)<=0&&(horaDeSilencio()||(clima.espera+=dt)>7)){clima.espera=0;clima.prox=rand(CLIMA.raioMin,CLIMA.raioMax)/Math.max(.35,clima.chuva);raioNoCeu();}}

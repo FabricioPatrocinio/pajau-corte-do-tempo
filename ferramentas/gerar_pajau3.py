@@ -155,6 +155,19 @@ def joelho(i=0):
     for k, p in (('c', (74, -116)), ('m', (-50, -82)), ('o', (6, -104)), ('p', (54, -108)), ('q', (0, -50)), ('s', (-14, -74)), ('b', (-14, -74))): q.marca(k, p)
     return q
 for i in range(3): add('Ajoelha', joelho(i).fecha())
+def sai(ang, fundo, mao):
+    """sobe da cova: gira o agachado, some `fundo` para baixo do chão; `mao` = onde a mão apoia, em pontos do quadro"""
+    q = Quadro(); q.poe(BAIXO, (1350, CHAO), (0, 0))
+    for k, p in (('c', (74, -116)), ('m', (-50, -82)), ('o', (6, -104)), ('p', (54, -108)), ('q', (0, -50)), ('s', (-14, -74)), ('b', (-14, -74))): q.marca(k, p)
+    q.gira(-ang); b = q.im.getbbox(); return q.fecha(b[3]-q.o[1]-fundo, b[2]-q.o[0]-mao/K)
+ante = poli([(1406, 896), (1424, 900), (1436, 930), (1446, 960), (1458, 972), (1458, 978), (1435, 978), (1430, 960), (1416, 936)]); ANTE = parte(BAIXO, lambda x, y, c: ante(x, y))
+def braco(ang, altura):
+    """só o antebraço, virado para cima, furando a terra"""
+    q = Quadro(); im, b = ANTE; v = im.transpose(Image.FLIP_TOP_BOTTOM); q.poe((v, b), (1414, b[1]+b[3]-896), (0, 0), ang)
+    for k in 'cmopqsb': q.marca(k, (0, -20))
+    return q.fecha(-altura)
+for g, a in ((-18, 66), (-6, 38), (8, 22), (20, 18)): add('Mao', braco(g, a))
+for g, f, m in ((52, 232, 58), (44, 196, 60), (36, 158, 62), (30, 130, 62), (24, 104, 64)): add('Sai', sai(g, f, m))
 for d, g in ((3, -12), (5, -24)): q = em_pe(); q.gira(g); add('Death', q.fecha(d))
 for i in range(2): add('Death', joelho(i).fecha())
 for g, c in ((-50, 24), (-84, -52), (-88, -62)): q = em_pe(); q.gira(g); add('Death', q.fecha(c))
@@ -164,5 +177,5 @@ def salva():
         D[k] = {'l': l, 'q': [m for _, m in v]}
         for i, (im, _) in enumerate(v): folha.paste(im, (i*CW, l*CH))
     p = folha.quantize(220, method=Image.Quantize.FASTOCTREE, dither=0); b = io.BytesIO(); p.save(b, 'PNG', optimize=True); (RAIZ/'assets/gerados/pajau2.png').write_bytes(b.getvalue())
-    (RAIZ/'jogo/js/pajau2-dados.js').write_text("// Gerado por ferramentas/gerar_pajau2.py. Não edite à mão.\n'use strict';\nconst PJ2={w:%d,h:%d,x:%d,y:%d,graus:%s,a:%s,src:'data:image/png;base64,%s'};\n" % (CW, CH, PX, PY, json.dumps(GRAUS), json.dumps(D, separators=(',', ':')), base64.b64encode(b.getvalue()).decode())); print(folha.size, len(b.getvalue())//1024, 'KB', {k: len(v) for k, v in A.items()})
+    (RAIZ/'jogo/js/pajau2-dados.js').write_text("// Gerado por ferramentas/gerar_pajau3.py. Não edite à mão.\n'use strict';\nconst PJ2={w:%d,h:%d,x:%d,y:%d,graus:%s,a:%s,src:'data:image/png;base64,%s'};\n" % (CW, CH, PX, PY, json.dumps(GRAUS), json.dumps(D, separators=(',', ':')), base64.b64encode(b.getvalue()).decode())); print(folha.size, len(b.getvalue())//1024, 'KB', {k: len(v) for k, v in A.items()})
 if __name__ == '__main__': salva()

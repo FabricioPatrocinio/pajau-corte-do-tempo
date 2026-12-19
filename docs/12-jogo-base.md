@@ -332,3 +332,13 @@ Esboço aprovado pelo usuário, com um pedido: **subir nos prédios e ver a cida
 3. Vozes gravadas para as falas (hoje só texto) e guitarra original.
 4. Quicada na parede da V10, controle, amanhecer como evento da história.
 5. Ideia guardada no histórico (`b09a0c6`): lagos de pântano com reflexo da lua.
+
+## Abertura e cenário do capítulo 1 refeitos (2026-12-19)
+
+- **Ordem (`abertura.js`, `ORDEM`):** preto, sol, mão, sai, cai, rasteja, aroma (o pano cai na espada), levanta. Depois o jogador anda, pega a espada (`pega`) e, na primeira poça, `comecaLavar()` abre a fase `lava`. Só então `ab.lavou` fica verdadeiro, o sol se põe (`passoPoente`) e a chuva pode vir (`clima.js`).
+- **Sair da cova:** `PUXOES` (5) toques para a direita, no teclado ou controle. Segurar também puxa, e sem ninguém no controle ele sai sozinho.
+- **Lama:** `pajauSujo()` em `heroi2.js` é uma cópia sem cor da folha; `pj.lama` de 1 a 0 limpa da cabeça aos pés.
+- **Quadros novos:** `Mao` e `Sai`, recortados da prancha em `gerar_pajau3.py`.
+- **Cenário:** `gerar_cenario1.py` grava `CN1` (peças na cor da tarde; a noite é a mesma folha escurecida, `noite1()`) e `CT1` (céu, campo e cerca da tarde). Listas `FUNDO1` e `FRENTE1` em `cenario1.js`. O cemitério antigo em código não é mais desenhado. Colunas escaláveis são ruínas de tijolo (`ruina1`).
+- **Verificado no Chrome, sem erros de JS:** abertura inteira sozinha até pegar a espada, com tecla até o fim do banho, pular com dois toques, noite até a estrada da fuga, e entrada dos capítulos 2, 3 e 5. Cerca de 9 a 10 ms por quadro. Controle físico e som não foram testados.
+- **Falta:** escolha de lavar ou tirar a camisa (precisa de arte do corpo sem camisa) e a roupa preta que ele acha depois.

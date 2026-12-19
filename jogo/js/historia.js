@@ -11,7 +11,7 @@ const EU='PAJAU',VOZ='VOZ ATRÁS DA PORTA',VELHO='VELHO DA IGREJA';
 const doi=t=>{fala(t);hist.pontada=1.5;sfx.pulso();lembra();};
 const GATILHOS=[
   ['pano',ESPADA+26,()=>doi('ESSE PANO... TEM O CHEIRO DE ALGUÉM.')],
-  ['nome',ESPADA+110,()=>fala('O NOME NA LÁPIDE É O MEU.')],
+  ['nome',ESPADA+140,()=>fala('O NOME NA CRUZ É O MEU.')],
   ['cafe',500,()=>doi('LEMBRO DO CHEIRO DE CAFÉ. NÃO LEMBRO DE QUEM FAZIA.')],
   ['arvore',760,()=>diz(EU,'LÁ DE CIMA DÁ PRA VER MAIS LONGE.')],
   ['mancha',960,()=>fala('TEM UMA MANCHA NO PANO. NÃO É TERRA.')],
@@ -36,7 +36,7 @@ function passoGatilhos(){if(hist.cena!=='livre')return;
     if(legendas.length||balao||emLuta())return;hist.visto.add(id);f();return;}}
 // [x inicial, x final, id, texto, condição]
 const DICAS=[
-  [0,200,'anda','A  D   ANDAR'],[200,330,'espada','CHEGUE PERTO DA ESPADA'],
+  [0,330,'espada','CHEGUE PERTO DA ESPADA'],
   [330,540,'pulo','ESPAÇO   PULAR'],[600,700,'combo','J OU BOTÃO ESQUERDO   COMBO DE 4 CORTES'],[600,760,'violeta','K OU BOTÃO DIREITO   SAQUES. APERTE DE NOVO NO SOM DA BAINHA'],
   [600,760,'boneco','O ESPANTALHO GUARDA ALGUMA COISA. BATA NELE'],
   [820,960,'sobe','PULE DE GALHO EM GALHO.  S   DESCE'],[1200,1440,'esquiva','L OU SHIFT   SUMIR E SURGIR ADIANTE'],[1440,1600,'acima','W + L OU W + SHIFT   SURGIR EM CIMA DELES'],[1620,1760,'ult','SEGURE  R  E SOLTE   CORTE DO TEMPO'],
@@ -57,10 +57,11 @@ function passoPega(){for(const q of PEGA)if(!q.foi&&hist.t>=q.t){q.foi=true;raio
 function desenhaPega(cx){if(hist.cena!=='pega'||!hist.espada)return;const[X,y]=pontaEspada(),x=X-cx,m=ancora('m');for(const q of PEGA){const k=(hist.t-q.t)/.2;if(k<0||k>1)continue;for(const[d,c]of[[2,'#5a3fd0'],[-2,'#5a3fd0'],[1,'#b9c4ff'],[0,'#ffffff']])raio(x+d*6+30,-TOPO,x+d*.5,y,c,16);luz(x,y,70,'#8f9cff',1-k);luz(x,y+30,120,'#4a3fc0',(1-k)*.8);}
   for(let i=0;i<2;i++)raio(m[0]-cx,m[1],x,y,i?'#8fb4ff':'#ffffff',8);luz(x,y+26,44,'#6f7dff',.5+.2*Math.sin(hist.t*50));}
 // O pano que ela deixou: preso na lápide, o vento o leva até a espada. ab.voo = 0 na pedra, 1 no cabo.
-function desenhaPanoDela(cx){if(hist.pano||hist.cap!==1)return;const t=amb.t,k=ab.voo,lx=TUMULO-30,ly=chao(TUMULO)-30,p=CABO_NO_CHAO(),x0=lerp(lx,p[0],k)-cx,y0=lerp(ly,p[1],k)-Math.sin(k*Math.PI)*46+Math.sin(k*13)*6*Math.sin(k*Math.PI);
-  luz(x0,y0+6,16,'#e0283f',.35);for(let i=0;i<24;i++){const u=i/23,v=lerp(.25,.95,k),x=x0+(k>0?-1:-.35)*i*v*1.1-Math.sin(t*3-i*.35)*u*3,y=y0+i*lerp(.85,.25,k)+Math.sin(t*(4+k*6)-i*.45)*u*(2+k*4);R(g,x-1,y-1,5,5,'#06070f');}
-  for(let i=0;i<24;i++){const u=i/23,v=lerp(.25,.95,k),x=x0+(k>0?-1:-.35)*i*v*1.1-Math.sin(t*3-i*.35)*u*3,y=y0+i*lerp(.85,.25,k)+Math.sin(t*(4+k*6)-i*.45)*u*(2+k*4),d=Math.sin(i*.6-t*5);const m=naMancha(u,i%3/3);R(g,x,y,3,3,m?MANCHA[0]:d>.3?PANO_DELA[2]:PANO_DELA[1]);R(g,x,y,2,1,m?MANCHA[1]:d>.6?PANO_DELA[3]:PANO_DELA[2]);}
-  if(!k){R(g,x0-5,y0-1,10,3,PANO_DELA[1]);R(g,x0-5,y0-1,10,1,PANO_DELA[2]);}}
+function desenhaPanoDela(cx){if(hist.pano||hist.cap!==1)return;const t=amb.t,k=ab.voo,lx=TUMULO-22,ly=chao(TUMULO)-24,p=CABO_NO_CHAO(),cai=smooth((k-.8)/.2),solto=Math.sin(k*Math.PI),x0=lerp(lx,p[0],Math.min(1,k/.86))-cx,y0=lerp(ly,p[1],k)-solto*52*(1-cai*.3)+Math.sin(k*13)*5*solto;
+  const N=52,deita=k>0&&k<1?solto:0,pt=i=>{const u=i/N,o=Math.sin(t*(2.6+deita*4)-i*.17)*u*(1.6+deita*3);return[x0-i*.5*lerp(.22,.95,deita)+o*lerp(1,.2,deita),y0+i*.5*lerp(.96,.28,deita)+o*lerp(.15,1,deita),lerp(3.4,5.4,Math.sin(u*2.2))*(u>.86?1-(u-.86)*(2.2+Math.sin(i*2.3)):1)];};       // fino no nó, largo no meio, ponta rasgada
+  luz(x0,y0+6,14,'#e0283f',.22);for(let i=0;i<N;i++){const[x,y,w]=pt(i);g.fillStyle='#1a060e';if(deita>.5)g.fillRect(Math.round(x*2)/2-.5,Math.round((y-w/2)*2)/2-.5,1.5,w+1);else g.fillRect(Math.round((x-w/2)*2)/2-.5,Math.round(y*2)/2-.5,w+1,1.5);}
+  for(let i=0;i<N;i++){const[x,y,w]=pt(i),u=i/N;for(let j=0;j<w*2;j++){const v=j/(w*2),d=Math.sin(v*7+i*.16-t*2.4)+Math.sin(v*3.1-i*.05),m=naMancha(u,v),c=m?MANCHA[d>0?1:0]:d>1?PANO_DELA[3]:d>.1?PANO_DELA[2]:PANO_DELA[1];g.fillStyle=c;if(deita>.5)g.fillRect(Math.round(x*2)/2,Math.round((y-w/2)*2)/2+j/2,.5,.5);else g.fillRect(Math.round((x-w/2)*2)/2+j/2,Math.round(y*2)/2,.5,.5);}}
+  g.fillStyle=PANO_DELA[1];g.fillRect(Math.round(x0*2)/2-2.5,Math.round(y0*2)/2-1.5,5,2.5);g.fillStyle=PANO_DELA[3];g.fillRect(Math.round(x0*2)/2-2.5,Math.round(y0*2)/2-1.5,5,.5);}
 // moldura escura que aperta e solta com a dor
 function desenhaPontada(){if(hist.pontada<=0||!jogo.comecou)return;const k=hist.pontada/1.5,b=k*(.55+.45*Math.sin(k*18));g.globalAlpha=clamp(b,0,1);g.drawImage(amb.vinheta,0,0);g.drawImage(amb.vinheta,0,0);g.globalAlpha=1;}
 function passoHistoria(dt){hist.t+=dt;hist.aviso=Math.max(0,hist.aviso-dt);hist.pontada=Math.max(0,hist.pontada-dt);
@@ -81,6 +82,7 @@ function passoHistoria(dt){hist.t+=dt;hist.aviso=Math.max(0,hist.aviso-dt);hist.
     else if(pj.x>=ARENA.gatilho&&apoiado()&&pj.est==='livre'&&!laminas.length&&!selo){hist.chefe=hist.cena='queda';hist.t=0;hist.trava=true;pj.vx=0;pj.f=1;legendas.length=0;balao=null;chefe.feitos.clear();return;}}
   if(!hist.espada){if(pj.x>ESPADA-15&&pj.z<=0){hist.cena='pega';hist.t=-3.6;hist.trava=true;pj.vx=0;pj.est='pega';pj.f=1;pj.x=ESPADA-12;som2.folego(.8);canta(11,14,1.1,.14);fala('VOCÊ FICOU.');}
     else if(pj.x>ESPADA+44){pj.x=ESPADA+44;if(!hist.aviso){hist.aviso=4;fala('A ESPADA. NÃO VOU SEM ELA.');}}}
+  if(!ab.lavou&&hist.espada){if(pj.x>POCA_ABRE+60)ab.lavou=true;else if(pj.x>POCA_ABRE-24&&apoiado()&&pj.est==='livre'){comecaLavar();return;}}
   passoGatilhos();
   if(viu('besta')&&!hist.igreja){if(pj.x>BARREIRA-14){pj.x=BARREIRA-14;if(!hist.aviso){hist.aviso=5;fala('AS SOMBRAS FECHARAM O CAMINHO.');}}
     if(hist.luta&&pj.est!=='guarda'&&!restam(2000,BARREIRA)){hist.igreja=true;sfx.estoura();sfx.sino();Object.assign(hist,{cena:'velho',trava:true,t:0});pj.est='livre';pj.vx=0;legendas.length=0;balao=null;
@@ -93,7 +95,7 @@ function passoHistoria(dt){hist.t+=dt;hist.aviso=Math.max(0,hist.aviso-dt);hist.
   if(Math.abs(pj.vx)>60&&hist.t>3)feito('anda');if(!pj.piso&&pj.z>20)feito('pulo');if(pj.piso&&pj.z>70)feito('sobe');if(pj.est==='esquiva')feito('esquiva');if(pj.combo===3)feito('combo');if(ult.fase==='corte')feito('ult');if(pj.contra>0)feito('defesa');if(clarao.t>0)feito('instante');
   hist.dica=null;for(const d of DICAS)if(pj.x>=d[0]&&pj.x<d[1]&&!hist.feitos.has(d[2])&&(!d[4]||d[4]())){hist.dica=textoDica(d);break;}}
 function desenhaHistoriaMundo(cx){const t=amb.t;desenhaPanoDela(cx);desenhaPega(cx);
-  if(!hist.espada){const x=ESPADA-cx,y=chao(ESPADA);const bri=hist.cap===1?.12+.88*smooth((ab.voo-.9)*10):1;luz(x,y-30,40+Math.sin(t*2)*4,'#4a6cff',.55*bri);g.save();g.beginPath();g.rect(x-30,y-160,60,162);g.clip();lamina(x,y-94,Math.PI/2,LAMINA);g.restore();const k=(t*.6)%1;riscoFino(x,y-45+k*42,0,5*(1-k),1,'#ffffff','#9fc0ff');if(bri>.9&&Math.random()<.12)solta(ESPADA+rand(-9,9),y-rand(50),0,rand(-26,-8),rand(.6,1.1),['#dfe8ff','#7d6cff','#2b2560'],{});}
+  if(!hist.espada){const x=ESPADA-cx,y=chao(ESPADA);const bri=hist.cap===1?.12+.88*smooth((ab.voo-.9)*10):1;luz(x,y-30,40+Math.sin(t*2)*4,'#4a6cff',.55*bri);g.save();g.beginPath();g.rect(x-30,y-160,60,162);g.clip();lamina(x,y-61,Math.PI/2,LAMINA);g.restore();const k=(t*.6)%1;riscoFino(x,y-45+k*42,0,5*(1-k),1,'#ffffff','#9fc0ff');if(bri>.9&&Math.random()<.12)solta(ESPADA+rand(-9,9),y-rand(50),0,rand(-26,-8),rand(.6,1.1),['#dfe8ff','#7d6cff','#2b2560'],{});}
   for(const r of RELATOS){if(hist.lidos.has(r[0]))continue;const x=r[0]-cx,y=chao(r[0])-r[1]-9+Math.sin(t*2+r[0])*1.5;if(x<-20||x>W+20)continue;luz(x,y,15,'#ffb45e',.6);R(g,x-4,y-5,8,9,'#e8dcc4');R(g,x-4,y-5,8,1,'#fff6de');for(const j of[-2,0,2])R(g,x-3,y+j,5,1,'#8a6f5c');}
   for(const f of frutos){if(f.espera>0)continue;const x=f.x-cx,y=chao(f.x)-f.z-9+Math.sin(t*2.2+f.x)*1.6,v=f.tipo==='vida';if(x<-20||x>W+20)continue;luz(x,y,13,v?'#ff5a3a':'#8a5cff',.55);R(g,x-1,y-7,2,3,'#7d5a4b');for(const[a,b]of[[-4,-3],[1,-4],[-2,1]]){R(g,x+a,y+b,4,4,v?'#8f2a2a':'#4a2f8f');R(g,x+a+1,y+b,2,2,v?'#ff8a5c':'#b99aff');R(g,x+a+1,y+b,1,1,'#ffffff');}}
   if(viu('besta')&&!hist.igreja){const x=BARREIRA-cx;if(x<W+40)for(let j=0;j<46;j++){const y=chao(BARREIRA)-j*4,s=Math.sin(t*2.4+j*.5)*7;R(g,x-9+s,y,18+Math.sin(t*3+j)*5,4,j%2?'#0b0711':'#1a1030');if(j%4===0)R(g,x+s*1.4,y,2,1,'#8a5cff');}}}

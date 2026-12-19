@@ -1,2 +1,3 @@
 Arte de Luis Zuno (ansimuz), uso pessoal e comercial livre, sem crédito obrigatório. https://ansimuz.itch.io/
 arvore.png: "GothicVania Bridge Expansion Pack 1". terra.png: "Gothicvania Swamp" (o jogo usa só o trecho sem caveiras, x 224 a 304).
+arvores-campo.png: "Sunnyland Trees Expansion", mesmo artista, dominio publico. Usamos como cajueiro e carnauba.

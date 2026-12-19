@@ -12,7 +12,12 @@ function quadro2(a,q,esp=null){const n=k=>PJ2.a[k].q.length,c=(k,i)=>[k,clamp(i,
   if(a==='Idle'||a==='Emerge')return alerta2.k>0?['Base',(amb.t*5|0)%4]:['Idle',(amb.t*5|0)%6];
   if(a==='Death')return c('Death',Math.round(q/Math.max(1,SPR.pajau.Death.length-1)*(n('Death')-1)));
   if(['Run','Jump','Fall','Manca'].includes(a))return['Run','Manca'].includes(a)?[a,q%8]:[a,q%2];
-  if(a==='Take Hit')return c(a,q);if(a==='Apoia')return['Base',(amb.t*5|0)%4];return['Ajoelha',(amb.t*2|0)%3];}
+  if(a==='Take Hit')return c(a,q);if(a==='Apoia')return['Base',(amb.t*5|0)%4];if(a==='Mao'||a==='Sai')return c(a,q);if(a==='Levanta'&&q>0)return['Idle',(amb.t*3|0)%6];return['Ajoelha',(amb.t*2|0)%3];}
+// Terra no corpo: uma cópia sem cor e manchada de barro. pj.lama = quanto falta lavar; a água limpa da cabeça para os pés
+let sujo2=null;
+function pajauSujo(){if(sujo2)return sujo2;const w=imgPJ2.width,h=imgPJ2.height,[c,q]=novo(w,h),[m,k]=novo(96,96),n=ruido(977);for(let y=0;y<96;y++)for(let x=0;x<96;x++){const v=n((x>>1)/4.2,(y>>1)/4.8)*.7+dither(x>>1,y>>1)*.3;if(v>.52)R(k,x,y,1,1,v>.66?'#7a5840':'#54392c');}
+  q.drawImage(imgPJ2,0,0);q.globalCompositeOperation='saturation';R(q,0,0,w,h,'#777');q.globalCompositeOperation='multiply';R(q,0,0,w,h,'#e8dac6');q.globalCompositeOperation='source-over';q.globalAlpha=.26;q.fillStyle=q.createPattern(m,'repeat');q.fillRect(0,0,w,h);q.globalAlpha=1;q.globalCompositeOperation='destination-in';q.drawImage(imgPJ2,0,0);return sujo2=c;}
+function pintaLama(a,q,x,y){const k=clamp(pj.lama,0,1);if(k<.02)return;const A=PJ2.a[a],alto=['Ajoelha','Sai','Mao'].includes(a)?44:62,s=pajauSujo();g.save();g.beginPath();for(let i=-84;i<84;i+=2)g.rect(Math.round(x)+i,Math.round(y-alto*k-(k<.99?acaso(i*3.7+9)*5-2:20)),2,120);g.clip();g.translate(Math.round(x*2)/2,Math.round(y*2)/2);if(pj.f<0)g.scale(-1,1);g.drawImage(s,q*PJ2.w,A.l*PJ2.h,PJ2.w,PJ2.h,-PJ2.x/2,-PJ2.y/2,PJ2.w/2,PJ2.h/2);g.restore();}
 // Postura: com inimigo por perto ele fica armado, joelhos dobrados; quando o último some, endireita o corpo (usuário, 2026-12-19)
 const alerta2={k:0,antes:0};
 function passoPostura(){const dt=clamp(amb.t-alerta2.antes,0,.1);alerta2.antes=amb.t;const perigo=jogo.comecou&&!hist.paz&&hist.espada&&(hist.chefe==='luta'||inimigos.some(e=>vivo(e)&&!e.T.chefe&&e.tipo!=='boneco'&&Math.abs(e.x-pj.x)<250));alerta2.k=perigo?.45:Math.max(0,alerta2.k-dt);}
@@ -53,9 +58,10 @@ lamina=function(x,y,a,L,al=1,sombra=false){if(L<5)return;const A=((Math.round(a/
 // raios bem leves que correm pela lâmina (usuário, 2026-12-19): finos, curtos, trocam de forma 14 vezes por segundo
 function raiosNaLamina(x,y,a,k,al){const c=Math.cos(a),s=Math.sin(a),q=Math.floor(amb.t*14);g.save();g.globalCompositeOperation='lighter';for(let r=0;r<3;r++){const z=q+r*37;if(acaso(z)<.38)continue;const u0=18+acaso(z+1)*LAMINA*.62,n=14+acaso(z+2)*26;let v=(acaso(z+3)-.5)*3;for(let i=0;i<n;i+=.5){const u=u0+i;if(u>LAMINA*k)break;if((i*2|0)%5===0)v=clamp(v+(acaso(z+i*9)-.5)*4.4,-4.5,4.5);const e=1-Math.abs(i/n*2-1);g.globalAlpha=al*(.12+.42*e);g.fillStyle=i/n>.35&&i/n<.65?'#d8ccff':'#7a56f0';g.fillRect(Math.round((x+c*u-s*v)*2)/2,Math.round((y+s*u+c*v)*2)/2,.5,.5);}}g.restore();luz(x+c*LAMINA*.5*k,y+s*LAMINA*.5*k,24,'#4a2ac0',.1+.06*acaso(q));}
 desenhaBraco=function(ox,oy,mx,my){return[mx,my];};          // o braço já vem no quadro
+const a0=()=>pj.est!=='cova'||!['mao','sai'].includes(ab.fase);      // dentro da cova não há sombra no chão
 const some2={t:9,x:0,y:0,a:0,k:0,antes:0};                  // a última lâmina, que se desfaz sozinha
 desenhaHeroi=function(cx){passoPostura();const x=pj.x-cx,y=chao(pj.x)-pj.z,k=pj.piso?.8:clamp(1-pj.z/90,.3,1),dt=clamp(amb.t-some2.antes,0,.05);some2.antes=amb.t;some2.t+=dt;if(ultAtiva())some2.t=9;
-  if((pj.est==='cova'&&pj.z<=-55)||pj.est==='esquiva'||ult.some)return;if(pj.z>=0)R(g,x-14*k,pj.piso?y+1:chao(pj.x)+1,28*k,2,'#0b0711');
+  if((pj.est==='cova'&&pj.z<=-55)||pj.est==='esquiva'||ult.some)return;if(pj.z>=0&&a0())R(g,x-14*k,pj.piso?y+1:chao(pj.x)+1,28*k,2,'#0b0711');
   if(pj.imune>0&&pj.esqCd<=0&&pj.hp>0&&!ultAtiva()&&(amb.t*18|0)%2)g.globalAlpha=.45;
   const r=laminaAgora(),viva=r&&r.L>LAMINA*.3,m=ancora('m'),[a,q]=quadro2(pj.anim,pj.q,viva?r.e:null),al=g.globalAlpha;
   if(pj.contra>0)luz(x,y-26,30,'#5cc8ff',.5+.3*Math.sin(amb.t*30));if(pj.est==='defesa'&&pj.t<DUELO.perfeita)luz(m[0]-cx,m[1]-14,26,'#ff8fd0',.8);
@@ -66,6 +72,7 @@ desenhaHeroi=function(cx){passoPostura();const x=pj.x-cx,y=chao(pj.x)-pj.z,k=pj.
   const tras=true;                                       // a espada passa por trás da mão, que fecha em volta do cabo
   if(tras)espada();
   if(temPano())desenhaPanos(cx,'dela');g.globalAlpha=al;
-  pintaPajau(a,q,x,y+1,pj.f,g,pj.est==='dor'&&pj.t<.07?'#ffffff':pj.brota>.1?'#dfe8ff':null);
+  if(poente.k>.05&&hist.cap===1){g.globalAlpha=al*.85*poente.k;pintaPajau(a,q,x+.5,y+.5,pj.f,g,'#ffc27e');g.globalAlpha=al;}      /* fio de sol na borda */
+  pintaPajau(a,q,x,y+1,pj.f,g,pj.est==='dor'&&pj.t<.07?'#ffffff':pj.brota>.1?'#dfe8ff':null);if(pj.lama>0)pintaLama(a,q,x,y+1);
   if(pj.brota>0)luz(x,y-28,34,'#6f8fff',pj.brota*4);if(temPano())desenhaNo(cx);if(!tras)espada();
   g.globalAlpha=1;if(buraco)g.restore();};

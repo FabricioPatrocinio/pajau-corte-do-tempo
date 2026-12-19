@@ -40,7 +40,7 @@ E os chefes não caem de qualquer jeito.
 
 ## A história
 
-![Pôr do sol sobre o cemitério, com a espada cravada na terra](docs/imagens/abertura.png)
+![Pajau de pé num cemitério em campo aberto, com carnaúbas e o sol se pondo](docs/imagens/abertura.png)
 
 Enterraram Pajau de terno. No dia seguinte a fumaça tapou o sol e os monstros chegaram. Três semanas depois, ele sai da cova.
 

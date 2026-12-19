@@ -27,13 +27,8 @@ def chao(C, y, f):
         if abs(x-CX) > 84+6*math.sin(x*.7): C.alpha_composite(cp.crop((x % 128, 0, x % 128+1, 10+2*((x//2*7+x//6*5) % 5))), (x, Y0-10))
 def arvore(g=1.35):
     a = Image.open(NAT/'arvore.png').convert('RGBA'); a = a.crop((0, 0, a.width, 234)); return N.tinge(N.x2(a), (22, 13, 26), (232, 142, 92), .6, g)
-def cena(passo):
-    C = N.cena(640, 262, 11, -60, 268, 40); N.pe(C, arvore(), 262, 440); N.pe(C, N.ImageOps.mirror(arvore(1.1)), 860, 440)
-    N.pe(C, N.pedra('stone-4'), 366, 436); N.pe(C, N.pedra('stone-2'), 606, 436); N.pe(C, N.x2(N.abre('bush-large')), 686, 440)
-    t = N.pedra('stone-1', 2.).rotate(8, Image.NEAREST, expand=True); N.pe(C, t, CX-50, Y+2)     # a lápide dele, torta, sem nome
-    d = ImageDraw.Draw(C); d.ellipse((CX-46, Y-6, CX+46, Y+18), fill=(9, 6, 14))                # boca da cova
-    G = Image.new('RGBA', C.size); chao(G, Y, perfil); m = G.getchannel('A'); dm = ImageDraw.Draw(m)
-    borda = [(CX-44+i*2, Y+2+round(9*math.sin(i/44*math.pi)+2*math.sin(i*.9))) for i in range(45)]; dm.polygon([(CX-44, 0), *borda, (CX+44, 0)], fill=0); G.putalpha(m)
+def corpo(C, G, passo):
+    """Pajau na cova; G é o chão da frente, que o cobre"""
     if passo == 1:
         w, h = BAIXO.size; q = Image.new('L', (w, h)); ImageDraw.Draw(q).polygon([(w-1470+x, h-978+y) for x, y in ((1406, 896), (1424, 900), (1436, 930), (1446, 960), (1458, 972), (1458, 978), (1435, 978), (1430, 960), (1416, 936))], fill=255); b = BAIXO.copy(); b.putalpha(N.ImageChops.multiply(q, b.getchannel('A'))); b = b.crop(b.getbbox()).transpose(Image.FLIP_TOP_BOTTOM).rotate(-14, Image.BICUBIC, expand=True)
         b = N.contraluz(N.lama(N.escala(b, .58), .7, 4), 1, -1, N.OURO, 1, 1.6); terra(C, 4, 70, CX+4, Y+4, 20, 30); N.poe(C, b, CX-12, Y-40); C.alpha_composite(G); terra(C, 14, 16, CX+10, Y+14, 24, 8)
@@ -41,6 +36,14 @@ def cena(passo):
         p = BAIXO.rotate(26, Image.BICUBIC, expand=True); p = N.contraluz(N.lama(N.escala(p, E), .7, 4), 1, -1, N.OURO, 1, 1.15); p = p.crop(p.getbbox()); px, py = CX+62-p.width, Y-p.height+58; N.poe(C, p, px, py); C.alpha_composite(G)
         mao = p.crop((p.width-30, 0, p.width, p.height)); k = Image.new('L', mao.size); ImageDraw.Draw(k).rectangle((0, 0, mao.width, Y+4-py), fill=255); mao.putalpha(N.ImageChops.multiply(mao.getchannel('A'), k)); N.poe(C, mao, px+p.width-30, py)   # a mão por cima da beirada
         terra(C, 9, 34, CX-8, Y+10, 26, 34); terra(C, 2, 14, CX+54, Y-4, 8, 6)
+def cena(passo):
+    C = N.cena(640, 262, 11, -60, 268, 40); N.pe(C, arvore(), 262, 440); N.pe(C, N.ImageOps.mirror(arvore(1.1)), 860, 440)
+    N.pe(C, N.pedra('stone-4'), 366, 436); N.pe(C, N.pedra('stone-2'), 606, 436); N.pe(C, N.x2(N.abre('bush-large')), 686, 440)
+    t = N.pedra('stone-1', 2.).rotate(8, Image.NEAREST, expand=True); N.pe(C, t, CX-50, Y+2)     # a lápide dele, torta, sem nome
+    d = ImageDraw.Draw(C); d.ellipse((CX-46, Y-6, CX+46, Y+18), fill=(9, 6, 14))                # boca da cova
+    G = Image.new('RGBA', C.size); chao(G, Y, perfil); m = G.getchannel('A'); dm = ImageDraw.Draw(m)
+    borda = [(CX-44+i*2, Y+2+round(9*math.sin(i/44*math.pi)+2*math.sin(i*.9))) for i in range(45)]; dm.polygon([(CX-44, 0), *borda, (CX+44, 0)], fill=0); G.putalpha(m)
+    corpo(C, G, passo)
     N.cinza(C, 60, 3); N.escurece(C, 456, 530, .8); return C.convert('RGB').crop((230, 196, 710, 476))
 if __name__ == '__main__':
     F = Image.new('RGB', (1440, 1700)); F.paste(cena(1).resize((1440, 840), 0), (0, 0)); F.paste(cena(2).resize((1440, 840), 0), (0, 860)); F.save(N.R/'docs/conceitos/saida-do-tumulo.png')
