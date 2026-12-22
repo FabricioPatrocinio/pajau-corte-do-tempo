@@ -69,7 +69,7 @@ Pergunta central: **quem é a moça que deixou o pano, e para onde ela foi?**
 | 3 | O pano era branco, pedaço de um vestido de noiva. Eles iam se casar. Ela foi à cidade atrás de alguém | De quem é o sangue? Quem ela procura? |
 | Serafim | Não foram os monstros que queimaram a cidade, foi coisa feita por homens (prepara os robôs) | O que os homens fizeram? |
 | 4 | Todo mundo fugiu de carro para o mesmo lado e parou na ponte. O Bento tocaria no casamento; a noiva deu a ele o último pão e foi para a ponte | Por que ela está indo para o perigo? |
-| Sineiro (proposta) | Ele tocou o sino, e quem fugia foi atrás do som até a ponte. Na frente há "coisa de ferro" que apaga gente, feita por homens | Quem fez, e quem manda nelas? |
+| Sineiro | Ele tocou o sino, e quem fugia foi atrás do som até a ponte. Na frente há "coisa de ferro" que apaga gente, feita por homens | Quem fez, e quem manda nelas? |
 
 **Continua valendo:** ela é a Menina Esquecida e nunca tem nome; ninguém confirma de quem é o sangue; antes do capítulo 3 ninguém diz que o pano era branco; o começo é lento de propósito.
 
@@ -82,7 +82,7 @@ Pergunta central: **quem é a moça que deixou o pano, e para onde ela foi?**
 ## Sineiro, chefe do capítulo 4 (2026-12-22, issue #12)
 
 - **Do usuário:** o chefe do capítulo 4 ficou estranho. Por ora, nada de forma tão exagerada: um cavaleiro das trevas, no espírito dos cavaleiros de Devil May Cry 5, sem plágio.
-- **Proposta, confirmar com o usuário (nome, visual e todas as falas):** o Sineiro, cavaleiro que usa um sino rachado como elmo. Tocou o sino, o povo que fugia foi atrás do som, e ele fechou a ponte. Liga três coisas que já estavam no jogo: os carros parados, o "não voltou" dos relatos e o povo que conta os dias pelo sino.
+- **Fica no jogo (2026-12-22: o usuário deixou a escolha com o Claude, que manteve nome, visual e falas; ainda não jogou a luta):** o Sineiro, cavaleiro que usa um sino rachado como elmo. Tocou o sino, o povo que fugia foi atrás do som, e ele fechou a ponte. Liga três coisas que já estavam no jogo: os carros parados, o "não voltou" dos relatos e o povo que conta os dias pelo sino.
 - **Falas da entrada:** Pajau, "De onde vem esse sino?"; Sineiro, "Ninguém passa."; Pajau, "Eu passo."
 - **No interrogatório:** mente que deixou todos passarem. Mantém a pista da "coisa de ferro" que era do Fardo. Não fala da mulher. No fim, "Sem mim, ninguém guarda a ponte!"; Pajau, "Então ela está aberta."
 

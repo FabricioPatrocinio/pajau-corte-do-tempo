@@ -277,7 +277,7 @@ Retorno do usuário: parado, o Pajau "só vibrava". Poses em `CORPO_*` (`desenha
 - **Parado:** 16 quadros. **Conversa:** 21 (5 de entrada, 16 escutando). **Fala:** 17, a mão sobe só quando é ele quem responde a alguém. `corpoConversa()` decide: exige legenda na tela e barra luta, chefe e relato.
 - **Pulo:** `Jump` (8) e `Fall` (9) seguem a velocidade vertical, não o relógio. **Pouso** (9) só aparece parado; correndo, `PousoCorre` (6) usa os mesmos pés da corrida. Nenhum segura o controle.
 - **Defesa:** 23 quadros: 0-3 levanta, 4-11 segura, 12-16 tranco, 17-22 baixa. A lâmina é de `corpoLamina()`. Baixar é só desenho, com ele já livre.
-- **Dor** 8, **Death** 18, **Ajoelha** 20 (0-7 desce, 8-19 respira). A mão de joelhos agora fica à frente: é dela que sai o pano no capítulo 3.
+- **Dor** 8, **Death** 18, **Ajoelha** 20 (0-7 desce, 8-19 respira). A mão de joelhos agora fica à frente: é dela que sai o pano no capítulo 3 (escolha do Claude, a pedido do usuário, em 2026-12-22).
 - **Correção junto:** com a guarda quebrada, `pj.t` começa negativo e o jogo pedia um quadro que não existe, com erro de JS por uns 0,4 s.
 - `DOR_C` guarda o susto antigo, que é do cangaceiro.
 - **Cangaceiro:** a folha dele tem 4 linhas e usa a tabela `LINCANG`. Antes ele lia a do Pajau e sumia no aviso, no ataque e na dor.
