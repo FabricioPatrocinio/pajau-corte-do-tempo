@@ -1,4 +1,5 @@
-// Fardo, chefe do capítulo 4: um gigante que carrega nas costas os carros de quem tentou fugir.
+// GUARDADO: o Fardo está fora do capítulo 4 desde 2026-12-22 (issue #12). Quem guarda a ponte é o Sineiro (cavaleiro.js). Para voltar: capitulo4.chefe='fardo', em cap4.js.
+// Fardo: um gigante que carrega nas costas os carros de quem tentou fugir.
 // Inspirações pedidas pelo usuário (só a sensação): o tamanho e a escalada de Shadow of the Colossus, a penitência de Blasphemous, cortar o que ele atira como em DMC.
 // Ele não se fere de frente. soco = a mão prende na ponte: bata nela ou suba pelo braço até a nuca · varre = pule · carro = corte no ar
 // Esforço cheio: ele desaba e a cabeça fica no chão. O corpo fica atrás da ponte (desenhaPlano4); mãos e cabeça, na frente.
@@ -6,7 +7,6 @@
 const FARDO='FARDO',FD={crava:[3.6,2.8],tonto:4.6,segue:46,braco:104,nuca:152,cai:26,sacode:5,carro:.98,corta:82,onda:210};
 TIPOS.fardo={hp:165,vel:0,perto:0,corpo:22,alt:30,aviso:1,ativo:.2,rec:.8,espera:[.6,1.1],chefe:true};
 Object.assign(GL,{soco:{aviso:1.2,ativo:.14,rec:.7},varre:{aviso:1.05,ativo:1.15,rec:.8},carro:{aviso:1.15,ativo:.25,rec:1.1}});
-Object.assign(ARENAS,{4:{a:C4.pa+30,b:C4.pb-30,gatilho:1e9,cai:15250}});
 const BARRO=['#111216','#1f2026','#35343a','#5d5750','#a3906a'],PO=['#a39a7a','#6f6d64','#3b3d40'],LATA=['#d8cba2','#8f8768','#6e4029'];
 const fd={gx:15250,gy:150,hx:15250,hz:120,M:[{x:15130,z:8},{x:15370,z:8}],luz:0,golpes:0,treme:0,corpo:null,s:0,de:0,pega:-1};
 const carrosAr=[],rachas=[],ESCADA=Array.from({length:5},()=>({x0:1e9,x1:1e9,y:0}));PLAT.push(...ESCADA);
@@ -26,7 +26,7 @@ function passoErgue(dt){const t=hist.t,uma=(id,q,f)=>{if(hist.t>=q&&!chefe.feito
   for(let s=0;s<2;s++){const q=DF.mao[s],m=fd.M[s],x=fd.gx+(s?1:-1)*138;if(t>q-.9){const k=clamp((t-q+.9)/.9,0,1);m.x=x;m.z=k<.7?lerp(-60,90,smooth(k/.7)):90*(1-Math.pow((k-.7)/.3,2))+8;}uma('m'+s,q,()=>bateNaPonte(x,.8));}
   uma('r',DF.ruge,()=>{sfx.urro();sfx.alarme(.35);vibra([0,1,.9,.9],[.9,.6,.4,.5]);fx.treme=13;fx.ondas.push({x:fd.gx,y:PISTA-FD.nuca,r:220,l:.9,L:.9,c:'#ffe9a0'});});
   passoRachas(dt,false);posaFardo(chefe.e,dt);if(t>DF.fim)comecaFardo();}
-aoApertar.push(c=>{if(hist.cena!=='ergue'||!jaViu()||hist.t<DF.sobe||['KeyF','KeyM'].includes(c))return;Object.assign(fd,{gy:0,hz:FD.nuca});fd.M[0].z=fd.M[1].z=8;fx.lento=0;comecaFardo();});
+aoApertar.push(c=>{if(capitulo4.chefe!=='fardo'||hist.cena!=='ergue'||!jaViu()||hist.t<DF.sobe||['KeyF','KeyM'].includes(c))return;Object.assign(fd,{gy:0,hz:FD.nuca});fd.M[0].z=fd.M[1].z=8;fx.lento=0;comecaFardo();});
 function bateNaPonte(x,f){sfx.abalo(.55+f*.45);sfx.trovao(.3*f);sfx.lataria(.5*f);vibra([0,f,f,.35],[.35,.5*f,.3,.25]);fx.treme=Math.max(fx.treme,7+f*9);fx.para=Math.max(fx.para,.05+f*.06);fx.ondas.push({x,y:PISTA,r:80,l:.45,L:.45,c:'#e4d6a6',ach:.2});sopraCapim(x,240,6);for(let i=0;i<46;i++){const a=-rand(.1,3.04),v=rand(60,340)*f;solta(x+rand(-18,18),PISTA-2,Math.cos(a)*v,Math.sin(a)*v*.8,rand(.35,1),PO,{g:480,s:i%3?2:3});}}
 
 // ---------- dano ----------
@@ -127,6 +127,7 @@ const MARCHA=[[33,45,52,57],[31,43,50,55],[29,41,48,57],[32,44,51,56]];
 function musicaFardo(t,i){if(chefe.e?.est==='tonto'){musicaVirada(t,i,COLOSSO.vira);return COLOSSO.vira;}const F2=chefe.fase===2,M=F2?.3:.36,k=i%12,a=MARCHA[(i/12|0)%4],b=[1,0,0,.7,0,0,0,0,F2?.4:0,.45,F2?.35:0,F2?.45:0][k];if(b)tambao(t,b);
   if(k===0||k===3)voz('sawtooth',hz(a[0]),t,M*2.4,.13,{at:.03,corte:420,fim:.3});if(F2&&k%2===1)voz('sawtooth',hz(a[1+(k>>1)%2]),t,M*.5,.07,{at:.012,corte:900,fim:.08});if(k===0){coro(a[2]+12,t,M*11,.034);coro(a[3]+12,t+M*3,M*8,.026);cordas(a[2],t,M*11,.05,F2?1500:800);}
   if(k===6){trompa(a[1],t,M*3,.085);trompa(a[2],t+M*.04,M*3,.06);}if(F2&&k===9)trompa(a[3],t,M*2.6,.07);return M;}
+CHEFES4.fardo={arena:{a:C4.pa+30,b:C4.pb-30,gatilho:1e9,cai:15250},zera:zeraFardo,cena:comecaErgue,passo:passoErgue,volta:voltaAoFardo,foco:()=>fd.gx,musica:musicaFardo,fundo:desenhaCorpoFardo,frente:desenhaFardoFrente};
 Object.assign(sfx,{
   lataria:(f=1)=>{for(let i=0;i<6;i++){const a=i*rand(.02,.05);chiado(.12,.28*f,'bandpass',rand(700,2600),300,a);tom('square',rand(180,520),rand(90,160),.16,.05*f,a);}tom('sine',90,38,.4,.35*f);},
   alarme:(v=.5)=>{for(let i=0;i<9;i++){tom('square',i%2?620:830,i%2?610:820,.15,.035*v,i*.17);tom('square',i%2?415:555,i%2?410:550,.15,.02*v,i*.17);}},

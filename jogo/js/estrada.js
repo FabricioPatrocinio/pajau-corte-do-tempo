@@ -90,4 +90,4 @@ function fazEstrada(){if(estrada.c)return;const w=W,h=H;W=LB;H=AB;fazFundo4();es
   amb.luzes.push({x:14296+LC-4,y:PISTA-18,r:36,c:'#ffe9a0',f:3.1},{x:CAMINHAO4,y:PISTA-24,r:30,c:'#ffe9a0',f:4.3},{x:14650+16,y:PISTA-132,r:40,c:'#ffdf8a',f:5.2});}
 function desenhaCeu4(cx,cy){g.drawImage(estrada.ceu,0,0);const t=amb.t;for(let i=0;i<3;i++){const x=90+i*150-(cx-EX)*.012,b=206;for(let k=0;k<34;k++){const y=b-k*5-(t*4+i*3)%5;g.globalAlpha=.34*(1-k/34);R(g,x+Math.sin(k*.3+t*.25+i)*k*.4+k*(.9+i*.2),y,4+k*.6,5,'#1c1d1f');}g.globalAlpha=1;luz(x,b-4,26,'#ff9a45',.3+.06*Math.sin(t*6+i));}desenhaRaioCeu(cy);}
 function desenhaCamadas4(cx,cy){const t=amb.t,oy=H-AB,s0=f=>Math.round(oy-(cy+oy)*f);estrada.camadas.forEach((c,i)=>{const y=s0(c.f);g.drawImage(c.c,-Math.round((cx-EX)*c.f),y);if(y+AB<H)R(g,0,y+AB,W,H-y-AB,['#6d6142','#4a4434','#3d3930','#272620'][i]);for(let x=0;x<W;x+=LB)g.drawImage(estrada.nevoas[i],x,y+Math.round(Math.sin(t*.16+i*1.7)*2));});}
-function desenhaPlano4(cx){desenhaCorpoFardo(cx);g.drawImage(estrada.c,cx-EX,0,W,AB+TOPO,0,-TOPO,W,AB+TOPO);}
+function desenhaPlano4(cx){chefe4().fundo(cx);g.drawImage(estrada.c,cx-EX,0,W,AB+TOPO,0,-TOPO,W,AB+TOPO);}
