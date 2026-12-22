@@ -7,7 +7,7 @@ const cine={k:0},peso={bus:null,ronco:null};
 const vib={fila:[],ate:0,forte:0,fraco:0,prox:0};
 function vibra(...l){for(const[at,s,w,d]of l)vib.fila.push({t:at,s,w,d});}
 const vibraSempre=(s,w)=>{vib.forte=s;vib.fraco=w;};
-function toqueVibra(p,s,w,d){p.vibrationActuator?.playEffect?.('dual-rumble',{duration:d*1000,strongMagnitude:clamp(s,0,1),weakMagnitude:clamp(w,0,1)})?.catch?.(()=>{});}
+function toqueVibra(p,s,w,d){const k=opc.vibra/100;if(!k)return;s*=k;w*=k;p.vibrationActuator?.playEffect?.('dual-rumble',{duration:d*1000,strongMagnitude:clamp(s,0,1),weakMagnitude:clamp(w,0,1)})?.catch?.(()=>{});}
 // devolve true quando o chefe está usando a vibração, para o tremor comum não cortar a sequência
 function passoVibra(p,dt){vib.ate-=dt;vib.prox-=dt;let saiu=null;for(let i=vib.fila.length-1;i>=0;i--){const q=vib.fila[i];q.t-=dt;if(q.t<=0){vib.fila.splice(i,1);if(!saiu||q.s>saiu.s)saiu=q;}}
   if(!pad.ativo)return false;if(saiu&&(vib.ate<=0||saiu.s>=.3)){toqueVibra(p,saiu.s,saiu.w,saiu.d);vib.ate=saiu.d;}
@@ -16,7 +16,7 @@ function passoVibra(p,dt){vib.ate-=dt;vib.prox-=dt;let saiu=null;for(let i=vib.f
 // ---------- som ----------
 function saidaPesada(){const c=som.ctx;if(!c||!som.ligado||!tempo.bus)return null;if(peso.bus)return peso.bus;const b=c.createGain(),w=c.createWaveShaper(),f=c.createBiquadFilter(),v=c.createGain(),e=c.createGain(),n=1024,k=new Float32Array(n);
   for(let i=0;i<n;i++){const x=i/(n-1)*2-1;k[i]=Math.tanh(x*3.2)*.8;}w.curve=k;w.oversample='2x';f.type='lowpass';f.frequency.value=2600;v.gain.value=1.1;e.gain.value=.42;      // a distorção cria harmônicos: o grave aparece até em caixa pequena
-  b.connect(w);w.connect(f);f.connect(v);v.connect(tempo.bus);f.connect(e);e.connect(tempo.eco);return peso.bus=b;}
+  b.connect(w);w.connect(f);f.connect(v);v.connect(canal('efeitos',tempo.bus));f.connect(e);e.connect(canal('efeitos',tempo.eco));return peso.bus=b;}
 function envelope(n,t,at,pico,fim){n.gain.setValueAtTime(.0001,t);n.gain.exponentialRampToValueAtTime(pico,t+at);n.gain.exponentialRampToValueAtTime(.0001,t+fim);}
 // pancada no chão: grave que despenca e terra. f = força de 0 a 1
 sfx.abalo=(f=1,at=0)=>{const b=saidaPesada();if(!b)return;const c=som.ctx,t=c.currentTime+at,o=c.createOscillator(),n=c.createGain(),L=.35+f*2.3;o.frequency.setValueAtTime(60+f*40,t);o.frequency.exponentialRampToValueAtTime(30,t+L*.35);o.frequency.exponentialRampToValueAtTime(21,t+L);envelope(n,t,.006,.9*f,L);o.connect(n);n.connect(b);o.start(t);o.stop(t+L+.05);

@@ -33,4 +33,4 @@ function desenhaBainha(cx){if(bai.fase==='guarda'){const C=GUA[gua.modo]||GUA.cu
       const s=(bai.t*1.7+e.x0)%1*2-1;R(g,x+Math.cos(a)*l*s,y+Math.sin(a)*l*s,2,1,'#ffffff');if(Math.random()<.1+k*.25)solta(e.x+Math.cos(a)*rand(-l,l),y+rand(-4,4),rand(-8,8),rand(10,40),rand(.2,.5),ROXO_A,{g:90});}return;}
   if(bai.fase==='prep'){const[x,y]=ancora('s'),k=bai.t/BAI.prep;luz(x-cx,y,12+k*22,'#c9b4ff',.8*k);riscoFino(x-cx,y,-.1*pj.f,30*k,1.6,'#ffffff','#b48aff');return;}
   const e=feridoPerto();if(!e)return;for(const q of inimigos)if(alvoBainha(q)&&ferido(q)&&Math.abs(q.x-pj.x)<BAI.alcance){const b=.5+.5*Math.sin(amb.t*6+q.x0);luz(q.x-cx,meioY(q)-(q.voo||0),16,'#b48aff',.25+.25*b);}
-  const y=meioY(e)-e.T.alt-(e.voo||0)-26+Math.sin(amb.t*5);textoS(g,(pad.ativo?botao(3):'K')+(bai.vezes<4?'   CORTE FINAL':''),clamp(e.x-cx,60,W-60),y,'#ffffff',1,.5);}
+  const y=meioY(e)-e.T.alt-(e.voo||0)-26+Math.sin(amb.t*5);textoS(g,(pad.ativo?botao(3):comTeclas('K'))+(bai.vezes<4?'   CORTE FINAL':''),clamp(e.x-cx,60,W-60),y,'#ffffff',opc.interface?2:1,.5);}

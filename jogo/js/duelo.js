@@ -23,5 +23,5 @@ function apara(dir,e){if(!e)return false;if(toqueVale()){instante(e);return true
   else{pj.guarda-=1;pj.gEspera=1.1;pj.vx=dir*110;sfx.bloqueia();bate(.05,2,dir);if(pj.guarda<=0){pj.guarda=0;pj.est='dor';pj.t=-.45;sfx.dor();grito('GUARDA QUEBRADA','#ff6f8f');}}
   return true;}
 function passoDuelo(dt){pj.contra=Math.max(0,pj.contra-dt);pj.gEspera=Math.max(0,pj.gEspera-dt);if(pj.est!=='defesa'&&!pj.gEspera)pj.guarda=Math.min(4,pj.guarda+dt*.85);}
-function desenhaClarao(cx,cy){if(clarao.t<=0)return;const k=clarao.t/.42;if(k>.78){g.globalCompositeOperation=oni.lua>0?'screen':'difference';R(g,0,0,W,H,oni.lua>0?'#8f6ad0':'#efe6ff');g.globalCompositeOperation='source-over';}
+function desenhaClarao(cx,cy){if(clarao.t<=0)return;const k=clarao.t/.42;if(k>.78&&!opc.clarao){g.globalCompositeOperation=oni.lua>0?'screen':'difference';R(g,0,0,W,H,oni.lua>0?'#8f6ad0':'#efe6ff');g.globalCompositeOperation='source-over';}
   g.globalAlpha=Math.min(1,k*1.6);riscoFino(clarao.x-cx,clarao.y-cy,clarao.a,420,7*k,'#ffffff',oni.lua>0?'#b04cff':'#ffb35c');g.globalAlpha=1;}
