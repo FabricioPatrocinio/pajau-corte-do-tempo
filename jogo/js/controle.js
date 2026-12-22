@@ -15,12 +15,12 @@ function miraPad(p,x){const c=centro(),rx=p.axes[2]||0,ry=p.axes[3]||0;let dx=pj
   else{let melhor=null,nota=1e9;for(const e of inimigos){if(!vivo(e))continue;const d=e.x-pj.x,a=Math.abs(d);if(a>(e.tipo==='boneco'?90:270)||e.z>200)continue;const n=a+(x&&d*x<0?400:0);if(n<nota&&!(x&&d*x<-12)){nota=n;melhor=e;}}if(melhor){dx=melhor.x-c[0];dy=meioY(melhor)-c[1];}else if(x)dx=x*110;}
   rato.x=c[0]+dx-cam.x;rato.y=c[1]+dy-cam.y;}
 function passoControle(dt){pad.aviso=Math.max(0,pad.aviso-dt);const p=[...(navigator.getGamepads?.()||[])].find(q=>q&&q.connected);
-  if(!p){if(pad.ativo){pad.ativo=false;abrePausa();}if(!rato.usa)miraPad({axes:[]},eixo());for(const c in pad.antes)if(pad.antes[c]){teclas[c]=false;aoSoltar.forEach(f=>f(c));}pad.antes={};pad.cima=false;return;}
+  if(!p){pad.devagar=false;if(pad.ativo){pad.ativo=false;abrePausa();}if(!rato.usa)miraPad({axes:[]},eixo());for(const c in pad.antes)if(pad.antes[c]){teclas[c]=false;aoSoltar.forEach(f=>f(c));}pad.antes={};pad.cima=false;return;}
   const on=i=>!!p.buttons[i]&&(p.buttons[i].pressed||p.buttons[i].value>.4),ex=p.axes[0]||0,ey=p.axes[1]||0,agora={};
   // ao abrir ou fechar um menu, os botões só voltam a valer depois de soltos: o A que escolhe não vira pulo
   const m=!!menu.tela;if(m!==pad.noMenu){pad.noMenu=m;pad.segura=true;}let algum=false;for(let i=0;i<10;i++)if(on(i))algum=true;if(!algum)pad.segura=false;else pad.ativo=true;
   if(!pad.segura){const B=m?BOTOES_MENU:BOTOES;for(const i in B)if(on(i))agora[B[i]]=true;if(m&&on(9))agora[menu.tela==='titulo'||menu.tela==='fim'?'Enter':'Escape']=true;}
-  const x=on(15)||ex>.35?1:on(14)||ex<-.35?-1:0;if(x)agora[x>0?'KeyD':'KeyA']=true;if(on(13)||(ey>.65&&Math.abs(ex)<.6))agora.KeyS=true;
+  const x=on(15)||ex>.35?1:on(14)||ex<-.35?-1:0;pad.devagar=!on(14)&&!on(15)&&Math.abs(ex)>.35&&Math.abs(ex)<.72;      /* meio analógico = andar */if(x)agora[x>0?'KeyD':'KeyA']=true;if(on(13)||(ey>.65&&Math.abs(ex)<.6))agora.KeyS=true;
   if(Object.keys(agora).length||Math.hypot(p.axes[2]||0,p.axes[3]||0)>.35){if(!pad.ativo)pad.ps=/054c|playstation|dualsense|dualshock|sony/i.test(p.id);pad.ativo=true;}
   if(pad.ativo)miraPad(p,x);else if(!rato.usa)miraPad({axes:[]},eixo());
   pad.cima=on(12)||(ey<-.5&&Math.abs(ex)<.75);

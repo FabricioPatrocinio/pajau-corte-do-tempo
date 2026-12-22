@@ -14,7 +14,7 @@ function terminaCombo(ang){if(!eixo()&&apoiado()&&!hist.trava&&pj.hp>0)comecaGua
 function passoGuarda(dt){gua.veu=clamp(gua.veu+(pj.est==='guarda'&&gua.modo==='calma'&&gua.t<GUA.calma.clique?dt*2.4:-dt*3.5),0,1);
   if(pj.est!=='guarda')return;const C=GUA[gua.modo],calma=gua.modo!=='seca',lenta=gua.modo==='calma';gua.t+=dt;const t=gua.t,uma=(n,q,f)=>{if(gua.foi<n&&t>=q){gua.foi=n;f();}};
   pj.vx*=Math.pow(.0005,dt);
-  if(!bai.fase&&(eixo()||fila.golpe>0||fila.esquiva>0||fila.pulo>0||fila.defesa>0||fila.lamina>0||!apoiado())){if(gua.foi<9)encaixa(.5);pj.est='livre';return;}
+  if(!bai.fase&&(eixo()||fila.golpe>0||fila.esquiva>0||fila.pulo>0||fila.defesa>0||fila.lamina>0||!apoiado())){const segue=pj.combo>=0&&fila.golpe>0;if(segue)pj.esp=laminaGuarda()?.e??IAI.bainha;if(gua.foi<9&&!segue)encaixa(.5);pj.est='livre';return;}
   if(calma){fila.lamina=0;
     uma(1,0,()=>{sfx.sacaCalma();for(let i=0;i<8;i++)solta(...ancora('s'),pj.f*rand(20,90),rand(-60,0),rand(.15,.4),ROXO_A,{risco:1});});
     uma(2,C.saca+.1,()=>{toca('golpe',.4,.8);const[x,y]=pontaGuarda();for(let i=0;i<16;i++)solta(x,y,pj.f*rand(40,210),rand(-50,60),rand(.3,.7),['#4a2a66','#1c1030','#08060e'],{g:420,s:2});sopraCapim(pj.x+pj.f*40,60,pj.f*4);});
@@ -23,10 +23,13 @@ function passoGuarda(dt){gua.veu=clamp(gua.veu+(pj.est==='guarda'&&gua.modo==='c
     uma(9,C.clique,()=>{parteTodos();encaixa(lenta?1.5:1.1,lenta);if(!lenta)return;pj.guarda=4;fx.ondas.push({x:pj.x,y:chao(pj.x),r:150,l:1,L:1,c:'#c9a6ff'});sopraCapim(pj.x,260,9);sopraCapim(pj.x-60,200,-9);});}
   else{uma(1,C.gira,()=>sfx.desliza(.2,.6));uma(9,C.clique,()=>encaixa(.9));}
   if(t>=C.fim)pj.est='livre';}
+// corpo da guarda: ver GUARDA em ferramentas/desenhar_pajau.py
+function quadroGuarda(){const C=GUA[gua.modo],t=gua.t,p=(a,b,q0,n)=>q0+Math.min(n-1,Math.max(0,(t-a)/Math.max(.001,b-a)*n|0));
+  return['Guarda',t<(C.sacode||0)?p(0,C.sacode,0,3):t<C.gira?p(C.sacode||0,C.gira,3,4):t<C.entra?p(C.gira,C.entra,7,2):t<C.clique?p(C.entra,C.para||C.clique,9,4):p(C.clique,C.fim,13,3)];}
 function pontaGuarda(){const l=laminaGuarda();return l?[l.m[0]+Math.cos(l.e)*l.L*pj.f,l.m[1]+Math.sin(l.e)*l.L]:ancora('s');}
 function laminaGuarda(){const C=GUA[gua.modo],t=gua.t,f=pj.f,y=peY(),an=IAI.bainha,[bx,by]=bocaBainha(),calma=gua.modo!=='seca';if(t>=C.clique)return null;
-  const mao=e=>[pj.x+f*(8+Math.cos(e)*12),y-32+Math.sin(e)*13],junto=d=>[bx-f*Math.cos(an)*d,by-Math.sin(an)*d],para=(a,b,k)=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k)];
-  let ini=gua.de,t0=0;
+  const mao=maoDe,junto=d=>[bx-f*Math.cos(an)*d,by-Math.sin(an)*d],para=(a,b,k)=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k)];
+  let ini=calma?gua.de:perto2(gua.de,an),t0=0;
   if(calma){if(t<C.saca){const k=outCubic(t/C.saca),e=lerp(an,5.5,k);return{e,m:para(junto(6),mao(e),k),L:lerp(8,LAMINA,k)};}        // sai de baixo para cima
     if(t<C.sacode){const k=outCubic((t-C.saca)/(C.sacode-C.saca)),e=lerp(5.5,TAU+.5,k);return{e,m:mao(e),L:LAMINA};}
     ini=TAU+.5;t0=C.sacode;}
