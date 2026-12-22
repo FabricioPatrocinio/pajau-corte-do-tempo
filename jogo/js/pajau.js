@@ -94,7 +94,7 @@ function escolheQuadro(){let a='Idle',q=(pj.clk*8|0)%8;
   else if(pj.est==='golpe'){const G=pj.golpe;[a,q]=quadroGolpe(G);}
   else if(pj.est==='lava'){a='Ajoelha';q=Math.min(SPR.pajau.Ajoelha.length-1,pj.t*4|0);}
   else if(pj.est==='cova')[a,q]=quadroAbertura();else if(pj.est==='pega'){a=hist.espada?'Attack2':'Apoia';q=hist.espada?0:(hist.t*1.4&1);}else if(pj.est==='da'){a='Ajoelha';q=Math.max(0,Math.min(SPR.pajau.Ajoelha.length-1,pj.t*12|0,(1.25-pj.t)*14|0));}else if(pj.est==='pose'){a='Attack1';q=5;}else if(pj.est==='defesa'){a='Attack1';q=3;}
-  else if(!apoiado()){a=pj.vz>0?'Jump':'Fall';q=(pj.clk*8|0)%2;}else if(manco()&&Math.abs(pj.vx)>4){a='Manca';q=(pj.clk*7|0)%8;}else if(manco()){a='Levanta';q=2;}else if(Math.abs(pj.vx)>(devagar()?6:25)){a=devagar()||Math.abs(pj.vx)<62?'Anda':'Run';const v=(pj.ciclo||0)*12|0;q=(v%12+12)%12;}pj.anim=a;pj.q=q;}
+  else if(!apoiado()){a=pj.vz>0?'Jump':'Fall';q=(pj.clk*8|0)%2;}else if(manco()&&Math.abs(pj.vx)>4){a='Manca';q=(pj.clk*7|0)%8;}else if(manco()){a='Levanta';q=SPR.pajau.Levanta.length-1;}else if(Math.abs(pj.vx)>(devagar()?6:25)){a=devagar()||Math.abs(pj.vx)<62?'Anda':'Run';const v=(pj.ciclo||0)*12|0;q=(v%12+12)%12;}pj.anim=a;pj.q=q;}
 function ancora(k){const s=SPR.pajau[pj.anim][pj.q][k];return[pj.x+s[0]*pj.f,chao(pj.x)-pj.z+s[1]];}
 const FIO=4;                                    // pontos do cabelo: liso, até o ombro
 // Cabelo: corrente de pontos com vento e inércia. Presa no tempo congelado como todo o resto.

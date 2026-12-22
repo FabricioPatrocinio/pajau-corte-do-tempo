@@ -235,6 +235,7 @@ def andar(i, n=12):
     return dict(hip=(0, hy), inc=inc, cab=.05, gira=-1.1*g, bacia=.8*g, pes=[trilho(PE_ANDA, (p+.5) % 1), trilho(PE_ANDA, p)],
                 mao=(ox+1-6*g, oy+16-1.2*abs(g)), segura=True, onda=f*2, an_b=2.74+.035*math.cos(2*f+.8))
 BOTE = dict(hip=(1, -19.5), inc=.34, pes=[(-15, 0), (13, 0)], aba=2.7, gravata=.8, braco=False, cabo=False, an_b=2.95, mao2=(-9, -27))
+def serie(n, *ch): return [entre(list(ch), i/(n-1)) for i in range(n)]
 # Golpes do combo: 10 quadros cada = 3 de preparo, 3 de corte, 4 de volta (quadroGolpe, em pajau.js).
 # O braço da espada é do jogo; aqui fica o corpo: de onde vem o peso, para onde vai e como ele volta.
 def golpe(*ch): return [dict(entre(list(ch), i), onda=i*.9, braco=False, cabo=False) for i in range(10)]
@@ -285,19 +286,27 @@ ANIMS = [
     # de joelhos, mão na cabeça: a dor de não lembrar
     ('Ajoelha', [dict(hip=(-2, -14+S(i*1.57)*.6), inc=.34+S(i*1.57)*.04, cab=.6, pes=[(-14, 0), (7, 0)], mao=(9, -35), cot=1, mao2=(7, -14), aba=1.7, onda=i) for i in range(4)]),
     # ---------- abertura: nascer da lama (jogo/js/abertura.js) ----------
-    ('Emerge', [dict(hip=(0, -24), inc=.02, cab=-.3, pes=[(-5, 0), (5, 0)], mao=(13, -44), mao2=(-11, -43), cot=-1),
-                dict(hip=(0, -24), inc=.3, cab=.4, pes=[(-5, 0), (5, 0)], mao=(16, -32), mao2=(14, -30), cot=1),
-                dict(hip=(0, -24), inc=.75, cab=.5, pes=[(-5, 0), (5, 0)], mao=(22, -25), mao2=(17, -25), cot=-1),
-                dict(hip=(0, -20), inc=1.15, cab=.2, pes=[(-9, 0), (-5, 0)], mao=(25, -19), mao2=(18, -19), cot=-1)]),
+    # 12 quadros: braços para o alto, empurra a borda, dobra sobre ela e sai
+    ('Emerge', serie(12, (0, dict(hip=(0, -24), inc=.02, cab=-.3, pes=[(-5, 0), (5, 0)], mao=(13, -44), mao2=(-11, -43), cot=-1)),
+        (.12, dict(hip=(0, -24), inc=-.04, cab=-.4, pes=[(-5, 0), (5, 0)], mao=(14, -46), mao2=(-8, -46), cot=-1)),
+        (.36, dict(hip=(0, -24), inc=.3, cab=.4, pes=[(-5, 0), (5, 0)], mao=(17, -33), mao2=(14, -30), cot=-1)),
+        (.5, dict(hip=(0, -23.2), inc=.42, cab=.6, pes=[(-5, 0), (5, 0)], mao=(18, -30), mao2=(15, -28), cot=-1)),
+        (.74, dict(hip=(0, -24), inc=.75, cab=.5, pes=[(-5, 0), (5, 0)], mao=(22, -25), mao2=(17, -25), cot=-1)),
+        (1, dict(hip=(0, -20), inc=1.15, cab=.2, pes=[(-9, 0), (-5, 0)], mao=(25, -19), mao2=(18, -19), cot=-1)))),
     # um braço alcança, o outro puxa; o corpo sobe e cai de lado no meio do esforço
-    ('Rasteja', [dict(hip=(-9, -4.4-max(0, S(f))*1.8), inc=1.44-max(0, S(f))*.2, cab=.1+.2*S(f), pes=[(-31+5*math.cos(f), -1), (-30-4*math.cos(f), -.5)], mao=(21+8*math.cos(f), -1-max(0, -S(f))*4), mao2=(17-8*math.cos(f), -1-max(0, S(f))*3), cot=-1) for f in (i/6*TAU for i in range(6))]),
+    ('Rasteja', [dict(hip=(-9, -4.4-max(0, S(f))*1.8), inc=1.44-max(0, S(f))*.2, cab=.1+.2*S(f), pes=[(-31+5*math.cos(f), -1), (-30-4*math.cos(f), -.5)], mao=(21+8*math.cos(f), -1-max(0, -S(f))*4), mao2=(17-8*math.cos(f), -1-max(0, S(f))*3), cot=-1) for f in (i/12*TAU for i in range(12))]),
     # de quatro, sobre a água
-    ('Olha', [dict(hip=(-11, -11.5-i*.4), inc=1.2+i*.03, cab=1.2, pes=[(-24, 0), (-21, 0)], mao=(11, -1), mao2=(6, -1), cot=-1) for i in range(2)]),
+    ('Olha', [dict(hip=(-11, -11.7-.45*S(f)), inc=1.21+.02*S(f), cab=1.1+.15*S(f-.6), pes=[(-24, 0), (-21, 0)], mao=(11, -1), mao2=(6, -1), cot=-1, onda=f) for f in (i/8*TAU for i in range(8))]),
     # de joelhos, o rosto sobe atrás do cheiro
-    ('Cheira', [dict(hip=(-3, -14-i*.5), inc=.2-i*.14, cab=-.3-i*.25, pes=[(-15, 0), (-11, 0)], mao=(5+i, -14), mao2=(-5, -13)) for i in range(3)]),
-    ('Levanta', [dict(hip=(-3, -13), inc=.5, cab=.3, pes=[(-14, 0), (7, 0)], mao=(9, -15), mao2=(4, -10)),
-                 dict(hip=(-3, -17), inc=.62, cab=.3, pes=[(-11, 0), (7, 0)], mao=(9, -17), mao2=(2, -14)),
-                 dict(hip=(-2, -21), inc=.5, cab=.3, pes=[(-9, 0), (6, 0)], mao=(7, -20), mao2=(-1, -18))]),
+    ('Cheira', serie(8, (0, dict(hip=(-3, -13.6), inc=.26, cab=0, pes=[(-15, 0), (-11, 0)], mao=(5, -14), mao2=(-5, -13))),
+        (.45, dict(hip=(-3, -14.4), inc=.08, cab=-.5, pes=[(-15, 0), (-11, 0)], mao=(6, -14.5), mao2=(-5, -13))),
+        (1, dict(hip=(-3, -15), inc=-.09, cab=-.8, pes=[(-15, 0), (-11, 0)], mao=(7, -14), mao2=(-5, -13))))),
+    # apoia a mão no joelho, falha uma vez, e só então sobe
+    ('Levanta', serie(10, (0, dict(hip=(-3, -13), inc=.5, cab=.3, pes=[(-14, 0), (7, 0)], mao=(9, -15), mao2=(4, -10))),
+        (.3, dict(hip=(-3, -16), inc=.66, cab=.4, pes=[(-13, 0), (7, 0)], mao=(9, -16), mao2=(3, -13))),
+        (.45, dict(hip=(-3, -14.6), inc=.7, cab=.6, pes=[(-13, 0), (7, 0)], mao=(9, -15), mao2=(3, -12))),
+        (.75, dict(hip=(-3, -18.5), inc=.62, cab=.3, pes=[(-10, 0), (7, 0)], mao=(9, -18), mao2=(1, -16))),
+        (1, dict(hip=(-2, -21), inc=.5, cab=.3, pes=[(-9, 0), (6, 0)], mao=(7, -20), mao2=(-1, -18))))),
     # manca: tronco caído, braço segurando a barriga, uma perna que não dobra
     ('Manca', [dict(hip=(0, -23-abs(S(f))*.9+max(0, S(f))*1.4), inc=.36+.07*S(f), cab=.35, pes=[(math.cos(f+math.pi)*7-1, -max(0, -S(f+math.pi))*1.2), (math.cos(f)*9, -max(0, -S(f))*5, -.3*max(0, -S(f)))], mao=(6, -27), mao2=(3+3*S(f), -21)) for f in (i/8*TAU for i in range(8))]),
     # as duas mãos no cabo, a testa quase encostada

@@ -6,7 +6,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 
 - **A versão jogável atual é `jogo/index.html`.** Leia `docs/12-jogo-base.md`: mapa dos arquivos, decisões, como testar e próximos passos. Evolua essa base.
 - Controle (Xbox e PlayStation) em `jogo/js/controle.js`; mapa em `docs/12-jogo-base.md`.
-- Controles: J = combo, K = saques (iaidô), L ou Shift = teleporte, Q = defesa, S = descer, R = ult; mouse opcional. Detalhes em `docs/12-jogo-base.md`.
+- Controles: C = andar devagar, J = combo, K = saques (iaidô), L ou Shift = teleporte, Q = defesa, S = descer, R = ult; mouse opcional. Detalhes em `docs/12-jogo-base.md`.
 - **100% teclado e 100% controle** (pedido do usuário): toda ação e todo menu precisam funcionar nos dois, sem mouse. Menus em `jogo/js/menu.js`; Start ou Esc pausa. No online futuro não haverá pausa (`jogo.online`).
 - **Capítulo 2 pronto** (`cap2.js`, `penitentes.js`, `progresso.js`): estrada, capela e vigília. Leia "Capítulo 2 e mundo único" em `docs/12-jogo-base.md` antes de mexer em limites ou salvamento.
 - **Chefe do capítulo 2 pronto** (`cabriola.js`): Cabriola, chupa-cabra misturado com a Cabra Cabriola. Vem depois da terceira onda. Leia "Chefe do capítulo 2" em `docs/12-jogo-base.md`. Aguarda retorno. Chefe novo se registra em `CHEFOES`.
@@ -19,6 +19,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - **Caderno de ideias da história em `docs/13-historia.md`:** o usuário conta aos poucos. Anote lá na hora, com data, e separe o que é dele do que é proposta.
 - **Decisões de história:** o início lento é intencional, não acelerar. A amada é "a Menina Esquecida": ninguém lembra o nome dela, nunca dê um nome. O pano tem sangue, provavelmente dela: nunca confirmar. O pano era branco (revelado no capítulo 3). As pessoas sabem pouco e só dão pistas soltas (`docs/13-historia.md`).
 - **Visual novo do Pajau já está no jogo** (`docs/14-conceito-pajau.md`): magro e acabado, terno preto rasgado e sujo de terra, sem capa, pano dela na bainha. Aguarda retorno do usuário.
+- **Animação de corpo inteiro (2026-12-22):** corrida, andar, quatro golpes, guarda e abertura refeitos. Leia "Animação de corpo inteiro" em `docs/12-jogo-base.md`. O quadro da corrida segue a distância, nunca o relógio. Aguarda retorno.
 - **Direção (usuário, 2026-12-18):** menos referência regional, mais cinematográfico. Cada fase tem um céu próprio (`ceus.js`); vermelho-sangue é do capítulo final.
 - **Feito em 2026-12-18, aguarda retorno:** estágios do R, espadas negras e finalizações (`fome.js`, `docs/04-ult.md`); guardar a espada, aura e revide contra ataque de longe (`guardar.js`, `cratera.js`, `revide.js`, `docs/12`).
 - **Abertura ao pôr do sol** (cena do usuário, `abertura.js` + `poente.js`): lenta, melódica, o jogador arrasta o Pajau. Não encurtar. Pular pede dois toques. O céu dourado é só dela; vermelho-sangue continua reservado.
