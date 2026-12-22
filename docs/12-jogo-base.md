@@ -257,6 +257,18 @@ Retorno do usuário: jogando, o Pajau parecia só vibrar. Causa: na corrida a m�
 
 Verificado no Chrome sem tela: abertura e um minuto de comandos aleatórios em cada capítulo, sem erro de JS. **Não verificado:** controle físico e a sensação nas mãos de uma pessoa.
 
+## Corpos da espada (2026-12-22, issue #29)
+
+Saques, corte no ar, contra-corte, revide, corte final, R e teleporte deixaram de reaproveitar `Attack1`, `Attack2` e `Run`. **Aguarda retorno do usuário.**
+
+- **194 quadros novos em 19 animações.** Poses em `ferramentas/poses_espada.py`; escolha do quadro e lâmina na mão em `jogo/js/corpo-espada.js`. Os dois precisam concordar no número de quadros de cada trecho.
+- **Saques (`Saque1` a `Saque4`, 14 quadros):** puxa, corta, segura, volta à bainha e assenta. De lado = base rente ao chão; subindo = ponta do pé e joelho alto; de volta = senta na perna de trás; cruz = cresce e desaba num joelho.
+- **R:** `UltCarga`, `UltSaca`, `UltTravessa`, `UltPassa` (três corpos de 4 quadros; ida e volta espelhadas), `UltGuarda` e `UltSombra` (a sombra gigante, só silhueta).
+- **Teleporte:** `TeleSai` se desfaz no rastro; a chegada freia (`TeleChega`), recua de frente para o inimigo (`TeleRecua`) ou abre no ar (`TeleAcima`). Correr ou atacar interrompe a chegada.
+- **Mão no cabo:** `laminaNaBoca`, `tiraDaBainha` e `poeNaBainha` movem a lâmina. O braço só alcança `PUXA` (16 px) fora da bainha; dali em diante ela gira. No sprite, `empunha=True` põe a mão no cabo da espada guardada; `braco=False` só vale quando o jogo também desenha a lâmina.
+- Dano, alcance, tempos e janelas não mudaram. No corte final e no revide, ele não pisca mais enquanto está imune.
+- `Attack1` e `Attack2` do Pajau ainda servem à defesa e à cena de pegar a espada.
+
 ## Guardar a espada, aura e revide (2026-12-18)
 
 - **Guarda seca (`guardar.js`, `GUA.seca`):** combo terminado e jogador parado, Pajau gira a lâmina e encaixa em 0,56 s. Qualquer ação interrompe.
