@@ -14,13 +14,24 @@ Pedido do usuário: tirar a bola branca de trás, pôr chama roxa com raios, e c
 |---|---|---|---|
 | 1 | labareda baixa | nenhum: corte rápido | 3 |
 | 2 Asas Negras | duas colunas espelhadas | 6 espadas negras | cerca de 23 |
-| 3 Tempestade | muralha de ponta a ponta | 5 pares de raios, de fora para dentro, e um no meio | cerca de 37 |
+| 3 Tempestade | muralha de ponta a ponta | correntes prendem; 5 pares de raios, de fora para dentro, e um no meio | cerca de 37 |
 | 4 A Espada Tem Fome | magenta de miolo preto | 16 espadas e a sombra gigante do próprio Pajau, que corta a tela | mata tudo que não é chefe |
 
 - O fogo é ruído esticado na vertical (`passoFogo`), com contorno espelhado (`PERFIL`). No clique da bainha ele é cortado ao meio, como a lua era.
 - A sombra usa o corpo do próprio sprite (`corpoNoFogo`). Sem chifre, marca ou símbolo.
 - No chefe: 2 = cerco; 3 = cerco e tempestade; 4 = cerco e sombra. A mudança de fase do chefe espera o R acabar (`viraNaHora`).
 - Passadas: 2, 4, 6 e 6. O 4 dura cerca de 5,5 s e custa 7 ms por quadro no Chrome de teste.
+
+## Correntes na Tempestade e espadas menores (2026-12-22, issue #9)
+
+Pedido do usuário: as espadas que giram podem ser menores, e uma das fases do R ganha correntes. **Aguarda retorno do usuário.**
+
+- **Por que na barra 3:** era a única das três fortes que não prendia ninguém. A corrente conduz o raio, então o golpe ganha causa. Código em `jogo/js/correntes.js`, números em `ELO`. (`corrente.js` é outra coisa: a cadeia do Instante.)
+- **Sequência:** saem do chão dos dois lados de cada inimigo, laçam em 0,24 s e ficam frouxas. Cada par de raios corre pelos elos e come um pouco da folga. O alvo é erguido 13 px e elas o seguram, retas e tremendo. No clique da bainha todas se partem, caem com peso e somem em cerca de 1,2 s.
+- **Só desenho:** dano, alcance, carga e tempos são os mesmos.
+- **Leitura:** a corrente passa atrás do inimigo; só o laço fica na frente. Entre vizinhos elas descem quase retas, para nunca se cruzarem. No máximo 5 inimigos presos; com um ou dois, são 4 correntes em cada. Sem inimigo, duas se prendem uma na outra.
+- **No chefe:** vêm depois do cerco e prendem os mesmos pontos dos fios (`membros`).
+- **Espadas:** asas de 50 para 32 px (as de dentro, de 32 para 22) em `ASAS`; cerco do chefe de 46 para 32 px em `CERCO.lamina`. A espessura acompanha. As da execução (`JUIZO`) usam o mesmo desenho, mas continuam do tamanho de antes.
 
 ## Um corte só (em `jogo/`, 2026-12-18)
 
