@@ -89,5 +89,6 @@ As versões antigas, só para referência, estão em [prototipos/](prototipos/).
 
 A licença do código ainda vai ser definida. Artes e sons de terceiros mantêm as licenças próprias, que a do código não cobre.
 
+- Créditos: [CREDITOS.md](CREDITOS.md). Origem e licença de cada arquivo, com pendências: [docs/16](docs/16-licencas.md).
 - Parte da música: *Pale Breath*, de Elie Automata. Detalhes em [assets/audio](assets/audio/README.md).
 - Pacotes de personagem e inimigo: origem em [docs/09](docs/09-personagem-inimigo-assets.md).
