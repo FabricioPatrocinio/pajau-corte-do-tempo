@@ -11,13 +11,13 @@ function montaTempestade(){const c=som.ctx,t=tempo;t.bus=c.createGain();t.filtro
   const sr=c.sampleRate,n=sr*5.5|0,b=c.createBuffer(2,n,sr),serras=[[.46,.8],[.98,.6],[1.75,.55],[2.8,.42]];
   for(let k=0;k<2;k++){const d=b.getChannelData(k);let y=0;for(let i=0;i<n;i++){const s=i/sr,ab=.3*Math.exp(-s*2.6);let e=.14*Math.exp(-s*.8);for(const[q,v]of serras){const u=s-q*(k?1.05:.96);if(u>0&&u<.9)e+=v*Math.exp(-u*9)*Math.min(1,u*60);}y+=(Math.random()*2-1-y)*(ab+.018);d[i]=y*e*Math.min(1,(n-i)/sr)/Math.sqrt(ab+.018);}}
   t.eco=c.createConvolver();t.eco.buffer=b;t.eco.connect(t.bus);
-  t.chuva=c.createGain();t.chuva.gain.value=0;t.chuva.connect(t.filtro);
+  t.chuva=c.createGain();t.chuva.gain.value=0;t.chuva.connect(canal('ambiente',t.filtro));
   for(const[tipo,f,Q,v,vel]of[['lowpass',520,.3,CHUVA.leito,.7],['bandpass',1900,.4,CHUVA.corpo,1],['highpass',6200,.3,CHUVA.fio,1.3]]){const s=c.createBufferSource(),q=c.createBiquadFilter(),g1=c.createGain();s.buffer=som.ruido;s.loop=true;s.playbackRate.value=vel;q.type=tipo;q.frequency.value=f;q.Q.value=Q;g1.gain.value=v;s.connect(q);q.connect(g1);g1.connect(t.chuva);s.start(0,Math.random()*1.5);}}
 function lado(p){const q=som.ctx.createStereoPanner();q.pan.value=clamp(p,-1,1);return q;}
 
 // f: 1 = em cima dele, .2 = no horizonte. p: lado em que o raio caiu (-1 a 1). at: daqui a quantos segundos.
 sfx.trovao=(f=1,p=0,at=0)=>{const c=som.ctx;if(!c||!som.ligado||!tempo.bus)return;const t=c.currentTime+at,seco=c.createGain(),manda=c.createGain(),pan=lado(p*.75);
-  seco.gain.value=TROVAO.volume*f;manda.gain.value=TROVAO.eco*(.35+f*.65);pan.connect(seco);seco.connect(tempo.bus);pan.connect(manda);manda.connect(tempo.eco);
+  seco.gain.value=TROVAO.volume*f;manda.gain.value=TROVAO.eco*(.35+f*.65);pan.connect(seco);seco.connect(canal('ambiente',tempo.bus));pan.connect(manda);manda.connect(canal('ambiente',tempo.eco));
   const ruido=(quando,dur,vel)=>{const s=c.createBufferSource();s.buffer=som.ruido;s.loop=true;s.playbackRate.value=vel;s.start(quando,Math.random()*1.5);s.stop(quando+dur);return s;};
   // estalo: rajada de estouros secos e irregulares, o ar rasgando
   if(f>TROVAO.estalo)for(let i=0,u=0;i<7;i++){const s=ruido(t+u,.3,1.2),q=c.createBiquadFilter(),n=c.createGain(),v=(i?rand(.25,.7):1)*(f-.35);q.type='bandpass';q.frequency.value=rand(900,3400);q.Q.value=.5;n.gain.setValueAtTime(.0001,t+u);n.gain.exponentialRampToValueAtTime(v,t+u+.003);n.gain.exponentialRampToValueAtTime(.0001,t+u+rand(.06,.22));s.connect(q);q.connect(n);n.connect(pan);u+=rand(.02,.11);}

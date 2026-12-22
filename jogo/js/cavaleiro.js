@@ -56,7 +56,7 @@ function racheiSino(e){e.rachou=true;const[x,y]=pontaS(e,'s');sfx.dobre(1.2);sfx
 const cabe=(e,ad)=>chefe.fase===1?(ad<112?[['ceifa',4],['racha',3.2],['ombro',ad<58?1:0]]:[['gancho',4],['racha',ad<128?1.5:0]]):ad<112?[['ceifa',4],['racha',2.2],['ombro',ad<58?.8:0],['dobre',1.3]]:ad<165?[['gancho',2.4],['investe',1.6],['dobre',2]]:[['investe',4],['dobre',2.6]];
 function escolheS(e,ad){const l=cabe(e,ad).map(([n,p])=>[n,n===chefe.ultimo?p*.25:p]);let s=rand(l.reduce((a,[,p])=>a+p,0));for(const[n,p]of l)if(p&&(s-=p)<=0)return n;return'ceifa';}
 function ataca(e,g){meta(e,g);e.vx=0;cav.puxou=false;if(chefe.fase===2&&g!=='sobe'&&g!=='ceifa2')e.T.aviso*=.88;sfx.placas(.3);if(g==='dobre')sfx.aviso();if(g==='racha')sfx.rangeFerro();}
-function bateNoChao(x,f=1){sfx.abalo(.5+f*.4);sfx.placas(.7*f);vibra([0,.9*f,.8*f,.3],[.3,.35*f,.2,.2]);fx.treme=Math.max(fx.treme,5+f*7);fx.para=Math.max(fx.para,.05+f*.05);const y=chao(x);fx.ondas.push({x,y,r:70,l:.42,L:.42,c:'#e4d6a6',ach:.2});sopraCapim(x,200,5);for(let i=0;i<34;i++){const a=-rand(.1,3.04),v=rand(60,320)*f;solta(x+rand(-6,6),y-2,Math.cos(a)*v,Math.sin(a)*v*.85,rand(.3,.9),i%4?ASFALTO:FAGULHA,{g:480,s:i%3?2:1,risco:i%4?0:1});}}
+function golpeNoChao(x,f=1){sfx.abalo(.5+f*.4);sfx.placas(.7*f);vibra([0,.9*f,.8*f,.3],[.3,.35*f,.2,.2]);fx.treme=Math.max(fx.treme,5+f*7);fx.para=Math.max(fx.para,.05+f*.05);const y=chao(x);fx.ondas.push({x,y,r:70,l:.42,L:.42,c:'#e4d6a6',ach:.2});sopraCapim(x,200,5);for(let i=0;i<34;i++){const a=-rand(.1,3.04),v=rand(60,320)*f;solta(x+rand(-6,6),y-2,Math.cos(a)*v,Math.sin(a)*v*.85,rand(.3,.9),i%4?ASFALTO:FAGULHA,{g:480,s:i%3?2:1,risco:i%4?0:1});}}
 // às vezes ele recua de frente para abrir distância: é o que traz a estocada e a investida para a luta
 function abreEspaco(e,esp){muda(e,'livre');e.ciclo=0;e.vx=0;e.esp=esp;const d=(pj.x-e.x)*e.f,atras=e.f>0?e.x-ARENA.a:ARENA.b-e.x;if(d>0&&d<120&&atras>170&&pj.hp>0&&Math.random()<(chefe.fase===2?.5:.38))muda(e,'recua');}
 const ondaS=(x,d,ate=SI.onda)=>cav.ondas.push({x:x+d*18,d,r:0,ate});
@@ -75,8 +75,8 @@ function passoSineiro(e,dt){if(e.est==='morto'){return;}if(hist.chefe!=='luta'){
     if(frente<(e.t<.3?56:96)||Math.abs(e.x-e.de)>SI.correAte||e.x<ARENA.a+40||e.x>ARENA.b-40)ataca(e,'sobe');}
   else if(e.est==='ataca'){const w=FERE_S[e.g];
     if(w&&!e.bateu&&e.t>=w[0]&&e.t<=w[1]&&frente>-14&&frente<w[2]&&pj.z<w[3]){const r=fereHeroi(e.f,e);if(hist.chefe!=='luta'||e.est!=='ataca')return;e.bateu=r;if(r&&e.g==='gancho'&&pj.est==='dor'){pj.vx=-e.f*300;pj.vz=60;sfx.placas(.6);}}
-    if(e.g==='racha'&&!e.nb&&e.t>.16){e.nb=1;const x=e.x+e.f*76;bateNoChao(x,1);if(F2){ondaS(x,e.f);sfx.trovao(.3);}}
-    if(e.g==='dobre'){const n=Math.floor((e.t-.1)/SI.bate)+1;if(e.t>.1&&n>e.nb&&n<=3){e.nb=n;const x=e.x+e.f*15;bateNoChao(x,.7);sfx.dobre(.8+n*.1);for(const d of[-1,1])ondaS(x,d);const[sx,sy]=pontaS(e,'s');fx.ondas.push({x:sx,y:sy,r:90,l:.6,L:.6,c:'#ff9a45',ach:.8});}}
+    if(e.g==='racha'&&!e.nb&&e.t>.16){e.nb=1;const x=e.x+e.f*76;golpeNoChao(x,1);if(F2){ondaS(x,e.f);sfx.trovao(.3);}}
+    if(e.g==='dobre'){const n=Math.floor((e.t-.1)/SI.bate)+1;if(e.t>.1&&n>e.nb&&n<=3){e.nb=n;const x=e.x+e.f*15;golpeNoChao(x,.7);sfx.dobre(.8+n*.1);for(const d of[-1,1])ondaS(x,d);const[sx,sy]=pontaS(e,'s');fx.ondas.push({x:sx,y:sy,r:90,l:.6,L:.6,c:'#ff9a45',ach:.8});}}
     if(e.t>=e.T.ativo){if(e.g==='ceifa'&&F2)ataca(e,'ceifa2');else muda(e,'rec');}}
   else if(e.est==='rec'){if(e.t>=e.T.rec){if(e.g==='racha'){muda(e,'crava');sfx.rangeFerro();}else abreEspaco(e,F2?rand(.25,.6):rand(.45,.95));}}
   else if(e.est==='recua'){const k=e.t/SI.recua;e.vx=-e.f*190*(1-k*.6);const c0=e.ciclo;e.ciclo=((e.ciclo+e.vx*e.f*dt/SINE_Q.passada.Anda)%1+1)%1;if((c0<.5)!==(e.ciclo<.5)){sfx.placas(.3);sfx.abalo(.1);poeira(e.x,chao(e.x),4,-e.f);}if(k>=1||e.x<ARENA.a+30||e.x>ARENA.b-30){e.vx=0;ataca(e,F2?(Math.random()<.7?'investe':'dobre'):'gancho');}}

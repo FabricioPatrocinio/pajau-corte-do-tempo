@@ -44,14 +44,14 @@ addEventListener('resize',ajusta);ajusta();
 const teclas=Object.create(null),rato={x:W*.7,y:H*.6,usa:false},fila={pulo:0,golpe:0,lamina:0,esquiva:0,defesa:0,desce:0};   // fila = buffer em segundos
 const aoApertar=[],aoSoltar=[];let modoTeste=false;
 const BUF=.16;
-// quem joga só no teclado bate com J, saca com K e some com L; a mira acha o inimigo sozinha até o mouse se mexer
-const ATALHO={KeyJ:'Mouse0',KeyK:'Mouse2',KeyL:'ShiftLeft'};
+// quem joga só no teclado bate com J, saca com K e some com L; a mira acha o inimigo sozinha até o mouse se mexer.
+// `traduz` (opcoes.js) troca a tecla física pelo código que o jogo lê; é a única camada que conhece o remapeamento.
 // porta única de entrada: menu aberto fica com a tecla; pausa vem antes de tudo. Devolve true quando a tecla é do jogo
 function aperta(c,crua=c){if(menu.tela){teclaDoMenu(crua);return false;}if(c==='Escape'||c==='KeyP'){abrePausa();return false;}aoApertar.forEach(f=>f(c));
   if(['Space','KeyW','ArrowUp'].includes(c)&&!(pad.ativo&&c==='KeyW'))fila.pulo=BUF;else if(c==='ShiftLeft'||c==='ShiftRight')fila.esquiva=BUF;else if(c==='KeyS'||c==='ArrowDown')fila.desce=BUF;else if(c==='Mouse0')fila.golpe=.24;else if(c==='Mouse2')fila.lamina=BUF;return true;}
-addEventListener('keydown',e=>{if(['Space','ArrowUp','ArrowLeft','ArrowRight','ArrowDown','Backspace'].includes(e.code))e.preventDefault();
-  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const c=ATALHO[e.code]||e.code;if(c!==e.code)rato.usa=false;if(aperta(c,e.code))teclas[c]=true;});
-addEventListener('keyup',e=>{const c=ATALHO[e.code]||e.code;teclas[c]=false;aoSoltar.forEach(f=>f(c));});
+addEventListener('keydown',e=>{if(capturaTecla(e))return;if(['Space','ArrowUp','ArrowLeft','ArrowRight','ArrowDown','Backspace'].includes(e.code))e.preventDefault();
+  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const c=traduz(e.code);if(c&&c!==e.code){e.preventDefault();if(c.startsWith('Mouse')||c==='ShiftLeft')rato.usa=false;}if(!c&&!menu.tela)return;if(aperta(c,teclaNoMenu(e.code,c)))teclas[c]=true;});
+addEventListener('keyup',e=>{const c=traduz(e.code);if(!c)return;teclas[c]=false;aoSoltar.forEach(f=>f(c));});
 addEventListener('blur',()=>{for(const k in teclas)teclas[k]=false;aoSoltar.forEach(f=>f('KeyR'));});
 function aponta(e){const r=tela.getBoundingClientRect();rato.x=(e.clientX-r.left)*W/r.width;rato.y=(e.clientY-r.top)*H/r.height;}
 addEventListener('pointermove',e=>{aponta(e);if(Math.hypot(e.movementX,e.movementY)>2)rato.usa=true;});
@@ -66,7 +66,7 @@ function larg(t,e=1){return t.length*4*e-e;}
 function texto(q,t,x,y,c,e=1,alinha=0){t=t.toUpperCase();x=Math.round(x-larg(t,e)*alinha);y=Math.round(y);q.fillStyle=c;
   for(const ch of t){const a=ACENTO[ch],gl=GLIFOS[a?a[0]:ch];if(gl)for(let i=0;i<15;i++)if(gl[i]==='1')q.fillRect(x+(i%3)*e,y+(i/3|0)*e,e,e);
     if(a){const m=a[1];if(m==='´')q.fillRect(x+e,y-2*e,e,e);else if(m===',')q.fillRect(x+e,y+5*e,e,e);else{q.fillRect(x,y-2*e,e*2,e);}}x+=4*e;}}
-function textoS(q,t,x,y,c,e=1,al=0){texto(q,t,x+1,y+1,'#05030a',e,al);texto(q,t,x,y,c,e,al);}
+function textoS(q,t,x,y,c,e=1,al=0){if(opc.contraste){textoForte(q,t,x,y,c,e,al);return;}texto(q,t,x+1,y+1,'#05030a',e,al);texto(q,t,x,y,c,e,al);}
 
 const imgs={};let prontos=0,totalImg=0;
 for(const n of['pajau','pajau-sem','cangaceiro','lobo']){totalImg++;const i=new Image();i.onload=()=>prontos++;i.onerror=()=>console.error('sprite não carregou:',n);i.src='../assets/gerados/'+n+'.png';imgs[n]=i;}

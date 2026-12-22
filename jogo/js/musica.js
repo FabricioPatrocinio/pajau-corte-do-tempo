@@ -9,7 +9,7 @@ const PERTO={entra:260,sai:430,fareja:620,novo:15};       // distâncias em px; 
 const hz=m=>440*Math.pow(2,(m-69)/12);
 function montaMusica(){const c=som.ctx;mus.bus=c.createGain();mus.bus.gain.value=som.musicaOn?.8:0;mus.filtro=c.createBiquadFilter();mus.filtro.type='lowpass';mus.filtro.frequency.value=9000;
   const eco=c.createConvolver(),n=c.sampleRate*3|0,b=c.createBuffer(2,n,c.sampleRate);for(let k=0;k<2;k++){const d=b.getChannelData(k);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2);}eco.buffer=b;
-  const molhado=c.createGain();molhado.gain.value=.5;mus.bus.connect(mus.filtro);mus.filtro.connect(som.mestre);mus.filtro.connect(eco);eco.connect(molhado);molhado.connect(som.mestre);mus.t=c.currentTime+.1;mus.passo=0;}
+  const molhado=c.createGain();molhado.gain.value=.5;mus.bus.connect(mus.filtro);mus.filtro.connect(canal('musica',som.mestre));mus.filtro.connect(eco);eco.connect(molhado);molhado.connect(canal('musica',som.mestre));mus.t=c.currentTime+.1;mus.passo=0;}
 function voz(tipo,f,t,dur,vol,{at=.02,corte=2400,vib=0,fim=.3,det=0}={}){const c=som.ctx,o=c.createOscillator(),n=c.createGain(),q=c.createBiquadFilter();o.type=tipo;o.frequency.value=f;o.detune.value=det;q.type='lowpass';q.frequency.value=corte;
   n.gain.setValueAtTime(0,t);n.gain.linearRampToValueAtTime(vol,t+at);n.gain.setTargetAtTime(0,t+dur,fim);if(vib){const l=c.createOscillator(),g1=c.createGain();l.frequency.value=5.2;g1.gain.setValueAtTime(0,t);g1.gain.linearRampToValueAtTime(vib,t+dur*.6);l.connect(g1);g1.connect(o.detune);l.start(t);l.stop(t+dur+fim*5);}
   o.connect(q);q.connect(n);n.connect(mus.bus);o.start(t);o.stop(t+dur+fim*5);}
@@ -37,7 +37,7 @@ function chegou(){mus.tenso=PERTO.novo;if(mus.bus&&som.musicaOn){metal(30,som.ct
 function venceu(){mus.calma=8.5;mus.tenso=0;sfx.parar();if(!mus.bus||!som.musicaOn)return;const t=som.ctx.currentTime+.35;[[38,0],[50,0],[57,.06],[62,.12],[66,.2],[74,.5],[78,.9],[81,1.35]].forEach(([m,a],i)=>i<2?cello(m,t,3.6,.08):piano(m,t+a,.15));coro(62,t+.2,4.4,.034);coro(69,t+.5,4.2,.028);}
 const MAR=.31;                                                                   // segundos por colcheia na luta
 function passoMusica(dt){if(!som.iniciado)return;const c=som.ctx;passoClimaMusical(dt);passoColosso(dt);const cena=cenaMusical();
-  const base={titulo:.16,cova:.015,anda:.15,alto:.05,luta:.015,tensao:.03,alivio:.07,brejo:0,vazio:0,lamento:0,chefe:0,canto:0,queda:0,ult:.02,morte:.02,fim:0}[cena]*(c&&c.currentTime<mus.ate?.22:1);mus.vol=lerp(mus.vol,hist.espada?base:Math.min(base,.04),1-Math.pow(.35,dt));som.musica.volume=clamp(mus.vol,0,1);
+  const base={titulo:.16,cova:.015,anda:.15,alto:.05,luta:.015,tensao:.03,alivio:.07,brejo:0,vazio:0,lamento:0,chefe:0,canto:0,queda:0,ult:.02,morte:.02,fim:0}[cena]*(c&&c.currentTime<mus.ate?.22:1);mus.vol=lerp(mus.vol,hist.espada?base:Math.min(base,.04),1-Math.pow(.35,dt));som.musica.volume=clamp(mus.vol*opc.musica/100,0,1);
   if(!c||!mus.bus||!som.musicaOn)return;const agora=c.currentTime;mus.filtro.frequency.setTargetAtTime(cena==='ult'?240:cena==='morte'?500:9000,agora,.12);
   if(cena!==mus.cena){if(cena==='fim'&&hist.cena==='fim')tocaTema(TEMA.length,agora+1.2,.95,.2,true);if(cena==='luta'||mus.cena==='luta'||cena==='chefe')mus.passo=0;mus.cena=cena;mus.t=agora+.08;}
   if(mus.t<agora-.5)mus.t=agora+.08;

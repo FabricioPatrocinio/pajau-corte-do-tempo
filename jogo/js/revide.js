@@ -34,4 +34,4 @@ function passoRevide(dt){if(!rev.fase)return 1;rev.t+=dt;const e=rev.e;pj.est='r
 function desenhaRevide(cx){for(const e of inimigos)if(e.medo>0&&vivo(e)&&e.x>cx&&e.x<cx+W){const y=meioY(e)-e.T.alt-16-(e.voo||0);R(g,e.x-cx,y+Math.sin(amb.t*30+e.x0),2,6,'#e8f6ff');R(g,e.x-cx,y+8,2,2,'#e8f6ff');}
   const e=rev.e;if(!e||rev.fase==='solta')return;const x=e.x-cx,y=meioY(e),k=smooth(rev.t/.2),a=peY();luz(pj.x-cx,a-34,44,'#b45aff',.8*k);
   for(let i=0;i<chao(e.x)-a;i+=3)R(g,x,a+i,1,2,(i/3-(amb.t*40|0))%6?'#8a3cff':'#ffffff');
-  if(rev.fase==='paira'){const r=clamp(1-rev.t/REV.paira,0,1)*26;R(g,x-r,y-e.T.alt-12,r*2,1,'#d9a0ff');textoS(g,pad.ativo?botao(2)+' / '+botao(3):'J OU CLIQUE',clamp(x,60,W-60),y+e.T.alt+14,'#ffffff',1,.5);}}
+  if(rev.fase==='paira'){const r=clamp(1-rev.t/REV.paira,0,1)*26;R(g,x-r,y-e.T.alt-12,r*2,1,'#d9a0ff');textoS(g,pad.ativo?botao(2)+' / '+botao(3):comTeclas('J OU CLIQUE'),clamp(x,60,W-60),y+e.T.alt+14,'#ffffff',opc.interface?2:1,.5);}}

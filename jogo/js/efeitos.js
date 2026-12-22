@@ -4,7 +4,7 @@ const fx={lento:0,para:0,treme:0,dir:0,p:[],arcos:[],marcas:[],ecos:[],ondas:[],
 const TOM={pajau:['#ffffff','#cfe2ff','#7f9fe0','#3c3f8f'],sombra:['#f3dcff','#b98af0','#6a3fa6','#2c1850']};
 // corte da espada negra: fio branco na frente, corpo preto atrás
 const CORTE=['#ffffff','#b3a4ff','#33256e','#08060f'];
-function solta(x,y,vx,vy,vida,cores,o={}){if(fx.p.length<700)fx.p.push({x,y,vx,vy,l:vida,L:vida,c:cores,g:o.g||0,a:o.a??.98,s:o.s||1,risco:o.risco||0,onda:o.onda||0,f:rand(TAU)});}
+function solta(x,y,vx,vy,vida,cores,o={}){if(fx.p.length<700&&cabeParticula())fx.p.push({x,y,vx,vy,l:vida,L:vida,c:cores,g:o.g||0,a:o.a??.98,s:o.s||1,risco:o.risco||0,onda:o.onda||0,f:rand(TAU)});}
 function impacto(x,y,ang,forca=1,cores=TOM.pajau){
   for(let i=0;i<9+forca*7;i++){const a=ang+rand(-.55,.55)+(Math.random()<.22?Math.PI:0),v=rand(60,300)*(.7+forca*.3);solta(x,y,Math.cos(a)*v,Math.sin(a)*v-20,rand(.12,.34),cores,{g:260,a:.94,risco:1});}
   for(let i=0;i<2+forca*3;i++)solta(x+rand(-6,6),y+rand(-8,8),Math.cos(ang)*rand(20,120)+rand(-30,30),rand(-80,20),rand(.35,.8),['#4b3d72','#231b36','#0b0912'],{g:-18,a:.95,s:rand()<.5?3:2,onda:8});   // tinta de sombra
