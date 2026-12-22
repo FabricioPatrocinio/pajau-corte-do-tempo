@@ -19,6 +19,7 @@ const misto=(a,b,t)=>{t=clamp(t,0,1);const f=s=>Math.round(lerp(a>>s&255,b>>s&25
 const escurece=(c,k)=>(255<<24|((c>>16&255)*k&255)<<16|((c>>8&255)*k&255)<<8|(c&255)*k&255)>>>0;
 
 // Cinzas, terras e folhas em tons do céu coberto: frios em cima, quase pretos embaixo.
+const apaga=(r,cinza=.42,k=.9)=>r.map(c=>{const a=c&255,b=c>>8&255,d=c>>16&255,l=a*.36+b*.5+d*.14,f=v=>Math.round(lerp(v,l,cinza)*k);return(255<<24|f(d)<<16|f(b)<<8|f(a))>>>0;});
 const TINTA={
   casca:rampa('#0c0812','#150e1b','#201724','#2e2231','#403142','#574558','#756174','#9c879b'),
   galho:rampa('#0c0812','#17101d','#241a28','#352838','#4a3a4c','#665468','#8a768a'),
@@ -30,27 +31,30 @@ const TINTA={
   lenho:rampa('#0e090f','#1a1118','#291c24','#3b2a33','#523c45','#6e545c','#93767b'),
   folha:rampa('#0a0911','#12121b','#1c1e27','#2a2e36','#3d4346','#555c5b','#737973','#979a93'),
   seca:rampa('#130d12','#20161b','#322328','#483436','#634b47','#80665a','#a08670'),
-  palha:rampa('#140d14','#231920','#38292d','#51403c','#6d5748','#8a7257','#aa9069')};
+  palha:rampa('#140d14','#231920','#38292d','#51403c','#6d5748','#8a7257','#aa9069'),
+  cinza:rampa('#17151a','#252329','#35333a','#4a474e','#625e65','#7d787e','#9a959a')};
+for(const k in TINTA)if(k!=='cinza')TINTA[k]=apaga(TINTA[k],k==='barro'||k==='telha'?.34:.45,k==='casca'||k==='galho'?.95:.86);
 
 // ---------- relevo: altura vira luz ----------
 // f(x,y,o) preenche o.z (altura em px), o.r (rampa) e o.s (luz somada); devolve false onde é vazio.
 // A luz é a da lua atrás da fumaça: fraca, do alto e um pouco da direita. Nada de contraluz duro.
+const ruidoCinza=ruido(4471);
 const LUZ={x:.42,y:-.78};
-function relevo(T,x0,y0,w,h,f,{base=.4,forca=.34,oclusao=.07,grao=.5}={}){x0=Math.floor(x0);y0=Math.floor(y0);w=Math.ceil(w);h=Math.ceil(h);const L=w+2,Z=new Float32Array(L*(h+2)).fill(-99),S=new Float32Array(L*(h+2)),M=[],o={z:0,r:null,s:0};
+function relevo(T,x0,y0,w,h,f,{base=.4,forca=.34,oclusao=.07,grao=.5,cinza=0}={}){x0=Math.floor(x0);y0=Math.floor(y0);w=Math.ceil(w);h=Math.ceil(h);const L=w+2,Z=new Float32Array(L*(h+2)).fill(-99),S=new Float32Array(L*(h+2)),M=[],o={z:0,r:null,s:0};
   for(let j=0;j<h+2;j++)for(let i=0;i<L;i++){o.z=0;o.s=0;o.r=null;const k=j*L+i;if(f(x0+i-1,y0+j-1,o)===false)continue;Z[k]=o.z;S[k]=o.s;M[k]=o.r;}
   for(let j=1;j<=h;j++)for(let i=1;i<=w;i++){const k=j*L+i,z=Z[k];if(z<-90||!M[k])continue;const q=d=>Z[k+d]<-90?z-1.6:Z[k+d];
     const dx=clamp((q(1)-q(-1))*.5,-2.2,2.2),dy=clamp((q(L)-q(-L))*.5,-2.2,2.2),m=(q(1)+q(-1)+q(L)+q(-L))/4;
-    const v=base+(-dx*LUZ.x-dy*LUZ.y)*forca+clamp(z-m,-2,1.2)*oclusao+S[k];poe(T,x0+i-1,y0+j-1,tomDe(M[k],v,x0+i,y0+j,grao));}}
+    const v=base+(-dx*LUZ.x-dy*LUZ.y)*forca+clamp(z-m,-2,1.2)*oclusao+S[k];const po=cinza&&dy>.45&&M[k]!==TINTA.cinza&&ruidoCinza((x0+i)/9,(y0+j)/6)<cinza*Math.min(1,dy);poe(T,x0+i-1,y0+j-1,tomDe(po?TINTA.cinza:M[k],po?v*.92:v,x0+i,y0+j,grao));}}
 // tubos: tronco, raiz e galho. Cada caminho é [[x,y,raio],...]; onde dois se cruzam ganha o mais alto, então a junção é macia.
 function dobra(p,passo=6){const s=[];for(let i=0;i<p.length-1;i++){const a=p[Math.max(0,i-1)],b=p[i],c=p[i+1],d=p[Math.min(p.length-1,i+2)],n=Math.max(1,Math.round(Math.hypot(c[0]-b[0],c[1]-b[1])/passo));
     for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t,m=e=>.5*(2*b[e]+(c[e]-a[e])*t+(2*a[e]-5*b[e]+4*c[e]-d[e])*t2+(3*b[e]-a[e]-3*c[e]+d[e])*t3);s.push([m(0),m(1),Math.max(.6,lerp(b[2],c[2],t))]);}}s.push(p[p.length-1]);return s;}
-function tubos(T,lista,{r=TINTA.casca,n,casca=1,base=.36,forca=.3,luz=null,corta=null}={}){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const cs=lista.map(p=>dobra(p));for(const c of cs)for(const[x,y,e]of c){x0=Math.min(x0,x-e-2);y0=Math.min(y0,y-e-2);x1=Math.max(x1,x+e+2);y1=Math.max(y1,y+e+2);}
+function tubos(T,lista,{r=TINTA.casca,n,casca=1,base=.36,forca=.3,luz=null,corta=null,cinza=0}={}){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const cs=lista.map(p=>dobra(p));for(const c of cs)for(const[x,y,e]of c){x0=Math.min(x0,x-e-2);y0=Math.min(y0,y-e-2);x1=Math.max(x1,x+e+2);y1=Math.max(y1,y+e+2);}
   x0=Math.floor(x0);y0=Math.floor(y0);const w=Math.ceil(x1)-x0,h=Math.ceil(y1)-y0,Z=new Float32Array(w*h).fill(-99),A=new Float32Array(w*h),B=new Float32Array(w*h),E=new Float32Array(w*h);
   cs.forEach((c,id)=>{let ao=id*97;for(let i=0;i<c.length-1;i++){const[ax,ay,ar]=c[i],[bx,by,br]=c[i+1],ux=bx-ax,uy=by-ay,c2=ux*ux+uy*uy||1,cl=Math.sqrt(c2),m=Math.max(ar,br)+1;
       for(let y=Math.max(y0,Math.floor(Math.min(ay,by)-m));y<=Math.max(ay,by)+m&&y<y0+h;y++)for(let x=Math.max(x0,Math.floor(Math.min(ax,bx)-m));x<=Math.max(ax,bx)+m&&x<x0+w;x++){const t=clamp(((x-ax)*ux+(y-ay)*uy)/c2,0,1),px=x-ax-ux*t,py=y-ay-uy*t,d=Math.hypot(px,py),e=lerp(ar,br,t);if(d>e)continue;const z=Math.sqrt(e*e-d*d)*.9,k=(y-y0)*w+x-x0;if(z<=Z[k])continue;Z[k]=z;A[k]=ao+t*cl;B[k]=Math.asin(clamp((px*-uy+py*ux)/cl/e,-1,1))*e;E[k]=e;}ao+=cl;}});
   relevo(T,x0,y0,w,h,(x,y,o)=>{const i=x-x0,j=y-y0;if(i<0||j<0||i>=w||j>=h)return false;const k=j*w+i;if(Z[k]<-90||corta&&corta(x,y))return false;const a=A[k],s=B[k],e=E[k],g1=Math.min(1,e/7)*casca;
       const s1=s+(n(a/21,3.7)-.5)*7,f1=1-Math.abs(2*n(s1/3.6,a/17)-1),f2=1-Math.abs(2*n(s1/5+40,a/5.5)-1),fenda=smooth((f1-.74)/.24),trinca=smooth((f2-.86)/.14);
-      o.z=Z[k]*.62-fenda*2.5*g1-trinca*1.1*g1+n(s1/2.1,a/6+9)*1.1*g1;o.r=r;o.s=-fenda*.16*g1+(n(s/9+3,a/26)-.5)*.16+(luz?luz(x,y):0);},{base,forca});}
+      o.z=Z[k]*.62-fenda*2.5*g1-trinca*1.1*g1+n(s1/2.1,a/6+9)*1.1*g1;o.r=r;o.s=-fenda*.16*g1+(n(s/9+3,a/26)-.5)*.16+(luz?luz(x,y):0);},{base,forca,cinza});}
 // pedra solta ou enterrada
 function seixo(T,x,b,l,a,n,{r=TINTA.pedra,fundo=0,s=0}={}){relevo(T,x-l,b-a,l*2+1,a+fundo+1,(X,Y,o)=>{const u=(X-x)/l,v=Y>b?(Y-b)/Math.max(1,fundo):(b-Y)/a,q=Math.pow(Math.abs(u),2.3)+Math.pow(v,2.1)+(n(X/5,Y/4)-.5)*.34;if(q>.92)return false;
     const face=Math.abs(2*n(X/7+x,Y/9)-1);o.z=Math.sqrt(1-Math.min(1,q))*a*.62+Math.min(.3,face)*5+n(X/2,Y/2)*.7;o.r=r;o.s=s-(Y>b-1?.12:0);},{base:.33,forca:.3});}
@@ -80,6 +84,11 @@ const NT=6;
 function tufo(haste,w,h){const fs=[];for(let k=-NT;k<=NT;k++){const T=folha32(-w,-h,w*2+1,h+2);haste(T,k/NT);fs.push(emCanvas(T));}return{fs,w,h};}
 function capimTufo(sem,n,alt,larg,cs){const ac=semente(sem*77+5),l=[];for(let i=0;i<n;i++)l.push([(ac()+ac()-1)*larg,alt*(.4+ac()*.6),(ac()-.5)*.9,.75+ac()*.5,cs[ac()*cs.length|0],ac()<.3]);l.sort((a,b)=>b[1]-a[1]);const w=Math.ceil(larg+alt*.9)+2;
   return tufo((T,k)=>{for(const[x,h,ab,m,r,esp]of l){const f=ab*.55+k*m*.8,n=Math.ceil(h);let px=null,py=0;for(let j=0;j<=n;j++){const t=j/n,X=Math.round(x+f*t*t*h*.72),Y=Math.round(-j+Math.abs(f)*t*t*h*.2),v=r[clamp(Math.floor((.06+t*t*.42+t*.36)*r.length),0,r.length-1)];if(px!==null)poe(T,X,Y,v);px=X;py=Y;}if(esp)for(let j=0;j<4;j++){poe(T,px+(f>0?j>>1:-(j>>1)),py-1+j,r[r.length-1-(j>>1)]);}}},w,Math.ceil(alt*1.1)+3);}
+// galho seco: as pontas andam mais que a base, e cada ramo com seu atraso
+function galhada(sem,L,ang,{fino=2.6,r=TINTA.galho,am=.5}={}){const w=Math.ceil(L*1.9),h=Math.ceil(L*1.9),fs=[];for(let k=-NT;k<=NT;k++){const ac=semente(sem*517+11),T=folha32(-w,-h,w*2,h*2),q=k/NT,g1=(x,y,a,l,e,n)=>{if(l<3.5||n>6)return;const p=[[x,y]];let X=x,Y=y,b=a;const torto=(ac()-.5)*.9,m=Math.max(3,Math.round(l/4));for(let i=0;i<m;i++){b+=torto/m+(ac()-.5)*.34+q*am*.05*(n+1);X+=Math.cos(b)*l/m;Y+=Math.sin(b)*l/m;p.push([X,Y]);}
+        for(let i=0;i<m;i++){const E=Math.max(1,Math.round(lerp(e,e*.62,i/m))),[x0,y0]=p[i],[x1,y1]=p[i+1];risco(T,x0,y0,x1,y1,r[n<2?2:1],E);if(E>1||n<3)risco(T,x0,y0-1,x1,y1-1,r[n<2?5:4],1);if(E>2)risco(T,x0,y0+E-1,x1,y1+E-1,r[0],1);}
+        const f=n<1?3:2;for(let i=0;i<f;i++){const s=i%2?1:-1,j=i===2?Math.max(1,m-2):m,c=p[j];g1(c[0],c[1],b+s*(.32+ac()*.55),l*(.55+ac()*.22),e*.62,n+1);}};g1(0,0,ang,L*.52,fino,0);fs.push(emCanvas(T));}return{fs,w,h};}
+function desenhaGalhadas(cx,l){for(const m of l){if(m.x+m.t.w<cx||m.x-m.t.w>cx+W)continue;const k=clamp(Math.round((Math.sin(amb.t*m.v+m.f)*.3+Math.sin(amb.t*m.v*2.3+m.f*1.7)*.12+(vento(m.x)-.35)*.8)*NT),-NT,NT);g.drawImage(m.t.fs[k+NT],m.x-cx-m.t.w,m.y-m.t.h);}}
 function desenhaTufos(T,cx,lista){for(const c of lista){if(c.x<cx-44||c.x>cx+W+44)continue;const f=c.t,k=clamp(Math.round((Math.sin(amb.t*c.v+c.f)*.2+(vento(c.x)-.2)*.85+c.e*.16)*NT),-NT,NT);g.drawImage(f.fs[k+NT],c.x-cx-f.w,c.y-f.h);}}
 
 // ---------- quadro a quadro ----------
@@ -87,9 +96,20 @@ function desenhaMoitas(cx,l){const y0=cam.y-8,y1=y0+H+16;for(const m of l){if(m.
 // mundo antigo fora dos trechos, trecho novo dentro
 function desenhaPlanoCenario(cx){const hs=[];for(const T of TRECHOS)if(trechoVivo(T)&&T.a<cx+W&&T.b>cx)hs.push(T);if(!hs.length)return false;let x=cx;const fim=cx+W,velho=(a,b)=>{if(b>a)g.drawImage(amb.mundo,a,0,b-a,AB+TOPO,a-cx,-TOPO,b-a,AB+TOPO);};
   for(const T of hs){velho(x,T.a);x=T.b;}velho(x,fim);
-  for(const T of hs){desenhaMoitas(cx,T.atras);const a=Math.max(cx,T.a),b=Math.min(fim,T.b);g.drawImage(T.c,a-T.a,0,b-a,AB+TOPO,a-cx,-TOPO,b-a,AB+TOPO);desenhaTufos(T,cx,T.plantas);desenhaTufos(T,cx,T.capimTras);desenhaMoitas(cx,T.frente);}return true;}
-// planos do trecho atrás do jogo: silhuetas que andam menos que o chão
-function desenhaFundoCenario(cx,cy){const oy=H-AB;for(const T of TRECHOS){if(!trechoVivo(T))continue;for(const p of T.planos){const x=Math.round(p.x-(cx+W/2-(T.a+T.b)/2)*p.f+W/2-p.c.width/2);if(x<W&&x+p.c.width>0)g.drawImage(p.c,x,Math.round(p.y+oy-(cy+oy)*p.f));}}}
+  for(const T of hs){desenhaMoitas(cx,T.atras);desenhaGalhadas(cx,T.galhos);const a=Math.max(cx,T.a),b=Math.min(fim,T.b);g.drawImage(T.c,a-T.a,0,b-a,AB+TOPO,a-cx,-TOPO,b-a,AB+TOPO);desenhaTufos(T,cx,T.plantas);desenhaTufos(T,cx,T.capimTras);desenhaMoitas(cx,T.frente);}return true;}
+// Fundo do trecho, de trás para a frente: véu de cinza, serra de árvores mortas, névoa, árvores perto, luz da fresta, névoa rasteira clara.
+// A névoa clara fica logo atrás de quem luta: é ela que recorta Pajau e as bestas no escuro.
+const presenca=(T,cx)=>smooth(Math.min(cx+W/2-T.a+130,T.b+130-cx-W/2)/200);
+function fazBafo(alt,cor,sem,forca){const L=960,T=folha32(0,0,L,alt),a=ruido(sem,12),b=ruido(sem+3,32),c=cor32(cor)&0xffffff;for(let y=0;y<alt;y++)for(let x=0;x<L;x++){const u=y/alt,v=Math.pow(Math.sin(Math.min(1,u*1.25)*Math.PI*.5),1.6)*(u>.8?(1-u)*5:1)*(.55+a(x/80,y/16)*.6+b(x/30,y/8)*.25),q=Math.floor(clamp(v*forca,0,.95)*14+dither(x,y)*.8)/14;if(q>0)T.d[y*L+x]=((q*255&255)<<24|c)>>>0;}return emCanvas(T);}
+function fazFresta(){const w=230,h=260,T=folha32(0,0,w,h),c=cor32('#8d8c9c')&0xffffff,n=ruido(5151);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const m=150-y*.34,l=16+y*.2,u=(x-m)/l;if(Math.abs(u)>1)continue;const v=Math.pow(1-Math.abs(u),1.1)*(.5+n((x+y*.34)/7,2)*.75)*Math.min(1,(h-y)/70)*Math.min(1,y/30),q=Math.floor(v*.34*20+dither(x,y)*.8)/20;if(q>0)T.d[y*w+x]=((clamp(q,0,1)*255&255)<<24|c)>>>0;}return emCanvas(T);}
+const bafo={};
+function faixaDeNevoa(c,cx,par,vel,y,al){const L=c.width,x=-(((cx*par+amb.t*vel)%L+L)%L);g.globalAlpha=al;for(let X=x;X<W;X+=L)g.drawImage(c,Math.round(X),Math.round(y));g.globalAlpha=1;}
+function desenhaFundoCenario(cx,cy){const oy=H-AB;for(const T of TRECHOS){if(!trechoVivo(T))continue;const k=presenca(T,cx);if(k<=0)continue;bafo.longe??=fazBafo(120,'#3b3844',811,.62);bafo.perto??=fazBafo(104,'#6a6573',822,.7);bafo.luz??=fazFresta();const s0=f=>oy-(cy+oy)*f;
+    g.globalAlpha=.5*k;R(g,0,0,W,H,T.veu);g.globalAlpha=1;T.planos.forEach((p,i)=>{const x=Math.round(p.x-(cx+W/2-(T.a+T.b)/2)*p.f+W/2-p.c.width/2);g.globalAlpha=k;if(x<W&&x+p.c.width>0)g.drawImage(p.c,x,Math.round(p.y+s0(p.f)));g.globalAlpha=1;if(!i)faixaDeNevoa(bafo.longe,cx,.6,5,CHAO-112+s0(.7),k);});
+    const lx=T.fresta-cx-150+Math.round((cx+W/2-T.fresta)*.25);if(lx<W&&lx>-230){g.globalAlpha=k*(.72+.16*Math.sin(amb.t*.23)+.08*Math.sin(amb.t*.61));g.drawImage(bafo.luz,lx,Math.round(CHAO-250+s0(.9)));g.globalAlpha=1;}
+    faixaDeNevoa(bafo.perto,cx,.85,-8,CHAO-92+s0(.92),k*.8);}}
+// primeiro plano: quase preto, só nas bordas de baixo, abaixo do pé de quem luta
+function desenhaFrenteCenario(cx,cy){const oy=H-AB;for(const T of TRECHOS){if(!trechoVivo(T))continue;const m=(T.a+T.b)/2,f=1.28;for(const p of T.perto){const X=Math.round(W/2+(p.x-m)-(cx+W/2-m)*f);if(X+p.t.w<0||X-p.t.w>W)continue;const k=clamp(Math.round((Math.sin(amb.t*p.v+p.f)*.35+(vento(p.x)-.35)*.8)*NT),-NT,NT);g.drawImage(p.t.fs[k+NT],X-p.t.w,Math.round(H+p.y-p.t.h-(cy+oy)*f));}}}
 function desenhaCapimCenario(cx){for(const T of TRECHOS)if(trechoVivo(T)&&T.a<cx+W+40&&T.b>cx-40)desenhaTufos(T,cx,T.capim);}
 // água parada: espelha o que já foi desenhado, com onda curta de vento e anel onde algo toca
 const[cvAg,qAg]=novo(200,110),aneis=[];
