@@ -31,8 +31,8 @@ function passoAbertura(dt){const t=ab.t+=dt,A=ABRE,x=TUMULO,y=chao(x),F=ab.fase,
   else if(F==='aroma'){uma('o1',.2,()=>{sfx.vento();sopraCapim(x,200,5);});uma('o2',1.6,()=>{som2.folego(.7);fala('ESSE CHEIRO...');});uma('o3',3,()=>{canta(0,11,1,.16);sfx.vento();sopraCapim(x,240,7);});ab.voo=smooth((t-3)/3.2);uma('o4',6.2,()=>{aco(660,.03,2.6);vibra([0,.15,.5,.3]);const[a,b]=CABO_NO_CHAO();fx.ondas.push({x:a,y:b,r:54,l:.9,L:.9,c:'#ffe0a0',ach:1});for(let i=0;i<18;i++){const q=rand(TAU);solta(a,b,Math.cos(q)*rand(20,90),Math.sin(q)*rand(20,90),rand(.5,1.2),['#ffffff','#ffd27a','#a85a2a'],{a:.95});}});uma('o5',6.9,()=>fala('VOCÊ.'));if(t>A.aroma)segueAbertura();}
   else if(F==='levanta'){uma('l1',.1,()=>som2.folego(.9));uma('l2',1.5,()=>som2.lama(.5));if(t>A.levanta)fechaAbertura();}}
 // qual quadro do corpo em cada parte
-function quadroAbertura(){const F=ab.fase,t=ab.t;if(F==='sai')return['Emerge',Math.min(3,t/ABRE.sai*4.4|0)];if(F==='cai')return['Rasteja',3];if(F==='rasteja')return['Rasteja',(ab.puxa%1)*6|0];if(F==='agua')return['Olha',t*1.3%2|0];
-  if(F==='aroma')return['Cheira',Math.min(2,Math.max(0,(t-.8)*1.6)|0)];if(F==='levanta')return['Levanta',Math.min(2,t/ABRE.levanta*3|0)];return['Emerge',0];}
+function quadroAbertura(){const F=ab.fase,t=ab.t;if(F==='sai')return['Emerge',Math.min(11,t/ABRE.sai*13|0)];if(F==='cai')return['Rasteja',6];if(F==='rasteja')return['Rasteja',(ab.puxa%1)*12|0];if(F==='agua')return['Olha',t*3.2%8|0];
+  if(F==='aroma')return['Cheira',Math.min(7,Math.max(0,(t-.8)*4.4)|0)];if(F==='levanta')return['Levanta',Math.min(9,t/ABRE.levanta*10.5|0)];return['Emerge',0];}
 // câmera da cena: devolve [x do foco, largura da vista]
 function cameraAbertura(){if(hist.cena==='pega')return[ESPADA-6,hist.t<.2?320:LB];if(hist.cena!=='cova')return null;const F=ab.fase,t=ab.t;if(F==='preto'||F==='sol')return[TUMULO+lerp(130,24,smooth((t-2)/5.4)*(F==='sol'?1:0)),LB];
   if(F==='aroma')return[lerp(pj.x+20,ESPADA-22,smooth((t-3.4)/2.8)),320];if(F==='levanta')return[lerp(ESPADA-22,pj.x+30,smooth(t/2)),t>1.6?LB:320];return[pj.x+(F==='agua'?26:14),320];}

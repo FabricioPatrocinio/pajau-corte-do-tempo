@@ -6,7 +6,7 @@ Versão jogável atual. Nasceu da V12, com a atmosfera da V10. V10, V11 e V12 co
 
 ## Controles
 
-**Tabela completa:** README ou tela Controles do jogo (`tabelaControles()` em `menu.js`). Resumo do teclado: A/D andar · Espaço pular · J combo · K saques · L teleporte · Q defender · R segurar e soltar · Esc ou P pausa · F tela cheia · M música · H ajuda.
+**Tabela completa:** README ou tela Controles do jogo (`tabelaControles()` em `menu.js`). Resumo do teclado: A/D correr · C + A/D andar · Espaço pular · J combo · K saques · L teleporte · Q defender · R segurar e soltar · Esc ou P pausa · F tela cheia · M música · H ajuda.
 
 Decisão do usuário (2026-12-18): o jogo inteiro funciona **só no teclado** e **só no controle**, sem misturar. Mouse é opcional. `ATALHO`, em `base.js`, faz J, K e L valerem como clique, clique direito e Shift; `rato.usa` diz se a mira é do mouse ou automática (`miraPad`).
 
@@ -241,6 +241,21 @@ node ferramentas/foto.mjs jogo/index.html /tmp/fotos "w1500;k:KeyH;w500;c:900,50
 Joga no Chrome headless, salva fotos e mostra cada erro de JS uma vez. O comando `e:` executa JS e acessa o estado (`pj`, `inimigos`, `ult`, `cam`). Roteiros independentes podem rodar em paralelo.
 
 Verificado em 2026-12-18, no Chrome: abertura, espada, escalada e salto entre árvores, combo, as três extensões do violeta, Instante, defesa perfeita, bloqueio, contra-corte, morte com retorno ao ponto seguro e fim do capítulo. Média de 3 ms por quadro. **Não verificado:** som (o teste roda mudo), Firefox e a dificuldade nas mãos de uma pessoa.
+
+## Animação de corpo inteiro (2026-12-22)
+
+Retorno do usuário: jogando, o Pajau parecia só vibrar. Causa: na corrida a mão da frente e o tronco não mudavam e o quadro trocava pelo relógio. Issues #22 a #25. **Aguarda retorno do usuário.**
+
+- **178 quadros em 22 animações** (eram 74 em 16). Mesmo desenho e mesma paleta; só as poses são novas.
+- **Quadros-chave:** `entre()` interpola poses em `ferramentas/desenhar_pajau.py`. Para mudar um movimento, mexa nas poses-chave e rode `gerar_sprites.py`.
+- **Pé preso ao chão:** corrida e andar trocam de quadro pela distância. `PASSADA` (`pajau.js`) precisa bater com `PE_CORRE` e `PE_ANDA` (`desenhar_pajau.py`).
+- **Andar é novo:** segurar C, ou inclinar o analógico de leve. Proposta do Claude, não foi pedido do usuário.
+- **Combo:** `Corte1` a `Corte4`, 10 quadros cada (3 preparo, 3 corte, 4 volta). Dano, alcance e tempos de `GOLPES` não mudaram. A lâmina parte de onde o golpe anterior parou.
+- **Guarda:** 16 quadros em `quadroGuarda()` (`guardar.js`). Parado, ela começa logo no fim do golpe; antes a espada sumia por 0,42 s. Atacar durante a guarda continua o combo.
+- **Abertura:** mais quadros em nascer, rastejar, olhar, cheirar e levantar. A duração das cenas não mudou.
+- **Ainda no corpo antigo:** saques (K), contra-corte, corte no ar, defesa, pulo, dor e o R.
+
+Verificado no Chrome sem tela: abertura e um minuto de comandos aleatórios em cada capítulo, sem erro de JS. **Não verificado:** controle físico e a sensação nas mãos de uma pessoa.
 
 ## Guardar a espada, aura e revide (2026-12-18)
 

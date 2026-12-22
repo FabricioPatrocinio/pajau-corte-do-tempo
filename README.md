@@ -32,7 +32,8 @@ Se ele não responder, confira se está pareado no sistema, clique na janela do 
 
 | Ação | Teclado e mouse | Xbox | PlayStation |
 |---|---|---|---|
-| Andar | A / D | Analógico esquerdo ou direcional | Analógico esquerdo ou direcional |
+| Correr | A / D | Analógico esquerdo ou direcional | Analógico esquerdo ou direcional |
+| Andar | C + A / D | Analógico esquerdo de leve | Analógico esquerdo de leve |
 | Pular | Espaço | A | ✕ |
 | Descer de plataforma | S | Para baixo | Para baixo |
 | Combo de espada | J ou clique esquerdo | X | □ |

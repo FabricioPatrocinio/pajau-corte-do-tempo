@@ -82,17 +82,17 @@ def desenha(P, espada=True):
     T = Tela(); hip = P['hip'][0], P['hip'][1]*1.07; ln = P.get('inc', .05); cab = P.get('cab', 0)
     ux, uy = math.sin(ln), -math.cos(ln); fx, fy = math.cos(ln), math.sin(ln)      # eixo do tronco e frente do peito
     q = lambda alt, fr: (hip[0]+ux*alt+fx*fr, hip[1]+uy*alt+fy*fr)
-    ombro_l, ombro_p = q(16, 2), q(16.4, -2)
+    gi = P.get('gira', 0); ombro_l, ombro_p = q(16, 2-gi), q(16.4, -2+gi)      # gira: o ombro de perto vai à frente, o de longe recua
     s0 = q(1.5, 3.2); an = P.get('an_b', 2.72); c, s = math.cos(an), math.sin(an)
     if espada and P.get('bainha', True):                                      # bainha: sai do quadril para trás
         pts = [(round(s0[0]+c*i), round(s0[1]+s*i-math.sin(max(0, i)/BAINHA*math.pi)*1.6)) for i in range(-1, BAINHA+1)]
         for x, y in pts: T.px(x, y+1, h('08080e')); T.px(x, y, h('151a2a'))
         for i, (x, y) in enumerate(pts): T.px(x, y-1, h('222940') if i % 14 == 13 else h('66718f') if i < BAINHA-1 else h('9aa6c4'))
-    cot, mao = ik(ombro_l, P.get('mao2', (hip[0]-3, hip[1]+2)), 9.2, 9.2, 1)      # braço de trás
+    cot, mao = ik(ombro_l, (s0[0]+c*2, s0[1]+s*2) if P.get('segura') else P.get('mao2', (hip[0]-3, hip[1]+2)), 9.2, 9.2, 1)      # segura = mão na boca da bainha; braço de trás
     T.osso(ombro_l, cot, 1.5, 1.2, FUNDO); T.osso(cot, mao, 1.2, .9, FUNDO); T.px(*mao, CAMISA_S)
     for dx, dy in ((1, 0), (1, 1), (2, 1)): T.px(mao[0]+dx, mao[1]+dy, PELE[1])
     for pe, des, tons in ((P['pes'][1 if P.get('troca') else 0], 1, FUNDO), (P['pes'][0 if P.get('troca') else 1], -.8, PRETO)):
-        qd = (hip[0]+des, hip[1]); jo, to = ik(qd, (pe[0]-1, pe[1]-2.5), 12.8, 12.8, -1); g = pe[2] if len(pe) > 2 else 0
+        qd = (hip[0]+des+P.get('bacia', 0)*(1 if tons is PRETO else -1), hip[1]); jo, to = ik(qd, (pe[0]-1, pe[1]-2.5), 12.8, 12.8, -1); g = pe[2] if len(pe) > 2 else 0
         T.osso(qd, jo, 2.2, 1.5, tons); T.osso(jo, to, 1.5, 1.1, tons); e = lambda a, b, t, o=0: (a[0]+(b[0]-a[0])*t+o, a[1]+(b[1]-a[1])*t)
         if tons is PRETO:                                                     # joelho rasgado, com a pele aparecendo
             for X, Y, t in ((0, -1, 1), (1, -1, 2), (0, 0, 2), (1, 0, 3), (-1, 0, 0), (0, 1, 1), (1, 1, 0)): T.px(jo[0]+X, jo[1]+Y, PELE[t])
@@ -200,13 +200,75 @@ S = math.sin; TAU = math.tau
 def parado(i):
     b = S(i/8*TAU)*.6
     return dict(hip=(0, -25+b*.5), inc=.05, pes=[(-6, 0), (7, 0)], mao=(5, -27+b), mao2=(-5, -23+b), onda=i/8*TAU, aba=1.8+b*.06)
-def corrida(i):
+def corrida_c(i):                                 # a do cangaceiro, 8 quadros
     f = i/8*TAU; a = lambda p: (math.cos(p)*12, -max(0, -S(p))*9, -.5*max(0, -S(p)))
     return dict(hip=(0, -24.5-abs(S(f))*1.6), inc=.42, cab=.2, pes=[a(f+math.pi), a(f)], mao=(6, -25), mao2=(8*S(f)+3, -30+3*S(f)), onda=f*2, aba=2.75+S(f*2)*.12, an_b=3.0, gravata=.9)
+# ---------- movimento por quadros-chave ----------
+def entre(chaves, t):
+    """Pose no instante t. chaves = [(t, pose)] em ordem; número e tupla são interpolados, o resto vale o da chave anterior."""
+    for (t0, a), (t1, b) in zip(chaves, chaves[1:]):
+        if t <= t1: break
+    k = max(0, min(1, (t-t0)/((t1-t0) or 1))); k = k*k*(3-2*k)
+    def m(x, y):
+        if isinstance(x, bool) or isinstance(y, bool): return x if k < 1 else y
+        if isinstance(x, (int, float)): return x+(y-x)*k
+        if isinstance(x, tuple): x, y = x+(0,)*(len(y)-len(x)), y+(0,)*(len(x)-len(y))
+        return type(x)(m(u, v) for u, v in zip(x, y))
+    return {c: m(a[c], b[c]) if c in a and c in b else a.get(c, b.get(c)) for c in {**a, **b}}
+def trilho(pts, t):
+    """Caminho do pé: pts = [(t, (x, y, giro))], reto entre os pontos, para o pé de apoio andar igual ao chão."""
+    for (t0, a), (t1, b) in zip(pts, pts[1:]):
+        if t <= t1: break
+    k = (t-t0)/(t1-t0); return tuple(u+(v-u)*k for u, v in zip(a, b))
+# Passada = quanto o corpo anda em um ciclo. O jogo troca o quadro pela distância (PASSADA, em jogo/js/pajau.js): se mudar aqui, mude lá.
+#   corrida: apoio de 26 px em 0,35 do ciclo = 74 px · andar: apoio de 25 px em 0,6 = 42 px
+PE_CORRE = [(0, (12, 0, -.2)), (.05, (8.3, 0, 0)), (.24, (-5.8, 0, .1)), (.35, (-14, -2.5, .65)), (.47, (-17, -9, 1.1)), (.6, (-8, -13, 1)), (.74, (5, -11.5, .4)), (.88, (14, -6, -.1)), (1, (12, 0, -.2))]
+PE_ANDA = [(0, (12, 0, -.3)), (.08, (8.7, 0, 0)), (.44, (-6.3, 0, .05)), (.6, (-13, -2, .6)), (.72, (-9, -4.5, .6)), (.86, (4, -3, .05)), (1, (12, 0, -.3))]
+def corrida(i, n=12):
+    p = i/n; f = p*TAU; b = math.cos(2*(f-.42*TAU)); g = math.cos(f)             # p = 0: o pé de perto toca o chão na frente
+    inc = .4+.05*math.cos(2*f); hx, hy = 0, -22.9-1.5*b; ox, oy = hx+math.sin(inc)*16, hy*1.07-math.cos(inc)*16
+    braco = lambda k: (ox+1+9.5*k, oy+11-5*max(0, k)-1.5*max(0, -k))             # k = 1 à frente, -1 atrás
+    return dict(hip=(hx, hy), inc=inc, cab=.2, gira=-1.8*g, bacia=1.1*g, pes=[trilho(PE_CORRE, (p+.5) % 1), trilho(PE_CORRE, p)],
+                mao=braco(-g), mao2=braco(g), onda=f*2, an_b=3.0+.07*math.cos(2*f+.8))
+def andar(i, n=12):
+    p = i/n; f = p*TAU; g = math.cos(f); inc = .1+.02*math.cos(2*f); hy = -23.6+.7*math.cos(2*f); ox, oy = math.sin(inc)*16, hy*1.07-math.cos(inc)*16
+    return dict(hip=(0, hy), inc=inc, cab=.05, gira=-1.1*g, bacia=.8*g, pes=[trilho(PE_ANDA, (p+.5) % 1), trilho(PE_ANDA, p)],
+                mao=(ox+1-6*g, oy+16-1.2*abs(g)), segura=True, onda=f*2, an_b=2.74+.035*math.cos(2*f+.8))
 BOTE = dict(hip=(1, -19.5), inc=.34, pes=[(-15, 0), (13, 0)], aba=2.7, gravata=.8, braco=False, cabo=False, an_b=2.95, mao2=(-9, -27))
+def serie(n, *ch): return [entre(list(ch), i/(n-1)) for i in range(n)]
+# Golpes do combo: 10 quadros cada = 3 de preparo, 3 de corte, 4 de volta (quadroGolpe, em pajau.js).
+# O braço da espada é do jogo; aqui fica o corpo: de onde vem o peso, para onde vai e como ele volta.
+def golpe(*ch): return [dict(entre(list(ch), i), onda=i*.9, braco=False, cabo=False) for i in range(10)]
+VOLTA = dict(hip=(0, -22.4), inc=.14, gira=0, bacia=0, cab=.05, pes=[(-9, 0, 0), (9, 0, 0)], an_b=2.78, segura=True)
+CORTE1 = golpe(    # saque: encolhe sobre a bainha e abre o peito de baixo para cima
+    (0, dict(hip=(-2, -20.5), inc=.42, gira=1.5, bacia=0, cab=.3, pes=[(-10, 0, 0), (9, 0, 0)], an_b=2.8, segura=True)),
+    (2, dict(hip=(-3, -18.5), inc=.58, gira=3, bacia=-1, cab=.4, pes=[(-11, 0, 0), (10, -1.5, -.25)], an_b=2.86, segura=True)),
+    (4, dict(hip=(4, -21), inc=.12, gira=-1.5, bacia=1, cab=-.1, pes=[(-14, -1.5, .4), (13, 0, 0)], an_b=2.98, segura=True)),
+    (6, dict(hip=(5, -22), inc=-.12, gira=-3, bacia=1.5, cab=-.3, pes=[(-14, -2.5, .6), (13, 0, 0)], an_b=3.06, segura=True)), (9, VOLTA))
+CORTE2 = golpe(    # descida: cresce na perna de trás, pisa e dobra o tronco com a lâmina
+    (0, dict(hip=(-1, -23), inc=0, gira=-2, bacia=0, cab=-.1, pes=[(-10, 0, 0), (8, 0, 0)], an_b=2.8, mao2=(8, -34))),
+    (2, dict(hip=(-4, -23.6), inc=-.2, gira=-3, bacia=-1, cab=-.25, pes=[(-9, 0, 0), (9, -7, -.35)], an_b=2.7, mao2=(10, -37))),
+    (4, dict(hip=(4, -19), inc=.46, gira=2.5, bacia=1, cab=.25, pes=[(-14, -2, .5), (14, 0, 0)], an_b=3.0, mao2=(-6, -32))),
+    (6, dict(hip=(5, -17.5), inc=.62, gira=3, bacia=1.5, cab=.4, pes=[(-15, -2.5, .6), (14, 0, 0)], an_b=3.1, mao2=(-9, -31))), (9, dict(VOLTA, segura=False, mao2=(-4, -25))))
+CORTE3 = golpe(    # ceifa: torce para trás, afunda e varre rente, com a base mais aberta dos quatro
+    (0, dict(hip=(-2, -20.5), inc=.2, gira=-2, bacia=0, cab=.1, pes=[(-11, 0, 0), (9, 0, 0)], an_b=2.8, segura=True)),
+    (2, dict(hip=(-6, -18), inc=.08, gira=-3.5, bacia=-1.5, cab=.1, pes=[(-14, 0, 0), (9, -1, -.2)], an_b=2.74, segura=True)),
+    (4, dict(hip=(5, -14.5), inc=.38, gira=2.5, bacia=1.5, cab=.1, pes=[(-18, -2, .5), (17, 0, 0)], an_b=2.96, segura=True)),
+    (6, dict(hip=(6, -15), inc=.22, gira=3.5, bacia=1.5, cab=-.1, pes=[(-18, -2.5, .6), (17, 0, 0)], an_b=3.02, segura=True)), (9, dict(VOLTA, hip=(1, -21))))
+CORTE4 = golpe(    # racha-chão: sai do chão na ponta dos pés e desaba com o corpo inteiro
+    (0, dict(hip=(-3, -19), inc=.3, gira=-1, bacia=0, cab=.2, pes=[(-10, 0, 0), (9, 0, 0)], an_b=2.8, mao2=(9, -33))),
+    (2, dict(hip=(0, -27), inc=-.3, gira=-3, bacia=-1, cab=-.4, pes=[(-9, -5, .7), (6, -9, .3)], an_b=2.6, mao2=(7, -47))),
+    (4, dict(hip=(3, -13.5), inc=.85, gira=3, bacia=1, cab=.4, pes=[(-17, -2.5, .6), (14, 0, 0)], an_b=3.2, mao2=(-9, -27))),
+    (7, dict(hip=(3, -14), inc=.8, gira=3, bacia=1, cab=.5, pes=[(-17, -2, .5), (14, 0, 0)], an_b=3.16, mao2=(-8, -25))), (9, dict(hip=(1, -19.5), inc=.36, gira=1, bacia=0, cab=.2, pes=[(-12, 0, 0), (11, 0, 0)], an_b=2.9, mao2=(-3, -25))))
+# Guardar: 0-2 sacode · 3-6 gira · 7-8 acha a boca · 9-12 a lâmina entra · 13 clique · 14-15 volta à postura (quadroGuarda, em guardar.js).
+_g = lambda **k: dict(dict(gira=0, bacia=0, cab=0, pes=[(-9, 0, 0), (10, 0, 0)], an_b=2.72, segura=True), **k)
+_ch = [(0, _g(hip=(-1, -22), inc=0, gira=-2, cab=-.2)), (2, _g(hip=(2, -20), inc=.28, gira=2.5, cab=.2, pes=[(-11, -1, .3), (11, 0, 0)])), (5, _g(hip=(0, -22.6), inc=-.02, gira=-1, cab=0)),
+       (8, _g(hip=(0, -21.5), inc=.16, gira=3, cab=.35)), (12, _g(hip=(-1, -20), inc=.26, gira=1, cab=.6)), (13, _g(hip=(-1, -19.3), inc=.3, gira=.5, cab=.6, mao=(6, -25))),
+       (14, _g(hip=(-.5, -21.5), inc=.16, gira=0, cab=.3, mao=(5, -26))), (15, _g(hip=(0, -24.2), inc=.06, cab=.05, pes=[(-7, 0, 0), (8, 0, 0)], mao=(5, -27)))]
+GUARDA = [dict(entre(_ch, i), onda=i*.6, braco=i > 12, cabo=i > 12) for i in range(16)]
 ANIMS = [
     ('Idle', [parado(i) for i in range(8)]),
-    ('Run', [corrida(i) for i in range(8)]),
+    ('Run', [corrida(i) for i in range(12)]),
     ('Jump', [dict(hip=(0, -27), inc=.12, pes=[(-7, -6, .6), (5, -11, .2)], mao=(6, -27), mao2=(-9, -32), aba=1.5+.1*i, onda=i*2, gravata=.2) for i in range(2)]),
     ('Fall', [dict(hip=(0, -27), inc=.06, pes=[(-8, -8, .5), (6, -3, .1)], mao=(9, -34), mao2=(-11, -36), aba=3.5+.15*i, onda=i*2, gravata=-.9, an_b=3.3) for i in range(2)]),
     ('Attack1', [dict(hip=(-1, -22+i*.4), inc=.3, cab=.1, pes=[(-10, 0), (10, 0)], mao=(7, -24), mao2=(-1, -21), aba=1.9, onda=i) for i in range(3)]
@@ -224,29 +286,39 @@ ANIMS = [
     # de joelhos, mão na cabeça: a dor de não lembrar
     ('Ajoelha', [dict(hip=(-2, -14+S(i*1.57)*.6), inc=.34+S(i*1.57)*.04, cab=.6, pes=[(-14, 0), (7, 0)], mao=(9, -35), cot=1, mao2=(7, -14), aba=1.7, onda=i) for i in range(4)]),
     # ---------- abertura: nascer da lama (jogo/js/abertura.js) ----------
-    ('Emerge', [dict(hip=(0, -24), inc=.02, cab=-.3, pes=[(-5, 0), (5, 0)], mao=(13, -44), mao2=(-11, -43), cot=-1),
-                dict(hip=(0, -24), inc=.3, cab=.4, pes=[(-5, 0), (5, 0)], mao=(16, -32), mao2=(14, -30), cot=1),
-                dict(hip=(0, -24), inc=.75, cab=.5, pes=[(-5, 0), (5, 0)], mao=(22, -25), mao2=(17, -25), cot=-1),
-                dict(hip=(0, -20), inc=1.15, cab=.2, pes=[(-9, 0), (-5, 0)], mao=(25, -19), mao2=(18, -19), cot=-1)]),
+    # 12 quadros: braços para o alto, empurra a borda, dobra sobre ela e sai
+    ('Emerge', serie(12, (0, dict(hip=(0, -24), inc=.02, cab=-.3, pes=[(-5, 0), (5, 0)], mao=(13, -44), mao2=(-11, -43), cot=-1)),
+        (.12, dict(hip=(0, -24), inc=-.04, cab=-.4, pes=[(-5, 0), (5, 0)], mao=(14, -46), mao2=(-8, -46), cot=-1)),
+        (.36, dict(hip=(0, -24), inc=.3, cab=.4, pes=[(-5, 0), (5, 0)], mao=(17, -33), mao2=(14, -30), cot=-1)),
+        (.5, dict(hip=(0, -23.2), inc=.42, cab=.6, pes=[(-5, 0), (5, 0)], mao=(18, -30), mao2=(15, -28), cot=-1)),
+        (.74, dict(hip=(0, -24), inc=.75, cab=.5, pes=[(-5, 0), (5, 0)], mao=(22, -25), mao2=(17, -25), cot=-1)),
+        (1, dict(hip=(0, -20), inc=1.15, cab=.2, pes=[(-9, 0), (-5, 0)], mao=(25, -19), mao2=(18, -19), cot=-1)))),
     # um braço alcança, o outro puxa; o corpo sobe e cai de lado no meio do esforço
-    ('Rasteja', [dict(hip=(-9, -4.4-max(0, S(f))*1.8), inc=1.44-max(0, S(f))*.2, cab=.1+.2*S(f), pes=[(-31+5*math.cos(f), -1), (-30-4*math.cos(f), -.5)], mao=(21+8*math.cos(f), -1-max(0, -S(f))*4), mao2=(17-8*math.cos(f), -1-max(0, S(f))*3), cot=-1) for f in (i/6*TAU for i in range(6))]),
+    ('Rasteja', [dict(hip=(-9, -4.4-max(0, S(f))*1.8), inc=1.44-max(0, S(f))*.2, cab=.1+.2*S(f), pes=[(-31+5*math.cos(f), -1), (-30-4*math.cos(f), -.5)], mao=(21+8*math.cos(f), -1-max(0, -S(f))*4), mao2=(17-8*math.cos(f), -1-max(0, S(f))*3), cot=-1) for f in (i/12*TAU for i in range(12))]),
     # de quatro, sobre a água
-    ('Olha', [dict(hip=(-11, -11.5-i*.4), inc=1.2+i*.03, cab=1.2, pes=[(-24, 0), (-21, 0)], mao=(11, -1), mao2=(6, -1), cot=-1) for i in range(2)]),
+    ('Olha', [dict(hip=(-11, -11.7-.45*S(f)), inc=1.21+.02*S(f), cab=1.1+.15*S(f-.6), pes=[(-24, 0), (-21, 0)], mao=(11, -1), mao2=(6, -1), cot=-1, onda=f) for f in (i/8*TAU for i in range(8))]),
     # de joelhos, o rosto sobe atrás do cheiro
-    ('Cheira', [dict(hip=(-3, -14-i*.5), inc=.2-i*.14, cab=-.3-i*.25, pes=[(-15, 0), (-11, 0)], mao=(5+i, -14), mao2=(-5, -13)) for i in range(3)]),
-    ('Levanta', [dict(hip=(-3, -13), inc=.5, cab=.3, pes=[(-14, 0), (7, 0)], mao=(9, -15), mao2=(4, -10)),
-                 dict(hip=(-3, -17), inc=.62, cab=.3, pes=[(-11, 0), (7, 0)], mao=(9, -17), mao2=(2, -14)),
-                 dict(hip=(-2, -21), inc=.5, cab=.3, pes=[(-9, 0), (6, 0)], mao=(7, -20), mao2=(-1, -18))]),
+    ('Cheira', serie(8, (0, dict(hip=(-3, -13.6), inc=.26, cab=0, pes=[(-15, 0), (-11, 0)], mao=(5, -14), mao2=(-5, -13))),
+        (.45, dict(hip=(-3, -14.4), inc=.08, cab=-.5, pes=[(-15, 0), (-11, 0)], mao=(6, -14.5), mao2=(-5, -13))),
+        (1, dict(hip=(-3, -15), inc=-.09, cab=-.8, pes=[(-15, 0), (-11, 0)], mao=(7, -14), mao2=(-5, -13))))),
+    # apoia a mão no joelho, falha uma vez, e só então sobe
+    ('Levanta', serie(10, (0, dict(hip=(-3, -13), inc=.5, cab=.3, pes=[(-14, 0), (7, 0)], mao=(9, -15), mao2=(4, -10))),
+        (.3, dict(hip=(-3, -16), inc=.66, cab=.4, pes=[(-13, 0), (7, 0)], mao=(9, -16), mao2=(3, -13))),
+        (.45, dict(hip=(-3, -14.6), inc=.7, cab=.6, pes=[(-13, 0), (7, 0)], mao=(9, -15), mao2=(3, -12))),
+        (.75, dict(hip=(-3, -18.5), inc=.62, cab=.3, pes=[(-10, 0), (7, 0)], mao=(9, -18), mao2=(1, -16))),
+        (1, dict(hip=(-2, -21), inc=.5, cab=.3, pes=[(-9, 0), (6, 0)], mao=(7, -20), mao2=(-1, -18))))),
     # manca: tronco caído, braço segurando a barriga, uma perna que não dobra
     ('Manca', [dict(hip=(0, -23-abs(S(f))*.9+max(0, S(f))*1.4), inc=.36+.07*S(f), cab=.35, pes=[(math.cos(f+math.pi)*7-1, -max(0, -S(f+math.pi))*1.2), (math.cos(f)*9, -max(0, -S(f))*5, -.3*max(0, -S(f)))], mao=(6, -27), mao2=(3+3*S(f), -21)) for f in (i/8*TAU for i in range(8))]),
     # as duas mãos no cabo, a testa quase encostada
     ('Apoia', [dict(hip=(-4, -20-i*.5), inc=.42, cab=.7, pes=[(-13, 0), (3, 0)], mao=(11, -50), mao2=(11, -46), cot=1) for i in range(2)]),
+    ('Anda', [andar(i) for i in range(12)]),
+    ('Corte1', CORTE1), ('Corte2', CORTE2), ('Corte3', CORTE3), ('Corte4', CORTE4), ('Guarda', GUARDA),
 ]
 
 def gera(saida):
     dados = {}
     for nome, esp in (('pajau', True), ('pajau-sem', False)):
-        folha = Image.new('RGBA', (CW*8, CH*len(ANIMS)))
+        folha = Image.new('RGBA', (CW*max(len(p) for _, p in ANIMS), CH*len(ANIMS)))
         for l, (anim, poses) in enumerate(ANIMS):
             dados[anim] = []
             for i, P in enumerate(poses):
@@ -255,7 +327,7 @@ def gera(saida):
     return dados
 
 def passo_c(i):
-    P = corrida(i); P.update(inc=.2, hip=(0, P['hip'][1]), mao=(9, -22), faca=.9, aba=2.4); return P
+    P = corrida_c(i); P.update(inc=.2, hip=(0, P['hip'][1]), mao=(9, -22), faca=.9, aba=2.4); return P
 def so(P, **k): return dict(P, **k)
 AVISO = dict(hip=(-3, -23), inc=-.08, pes=[(-12, 0), (9, 0)], mao2=(9, -30), aba=1.9, cot=-1)
 ANIMS_C = [
