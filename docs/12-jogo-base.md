@@ -48,6 +48,8 @@ Pedido do usuário: chamas intensas e coisas que caem **sobre ele ou sobre os in
 | `iaido.js` | botão direito: combo de saques, ondas, bainha | `IAI` (tempos) e `SAQUES` (cortes) |
 | `violeta.js` | selo que a onda abre ao acertar | dano, raio e duração em `VIOLETA` |
 | `terreno.js` | árvores, pedras, igreja, plataformas, frutos, relatos | `ARVORES`, `PEDRAS`, `FRUTOS` |
+| `cenario.js` | **proposta (#26):** cenário com volume, vento, água e névoa entre planos, por trecho | `cenario.on`, `TINTA`, `vento()` |
+| `cenario-casa.js` | **proposta (#26):** tela de referência, da roça à carroça da igreja | `on`, `veu` e `fresta` em `TRECHOS`; objetos em `pinta()` |
 | `controle.js` | controle Xbox e PlayStation, mira automática, vibração | `BOTOES` |
 | `chefe.js` | Luzeiro: queda, luta, morte, cratera | `QUEDA` (tempos da cena), `GL` (golpes), `POSE` |
 | `penitentes.js` | bestas do capítulo 2: penitente e carpideira, e os lamentos | `TIPOS.penitente`, `TIPOS.carpideira`, `aparaPorta()` |
@@ -293,6 +295,24 @@ Saques, corte no ar, contra-corte, revide, corte final, R e teleporte deixaram d
 - **Mão no cabo:** `laminaNaBoca`, `tiraDaBainha` e `poeNaBainha` movem a lâmina. O braço só alcança `PUXA` (16 px) fora da bainha; dali em diante ela gira. No sprite, `empunha=True` põe a mão no cabo da espada guardada; `braco=False` só vale quando o jogo também desenha a lâmina.
 - Dano, alcance, tempos e janelas não mudaram. No corte final e no revide, ele não pisca mais enquanto está imune.
 - `Attack1` e `Attack2` do Pajau ainda servem à cena de pegar a espada.
+
+## Tela de referência do cenário (2026-12-22, issue #26)
+
+**PROPOSTA aguardando aprovação do usuário. Não espalhar para outros trechos antes disso.** Retorno dele: o cenário parece desconexo do Pajau e falta o toque sombrio.
+
+![Depois](imagens/cenario-26-depois.png)
+
+Antes e depois, no mesmo ponto: `docs/imagens/cenario-26*-antes.png` e `-depois.png`.
+
+- **Onde:** capítulo 1, x de 1360 a 2104 (roça, casa de taipa, árvore, carroça). Só pintura: `chao(x)` e `PLAT` não mudaram.
+- **Ligar e desligar:** `cenario.on=false` volta tudo ao antigo; `TRECHOS[0].on=false`, só este trecho. Vale na hora, até no console.
+- **Tom:** fundo escuro e apagado, luz só da janela, da fresta da porta e de um rasgo na fumaça. A névoa clara fica logo atrás de quem luta e recorta Pajau e bestas. Céu da abertura e vermelho-sangue intactos.
+- **Volume:** `relevo()` transforma altura em luz; `tubos()` faz tronco, raiz e galho; `seixo()` faz pedra.
+- **Objetos:** carroça quebrada, varal, cerca caída, cova aberta com pá, ossos no barranco. Nenhum símbolo religioso novo.
+- **Movimento:** galhos (`galhada`), tufos secos, milho, capim e roupa têm quadros prontos e ritmos próprios; `vento(x)` traz as rajadas. Tudo segue `amb.t`, então para na ult.
+- **Água:** o barreiro do quintal espelha o que está desenhado acima dele.
+- **Outro trecho:** `TRECHOS.push({id,a,b,on,pinta(){...}})`, seguindo `cenario-casa.js`.
+- **Falta:** aprovação, teste numa máquina comum e com pessoa jogando.
 
 ## Guardar a espada, aura e revide (2026-12-18)
 
