@@ -13,9 +13,9 @@ function mira(){const[x,y]=centro();ult.ang=Math.atan2(rato.y+cam.y-y,rato.x+cam
 function passagem(){ult.de=[pj.x,pj.z];ult.para=ult.fim;ult.fase='corte';ult.t=0;ult.atingiu=new Set();pj.f=ult.dir;toca('corre',.7,1);vibra([0,.5,.4,.12]);
   const[x,y]=centro(),tx=ult.para[0],ty=chao(tx)-ult.para[1]-24;ult.cortes.push({x:(x+tx)/2,y:(y+ty)/2,a:Math.atan2(ty-y,tx-x),t:Math.hypot(tx-x,ty-y)/2+46,k:0});}
 function voltaAoInicio(){pj.x=ult.ini[0];pj.z=ult.ini[1];pj.f=ult.dir;pj.vz=0;ult.some=false;}
-function fechaUlt(){eco(.5);voltaAoInicio();cobra();oni.parte=.001;Object.assign(clarao,{t:.4,x:astro.x,y:chao(astro.x)-LUNA.alto,a:LUNA.ang*ult.dir});sfx.abalo(.7);sfx.instante();fx.ondas.push({x:astro.x,y:astro.y,r:150,l:.6,L:.6,c:'#e4def6',ach:1});if(ult.nivel===4)marcaFinais();fome.v=0;ult.fase='fim';ult.t=0;ult.racha=.3;fala(sorte(['CORTADO.','O TEMPO VOLTA. VOCÊS NÃO.']));encaixa(1);sfx.estoura();toca('divide',.9);fx.treme=7;vibra([0,.9,.8,.18]);
+function fechaUlt(){eco(.5);voltaAoInicio();parteElos();cobra();oni.parte=.001;Object.assign(clarao,{t:.4,x:astro.x,y:chao(astro.x)-LUNA.alto,a:LUNA.ang*ult.dir});sfx.abalo(.7);sfx.instante();fx.ondas.push({x:astro.x,y:astro.y,r:150,l:.6,L:.6,c:'#e4def6',ach:1});if(ult.nivel===4)marcaFinais();fome.v=0;ult.fase='fim';ult.t=0;ult.racha=.3;fala(sorte(['CORTADO.','O TEMPO VOLTA. VOCÊS NÃO.']));encaixa(1);sfx.estoura();toca('divide',.9);fx.treme=7;vibra([0,.9,.8,.18]);
   for(const c of ult.cortes)for(let i=0;i<16;i++){const p=rand(-c.t,c.t);solta(c.x+Math.cos(c.a)*p,c.y+Math.sin(c.a)*p,rand(-90,90),rand(-90,60),rand(.25,.6),TOM.pajau,{g:120,risco:1});}}
-function passoUlt(dt){passoOni(dt);ult.cd=Math.max(0,ult.cd-dt);ult.racha=Math.max(0,ult.racha-dt);ult.escuro=clamp(ult.escuro+(ultAtiva()&&ult.fase!=='fim'?dt*5:-dt*4),0,1);if(!ultAtiva())return;ult.t+=dt;for(const e of inimigos)e.branco=Math.max(0,e.branco-dt);
+function passoUlt(dt){passoOni(dt);passoElos(dt);ult.cd=Math.max(0,ult.cd-dt);ult.racha=Math.max(0,ult.racha-dt);ult.escuro=clamp(ult.escuro+(ultAtiva()&&ult.fase!=='fim'?dt*5:-dt*4),0,1);if(!ultAtiva())return;ult.t+=dt;for(const e of inimigos)e.branco=Math.max(0,e.branco-dt);
   if(ult.fase==='carga'){mira();const n=nivelCarga(ult.t);if(n>ult.nivel){ult.nivel=n;sfx.nivel(Math.min(3,n));fx.treme=2;fx.ondas.push({x:pj.x,y:chao(pj.x),r:30+n*14,l:.4,L:.4,c:'#a9c4ff'});}
     const[x,y]=ancora('s');if(Math.random()<dt*(30+ult.nivel*26)){const a=rand(TAU),r=rand(34,62);solta(x+Math.cos(a)*r,y+Math.sin(a)*r,-Math.cos(a)*r*2.1,-Math.sin(a)*r*2.1,.44,['#3b2f8f','#7d6cff','#dfe8ff'],{a:1,risco:ult.nivel>1});}}
   else if(ult.fase==='saque'){if(ult.t>=.32)passagem();}
@@ -33,7 +33,7 @@ function desenhaUlt(cx){if(!ultAtiva())return;desenhaAsas(cx);const[mx,my]=ancor
   if(ult.fase==='carga'){const k=clamp(ult.t/1.3,0,1),n=ult.nivel,[c0,c1]=centro();                                     // mira pontilhada que corre na direção do corte
     for(let i=16;i<90+k*78;i+=6){const p=(i+ult.t*60%6);R(g,c0-cx+Math.cos(ult.ang)*p,c1+Math.sin(ult.ang)*p,2,1,i%12<6?'#cfe2ff':'#6a63c8');}
     const y=chao(pj.x);for(let i=0;i<48;i++){const a=i/48*TAU+ult.t*.9;if(i%6<4)R(g,pj.x-cx+Math.cos(a)*(16+k*16),y+Math.sin(a)*(3+k*3),1,1,i/48<k?'#dfe8ff':'#4a3fa0');}
-    for(let i=0;i<n;i++){const a=ult.t*3.4+i*TAU/n,r=24;const px=pj.x-cx+Math.cos(a)*r,py=my-8+Math.sin(a)*r*.45;R(g,px-1,py,3,1,'#dfe8ff');R(g,px,py-1,1,3,'#dfe8ff');}
+    for(let i=0;i<n;i++){const a=ult.t*3.4+i*TAU/n,r=24;const px=pj.x-cx+Math.cos(a)*r,py=my-8+Math.sin(a)*r*.45;R(g,px-1,py-1,2,2,'#dfe8ff');R(g,px-1-Math.round(Math.sin(a)*-3),py-1,1,1,'#6a63c8');}
     luz(x,my,16+k*26,'#5a5cff',.5+.15*Math.sin(ult.t*22));}
   else if(ult.fase==='saque'){const k=outCubic(ult.t/.32);luz(x+Math.cos(ult.ang)*k*50,my+Math.sin(ult.ang)*k*50,18,'#9fc0ff',.9);}
   for(const c of ult.cortes){if(ult.fase==='fim')continue;const t=c.t*c.k;const novo1=c.nova&&ult.fase==='issen'?Math.max(0,1-(ult.t-c.de)*5):0;if(ult.fase==='chuva')g.globalAlpha=Math.max(.13,.8-ult.t*2.4);riscoFino(c.x-cx,c.y,c.a,t,2.4+novo1*4,'#ffffff','#1c0f3a');g.globalAlpha=1;}
