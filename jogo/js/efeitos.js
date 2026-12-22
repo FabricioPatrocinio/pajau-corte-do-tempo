@@ -49,6 +49,7 @@ function desenhaEfeitos(cx){
 
 // Quadros dos sprites gerados. Colunas/linhas seguem ferramentas/gerar_sprites.py.
 const LINHAS={Idle:0,Run:1,Jump:2,Fall:3,Attack1:4,Attack2:5,'Take Hit':6,Death:7,Ajoelha:8,Emerge:9,Rasteja:10,Olha:11,Cheira:12,Levanta:13,Manca:14,Apoia:15,Anda:16,Corte1:17,Corte2:18,Corte3:19,Corte4:20,Guarda:21},LINLOBO={Run:0,Attack:1,Barking:2};
+Object.assign(LINHAS,{Conversa:22,Fala:23,Pouso:24,PousoCorre:25,Defesa:26});      // corpo.js
 const tinta={};
 function tingida(n,cor){const k=n+cor;if(!tinta[k]){const i=imgs[n];if(!i.complete||!i.naturalWidth)return i;const[c,q]=novo(i.width,i.height);q.drawImage(i,0,0);q.globalCompositeOperation='source-in';R(q,0,0,i.width,i.height,cor);tinta[k]=c;}return tinta[k];}
 function desenhaQuadro(n,anim,q,x,y,f,ctx=g,branco=null){const lobo=n==='lobo',w=lobo?120:100,h=lobo?68:72,pe=lobo?67:70,img=n==='pajau'&&!hist.espada?imgs['pajau-sem']:n==='pajauEco'?tingida('pajau','#5a5fd0'):branco?tingida(n,branco):imgs[n];

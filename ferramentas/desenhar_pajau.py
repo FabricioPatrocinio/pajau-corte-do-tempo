@@ -82,7 +82,8 @@ def desenha(P, espada=True):
     T = Tela(); hip = P['hip'][0], P['hip'][1]*1.07; ln = P.get('inc', .05); cab = P.get('cab', 0)
     ux, uy = math.sin(ln), -math.cos(ln); fx, fy = math.cos(ln), math.sin(ln)      # eixo do tronco e frente do peito
     q = lambda alt, fr: (hip[0]+ux*alt+fx*fr, hip[1]+uy*alt+fy*fr)
-    gi = P.get('gira', 0); ombro_l, ombro_p = q(16, 2-gi), q(16.4, -2+gi)      # gira: o ombro de perto vai à frente, o de longe recua
+    pt = P.get('peito', 0)                                                    # respiração: enche o peito e levanta os ombros
+    gi = P.get('gira', 0); ombro_l, ombro_p = q(16+pt*.7, 2-gi), q(16.4+pt*.7, -2+gi)      # gira: o ombro de perto vai à frente, o de longe recua
     s0 = q(1.5, 3.2); an = P.get('an_b', 2.72); c, s = math.cos(an), math.sin(an)
     if espada and P.get('bainha', True):                                      # bainha: sai do quadril para trás
         pts = [(round(s0[0]+c*i), round(s0[1]+s*i-math.sin(max(0, i)/BAINHA*math.pi)*1.6)) for i in range(-1, BAINHA+1)]
@@ -107,13 +108,13 @@ def desenha(P, espada=True):
     # paletó justo e gasto: ombro firme, cintura seca, barra rasgada em tiras
     for fr, n, tom in ((-3.4, 7, 1), (-2, 4, 0), (-.6, 8, 1), (1, 5, 2), (2.6, 7, 2)):
         for k in range(n): T.px(*q(-2-k, fr-k*(.16+ln*.5)+math.sin(k*.8+fr+P.get('onda', 0))*.5), PRETO[tom] if k < n-1 else FUNDO[2])
-    T.poli([q(18, -2.2), q(18.2, 2), q(16.6, 4.2), q(11, 2.8), q(6.5, .9), q(-2.6, 2.3), q(-2.2, -2.6), q(6.5, -1.5), q(11, -2.6), q(16.6, -4.2)], PRETO)
+    T.poli([q(18+pt*.5, -2.2), q(18.2+pt*.5, 2), q(16.6+pt*.7, 4.2+pt*.5), q(11, 2.8+pt*.7), q(6.5, .9), q(-2.6, 2.3), q(-2.2, -2.6), q(6.5, -1.5), q(11, -2.6), q(16.6+pt*.7, -4.2)], PRETO)
     for i in range(5): T.px(*q(18-i, 2.3-i*.12), CAMISA if i < 4 else CAMISA_S)
     T.linha(q(17.5, .6), q(9, 1.1), PRETO[3]); T.linha(q(9, 1.1), q(-2, .9), PRETO[0]); 
     for alt, fr, cr in ((13, 1.9, CAMISA), (12, 1.5, CAMISA), (12, 2.4, CAMISA_S), (11, 1.9, PELE[2]), (10, 1.5, CAMISA_S), (9, 1.2, PELE[0])): T.px(*q(alt, fr), cr)      # peito aberto: camisa e osso
     for alt, fr in ((14, -2.6), (13, -2), (12, -1.4)): T.px(*q(alt, fr), CAMISA_S)                                                              # talho nas costas
     for alt, fr, t in ((15.5, -3, 2), (16.4, -2.2, 1), (5, -.6, 1), (3, .6, 2), (2, -.4, 1), (0, 1, 1)): T.px(*q(alt, fr), TERRA[t])
-    cx, cy = q(18, 1.1); cx += cab*1.5; cy += abs(cab)*1.2; T.osso(q(16.8, .3), (cx, cy-1), 1.1, 1.1, PELE, False)
+    cx, cy = q(18+pt*.4, 1.1); cx += cab*1.5; cy += abs(cab)*1.2+P.get('cab_y', 0); T.osso(q(16.8, .3), (cx, cy-1), 1.1, 1.1, PELE, False)
     X0, Y0 = round(cx)-5, round(cy)-9
     for j, r in enumerate(CABECA):
         for i, k in enumerate(r):
@@ -266,25 +267,91 @@ _ch = [(0, _g(hip=(-1, -22), inc=0, gira=-2, cab=-.2)), (2, _g(hip=(2, -20), inc
        (8, _g(hip=(0, -21.5), inc=.16, gira=3, cab=.35)), (12, _g(hip=(-1, -20), inc=.26, gira=1, cab=.6)), (13, _g(hip=(-1, -19.3), inc=.3, gira=.5, cab=.6, mao=(6, -25))),
        (14, _g(hip=(-.5, -21.5), inc=.16, gira=0, cab=.3, mao=(5, -26))), (15, _g(hip=(0, -24.2), inc=.06, cab=.05, pes=[(-7, 0, 0), (8, 0, 0)], mao=(5, -27)))]
 GUARDA = [dict(entre(_ch, i), onda=i*.6, braco=i > 12, cabo=i > 12) for i in range(16)]
+# ---------- corpo: respirar, conversar, pular, defender, doer e cair (issue #28; quem escolhe o quadro é jogo/js/corpo.js) ----------
+def corpo_respira(P, f, k=1):
+    """Soma uma respiração (fase f) à pose P. Cada parte chega um pouco depois da outra: peito, ombros, bacia, mãos, cabeça."""
+    s = lambda atraso: k*S(f-atraso)
+    d = lambda m, x, y, a: (m[0]+x*s(a+.6), m[1]-y*s(a))
+    return dict(P, hip=(P['hip'][0]+.9*s(1.9), P['hip'][1]-.62*s(.5)), peito=s(0), gira=P.get('gira', 0)+.8*s(.4), inc=P.get('inc', .05)-.022*s(.2),
+                cab=P.get('cab', 0)+.2*s(1.5), cab_y=P.get('cab_y', 0)-.35*s(1.1), an_b=P.get('an_b', 2.72)+.018*s(1.3),
+                mao=d(P['mao'], .7, 1.2, .9), mao2=d(P.get('mao2', (-5, -23)), .8, 1.3, .6), onda=f)
+def corpo_laco(P, n, k=1): return [corpo_respira(P, i/n*TAU, k) for i in range(n)]
+CORPO_PE = dict(hip=(0, -23.9), inc=.06, gira=0, cab=0, pes=[(-7, 0, 0), (8, 0, 0)], mao=(5, -26.5), mao2=(-5, -22.5), an_b=2.72)
+corpo_p = lambda **k: dict(CORPO_PE, **k)
+CORPO_IDLE = corpo_laco(CORPO_PE, 16)
+# Conversa: 0-4 entra · 5-20 escuta. Peso na perna de trás, mão longe do cabo, a outra segurando a bainha baixa.
+_ouve = corpo_p(hip=(-1.6, -24.8), inc=-.05, gira=-.6, cab=.3, cab_y=.7, pes=[(-4, 0, 0), (5, 0, 0)], mao=(-1, -25.5), mao2=(0, -27.5), an_b=2.54)
+def corpo_escuta(i, n=16):
+    P = corpo_respira(_ouve, i/n*TAU, .9); a = max(0, S((i-8)/6*math.pi)) if 8 <= i <= 14 else 0       # no meio do laço, um aceno curto de cabeça
+    P['cab'] += .45*a; P['cab_y'] += .8*a; return P
+CORPO_CONVERSA = [entre([(0, CORPO_IDLE[0]), (5, corpo_escuta(0))], i+.5) for i in range(5)]+[corpo_escuta(i) for i in range(16)]
+# Fala: 0-4 a mão sobe · 5-16 explica, com a palma marcando a frase
+_fala = dict(_ouve, hip=(-1, -24.2), inc=.05, gira=1, cab=.35, cab_y=.2, mao=(14, -40))
+def corpo_explica(i, n=12):
+    f = i/n*TAU; P = corpo_respira(_fala, f, .8); P['mao'] = (14+2*S(f), -40-2.2*math.cos(f)-1.1*S(2*f)); P['gira'] += .8*S(f-.3); P['cab_y'] += .5*max(0, S(f-1)); return P
+CORPO_FALA = [entre([(0, corpo_escuta(0)), (5, corpo_explica(0))], i+.5) for i in range(5)]+[corpo_explica(i) for i in range(12)]
+# Pulo: o quadro segue a velocidade vertical. Jump 0 impulso · 1-3 subida · 4-7 topo. Fall 0-4 desce abrindo · 5-8 laço da queda longa.
+CORPO_PULO = [entre([
+    (0, corpo_p(hip=(1, -19.5), inc=.42, gira=1.2, cab=.2, pes=[(-8, 0, .25), (7, 0, 0)], mao=(-2, -23), mao2=(-9, -25), an_b=2.86)),
+    (1.5, corpo_p(hip=(2, -26.6), inc=.2, gira=-.6, cab=-.1, pes=[(-8, -1, .95), (1, -1.5, .8)], mao=(12, -33), mao2=(-4, -31), an_b=2.56)),
+    (4, corpo_p(hip=(1, -27), inc=.1, gira=-1.4, cab=-.15, pes=[(-9, -5, .95), (7, -11, .25)], mao=(12, -41), mao2=(-9, -32), an_b=2.5)),
+    (7, corpo_p(hip=(0, -27), inc=.16, gira=-.4, cab=.1, pes=[(-10, -9, .8), (6, -12, .1)], mao=(11, -36), mao2=(-11, -33), an_b=2.72))], i) for i in range(8)]
+_cai = corpo_p(hip=(0, -26.6), inc=.12, gira=.4, cab=.35, cab_y=.3, pes=[(-9, -2.5, .35), (8, -1, .05)], mao=(12, -41), mao2=(-13, -34), an_b=3.16)
+CORPO_CAI = [entre([(0, CORPO_PULO[7]), (3, corpo_p(hip=(0, -26.8), inc=.08, gira=0, cab=.2, pes=[(-10, -6, .6), (8, -6, .05)], mao=(13, -39), mao2=(-13, -33), an_b=2.98)), (5, _cai)], i+1) for i in range(5)] \
+    +[dict(_cai, mao=(12+S(f), -41-1.6*math.cos(f)), mao2=(-13-S(f+.8), -34-1.6*math.cos(f+.8)), pes=[(-9+.8*S(f), -2.5, .35), (8+.6*S(f+2), -1, .05)], an_b=3.16+.04*S(f), onda=f) for f in (i/4*TAU for i in range(4))]
+# Pouso parado: 0 toca · 1-3 os joelhos engolem o peso · 4-8 sobe e assenta
+CORPO_POUSO = [entre([(0, corpo_p(hip=(0, -23.6), inc=.16, cab=.2, pes=[(-9, 0, .1), (8, 0, 0)], mao=(11, -36), mao2=(-12, -32), an_b=3.1)),
+    (2, corpo_p(hip=(-1, -15.5), inc=.56, gira=1.4, cab=.5, cab_y=.6, pes=[(-10, 0, .12), (9, 0, 0)], mao=(10, -17), mao2=(-7, -19), an_b=2.84)),
+    (3, corpo_p(hip=(-1, -15.8), inc=.55, gira=1.2, cab=.6, cab_y=.6, pes=[(-10, 0, .12), (9, 0, 0)], mao=(9, -16.5), mao2=(-7, -17), an_b=2.76)),
+    (6.5, corpo_p(hip=(0, -23.2), inc=.14, gira=.2, cab=.2, pes=[(-8, 0, 0), (8, 0, 0)], mao=(6, -25.5), mao2=(-5, -22), an_b=2.74)), (9, CORPO_IDLE[0])], i) for i in range(9)]
+# Pouso correndo: a primeira metade da corrida com o corpo mais baixo; os pés são os mesmos da corrida, por isso não patinam
+def corpo_afunda(P, d): return dict(P, hip=(P['hip'][0], P['hip'][1]+d), inc=P['inc']+d*.028, **{m: (P[m][0]+d*.4, P[m][1]+d*1.1) for m in ('mao', 'mao2')})
+CORPO_POUSO_C = [corpo_afunda(corrida(i), d) for i, d in enumerate((3, 5, 4.6, 3.4, 2, .8))]
+# Defesa: 0-3 levanta · 4-11 segura · 12-16 tranco · 17-22 baixa e devolve à bainha. A lâmina é do jogo (corpoLamina).
+_def = corpo_p(hip=(-1, -20.6), inc=.24, gira=.6, cab=.2, pes=[(-12, 0, 0), (11, 0, 0)], mao=(13, -28), mao2=(16, -37), an_b=2.84, cabo=False)
+CORPO_DEFESA = [dict(entre([(0, dict(CORPO_IDLE[0], mao=(8, -28))), (2, corpo_p(hip=(1, -21.5), inc=.3, gira=1.4, cab=.1, pes=[(-10, 0, 0), (11, -1.5, -.15)], mao=(14, -31), mao2=(7, -31), an_b=2.8)), (4, _def)], i+1), cabo=False) for i in range(4)] \
+    +corpo_laco(_def, 8, .75) \
+    +[dict(entre([(0, corpo_p(hip=(-4.5, -19), inc=-.02, gira=-1.6, cab=-.5, pes=[(-12, 0, 0), (11, -1, -.2)], mao=(7, -31), mao2=(9, -40), an_b=2.62)),
+        (1, corpo_p(hip=(-5.5, -17.8), inc=.02, gira=-1.8, cab=-.3, pes=[(-12, 0, 0), (11, 0, 0)], mao=(6.5, -30), mao2=(8.5, -39), an_b=2.6)), (5, _def)], i), cabo=False) for i in range(5)] \
+    +[dict(entre([(0, _def), (2, corpo_p(hip=(-1, -21.6), inc=.1, gira=-1, cab=.1, pes=[(-10, 0, 0), (10, 0, 0)], mao=(13, -37), mao2=(3, -27), an_b=2.72)),
+        (3, corpo_p(hip=(0, -21.8), inc=.18, gira=1, cab=.4, pes=[(-9, 0, 0), (9, 0, 0)], mao=(17, -34), mao2=(2, -26), an_b=2.72)), (5, corpo_p(hip=(0, -23.4), inc=.12, gira=.6, cab=.4, pes=[(-8, 0, 0), (8, 0, 0)], mao=(9, -29), mao2=(0, -25))),
+        (6, CORPO_IDLE[0])], i+.6), cabo=i == 5, segura=2 <= i < 5) for i in range(6)]
+# Dor: a cabeça vai antes, o corpo dobra depois e a mão procura a ferida
+CORPO_DOR = [entre([(0, corpo_p(hip=(-1, -23.6), inc=-.12, gira=-1, cab=-.7, mao=(8, -33), mao2=(2, -31), an_b=2.66)),
+    (2, corpo_p(hip=(-4, -21.8), inc=-.42, gira=-2.2, cab=-.6, pes=[(-11, 0, 0), (9, -4, -.4)], mao=(10, -40), mao2=(5, -42), an_b=2.5)),
+    (5, corpo_p(hip=(-3, -20.4), inc=.36, gira=1.4, cab=.7, cab_y=.6, pes=[(-11, 0, 0), (8, 0, 0)], mao=(8, -32), mao2=(1, -29), an_b=2.86)),
+    (8, corpo_p(hip=(-.5, -23), inc=.14, cab=.25, pes=[(-8, 0, 0), (8, 0, 0)], mao=(5, -28), mao2=(-4, -23)))], i) for i in range(8)]
+# Death: tranco, mão no peito, joelhos cedem, um instante ainda ereto, tomba de cara, quica e assenta
+CORPO_MORTE = [entre([(0, corpo_p(hip=(-2, -23), inc=-.26, gira=-1.6, cab=-.6, mao=(9, -37), mao2=(6, -37), an_b=2.6)),
+    (3, corpo_p(hip=(-3, -21), inc=.16, gira=1, cab=.4, pes=[(-9, 0, 0), (7, 0, 0)], mao=(6, -33), mao2=(1, -28), an_b=2.8)),
+    (6, corpo_p(hip=(-3, -13.6), inc=.34, gira=.6, cab=.6, pes=[(-15, 0, .1), (-10, 0, .1)], mao=(6, -26), mao2=(3, -20), an_b=2.86)),
+    (7, corpo_p(hip=(-3, -13), inc=.4, cab=.7, pes=[(-16, 0, 0), (-12, 0, 0)], mao=(7, -23), mao2=(3, -17), an_b=2.92)),
+    (10, corpo_p(hip=(-4, -13.8), inc=.1, gira=-.6, cab=-.3, pes=[(-16, 0, 0), (-12, 0, 0)], mao=(3, -16), mao2=(-3, -15), an_b=2.8)),
+    (12, corpo_p(hip=(-2, -12.4), inc=.66, cab=.3, pes=[(-17, 0, 0), (-13, 0, 0)], mao=(13, -12), mao2=(9, -11), an_b=2.9)),
+    (14, corpo_p(hip=(0, -4.6), inc=1.46, cab=0, pes=[(-25, -1, .3), (-24, 0, .2)], mao=(27, -2), mao2=(21, -2), an_b=3.08)),
+    (15, corpo_p(hip=(0, -6.2), inc=1.36, cab=-.1, pes=[(-25.5, -2.5, .3), (-24.5, -1.5, .2)], mao=(27, -3), mao2=(21, -3), an_b=3.2)),
+    (17, corpo_p(hip=(0, -4.2), inc=1.5, cab=0, pes=[(-26, -1, .3), (-25, 0, .2)], mao=(27.5, -2), mao2=(21.5, -2), an_b=3.12))], i) for i in range(18)]
+# Ajoelha: 0-7 desce com a mão estendida (dar comida usa só isto) · 8-19 respira ali. A mão fica baixa e à frente: é dela que sai o pano na lavagem do capítulo 3.
+_joelho = corpo_p(hip=(-2, -14), inc=.42, gira=1.1, cab=.5, pes=[(-14, 0, 0), (7, 0, 0)], mao=(11.5, -16), mao2=(6, -14.5), an_b=2.78)
+CORPO_JOELHO = [entre([(0, CORPO_IDLE[0]), (3, corpo_p(hip=(-1, -19), inc=.4, gira=1, cab=.4, pes=[(-11, -1, .3), (7, 0, 0)], mao=(9, -22), mao2=(2, -19), an_b=2.84)),
+    (6, corpo_p(hip=(-2, -13), inc=.52, gira=1.4, cab=.6, pes=[(-14, 0, 0), (7, 0, 0)], mao=(17, -14), mao2=(6, -13.5), an_b=2.82)),
+    (8, corpo_respira(_joelho, 0, .9))], i+1) for i in range(8)]+corpo_laco(_joelho, 12, .9)
+# o susto do cangaceiro (o Take Hit antigo do Pajau, que só ele usa agora)
+DOR_C = [dict(hip=(-2-i*.5, -24), inc=-.3+i*.05, cab=-.4, pes=[(-10, 0), (7, 0)], mao=(9, -36), mao2=(5, -38), aba=1.1, onda=i, gravata=-.8) for i in range(4)]
 ANIMS = [
-    ('Idle', [parado(i) for i in range(8)]),
+    ('Idle', CORPO_IDLE),
     ('Run', [corrida(i) for i in range(12)]),
-    ('Jump', [dict(hip=(0, -27), inc=.12, pes=[(-7, -6, .6), (5, -11, .2)], mao=(6, -27), mao2=(-9, -32), aba=1.5+.1*i, onda=i*2, gravata=.2) for i in range(2)]),
-    ('Fall', [dict(hip=(0, -27), inc=.06, pes=[(-8, -8, .5), (6, -3, .1)], mao=(9, -34), mao2=(-11, -36), aba=3.5+.15*i, onda=i*2, gravata=-.9, an_b=3.3) for i in range(2)]),
+    ('Jump', CORPO_PULO),
+    ('Fall', CORPO_CAI),
     ('Attack1', [dict(hip=(-1, -22+i*.4), inc=.3, cab=.1, pes=[(-10, 0), (10, 0)], mao=(7, -24), mao2=(-1, -21), aba=1.9, onda=i) for i in range(3)]
         + [dict(hip=(0, -21), inc=.26, pes=[(-11, 0), (11, 0)], mao=(13, -27), mao2=(-3, -21), aba=2.1, cabo=False)]
         + [dict(BOTE, onda=1, mao=(17, -33)), dict(BOTE, hip=(0, -21), onda=2.4, aba=2.3, mao=(16, -30))]),
     ('Attack2', [dict(hip=(-2, -24), inc=-.1, pes=[(-11, 0), (9, 0)], mao=(-11, -50+i), mao2=(7, -33), cot=-1, aba=1.9, onda=i, cabo=False) for i in range(4)]
         + [dict(BOTE, inc=.5, onda=3, mao=(18, -24)), dict(BOTE, inc=.44, hip=(0, -20), aba=2.3, onda=4, mao=(17, -22))]),
-    ('Take Hit', [dict(hip=(-2-i*.5, -24), inc=-.3+i*.05, cab=-.4, pes=[(-10, 0), (7, 0)], mao=(9, -36), mao2=(5, -38), aba=1.1, onda=i, gravata=-.8) for i in range(4)]),
-    ('Death', [dict(hip=(-2, -23), inc=-.2, cab=-.4, pes=[(-8, 0), (8, 0)], mao=(5, -33), mao2=(6, -30)),
-               dict(hip=(-2, -15), inc=.25, cab=.4, pes=[(-13, 0), (7, 0)], mao=(5, -24), mao2=(7, -17)),
-               dict(hip=(-3, -12), inc=.6, cab=.5, pes=[(-18, 0), (4, 0)], mao=(13, -6), mao2=(10, -3), aba=2.0),
-               dict(hip=(-5, -9), inc=1.05, cab=.5, pes=[(-24, 0), (-8, 0)], mao=(16, -2), mao2=(13, -2), aba=2.4, an_b=3.0),
-               dict(hip=(-6, -5), inc=1.42, pes=[(-27, -1), (-24, 0)], mao=(20, -2), mao2=(14, -2), aba=2.9, an_b=3.1),
-               dict(hip=(-6, -4.5), inc=1.48, pes=[(-27, -1), (-25, 0)], mao=(21, -2), mao2=(15, -2), aba=3.0, an_b=3.12)]),
+    ('Take Hit', CORPO_DOR),
+    ('Death', CORPO_MORTE),
     # de joelhos, mão na cabeça: a dor de não lembrar
-    ('Ajoelha', [dict(hip=(-2, -14+S(i*1.57)*.6), inc=.34+S(i*1.57)*.04, cab=.6, pes=[(-14, 0), (7, 0)], mao=(9, -35), cot=1, mao2=(7, -14), aba=1.7, onda=i) for i in range(4)]),
+    ('Ajoelha', CORPO_JOELHO),
     # ---------- abertura: nascer da lama (jogo/js/abertura.js) ----------
     # 12 quadros: braços para o alto, empurra a borda, dobra sobre ela e sai
     ('Emerge', serie(12, (0, dict(hip=(0, -24), inc=.02, cab=-.3, pes=[(-5, 0), (5, 0)], mao=(13, -44), mao2=(-11, -43), cot=-1)),
@@ -314,6 +381,7 @@ ANIMS = [
     ('Anda', [andar(i) for i in range(12)]),
     ('Corte1', CORTE1), ('Corte2', CORTE2), ('Corte3', CORTE3), ('Corte4', CORTE4), ('Guarda', GUARDA),
 ]
+ANIMS += [('Conversa', CORPO_CONVERSA), ('Fala', CORPO_FALA), ('Pouso', CORPO_POUSO), ('PousoCorre', CORPO_POUSO_C), ('Defesa', CORPO_DEFESA)]      # mesma ordem em LINHAS (efeitos.js)
 
 def gera(saida):
     dados = {}
@@ -335,7 +403,7 @@ ANIMS_C = [
     ('Run', [passo_c(i) for i in range(8)]),
     ('Attack1', [so(AVISO, mao=(m, a), faca=f, onda=i) for i, (m, a, f) in enumerate(((4, -32, -.6), (-3, -38, -1.8), (-8, -40, -2.35), (-9, -41, -2.5)))]
         + [so(BOTE, mao=(17, -22), faca=.35, onda=3), so(BOTE, hip=(0, -21), mao=(14, -14), faca=.9, onda=4)]),
-    ('Take Hit', [so(P, faca=.2) for P in dict(ANIMS)['Take Hit']]),
+    ('Take Hit', [so(P, faca=.2) for P in DOR_C]),
 ]
 def gera_cangaceiro(saida):
     folha = Image.new('RGBA', (CW*8, CH*len(ANIMS_C))); dados = {}
