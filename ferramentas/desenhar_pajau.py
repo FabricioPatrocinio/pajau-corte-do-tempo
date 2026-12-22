@@ -6,6 +6,7 @@ Coordenadas: (0,0) é o chão entre os pés, x para a frente (direita), y negati
 Nos quadros com 'braco': False o braço da espada é desenhado pelo jogo, seguindo a lâmina.
 """
 import math
+import poses_espada
 from PIL import Image
 
 CW, CH, PE = 100, 72, 70
@@ -118,7 +119,7 @@ def desenha(P, espada=True):
     for j, r in enumerate(CABECA):
         for i, k in enumerate(r):
             if k != '.': T.px(X0+i, Y0+j, COR[k])
-    m1 = P.get('mao', (hip[0]+5, hip[1]+1))
+    m1 = (s0[0]-c*3, s0[1]-s*3) if P.get('empunha') else P.get('mao', (hip[0]+5, hip[1]+1))      # empunha = mão no cabo, com a espada guardada
     if P.get('braco', True):
         cot, mao = ik(ombro_p, m1, 9.2, 9.2, P.get('cot', 1)); T.osso(ombro_p, cot, 1.7, 1.2, PRETO); T.osso(cot, mao, 1, .8, PELE); e = lambda a, b, t, o=0: (a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t+o)
         T.osso(cot, e(cot, mao, .42), 1.4, 1.3, PRETO)
@@ -314,6 +315,7 @@ ANIMS = [
     ('Anda', [andar(i) for i in range(12)]),
     ('Corte1', CORTE1), ('Corte2', CORTE2), ('Corte3', CORTE3), ('Corte4', CORTE4), ('Guarda', GUARDA),
 ]
+ANIMS += poses_espada.anims(entre)       # corpos da espada: saques, ar, contra, revide, corte final, R e teleporte
 
 def gera(saida):
     dados = {}
