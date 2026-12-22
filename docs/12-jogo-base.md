@@ -32,6 +32,7 @@ Pedido do usuário: chamas intensas e coisas que caem **sobre ele ou sobre os in
 | `efeitos.js` | partículas, arco de corte, lâmina, tremor, hit-stop | cores em `TOM`, `impacto()` |
 | `inimigos.js` | lobo e cangaceiro sombra | tabela `TIPOS`, posições em `ORIGEM` |
 | `pajau.js` | movimento, combo, teleporte, lâmina, cabelo | tabelas `GOLPES`, `AEREO` e `TELE` |
+| `corpo.js` | quadros do Pajau fora do ataque: parado, conversa, pulo, pouso, defesa, dor, morte, joelho | `CORPO_T` (duração de cada gesto), `CORPO_CENAS` |
 | `ult.js` | ultimate | `nivelCarga()`, fases em `passoUlt()` |
 | `issen.js` | R: lua, passadas espelhadas, asas de espadas negras, dano no clique, forma oni. Simetria, nunca símbolo | `ISSEN`, `ASAS`, `LUNA` |
 | `musica.js` | Música por situação: lugar desconhecido (`tensao`), monstro em cima (`luta`), todos mortos (`venceu`, `alivio`) | `PERTO`, `LUGAR_CALMO` |
@@ -253,9 +254,22 @@ Retorno do usuário: jogando, o Pajau parecia só vibrar. Causa: na corrida a m�
 - **Combo:** `Corte1` a `Corte4`, 10 quadros cada (3 preparo, 3 corte, 4 volta). Dano, alcance e tempos de `GOLPES` não mudaram. A lâmina parte de onde o golpe anterior parou.
 - **Guarda:** 16 quadros em `quadroGuarda()` (`guardar.js`). Parado, ela começa logo no fim do golpe; antes a espada sumia por 0,42 s. Atacar durante a guarda continua o combo.
 - **Abertura:** mais quadros em nascer, rastejar, olhar, cheirar e levantar. A duração das cenas não mudou.
-- **Ainda no corpo antigo:** saques (K), contra-corte, corte no ar, defesa, pulo, dor e o R.
+- **Ainda no corpo antigo:** saques (K), contra-corte, corte no ar e o R.
 
 Verificado no Chrome sem tela: abertura e um minuto de comandos aleatórios em cada capítulo, sem erro de JS. **Não verificado:** controle físico e a sensação nas mãos de uma pessoa.
+
+## Corpo fora do ataque (2026-12-22, issue #28)
+
+Retorno do usuário: parado, o Pajau "só vibrava". Poses em `CORPO_*` (`desenhar_pajau.py`), escolha do quadro em `corpo.js`. **Aguarda retorno do usuário.**
+
+- **Respiração:** `corpo_respira()` soma peito, ombros, bacia, mãos e cabeça, cada um atrasado em relação ao anterior. Serve sobre qualquer pose.
+- **Parado:** 16 quadros. **Conversa:** 21 (5 de entrada, 16 escutando). **Fala:** 17, a mão sobe só quando é ele quem responde a alguém. `corpoConversa()` decide: exige legenda na tela e barra luta, chefe e relato.
+- **Pulo:** `Jump` (8) e `Fall` (9) seguem a velocidade vertical, não o relógio. **Pouso** (9) só aparece parado; correndo, `PousoCorre` (6) usa os mesmos pés da corrida. Nenhum segura o controle.
+- **Defesa:** 23 quadros: 0-3 levanta, 4-11 segura, 12-16 tranco, 17-22 baixa. A lâmina é de `corpoLamina()`. Baixar é só desenho, com ele já livre.
+- **Dor** 8, **Death** 18, **Ajoelha** 20 (0-7 desce, 8-19 respira). A mão de joelhos agora fica à frente: é dela que sai o pano no capítulo 3.
+- **Correção junto:** com a guarda quebrada, `pj.t` começa negativo e o jogo pedia um quadro que não existe, com erro de JS por uns 0,4 s.
+- `DOR_C` guarda o susto antigo, que é do cangaceiro.
+- **Defeito achado, não corrigido:** o cangaceiro some no aviso, no ataque e na dor. `LINHAS` é a do Pajau e a folha dele tem só 4 linhas; precisa de uma tabela própria.
 
 ## Guardar a espada, aura e revide (2026-12-18)
 
