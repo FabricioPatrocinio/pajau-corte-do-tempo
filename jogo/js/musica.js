@@ -44,7 +44,7 @@ function passoMusica(dt){if(!som.iniciado)return;const c=som.ctx;passoClimaMusic
   while(mus.t<agora+.25){const t=mus.t,i=mus.passo++;
     if(cena==='chefe'&&hist.cap===3)mus.t+=musicaSerafim(t,i);
     else if(cena==='vazio')mus.t+=musicaVazio(t,i);
-    else if(cena==='chefe'&&hist.cap===4)mus.t+=musicaFardo(t,i);
+    else if(cena==='chefe'&&hist.cap===4)mus.t+=chefe4().musica(t,i);
     else if(cena==='chefe'&&hist.cap===2)mus.t+=musicaCabra(t,i);
     else if(cena==='chefe'){const M=MAR*(chefe.fase===2?.94:1.22);musicaChefe(t,i,M);mus.t+=M;}
     else if(cena==='luta'){const comp=(i/16|0)%4,a=ACORDES[comp],k=i%8,f=estilo.r;cello([a[0],a[0],a[0]+7,a[0],a[0]+12,a[0],a[0]+7,a[0]+3][k],t,MAR*.55,.1);if(i%16===0)metal(a[0]-12,t,MAR*14,.1,mus.bus,700);

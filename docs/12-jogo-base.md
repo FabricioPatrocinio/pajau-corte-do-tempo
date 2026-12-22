@@ -49,7 +49,9 @@ Pedido do usuário: chamas intensas e coisas que caem **sobre ele ou sobre os in
 | `cabriola.js` | Cabriola, chefe do capítulo 2: cena da voz, luta, vultos, música | `CB` (língua, vozes, abertura), `EC` (tempos da cena), `CHAMA` |
 | `estrada.js` | cenário do capítulo 4: torre, pinguela, ponto de ônibus, carros, ponte, céu de enxofre | `C4` (posições), `FILA` (carros), `carro()` |
 | `cap4.js` | capítulo 4: comida, cães, Bento, feixe de luz, fim | `ACHADOS`, `BICHOS`, `BOCAS`, `divide()`, `MARCOS4` |
-| `fardo.js` | Fardo, chefe do capítulo 4: entrada, luta, subida pelo braço, música | `FD` (tempos e alcance), `DF` (entrada), `GL.soco/varre/carro` |
+| `cavaleiro.js` | Sineiro, chefe do capítulo 4: entrada, duelo, fases, quadros por estado | `SI` (tempos e distâncias), `FERE_S` (janela e alcance de cada golpe), `DC` (entrada), `GL` |
+| `cavaleiro-dados.js` | **gerado**, não editar | `ferramentas/desenhar_cavaleiro.py` |
+| `fardo.js` | **Guardado, fora do capítulo.** Fardo, o gigante: entrada, luta, subida pelo braço, música | `FD` (tempos e alcance), `DF` (entrada), `GL.soco/varre/carro` |
 | `arqueiro.js` | Serafim, o arqueiro vendado: descida, flechas, luta | `SF` (ritmo, abertura, fuga), `DS` (tempos da cena) |
 | `colosso.js` | trilha dos gigantes: caçada, virada, lamento, vazio | `COLOSSO` (tempos), `VIRADA`, `LAMENTO` |
 | `progresso.js` | salvamento, nota do capítulo, menu do título | `resultado()`, `CHAVE` |
@@ -320,9 +322,38 @@ Código em `juizo.js`; todo chefe novo reutiliza.
 
 Pedido do usuário: ele vai a pé até a estrada, longe, cortando caminho; acha um conhecido faminto que não o reconhece; cães famintos para alimentar; desejar boa sorte e seguir; pontes; um chefe diferente; o destino fica para o próximo capítulo.
 
-- **Ordem:** mato com torre de alta tensão (dá para subir), cão caramelo, riacho seco com pinguela, cadela com filhote, ponto de ônibus com o Bento, estrada parada, ponte, Fardo, feixe de luz, névoa. Nenhum carro anda.
+- **Ordem:** mato com torre de alta tensão (dá para subir), cão caramelo, riacho seco com pinguela, cadela com filhote, ponto de ônibus com o Bento, estrada parada, ponte, Sineiro, feixe de luz, névoa. Nenhum carro anda.
 - **Comida:** quatro porções (`ACHADOS`) e três bocas (`BOCAS`). Sobra uma. S ou para baixo divide. Ninguém é obrigado a dividir, e nada trava. Alimentar a cadela rende um amuleto; o caramelo passa a seguir Pajau e para antes da ponte, com medo; o Bento conta da noiva e, depois do chefe, toca violão de longe (tema dela).
 - **Perto do Bento ele não saca** (`hist.paz`), como no capítulo 3.
+- **Quem guarda a ponte** é escolhido em `capitulo4.chefe` (`cap4.js`). Cada chefe do capítulo se registra em `CHEFES4` (arena, zera, cena, passo, volta, foco, musica, fundo, frente).
+
+### Sineiro (`cavaleiro.js`, 2026-12-22, issue #12)
+
+Pedido do usuário: o gigante ficou estranho; por ora, nada de forma tão exagerada. No lugar, um cavaleiro das trevas, no espírito dos cavaleiros de Devil May Cry 5, sem copiar nenhum. **Nome, visual e falas são proposta. Aguarda retorno.**
+
+- **Desenho:** 2,3 m, armadura de ferro velho, elmo feito de um sino rachado, ombreira de capô de carro, capa de lona de caminhão. Arma: foice de roçar de cabo longo, com o badalo do sino como contrapeso.
+- **Entrada:** está de joelhos no meio da ponte, parado, visível de longe. O sino toca, os olhos acendem, ele se levanta. Cerca de 12 s; depois de vista, qualquer tecla pula.
+- **É um duelo.** Em guarda, ele apara golpe leve de frente (quase sem dano) e devolve depois de 4 (3 na fase 2). Abrem a guarda: defesa perfeita, Corte do Instante, golpe pelas costas e a lâmina presa.
+- **Todo golpe avisa** com os olhos vermelhos, de 0,55 s a 1,15 s antes (0,32 s só no corte que fecha a investida, que já vem anunciada pela corrida). Brilho rosa na estrela = dá para defender; amarelo = sair do caminho.
+
+| Golpe | Fase | O que é | Resposta |
+|---|---|---|---|
+| ceifa | 1 e 2 | varre de lado, na altura da cintura | defender, pular, cortar no instante |
+| racha | 1 e 2 | de cima para baixo; a lâmina prende no asfalto por 2 s (1,5 s na fase 2). Na fase 2 solta uma onda | sair e atacar enquanto está presa |
+| gancho | 1 e 2 | estoca longe e puxa Pajau para perto | defender ou teleportar |
+| ombro | 1 e 2 | resposta a quem insiste em bater na guarda | defender |
+| segunda ceifa | 2 | a foice não freia: dá outra volta e sobe | defender duas vezes, em ritmos diferentes |
+| investida | 2 | corre arrastando a lâmina, com faíscas, e corta para cima | defender no fim, ou passar por ele |
+| dobre | 2 | bate o badalo no chão três vezes; cada batida solta uma onda para os dois lados | pular as ondas; depois ele demora a se recompor |
+
+- **Fase 2** com metade da vida: ele cai de joelhos, o sino racha e a brasa aparece. Luta mais baixo, e a arte toda é outra folha.
+- **Esforço cheio:** cai de joelhos por 3 s (`SI.tonto`), e a música vira (`musicaSineiro`, em `colosso.js`).
+- **Animação:** `ferramentas/desenhar_cavaleiro.py` gera 682 quadros (25 movimentos, nas duas fases) em `assets/gerados/cavaleiro.png`. As poses são escritas em coordenadas de chão; `r` diz quanto o corpo já andou e o jogo soma isso ao x (`segueRaiz`), então o pé de apoio não escorrega. As duas mãos seguram a haste de verdade, e lona e couro são simulados. Para conferir: `python3 ferramentas/desenhar_cavaleiro.py <pasta>` grava uma folha ampliada por movimento.
+- **Verificado no Chrome, sem erros de JS:** a cena de entrada; a luta inteira com robô, das duas fases até a execução, com uma morte e volta no meio; o fim do capítulo e o salvamento; o R; quem já viu a cena; o Fardo religado pelo seletor; e comandos aleatórios nos 4 capítulos. Com robô que defende bem, a luta dura de 65 a 130 s; com um que erra mais da metade, ele perde várias vezes.
+- **Não verificado:** a luta nas mãos de uma pessoa, com teclado e controle, e a dificuldade. O som não foi ouvido.
+
+### Fardo (guardado em `fardo.js`, fora do capítulo)
+
 - **Fardo só se fere em dois momentos:** com a mão presa na ponte (`crava`) ou caído (`tonto`). Fora disso `e.oco` e `e.z=-500` o deixam fora de alcance; o R alcança sempre.
   - *soco:* a mão prende. Bater nela enche o esforço; subir pelo braço (`ESCADA`, pisos que só existem nessa hora) leva à nuca, que fere mais. Enquanto Pajau está no braço, o tempo corre mais devagar. Depois de `FD.sacode` golpes ele sacode e derruba Pajau.
   - *varre:* pular. *carro:* cortar no ar parte o carro ao meio e enche muito o esforço.
