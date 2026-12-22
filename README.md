@@ -51,6 +51,10 @@ Se ele não responder, confira se está pareado no sistema, clique na janela do 
 | Ajuda rápida | H | Select | Share/Create |
 | Tela cheia / música | F / M | – | – |
 
+### Opções
+
+No título ou na pausa, em **Opções**: volume de música, efeitos e ambiente; tremor da câmera; vibração do controle (até 150%); clarões suaves; menos partículas; legendas e interface maiores; contraste alto; e troca de teclas. Fica salvo no navegador.
+
 ## Dicas de combate
 
 ![Pajau cortando uma besta na estrada](docs/imagens/combate.png)

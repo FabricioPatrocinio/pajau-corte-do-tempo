@@ -8,9 +8,17 @@ Versão jogável atual. Nasceu da V12, com a atmosfera da V10. V10, V11 e V12 co
 
 **Tabela completa:** README ou tela Controles do jogo (`tabelaControles()` em `menu.js`). Resumo do teclado: A/D correr · C + A/D andar · Espaço pular · J combo · K saques · L teleporte · Q defender · R segurar e soltar · Esc ou P pausa · F tela cheia · M música · H ajuda.
 
-Decisão do usuário (2026-12-18): o jogo inteiro funciona **só no teclado** e **só no controle**, sem misturar. Mouse é opcional. `ATALHO`, em `base.js`, faz J, K e L valerem como clique, clique direito e Shift; `rato.usa` diz se a mira é do mouse ou automática (`miraPad`).
+Decisão do usuário (2026-12-18): o jogo inteiro funciona **só no teclado** e **só no controle**, sem misturar. Mouse é opcional. `traduz()`, em `opcoes.js`, faz J, K e L valerem como clique, clique direito e Shift, e aplica o remapeamento; `rato.usa` diz se a mira é do mouse ou automática (`miraPad`).
 
 **Menus (`menu.js`):** título, pausa, controles e fim de capítulo, todos em `TELAS`. Toda tecla entra por `aperta()` em `base.js`: com menu aberto, nada chega ao jogo. No controle, depois de abrir ou fechar um menu os botões só voltam a valer quando soltos. Perder o foco, sair da tela cheia ou desconectar o controle pausa sozinho. O antigo T e o Select de 1 s saíram: recomeçar fica na pausa.
+
+**Opções (`opcoes.js`, issues #20 e #19):** no título e na pausa. Tudo em `opc`, salvo em `localStorage` (`pajau-opcoes`), separado do progresso. **No padrão, a imagem é idêntica à de antes.** Para código novo:
+- **Som:** ligue o nó com `canal('musica'|'efeitos'|'ambiente',destino)`, nunca direto em `som.mestre`. `tom` e `chiado` são efeitos; som de lugar vai dentro de `emAmbiente(()=>...)`.
+- **Vibração e tremor:** continue usando `vibra()` e `fx.treme`; a intensidade é aplicada na saída.
+- **Clarões suaves:** `seguraClarao()` limita a claridade da vista inteira no fim do desenho; clarão novo já fica coberto.
+- **Partículas:** `solta()` descarta sozinha quando a opção está ligada. Não use partícula como único aviso de ataque.
+- **Teclas:** o jogo lê sempre os códigos padrão (`teclas.KeyQ`, `Mouse0`...). Texto com tecla passa por `comTeclas('Q   DEFENDER')`; as `DICAS` já passam. Nos menus as teclas são fixas.
+- **HUD grande:** cerque o desenho com `amplia(x,y)` e `normal()`. Aviso preso ao mundo usa `opc.interface?2:1` como tamanho.
 
 **Online futuro:** não haverá pausa. `jogo.online=true` já deixa o menu abrir sem parar o mundo (`pausado()`).
 
@@ -64,6 +72,7 @@ Pedido do usuário: chamas intensas e coisas que caem **sobre ele ou sobre os in
 | `som.js` | arquivos e síntese | objeto `sfx` |
 | `tempestade.js` | som do trovão com eco e da chuva | tabelas `TROVAO` e `CHUVA` |
 | `musica.js` | trilha que reage à cena, tema dela | `TEMA`, `ACORDES`, `cenaMusical()` |
+| `opcoes.js` | opções salvas, volumes, conforto, remapeamento | `TELA_OP`, `ACOES`, `SUAVE` |
 | `hud.js` | barras, estilo, lugares, título | `LUGARES`, `PATENTES` |
 | `visao.js` | recuo da câmera no alto, vulto de vermelho | `NIVEIS`, `LARGOS` |
 | `principal.js` | ordem do laço, câmera, reinício | câmera em `atualiza()` |
