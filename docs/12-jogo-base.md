@@ -254,7 +254,7 @@ Retorno do usuário: jogando, o Pajau parecia só vibrar. Causa: na corrida a m�
 - **Combo:** `Corte1` a `Corte4`, 10 quadros cada (3 preparo, 3 corte, 4 volta). Dano, alcance e tempos de `GOLPES` não mudaram. A lâmina parte de onde o golpe anterior parou.
 - **Guarda:** 16 quadros em `quadroGuarda()` (`guardar.js`). Parado, ela começa logo no fim do golpe; antes a espada sumia por 0,42 s. Atacar durante a guarda continua o combo.
 - **Abertura:** mais quadros em nascer, rastejar, olhar, cheirar e levantar. A duração das cenas não mudou.
-- **Ainda no corpo antigo:** saques (K), contra-corte, corte no ar e o R.
+- **O resto do corpo** veio depois: "Corpo fora do ataque" e "Corpos da espada", logo abaixo.
 
 Verificado no Chrome sem tela: abertura e um minuto de comandos aleatórios em cada capítulo, sem erro de JS. **Não verificado:** controle físico e a sensação nas mãos de uma pessoa.
 
@@ -269,7 +269,19 @@ Retorno do usuário: parado, o Pajau "só vibrava". Poses em `CORPO_*` (`desenha
 - **Dor** 8, **Death** 18, **Ajoelha** 20 (0-7 desce, 8-19 respira). A mão de joelhos agora fica à frente: é dela que sai o pano no capítulo 3.
 - **Correção junto:** com a guarda quebrada, `pj.t` começa negativo e o jogo pedia um quadro que não existe, com erro de JS por uns 0,4 s.
 - `DOR_C` guarda o susto antigo, que é do cangaceiro.
-- **Defeito achado, não corrigido:** o cangaceiro some no aviso, no ataque e na dor. `LINHAS` é a do Pajau e a folha dele tem só 4 linhas; precisa de uma tabela própria.
+- **Cangaceiro:** a folha dele tem 4 linhas e usa a tabela `LINCANG`. Antes ele lia a do Pajau e sumia no aviso, no ataque e na dor.
+
+## Corpos da espada (2026-12-22, issue #29)
+
+Saques, corte no ar, contra-corte, revide, corte final, R e teleporte deixaram de reaproveitar `Attack1`, `Attack2` e `Run`. **Aguarda retorno do usuário.**
+
+- **194 quadros novos em 19 animações.** Poses em `ferramentas/poses_espada.py`; escolha do quadro e lâmina na mão em `jogo/js/corpo-espada.js`. Os dois precisam concordar no número de quadros de cada trecho.
+- **Saques (`Saque1` a `Saque4`, 14 quadros):** puxa, corta, segura, volta à bainha e assenta. De lado = base rente ao chão; subindo = ponta do pé e joelho alto; de volta = senta na perna de trás; cruz = cresce e desaba num joelho.
+- **R:** `UltCarga`, `UltSaca`, `UltTravessa`, `UltPassa` (três corpos de 4 quadros; ida e volta espelhadas), `UltGuarda` e `UltSombra` (a sombra gigante, só silhueta).
+- **Teleporte:** `TeleSai` se desfaz no rastro; a chegada freia (`TeleChega`), recua de frente para o inimigo (`TeleRecua`) ou abre no ar (`TeleAcima`). Correr ou atacar interrompe a chegada.
+- **Mão no cabo:** `laminaNaBoca`, `tiraDaBainha` e `poeNaBainha` movem a lâmina. O braço só alcança `PUXA` (16 px) fora da bainha; dali em diante ela gira. No sprite, `empunha=True` põe a mão no cabo da espada guardada; `braco=False` só vale quando o jogo também desenha a lâmina.
+- Dano, alcance, tempos e janelas não mudaram. No corte final e no revide, ele não pisca mais enquanto está imune.
+- `Attack1` e `Attack2` do Pajau ainda servem à cena de pegar a espada.
 
 ## Guardar a espada, aura e revide (2026-12-18)
 

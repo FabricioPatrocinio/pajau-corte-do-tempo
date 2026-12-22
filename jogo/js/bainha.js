@@ -16,7 +16,7 @@ function zeraBainha(){for(const e of bai.vit)e.fio=null;bai.vit=[];bai.fase='';}
 function passoBainha(dt){if(!bai.fase){tentaBainha();return;}bai.t+=dt;pj.imune=Math.max(pj.imune,.35);for(const k in fila)fila[k]=0;
   if(bai.fase==='prep'){pj.vx=0;if(Math.random()<dt*70){const[x,y]=ancora('s');solta(x+rand(-26,26),y+rand(-20,20),pj.f*-rand(20,70),rand(-30,10),rand(.12,.3),ROXO_A,{risco:1});}
     if(bai.t>=BAI.prep){bai.fase='corre';bai.t=0;sfx.corteV();toca('golpe',.9,.8);}return;}
-  if(bai.fase==='corre'){const k=clamp(bai.t/BAI.corre,0,1);pj.x=lerp(bai.x0,bai.x1,outCubic(k));fx.ecos.push({x:pj.x,y:peY(),f:pj.f,anim:'Attack1',q:4,l:.32,L:.42});
+  if(bai.fase==='corre'){const k=clamp(bai.t/BAI.corre,0,1);pj.x=lerp(bai.x0,bai.x1,outCubic(k));fx.ecos.push({x:pj.x,y:peY(),f:pj.f,anim:pj.anim,q:pj.q,l:.32,L:.42});
     if(k<1)return;const xm=(bai.x0+bai.x1)/2,y=peY()-27;Object.assign(clarao,{t:.3,x:xm,y,a:-.03*pj.f});fx.lento=.16;bate(.07,4,pj.f);vibra([0,.7,.9,.12]);sfx.instante();sopraCapim(xm,200,pj.f*8);poeira(bai.x1,peY(),10,pj.f);
     for(const e of bai.vit){const Y=meioY(e);for(let i=0;i<9;i++)solta(e.x,Y+rand(-8,8),pj.f*rand(40,230),rand(-50,40),rand(.15,.4),TOM.pajau,{risco:1});}
     bai.fase='guarda';bai.t=0;comecaGuarda(bai.fim?'calma':'curta');gua.t=GUA[gua.modo].saca;gua.foi=1;return;}

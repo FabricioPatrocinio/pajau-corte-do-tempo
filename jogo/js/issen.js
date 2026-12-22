@@ -17,17 +17,17 @@ function preparaIssen(){const x0=ult.ini[0],x1=ult.fim[0],a=Math.min(x0,x1)-40,b
 const ponta=(i,fim)=>{const s=(i%2?1:-1)*ult.dir*(fim?1:-1),a=ISSEN.ang[i>>1];return[astro.x+Math.cos(a)*ISSEN.meia*s,astro.y+Math.sin(a)*ISSEN.meia*(fim?1:-1)];};
 function abreIssen(){Object.assign(ult,{fase:'issen',t:0,i:0,n:astro.n});astro.prox=.04;}
 function passada(){const i=ult.i++,n=astro.n,[x0,y0]=ponta(i,false),[x1,y1]=ponta(i,true),a=Math.atan2(y1-y0,x1-x0);ult.cortes.push({x:astro.x,y:astro.y,a,t:ISSEN.fio,k:0,de:ult.t,nova:1});
-  toca('saque',.36,1.05+i*.05);toca('corre',.3,1.3);aco(392*Math.pow(2,[0,3,7,10,12,15,19,22][i]/12),.024,1);fx.treme=Math.max(fx.treme,2.2+i*.3);vibra([0,.3+i*.05,.5,.06]);pj.f=x1>=x0?1:-1;pj.anim='Attack1';
-  for(let k=0;k<7;k++){const u=k/7,x=lerp(x0,x1,u);fx.ecos.push({x,y:Math.min(chao(x),lerp(y0,y1,u)+24),f:pj.f,anim:'Run',q:(k*2)%8,l:.06+u*.2,L:.3});}
-  pj.x=clamp(x1,margem.a+20,margem.b-20);pj.z=i===n-1?0:Math.max(0,chao(pj.x)-y1-24);pj.q=i%2?5:4;
+  toca('saque',.36,1.05+i*.05);toca('corre',.3,1.3);aco(392*Math.pow(2,[0,3,7,10,12,15,19,22][i]/12),.024,1);fx.treme=Math.max(fx.treme,2.2+i*.3);vibra([0,.3+i*.05,.5,.06]);pj.f=x1>=x0?1:-1;
+  for(let k=0;k<7;k++){const u=k/7,x=lerp(x0,x1,u);fx.ecos.push({x,y:Math.min(chao(x),lerp(y0,y1,u)+24),f:pj.f,anim:'UltPassa',q:(i>>1)%3*4+(k*4/7|0),l:.06+u*.2,L:.3});}
+  pj.x=clamp(x1,margem.a+20,margem.b-20);pj.z=i===n-1?0:Math.max(0,chao(pj.x)-y1-24);
   const lx=Math.max(ISSEN.raio,Math.abs(ult.fim[0]-ult.ini[0])/2+30);for(const e of inimigos)if(vivo(e)&&Math.abs(e.x-astro.x)<lx&&Math.abs(meioY(e)-astro.y)<ISSEN.raio&&(i<5||!e.T.chefe))marca(e,1);
   astro.prox=ult.t+lerp(ISSEN.lento,ISSEN.rapido,i/Math.max(1,n-1));}
 const FIM_ISSEN=()=>astro.prox+ISSEN.silencio;
 // devolve true quando todas passaram e o silêncio acabou
-function passoIssen(){for(const c of ult.cortes)c.k=outCubic((ult.t-(c.de||0))/ISSEN.nasce);if(ult.i<astro.n){if(ult.t>=astro.prox)passada();return false;}pj.q=5;return ult.t>=FIM_ISSEN();}
+function passoIssen(){for(const c of ult.cortes)c.k=outCubic((ult.t-(c.de||0))/ISSEN.nasce);if(ult.i<astro.n){if(ult.t>=astro.prox)passada();return false;}return ult.t>=FIM_ISSEN();}
 // quanto da lâmina ainda está fora da bainha (1 = toda). Ele guarda devagar enquanto as espadas negras trabalham
 function foraDaBainha(){if(ult.fase==='issen')return ult.nivel>1?1:1-smooth((ult.t-astro.prox-.12)/(ISSEN.silencio-.16));if(naFuria())return .1;if(cerco.on)return 1-.86*smooth(cerco.t/(CERCO.gira+cerco.n*CERCO.passo+CERCO.segura));return 1-.9*smooth(coroa.t/Math.max(.1,coroa.fim));}
-function desenhaGuardando(cx){const an=IAI.bainha,f=pj.f,[bx,by]=bocaBainha(),k=foraDaBainha(),d=3+k*(LAMINA-8),m=[bx-f*Math.cos(an)*d,by-Math.sin(an)*d],o=ancora('o'),h=desenhaBraco(o[0]-cx,o[1],m[0]-cx,m[1]);lamina(h[0],h[1],f>0?an:Math.PI-an,d);luz(bx-cx,by,9+6*(1-k),'#b48aff',.4+.3*(1-k));}
+function desenhaGuardando(cx){const[bx,by]=bocaBainha(),k=1-entraUlt.k;luz(bx-cx,by,9+6*(1-k),'#b48aff',.4+.3*(1-k));}
 // ---------- a lâmina negra: corpo preto, vulto em volta e raios pequenos que mal aparecem (pedido do usuário) ----------
 function espadaNegra(x,y,a,L=48){const c=Math.cos(a),s=Math.sin(a),t=amb.t,id=Math.round(x*.1+a*7);
   for(let v=3;v>0;v--){g.globalAlpha=.1+.05*Math.sin(t*5+v+id);const o=Math.sin(t*3.1+v*1.9+id)*v*1.5;for(let i=-8;i<L;i+=2)R(g,x-c*v*3+c*i-s*(o+Math.sin(i*.2+t*6)*1.3),y-s*v*3+s*i+c*(o+Math.sin(i*.2+t*6)*1.3),2,2,v>1?'#4a1f86':'#7a4fc0');}
