@@ -322,7 +322,7 @@ Pedido do usuário: o gigante ficou estranho; por ora, nada de forma tão exager
 
 - **Fase 2** com metade da vida: ele cai de joelhos, o sino racha e a brasa aparece. Luta mais baixo, e a arte toda é outra folha.
 - **Esforço cheio:** cai de joelhos por 3 s (`SI.tonto`), e a música vira (`musicaSineiro`, em `colosso.js`).
-- **Animação:** `ferramentas/desenhar_cavaleiro.py` gera 682 quadros (26 movimentos, nas duas fases) em `assets/gerados/cavaleiro.png`. As poses são escritas em coordenadas de chão; `r` diz quanto o corpo já andou e o jogo soma isso ao x (`segueRaiz`), então o pé de apoio não escorrega. As duas mãos seguram a haste de verdade, e lona e couro são simulados. Para conferir: `python3 ferramentas/desenhar_cavaleiro.py <pasta>` grava uma folha ampliada por movimento.
+- **Animação:** `ferramentas/desenhar_cavaleiro.py` gera 682 quadros (25 movimentos, nas duas fases) em `assets/gerados/cavaleiro.png`. As poses são escritas em coordenadas de chão; `r` diz quanto o corpo já andou e o jogo soma isso ao x (`segueRaiz`), então o pé de apoio não escorrega. As duas mãos seguram a haste de verdade, e lona e couro são simulados. Para conferir: `python3 ferramentas/desenhar_cavaleiro.py <pasta>` grava uma folha ampliada por movimento.
 - **Verificado no Chrome, sem erros de JS:** a cena de entrada; a luta inteira com robô, das duas fases até a execução, com uma morte e volta no meio; o fim do capítulo e o salvamento; o R; quem já viu a cena; o Fardo religado pelo seletor; e comandos aleatórios nos 4 capítulos. Com robô que defende bem, a luta dura de 65 a 130 s; com um que erra mais da metade, ele perde várias vezes.
 - **Não verificado:** a luta nas mãos de uma pessoa, com teclado e controle, e a dificuldade. O som não foi ouvido.
 
