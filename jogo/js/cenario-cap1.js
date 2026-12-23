@@ -76,4 +76,38 @@ TRECHOS.push({id:'carnaubal',a:580,b:1360,on:true,fresta:1010,soltas:12,copa:[96
   (T,ac,R)=>{esculpe(T,550,170,60,56,q=>desenhaPilar(q,560,600,30,n),{r:CALCARIO,gasto:.3});const b=pe(1243),y=Math.round(chao((1225+1262)/2)-38);bau(T,1224,b+1,22,b-y-14);bau(T,1245,b+1,19,b-y-15,-.05);bau(T,1226,y+15,34,15,.03);pisa(T,1225,1262,y);corda(T,1235,y+1,1235,y+15,0);corda(T,1252,y+1,1252,y+15,0);
     seixo(T,772,pe(770)+1,17,11,n);seixo(T,935,pe(935)+1,11,8,n);carcaca(T,612);mala(T,982,pe(982),TINTA.lenho,1);panela(T,1134,pe(1134)+1,6);cadeira(T,1158,pe(1158)+1,1);boneca(T,915,pe(915)+4);cavalinho(T,1270,pe(1280)+6);oficina.roca(R,618,745,ac);}],
   {planos:planoColunas,pulaCapim:(x,ac)=>ac()<.35,galhosPerto:[[700,0],[1016,1],[1212,0]]});}});
+
+// ================= 3. IGREJA DO ÚLTIMO SINO =================
+// reboco sobre tijolo. topo(i) corta a parede; clar soma luz
+function alvenaria(T,x,b,w,h,sem,{topo=()=>0,luz=()=>0,cheio=.58}={}){const q=ruido(sem);placa(T,x,b-h,w,h,(i,j,o)=>{if(j<topo(i))return false;const v=q(i/25,j/19)*.62+q(i/7+9,j/6)*.38,pePar=Math.max(0,(j-h+30)/30)*.08,perto=Math.max(0,1-(j-topo(i))/16)*.12,lim=cheio-pePar-perto,rac=1-Math.abs(2*q(i/19+40,j/27)-1);
+    if(v>lim){const f=j/5|0,k=(i+(f%2)*6)%12,junta=j%5===4||k===0,id=((i+(f%2)*6)/12|0)*7+f*13;o.r=TIJOLO;o.z=junta?-3.4:-1.6+q(i/2,j/2)*1.1;o.s=(junta?-.16:(acaso(id)-.5)*.2)-(v-lim<.03?.16:0);if(!junta&&acaso(id+3)>.95){o.z=-5;o.s=-.3;}}
+    else{o.r=CALCARIO;o.z=q(i/15,j/12)*2.6+q(i/3,j/3)*.8-(rac>.965?1.9:0);o.s=(q(i/31+3,j/43)-.5)*.3-(rac>.965?.14:0)-pePar*1.4-(q(i/3.2,j/60+5)>.68?.09:0);}
+    o.s+=luz(i,j)-(i<3?.08:0)+(i>w-3?.12:0);},{base:.39,forca:.22,cinza:.12});}
+const pilastra=(T,x,b,w,h)=>placa(T,x,b-h,w,h,(i,j,o)=>{if(n((x+i)/4,j/7+50)>.84)return false;o.r=CALCARIO;o.z=Math.min(i+1,w-i,3)*1.2+n(i/3,j/5)*1.4;o.s=.03+(j>h-14?-.08:0);},{base:.4,forca:.24});
+function janelaQuente(T,x,b,w,h,quebra){const c=w/2,arco=i=>Math.round((1-Math.sqrt(Math.max(0,1-((i+.5-c)/c)**2)))*c);for(let i=-4;i<w+4;i++){const a=i<0||i>=w?c+3:arco(i);for(let j=-4;j<h+3;j++){const d=j>=a&&i>=0&&i<w&&j<h;if(j<a-4)continue;if(!d){poe(T,x+i,b-h+j,CALCARIO[clamp(4+(i>w?1:0)+(j<c?1:0)-(n((x+i)/3,j/4)>.6?2:0),1,7)]);continue;}
+      const r=Math.hypot((i-c)/c,(j-h*.72)/(h*.75)),v=1-r*.6+(n((x+i)/4,j/7)-.5)*.3+(dither(i,j)-.5)*.1,mol=i===c||i===c-1||j%13===0||Math.abs(i-c)===7&&j>c;const furo=quebra&&n((x+i)/6+20,j/8)>.56;poe(T,x+i,b-h+j,mol&&!furo?BREU:furo?cor32(v>.62?'#ffcf86':'#d9853f'):cor32(v>.82?'#ffc774':v>.62?'#ef9a48':v>.42?'#c56a32':v>.24?'#8c4227':'#4f241d'));}}
+  tabua(T,x-5,b,w+10,4,.12);}
+TRECHOS.push({id:'igreja',a:2104,b:2440,on:true,fresta:2352,soltas:7,copa:[2320,60,200],etapas(){const x=IGREJA,b=IB,nx=x+80,nw=204;return etapasDe(this,[
+  (T,ac,R)=>{igrejaDe();carnaubaQueimada(T,2425,200,51);oficina.andaime(T);
+    // nave: reboco caído, canto direito desabado até os tijolos
+    alvenaria(T,nx,b,nw,162,311,{topo:i=>i>nw-34?(i-nw+34)*.0:0,luz:(i,j)=>[29,80,131,180].reduce((s,k)=>s+Math.max(0,1-Math.hypot(i-k,(j-68)*.7)/34)*.13,0)-smooth((22-j)/22)*.2});for(const i of[0,50,101,152,196])pilastra(T,nx+i,b,8,160);},
+  T=>{for(const[i,q]of[[17,0],[68,1],[119,0],[168,1]])janelaQuente(T,nx+i,b-58,24,72,q);},
+  // telhado com rombo: o céu, os caibros e o clarão de dentro
+  T=>{telhadoBarro(T,nx+nw/2,b-162,nw+18,154,48);const rombo=(X,Y)=>Math.hypot((X-(nx+142))/42,(Y-(b-184))/17)+(n(X/7,Y/5)-.5)*.75<1&&Y>b-205&&Y<b-169;for(let Y=b-206;Y<b-168;Y++)for(let X=nx+80;X<nx+nw;X++)if(rombo(X,Y)){const k=(Y-b+206)/38,q=k+(n(X/9,Y/7)-.5)*.3+(dither(X&3,Y&3)-.5)*.16;poe(T,X,Y,cor32(q>.9?'#a8552c':q>.72?'#6a3022':q>.5?'#35191a':q>.28?'#1a0f13':'#0c090d'));}
+    for(let i=0;i<7;i++){const X=nx+104+i*13,q=i===2||i===5;viga(T,[[X,b-168],[X+(i-3)*-1,q?b-182:b-207]],1.8,-.06);}viga(T,[[nx+96,b-190],[nx+190,b-186]],1.7,-.04);tabua(T,x+105,b-210,154,4,.1);pisa(T,x+105,x+259,b-210);},
+  T=>{tabua(T,x-64,b-168,348,6,.06);pisa(T,x-64,x+284,b-168);
+    alvenaria(T,x,b,80,296,517,{cheio:.6,luz:(i,j)=>(i>68?.05:0)-(j>126&&j<136||j>80&&j<88?.12:0)});for(const i of[0,71])pilastra(T,x+i,b,9,296);for(const j of[152,212,296])tabua(T,x-4,b-j,88,5,.1);
+    let X=x+58;for(let j=0;j<150;j++){X+=(n(j/4,9)-.5)*2.2-.12;poe(T,X,b-250+j,BREU);if(j%3)poe(T,X+1,b-250+j,BREU);poe(T,X+2,b-250+j,CALCARIO[6]);}},
+  T=>{telhadoBarro(T,x+40,b-297,90,8,38);daIgreja(T,x+20,b-362,40,30,{gasto:0});daIgreja(T,x+12,b-292,56,76,{r:TINTA.lenho,gasto:0});daIgreja(T,x+20,b-202,40,40,{r:CALCARIO,gasto:.2,claro:1.1});daIgreja(T,x+5,b-108,70,109,{r:TINTA.lenho,gasto:.2,claro:1.05});pisa(T,x-4,x+84,b-250);
+    for(let j=3;j<70;j++)if(n(j/5,21)>.42)poe(T,x+41,b-j,cor32(n(j/3,22)>.5?'#ef9a48':'#8c4227'));for(let i=-17;i<18;i++)if(Math.abs(i)>2)poe(T,x+40+i,b-5,cor32(n(i/3,23)>.4?'#c56a32':'#4f241d'));},
+  // entulho do canto que caiu
+  (T,ac)=>{for(let i=0;i<34;i++){const u=ac(),X=2376+u*58,q=(1-Math.abs(u-.4)*1.5)*13;seixo(T,X|0,b-ac()*Math.max(0,q)|0,3+ac()*7|0,2+ac()*5|0,n,{r:ac()<.5?TIJOLO:CALCARIO});}viga(T,[[2372,b],[2408,b-19],[2432,b-26]],2.3,.02);viga(T,[[2392,b],[2416,b-14]],1.8,-.05);chaoNovo(T,ac);},
+  // imagem do lugar: os sapatos de quem entrou, em fila, virados para a porta. Ninguém saiu.
+  (T,ac)=>{const par=(X,y,l,c,k)=>{X=Math.round(X);for(let i=-2;i<l+6;i++)for(let j=-2;j<4;j++)if(((i-l/2-1)/(l/2+4))**2+((j-.5)/3)**2<1)poe(T,X+i,y-1+j,TINTA.terra[0]);sapato(T,X+3,y-2,l,c,k);sapato(T,X,y+1,l,c,k);};
+    for(let i=0;i<9;i++){const X=2194+i*21+ac()*5;par(X,pe(X)-1,[9,8,6,9,8][i%5],i*5+1,i);}
+    for(let f=0;f<2;f++)for(let i=0;i<8;i++){const X=2106+f*13+i*26+ac()*4;if(X>2296)continue;par(X,pe(X)+8+f*9,[10,7,9,10,8][(i*3+f*2)%5],ac()*6|0,i*3+f*2+1);}
+    boneca(T,2205,pe(2205)+30);for(const X of[2108,2186]){for(let j=0;j<4;j++)poe(T,X,pe(X)-j,TINTA.palha[5]);}}],
+  {pulaCapim:x=>x<2290});},
+  // fumaça que sai do rombo
+  vivo(cx){if(!bruma.nuvens)fazFumo();for(let i=0;i<9;i++){const v=(amb.t*.055+i/9)%1,x=2322+Math.sin(i*4+amb.t*.2)*7+v*(46+vento(2320)*40),y=IB-196-v*150;fumo(1,x-cx,y,Math.sin(v*Math.PI)*.3);}g.globalAlpha=1;luz(2330-cx,IB-180,46,'#c45a2a',.3+.07*Math.sin(amb.t*5.3)+.04*Math.sin(amb.t*11));}});
 }
