@@ -156,4 +156,18 @@ TRECHOS.push({id:'lajedo',a:3440,b:3960,on:true,soltas:0,etapas(){return etapasD
   (T,ac,R)=>{carnaubaQueimada(T,3464,206,71);mandacaruNovo(T,3446,74,ac);seixo(T,3452,pe(3452)+1,24,30,n);seixo(T,3480,pe(3480)+1,11,9,n);mala(T,3490,pe(3490)+1,TINTA.telha,0);chaoNovo(T,ac);},
   (T,ac)=>{for(const[x,l,a]of[[3562,12,4],[3655,15,5],[3820,10,4],[3900,15,8],[3946,20,17]])seixo(T,x,pe(x)+1,l,a,n);}],
   {planos:planoOssada,pulaCapim:x=>x>3500&&x<3940,galhosPerto:[[3476,0]]});}});
+
+// ================= 6. A NÉVOA =================
+// [x, altura em px, jeito]. Parados, de frente para ele. Somem quando ele chega perto; na luta do lajedo não aparecem.
+const VULTOS=[[3974,49,0],[3999,33,1],[4011,55,2],[4036,52,0],[4052,31,1],[4070,57,0],[4094,53,2],[4120,50,0]].map(([x,h,j],i)=>({x,h,j,k:0,i}));
+function silhueta(h,j,i){const w=30,T=folha32(0,0,w,h+4),c=cor32('#1b1922'),d=cor32('#2a2733');const cb=h*.13,om=h*(j===2?.13:.11);for(let y=0;y<h;y++){const t=y/h;let l=t<.15?Math.sqrt(Math.max(0,1-((t-.075)/.08)**2))*cb*.75:t<.2?cb*.35:t<.26?lerp(cb*.5,om,(t-.2)/.06):t<.55?om*(1-(t-.26)*.5):j===2?om*(.86+(t-.55)*1.5):om*.72;const s=(j===1?0:Math.sin(t*3+i)*.8);for(let x=-Math.ceil(l);x<=l;x++){if(j!==2&&t>.58&&Math.abs(x)<1)continue;if(t>.86&&dither(x&3,y&3)<(t-.86)*6)continue;poe(T,w/2+x+s,y+2,x>l-1.5?d:c);}if(t>.26&&t<.6&&j!==1)for(const q of[-1,1])poe(T,w/2+q*(om+.8)+s,y+2,c);}return emCanvas(T);}
+TRECHOS.push({id:'nevoa',a:3960,b:4150,on:true,soltas:0,etapas(){return etapasDe(this,[
+  (T,ac,R)=>{carnaubaQueimada(T,3972,190,81);mandacaruNovo(T,3996,96,ac);seixo(T,3974,pe(3974)+1,22,20,n);cercaNova(T,4010,4120,ac,.3);mala(T,4046,pe(4046)+1,TINTA.lenho,0);chaoNovo(T,ac);pegadas(T,3970,4130,ac,50);
+    for(let x=4086;x<4150;x++)for(let y=140;y<AB;y++){const k=(x-4086)/64;if(n(x/7,y/5)*.55+dither(x&3,y&3)*.45<k){const i=(y-T.y0)*T.w+x-T.x0;T.d[i]=0;}}},
+  ()=>{for(const v of VULTOS)v.c=silhueta(v.h,v.j,v.i);}],{});},
+  passo(dt){const some=hist.chefe==='queda'||hist.chefe==='luta';for(const v of VULTOS){const d=Math.abs(pj.x-v.x),alvo=some||d<104?0:d>132?1:v.k>.5?1:0;v.k=lerp(v.k,alvo,1-Math.pow(alvo?.7:.05,dt));}},
+  // desenhados depois do barranco de névoa: recortes escuros dentro do claro
+  vultos(cx){if(!bruma.nuvens)fazFumo();for(const v of VULTOS){if(!v.c||v.k<.02)continue;const longe=v.i%3===1?0:v.i%3*3,x=v.x-cx,y=pe(v.x)-v.h-2-longe,z=1-v.k;fumo(0,x,y+v.h*.6,.24+.1*Math.sin(amb.t*.4+v.i));g.globalAlpha=v.k*(.84-longe*.05-v.i*.03);g.drawImage(v.c,Math.round(x-15-z*4),Math.round(y-z*10));if(z>.05)fumo(1,x,y+v.h*.4-z*14,z*v.k*2.2);}g.globalAlpha=1;}});
+// a ponta do mundo antigo fica por baixo do fim do trecho: a névoa do capítulo cobre a emenda
+const finda=TRECHOS[TRECHOS.length-1].etapas;TRECHOS[TRECHOS.length-1].etapas=function(){const l=finda.call(this),f=l.pop();l.push(()=>{f();const[c,q]=novo(this.b-this.a,AB+TOPO);q.drawImage(amb.mundo,4086,0,64,AB+TOPO,4086-this.a,0,64,AB+TOPO);q.drawImage(this.c,0,0);this.c=c;});return l;};
 }
