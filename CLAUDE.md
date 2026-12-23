@@ -4,6 +4,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 
 ## Estado agora
 
+- **FOCO: SÓ O CAPÍTULO 1 (usuário, 2026-12-22).** Deixar o capítulo 1 satisfatório; o próprio usuário valida, para não gastar tokens à toa. Não trabalhe nos capítulos 2, 3 e 4 (arte, chefe, mapa, cenário) até ele aprovar o 1. O que já existe neles fica guardado como está. Vale sobre qualquer próximo passo escrito abaixo ou em `docs/`.
 - **A versão jogável atual é `jogo/index.html`.** Leia `docs/12-jogo-base.md`: mapa dos arquivos, decisões, como testar e próximos passos. Evolua essa base.
 - Controle (Xbox e PlayStation) em `jogo/js/controle.js`; mapa em `docs/12-jogo-base.md`.
 - Controles: C = andar devagar, J = combo, K = saques (iaidô), L ou Shift = teleporte, Q = defesa, S = descer, R = ult; mouse opcional. Detalhes em `docs/12-jogo-base.md`.
