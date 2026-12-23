@@ -141,4 +141,19 @@ TRECHOS.push({id:'estrada',a:2440,b:3440,on:true,fresta:3150,soltas:12,copa:[290
     seixo(T,3424,pe(3424)+1,18,14,n);oficina.roca(R,2448,2556,ac);
     caixa.panos2??=[pecaDeRoupa('pano',11,20,TINTA.cinza.slice(0,5)),pecaDeRoupa('camisa',14,15,TINTA.telha.slice(0,5))];R.plantas.push({x:2988,y:pe(3000)-67,t:caixa.panos2[0],f:1,v:1.1,e:0},{x:2594,y:Math.round(chao(2640)-126)+17,t:caixa.panos2[1],f:3,v:1.2,e:0},{x:3200,y:Math.round(chao(3260)-124)+20,t:caixa.panos2[0],f:5,v:.9,e:0});}],
   {pulaCapim:(x,ac)=>x>2806&&x<3126&&ac()<.75||Math.abs(x-3148)<20||x>2690&&x<2780,galhosPerto:[[2560,0],[2806,1],[3104,0],[3300,1]]});}});
+
+// ================= 5. LAJEDO DA QUEDA =================
+// a ossada: costelas como arcos no horizonte, espinha meio enterrada e o crânio deitado. Ninguém no jogo comenta.
+function planoOssada(){if(!caixa.ossada){const L=1000,A=236,T=folha32(0,0,L,A),O=rampa('#201e27','#2a2732','#363340','#444050','#545061','#676274','#7d788a'),q=[];const ch=x=>A-30-Math.sin(x*.006)*5;
+    for(let i=0;i<9;i++){const x=300+i*62-(i>5?(i-5)*8:0),h=[104,142,168,182,184,172,146,112,74][i],d=26+h*.2,e=lerp(5.5,8,h/184);q.push([[x-10,ch(x)+16,e+1],[x+d*.55,ch(x)-h*.42,e],[x+d*.5,ch(x)-h*.82,e*.8],[x-d*.35,ch(x)-h,e*.55],[x-d*1.15,ch(x)-h*.86,e*.22]]);}
+    q.push([[250,ch(0)+4,9],[360,ch(0)-8,11],[520,ch(0)-13,12],[700,ch(0)-7,10],[820,ch(0)+4,7],[930,ch(0)+15,4]]);tubos(T,q,{r:O,n:m,casca:.5,base:.36,forca:.24,cinza:0});for(let i=0;i<22;i++){const x=270+i*28;tubos(T,[[[x,ch(0)-4,4],[x+3,ch(0)-22-Math.sin(i/22*Math.PI)*8,2]]],{r:O,n:m,casca:.3,base:.36});}
+    relevo(T,40,70,240,150,(X,Y,o)=>{const u=(X-172)/88,v=(Y-164)/60,cr=u*u+v*v+(n(X/22,Y/22)-.5)*.2,foc=Math.hypot((X-88)/60,(Y-184)/27)<1,olho=Math.hypot((X-134)/23,(Y-150)/19)+(n(X/8,Y/8)-.5)*.2<1,nariz=Math.hypot((X-62)/9,(Y-176)/7)<1;if(cr>1&&!foc||Y>ch(X)+8)return false;const trinca=1-Math.abs(2*n(X/27+8,Y/31)-1);if(olho||nariz)return false;const de=Y>190&&X<140&&(X%11<2);o.r=O;o.z=Math.sqrt(Math.max(0,1-Math.min(1,foc&&cr>1?Math.hypot((X-88)/60,(Y-184)/27)**2:cr)))*26+n(X/9,Y/8)*3-(trinca>.96?3:0)-(de?4:0);o.s=-(trinca>.96?.1:0);},{base:.36,forca:.17,oclusao:.03});
+    const furo=cor32('#15131b');for(let y=120;y<190;y++)for(let x=40;x<165;x++){const k=y*L+x;if(!T.d[k]&&Math.hypot((x-134)/27,(y-150)/23)<1.1||!T.d[k]&&Math.hypot((x-62)/10,(y-176)/8)<1.1)T.d[k]=furo;}
+    const N=cor32('#35323d'),r=rampa('#1d1b24','#25222d','#2f2b38');for(let x=0;x<L;x++){const be=Math.min(1,x/80,(L-x)/80),y0=Math.round(ch(x)+4-n(x/40,4)*13-n(x/7,5)*4);for(let y=y0;y<A;y++)if(dither(x,y)<be*1.2)poe(T,x,y,r[y-y0<2?2:y-y0<7?1:0]);for(let y=60;y<A;y++){const k=y*L+x;if(T.d[k])T.d[k]=misto(T.d[k],N,Math.round(smooth((y-128)/102)*.86*8+(n(x/40,y/9)-.5)*1.6)/8);}}
+    caixa.ossada=emCanvas(T);}
+  return[{c:caixa.ossada,f:.5,y:-2,x:130},{...planosMortos()[1],al:.55}];}
+TRECHOS.push({id:'lajedo',a:3440,b:3960,on:true,soltas:0,etapas(){return etapasDe(this,[
+  (T,ac,R)=>{carnaubaQueimada(T,3464,206,71);mandacaruNovo(T,3446,74,ac);seixo(T,3452,pe(3452)+1,24,30,n);seixo(T,3480,pe(3480)+1,11,9,n);mala(T,3490,pe(3490)+1,TINTA.telha,0);chaoNovo(T,ac);},
+  (T,ac)=>{for(const[x,l,a]of[[3562,12,4],[3655,15,5],[3820,10,4],[3900,15,8],[3946,20,17]])seixo(T,x,pe(x)+1,l,a,n);}],
+  {planos:planoOssada,pulaCapim:x=>x>3500&&x<3940,galhosPerto:[[3476,0]]});}});
 }
