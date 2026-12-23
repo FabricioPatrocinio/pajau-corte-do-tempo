@@ -3,7 +3,7 @@
 ## O teste automático
 
 ```
-node ferramentas/testar.mjs                  # tudo
+node ferramentas/testar.mjs                  # tudo, de 4 a 6 minutos
 node ferramentas/testar.mjs --cap 3          # só o capítulo 3 (pode repetir --cap)
 node ferramentas/testar.mjs --semente 99     # outros comandos aleatórios
 node ferramentas/testar.mjs --segundos 30    # trechos aleatórios mais longos
@@ -40,6 +40,7 @@ Qualquer erro de JS, arquivo que não carrega, `NaN` na posição ou quadro inex
 
 - **Som:** roda mudo. Erro de código no som aparece; som feio, alto ou ausente, não.
 - **Beleza, peso, ritmo e dificuldade.** Para vencer o chefe, o teste deixa Pajau sem morrer e aplica o dano direto, sempre pelas regras de quando ele pode ser ferido. Isso prova que a luta termina, não que é justa.
+- **Luta longa.** Em 8 s por trecho o Pajau dos comandos aleatórios quase não morre; a morte é provada à parte. Use `--segundos 60` para insistir.
 - **O caminho inteiro.** Os trechos aleatórios começam em cinco pontos do mapa, por salto. Portas da história, vigília, conversas e comida ficam no roteiro manual.
 - **Controle físico, vibração, mouse, tela cheia, Firefox e Safari.**
 - **Tempo real de tela.** O número é o custo de JavaScript por quadro. Placa de vídeo e monitor ficam de fora, e máquina ocupada aumenta o valor. Por isso é só aviso.
@@ -102,3 +103,7 @@ Faça uma vez no **teclado** e uma no **controle**, sem mouse. Marque o que falh
 - [ ] Limpar a estrada libera a ponte.
 - [ ] Chefe: todo ataque avisa antes, dá para entender quando ele pode ser ferido, e a luta acaba.
 - [ ] Depois do chefe: o violão toca se o Bento comeu, a luz corta o céu e o capítulo fecha.
+
+## Medido em 2026-12-22
+
+60 de 60 provas, em cerca de 6 minutos, com outros programas usando a mesma máquina de 2 núcleos. Média de 5 a 10 ms por quadro e pior quadro de 79 ms; repita com a máquina livre antes de tirar conclusão. O teste achou um erro antigo: o cangaceiro sumia ao armar o golpe, atacar e apanhar. Já está corrigido.

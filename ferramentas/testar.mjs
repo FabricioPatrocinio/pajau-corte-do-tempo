@@ -106,14 +106,16 @@ function ajudantes(){
   T.dedos=s=>{const r=T.sorteio(s),q=['KeyD','KeyD','KeyD','KeyA','Space','KeyJ','KeyJ','KeyJ','KeyK','KeyK','KeyL','KeyQ','KeyR','KeyS','KeyW','KeyC','KeyH'],ate={};let prox=0,t=0;
     return()=>{t+=1/60;for(const c in ate)if(ate[c]<t){T.tecla(c,false);delete ate[c];}if(t>prox){prox=t+.03+r()*.22;const c=q[r()*q.length|0];if(!ate[c]){T.tecla(c,true);ate[c]=t+(c==='KeyD'||c==='KeyA'?.3+r()*1.6:c==='KeyR'?.2+r()*2:.04+r()*.3);}}};};
   T.aleatorio=async(c,s,seg,nome)=>{let mortes=0,x0=pj.x,x1=pj.x,morto=false;const f=T.dedos(s);await T.anda(seg,()=>{f();if(menu.tela){T.solta();fechaMenu();}x0=Math.min(x0,pj.x);x1=Math.max(x1,pj.x);const m=pj.est==='morto';if(m&&!morto)mortes++;morto=m;});T.solta();return{mortes,x0,x1};};
-  T.passeio=async(c,s,seg)=>{let mortes=0;const n=5;for(let i=0;i<n;i++){T.vaiPara(c);if(i||c>1){if(hist.cena==='cova')fechaAbertura();if(c===1&&i)Object.assign(hist,{espada:true,pano:true,igreja:i>2});if(i){pj.x=margem.a+(margem.b-margem.a)*i/n;pj.z=0;}}
+  T.passeio=async(c,s,seg)=>{let mortes=0;const n=5;for(let i=0;i<n;i++){T.vaiPara(c);if(i||c>1){if(hist.cena==='cova')fechaAbertura();if(c===1&&i)Object.assign(hist,{espada:true,pano:true,igreja:i>2});if(c===3&&i>2)Object.assign(hist,{banho:true,chefe:'vencido'});      /* abre a estrada depois da queda-d'água */
+      if(i){pj.x=margem.a+(margem.b-margem.a)*i/n;pj.z=0;}}
       T.onde=`capítulo ${c}, trecho ${i+1}, x≈${pj.x|0}`;mortes+=(await T.aleatorio(c,s+i*101,seg)).mortes;}return`${n} trechos de ${seg} s, ${mortes} mortes`;};
   // chefe: seja qual for, nasce por voltaAoChefe(), luta e tem de poder ser vencido
   T.chefao=async(c,s,seg)=>{T.vaiPara(c);if(c===1){fechaAbertura();Object.assign(hist,{espada:true,pano:true,igreja:true});}for(const e of[...inimigos])inimigos.splice(inimigos.indexOf(e),1);
+    hist.banho=true;                                // no capítulo 3 a queda-d'água fica fechada até o banho
     hist.chefe='luta';pj.x=pontoDeVolta();voltaAoChefe();if(hist.chefe!=='luta'||!chefe.e)T.falha('voltaAoChefe() não começou a luta');const nome=chefe.e.tipo;T.onde=`capítulo ${c}, chefe ${nome}`;
     const r=await T.aleatorio(c,s+977,seg);T.solta();
-    // agora vence: Pajau não morre, e o chefe apanha toda vez que as regras dele deixam
-    let f=0;await T.ate(()=>{pj.hp=Math.max(pj.hp,pj.hpMax);if(pj.est==='morto')pj.est='livre';if(menu.tela)fechaMenu();if(hist.chefe==='luta'&&chefe.e&&++f%20===0&&!ultAtiva())fere(chefe.e,{dano:4,dir:1,forca:1});return hist.chefe==='vencido';},240,`${nome} não chegou a ser vencido (parou em "${hist.chefe}")`);
+    // agora vence: Pajau vai atrás dele sem morrer, e o chefe apanha toda vez que as regras dele deixam
+    let f=0;await T.ate(()=>{pj.hp=Math.max(pj.hp,pj.hpMax);if(pj.est==='morto')pj.est='livre';if(menu.tela)fechaMenu();const luta=hist.chefe==='luta'&&chefe.e,d=luta?chefe.e.x-pj.x:0;T.tecla('KeyD',d>40);T.tecla('KeyA',d<-40);if(luta&&++f%20===0&&!ultAtiva())fere(chefe.e,{dano:4,dir:1,forca:1});return hist.chefe==='vencido';},240,`${nome} não chegou a ser vencido (parou em "${hist.chefe}")`);
     await T.anda(4);return`${nome}, vencido em ${(f/60).toFixed()} s, ${r.mortes} mortes antes`;};
   T.abertura=async()=>{T.vaiPara(1);T.onde='abertura';if(hist.cena!=='cova')T.falha('o jogo não começou na abertura');T.tecla('KeyD',true);await T.ate(()=>hist.cena!=='cova',150,'a abertura não terminou');await T.ate(()=>hist.espada&&hist.cena==='livre',60,'não pegou a espada andando para a direita');T.tecla('KeyD',false);
     T.vaiPara(1);await T.anda(.8);await T.toca('Space');await T.toca('Space');await T.anda(.1);if(hist.cena==='cova')T.falha('dois toques não pularam a abertura');};
