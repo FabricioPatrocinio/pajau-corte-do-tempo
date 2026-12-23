@@ -23,6 +23,14 @@ function musicaVirada(t,i,M){const k=i%16,a=BAIXO[(i/4|0)%4];if(i%4===0){cello(a
 const LAMENTO=[[71,3],[73,1],[74,4],[69,3],[66,1],[67,4],[66,2],[64,2],[61,3],[62,1],[59,6]];
 function comecaLamento(){colosso.lamento=COLOSSO.lamento;if(!mus.bus||!som.musicaOn)return;let t=som.ctx.currentTime+.8,n=0;const T=.74;mus.ate=t+30*T;for(const[m,d]of LAMENTO){coro(m,t,d*T*1.05,.062);voz('sine',hz(m+12),t,d*T,.018,{at:.3,corte:4000,vib:16,fim:.4});if(n%2===0)cordas([35,43,38,42,40,35][n/2|0],t,d*T*2,.09,800);t+=d*T;n++;}}
 function musicaSerafim(t,i){const aberto=chefe.e?.est==='tonto',F2=chefe.fase===2,M=aberto?COLOSSO.vira:F2?COLOSSO.caca2:COLOSSO.caca;aberto?musicaVirada(t,i,M):musicaCaca(t,i,M,F2);return M;}
+// o Sineiro (cavaleiro.js): um dobre rachado marca o compasso, cordas graves andam no passo dele, e quase não há melodia.
+// Fase 2: o sino abriu, o compasso aperta e a trompa responde ao dobre. De joelhos, a orquestra vira, como nos outros
+const DOBRE_=[[35,42,47,50],[33,40,45,52],[31,38,47,50],[34,41,46,49]];
+function sinoRachado(t,m,v){for(const[k,a,d]of[[.5,.5,1.5],[1,1,1.3],[1.19,.6,.9],[1.52,.35,.7],[2.03,.45,.6],[2.71,.22,.35],[3.96,.1,.2]]){voz('sine',hz(m)*k,t,.02,v*a,{at:.004,corte:7000,fim:d});voz('sine',hz(m)*k*1.011,t,.02,v*a*.5,{at:.004,corte:7000,fim:d*.8});}voz('square',hz(m)*1.02,t,.03,v*.12,{at:.003,corte:1500,fim:.12});}
+function musicaSineiro(t,i){if(chefe.e?.est==='tonto'){musicaVirada(t,i,COLOSSO.vira);return COLOSSO.vira;}const F2=chefe.fase===2,M=F2?.255:.33,k=i%16,c=(i/16|0)%4,a=DOBRE_[c],b=(F2?[.8,0,.3,0,.5,0,.3,.35,.75,0,.3,.3,.5,0,.4,.4]:[.7,0,0,0,0,0,.35,0,.55,0,0,0,0,0,0,.3])[k];if(b)tambao(t,b);
+  if(k===0||F2&&k===8)sinoRachado(t,a[0]+24,F2?.1:.12);if([0,3,8,11].includes(k)||F2&&k%4===2)voz('sawtooth',hz(a[k%8===3?1:0]),t,M*(F2?.9:1.9),.11,{at:.02,corte:F2?820:460,fim:.12});
+  if(k===0){cordas(a[1],t,M*15,.05,F2?1500:700);coro(a[3]+12,t+M*2,M*12,.026);}if(k===8)cello(a[2]-12,t,M*7,.07);
+  if(k===12&&c%2){trompa(a[2],t,M*3.2,.06);if(F2)trompa(a[3],t+M*2,M*2.4,.06);}if(F2&&k%2)voz('sawtooth',hz(a[1+(k>>1)%3]+12),t,M*.4,.035,{at:.01,corte:1300,fim:.06});return M;}
 // troca na hora em que a guarda abre ou fecha, sem esperar o compasso acabar
 function passoColosso(dt){colosso.lamento=Math.max(0,colosso.lamento-dt);const m=hist.cap>=2&&hist.chefe==='luta'?(chefe.e?.est==='tonto'?'vira':'caca'):'';if(m===colosso.modo)return;if(m==='vira')colosso.vez++;colosso.modo=m;if(m&&som.ctx){mus.passo=0;mus.t=som.ctx.currentTime+.03;}}
 // estrada e cidade: vento, e de longe em longe uma corda sozinha

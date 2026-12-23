@@ -32,7 +32,8 @@ Se ele não responder, confira se está pareado no sistema, clique na janela do 
 
 | Ação | Teclado e mouse | Xbox | PlayStation |
 |---|---|---|---|
-| Andar | A / D | Analógico esquerdo ou direcional | Analógico esquerdo ou direcional |
+| Correr | A / D | Analógico esquerdo ou direcional | Analógico esquerdo ou direcional |
+| Andar | C + A / D | Analógico esquerdo de leve | Analógico esquerdo de leve |
 | Pular | Espaço | A | ✕ |
 | Descer de plataforma | S | Para baixo | Para baixo |
 | Combo de espada | J ou clique esquerdo | X | □ |
@@ -49,6 +50,10 @@ Se ele não responder, confira se está pareado no sistema, clique na janela do 
 | Escolher no menu | W/S ou setas e Enter | Direcional e A (B volta) | Direcional e ✕ (○ volta) |
 | Ajuda rápida | H | Select | Share/Create |
 | Tela cheia / música | F / M | – | – |
+
+### Opções
+
+No título ou na pausa, em **Opções**: volume de música, efeitos e ambiente; tremor da câmera; vibração do controle (até 150%); clarões suaves; menos partículas; legendas e interface maiores; contraste alto; e troca de teclas. Fica salvo no navegador.
 
 ## Dicas de combate
 
@@ -69,7 +74,7 @@ Se ele não responder, confira se está pareado no sistema, clique na janela do 
 - **Capítulo 1:** do cemitério à igreja e à estrada, com o primeiro boss.
 - **Capítulo 2, Quem Reza:** a estrada até a capela onde o povo se esconde, e três ataques seguidos contra a porta. Depois deles vem a Cabriola, que chama pelo nome.
 - **Capítulo 3, Água Clara:** um minuto de paz numa cachoeira, o arqueiro que não olha quem mata e uma cidade tomada.
-- **Capítulo 4, Cortando Caminho:** a estrada onde todos os carros pararam, bocas com fome para dividir a comida e o Fardo, um gigante que dá para escalar.
+- **Capítulo 4, Cortando Caminho:** a estrada onde todos os carros pararam, bocas com fome para dividir a comida e o Sineiro, um cavaleiro com elmo de sino e foice de cabo longo, num duelo em duas fases.
 - Progresso salvo no próprio navegador e nota no fim de cada capítulo.
 
 O jogo ainda está em desenvolvimento. Se travar em algum ponto ou achar algo estranho, [abra uma issue](https://github.com/FabricioPatrocinio/pajau-corte-do-tempo/issues) contando onde foi e se estava no teclado ou no controle.
@@ -88,5 +93,6 @@ As versões antigas, só para referência, estão em [prototipos/](prototipos/).
 
 A licença do código ainda vai ser definida. Artes e sons de terceiros mantêm as licenças próprias, que a do código não cobre.
 
+- Créditos: [CREDITOS.md](CREDITOS.md). Origem e licença de cada arquivo, com pendências: [docs/16](docs/16-licencas.md).
 - Parte da música: *Pale Breath*, de Elie Automata. Detalhes em [assets/audio](assets/audio/README.md).
 - Pacotes de personagem e inimigo: origem em [docs/09](docs/09-personagem-inimigo-assets.md).

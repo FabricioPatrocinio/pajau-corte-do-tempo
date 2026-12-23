@@ -6,11 +6,19 @@ Versão jogável atual. Nasceu da V12, com a atmosfera da V10. V10, V11 e V12 co
 
 ## Controles
 
-**Tabela completa:** README ou tela Controles do jogo (`tabelaControles()` em `menu.js`). Resumo do teclado: A/D andar · Espaço pular · J combo · K saques · L teleporte · Q defender · R segurar e soltar · Esc ou P pausa · F tela cheia · M música · H ajuda.
+**Tabela completa:** README ou tela Controles do jogo (`tabelaControles()` em `menu.js`). Resumo do teclado: A/D correr · C + A/D andar · Espaço pular · J combo · K saques · L teleporte · Q defender · R segurar e soltar · Esc ou P pausa · F tela cheia · M música · H ajuda.
 
-Decisão do usuário (2026-12-18): o jogo inteiro funciona **só no teclado** e **só no controle**, sem misturar. Mouse é opcional. `ATALHO`, em `base.js`, faz J, K e L valerem como clique, clique direito e Shift; `rato.usa` diz se a mira é do mouse ou automática (`miraPad`).
+Decisão do usuário (2026-12-18): o jogo inteiro funciona **só no teclado** e **só no controle**, sem misturar. Mouse é opcional. `traduz()`, em `opcoes.js`, faz J, K e L valerem como clique, clique direito e Shift, e aplica o remapeamento; `rato.usa` diz se a mira é do mouse ou automática (`miraPad`).
 
 **Menus (`menu.js`):** título, pausa, controles e fim de capítulo, todos em `TELAS`. Toda tecla entra por `aperta()` em `base.js`: com menu aberto, nada chega ao jogo. No controle, depois de abrir ou fechar um menu os botões só voltam a valer quando soltos. Perder o foco, sair da tela cheia ou desconectar o controle pausa sozinho. O antigo T e o Select de 1 s saíram: recomeçar fica na pausa.
+
+**Opções (`opcoes.js`, issues #20 e #19):** no título e na pausa. Tudo em `opc`, salvo em `localStorage` (`pajau-opcoes`), separado do progresso. **No padrão, a imagem é idêntica à de antes.** Para código novo:
+- **Som:** ligue o nó com `canal('musica'|'efeitos'|'ambiente',destino)`, nunca direto em `som.mestre`. `tom` e `chiado` são efeitos; som de lugar vai dentro de `emAmbiente(()=>...)`.
+- **Vibração e tremor:** continue usando `vibra()` e `fx.treme`; a intensidade é aplicada na saída.
+- **Clarões suaves:** `seguraClarao()` limita a claridade da vista inteira no fim do desenho; clarão novo já fica coberto.
+- **Partículas:** `solta()` descarta sozinha quando a opção está ligada. Não use partícula como único aviso de ataque.
+- **Teclas:** o jogo lê sempre os códigos padrão (`teclas.KeyQ`, `Mouse0`...). Texto com tecla passa por `comTeclas('Q   DEFENDER')`; as `DICAS` já passam. Nos menus as teclas são fixas.
+- **HUD grande:** cerque o desenho com `amplia(x,y)` e `normal()`. Aviso preso ao mundo usa `opc.interface?2:1` como tamanho.
 
 **Online futuro:** não haverá pausa. `jogo.online=true` já deixa o menu abrir sem parar o mundo (`pausado()`).
 
@@ -32,6 +40,7 @@ Pedido do usuário: chamas intensas e coisas que caem **sobre ele ou sobre os in
 | `efeitos.js` | partículas, arco de corte, lâmina, tremor, hit-stop | cores em `TOM`, `impacto()` |
 | `inimigos.js` | lobo e cangaceiro sombra | tabela `TIPOS`, posições em `ORIGEM` |
 | `pajau.js` | movimento, combo, teleporte, lâmina, cabelo | tabelas `GOLPES`, `AEREO` e `TELE` |
+| `corpo.js` | quadros do Pajau fora do ataque: parado, conversa, pulo, pouso, defesa, dor, morte, joelho | `CORPO_T` (duração de cada gesto), `CORPO_CENAS` |
 | `ult.js` | ultimate | `nivelCarga()`, fases em `passoUlt()` |
 | `issen.js` | R: lua, passadas espelhadas, asas de espadas negras, dano no clique, forma oni. Simetria, nunca símbolo | `ISSEN`, `ASAS`, `LUNA` |
 | `musica.js` | Música por situação: lugar desconhecido (`tensao`), monstro em cima (`luta`), todos mortos (`venceu`, `alivio`) | `PERTO`, `LUGAR_CALMO` |
@@ -39,6 +48,9 @@ Pedido do usuário: chamas intensas e coisas que caem **sobre ele ou sobre os in
 | `iaido.js` | botão direito: combo de saques, ondas, bainha | `IAI` (tempos) e `SAQUES` (cortes) |
 | `violeta.js` | selo que a onda abre ao acertar | dano, raio e duração em `VIOLETA` |
 | `terreno.js` | árvores, pedras, igreja, plataformas, frutos, relatos | `ARVORES`, `PEDRAS`, `FRUTOS` |
+| `cenario.js` | cenário com volume, vento, água e névoa entre planos, por trecho | `cenario.on`, `TINTA`, `vento()` |
+| `cenario-casa.js` | casa de taipa e as peças comuns (`oficina`): chão, madeira, telhado, árvore, cerca | `etapasDe()`, `on` e `fresta` em `TRECHOS` |
+| `cenario-cap1.js` | o resto do capítulo 1: cova, carnaubal, igreja, estrada, lajedo e névoa | um `TRECHOS.push` por lugar; `VULTOS` |
 | `controle.js` | controle Xbox e PlayStation, mira automática, vibração | `BOTOES` |
 | `chefe.js` | Luzeiro: queda, luta, morte, cratera | `QUEDA` (tempos da cena), `GL` (golpes), `POSE` |
 | `penitentes.js` | bestas do capítulo 2: penitente e carpideira, e os lamentos | `TIPOS.penitente`, `TIPOS.carpideira`, `aparaPorta()` |
@@ -48,7 +60,9 @@ Pedido do usuário: chamas intensas e coisas que caem **sobre ele ou sobre os in
 | `cabriola.js` | Cabriola, chefe do capítulo 2: cena da voz, luta, vultos, música | `CB` (língua, vozes, abertura), `EC` (tempos da cena), `CHAMA` |
 | `estrada.js` | cenário do capítulo 4: torre, pinguela, ponto de ônibus, carros, ponte, céu de enxofre | `C4` (posições), `FILA` (carros), `carro()` |
 | `cap4.js` | capítulo 4: comida, cães, Bento, feixe de luz, fim | `ACHADOS`, `BICHOS`, `BOCAS`, `divide()`, `MARCOS4` |
-| `fardo.js` | Fardo, chefe do capítulo 4: entrada, luta, subida pelo braço, música | `FD` (tempos e alcance), `DF` (entrada), `GL.soco/varre/carro` |
+| `cavaleiro.js` | Sineiro, chefe do capítulo 4: entrada, duelo, fases, quadros por estado | `SI` (tempos e distâncias), `FERE_S` (janela e alcance de cada golpe), `DC` (entrada), `GL` |
+| `cavaleiro-dados.js` | **gerado**, não editar | `ferramentas/desenhar_cavaleiro.py` |
+| `fardo.js` | **Guardado, fora do capítulo.** Fardo, o gigante: entrada, luta, subida pelo braço, música | `FD` (tempos e alcance), `DF` (entrada), `GL.soco/varre/carro` |
 | `arqueiro.js` | Serafim, o arqueiro vendado: descida, flechas, luta | `SF` (ritmo, abertura, fuga), `DS` (tempos da cena) |
 | `colosso.js` | trilha dos gigantes: caçada, virada, lamento, vazio | `COLOSSO` (tempos), `VIRADA`, `LAMENTO` |
 | `progresso.js` | salvamento, nota do capítulo, menu do título | `resultado()`, `CHAVE` |
@@ -64,6 +78,7 @@ Pedido do usuário: chamas intensas e coisas que caem **sobre ele ou sobre os in
 | `som.js` | arquivos e síntese | objeto `sfx` |
 | `tempestade.js` | som do trovão com eco e da chuva | tabelas `TROVAO` e `CHUVA` |
 | `musica.js` | trilha que reage à cena, tema dela | `TEMA`, `ACORDES`, `cenaMusical()` |
+| `opcoes.js` | opções salvas, volumes, conforto, remapeamento | `TELA_OP`, `ACOES`, `SUAVE` |
 | `hud.js` | barras, estilo, lugares, título | `LUGARES`, `PATENTES` |
 | `visao.js` | recuo da câmera no alto, vulto de vermelho | `NIVEIS`, `LARGOS` |
 | `principal.js` | ordem do laço, câmera, reinício | câmera em `atualiza()` |
@@ -234,6 +249,8 @@ Plataformas são de uma via: atravessa por baixo, pisa por cima. Borda clara sig
 
 ## Testar
 
+**Teste automático de tudo:** `node ferramentas/testar.mjs`. O que ele cobre e o roteiro manual estão em [15-testes.md](15-testes.md). Para fotos e casos soltos:
+
 ```
 node ferramentas/foto.mjs jogo/index.html /tmp/fotos "w1500;k:KeyH;w500;c:900,500;w150;s:golpe"
 ```
@@ -241,6 +258,72 @@ node ferramentas/foto.mjs jogo/index.html /tmp/fotos "w1500;k:KeyH;w500;c:900,50
 Joga no Chrome headless, salva fotos e mostra cada erro de JS uma vez. O comando `e:` executa JS e acessa o estado (`pj`, `inimigos`, `ult`, `cam`). Roteiros independentes podem rodar em paralelo.
 
 Verificado em 2026-12-18, no Chrome: abertura, espada, escalada e salto entre árvores, combo, as três extensões do violeta, Instante, defesa perfeita, bloqueio, contra-corte, morte com retorno ao ponto seguro e fim do capítulo. Média de 3 ms por quadro. **Não verificado:** som (o teste roda mudo), Firefox e a dificuldade nas mãos de uma pessoa.
+
+## Animação de corpo inteiro (2026-12-22)
+
+Retorno do usuário: jogando, o Pajau parecia só vibrar. Causa: na corrida a mão da frente e o tronco não mudavam e o quadro trocava pelo relógio. Issues #22 a #25. **Aguarda retorno do usuário.**
+
+- **178 quadros em 22 animações** (eram 74 em 16). Mesmo desenho e mesma paleta; só as poses são novas.
+- **Quadros-chave:** `entre()` interpola poses em `ferramentas/desenhar_pajau.py`. Para mudar um movimento, mexa nas poses-chave e rode `gerar_sprites.py`.
+- **Pé preso ao chão:** corrida e andar trocam de quadro pela distância. `PASSADA` (`pajau.js`) precisa bater com `PE_CORRE` e `PE_ANDA` (`desenhar_pajau.py`).
+- **Andar é novo:** segurar C, ou inclinar o analógico de leve. Proposta do Claude, não foi pedido do usuário.
+- **Combo:** `Corte1` a `Corte4`, 10 quadros cada (3 preparo, 3 corte, 4 volta). Dano, alcance e tempos de `GOLPES` não mudaram. A lâmina parte de onde o golpe anterior parou.
+- **Guarda:** 16 quadros em `quadroGuarda()` (`guardar.js`). Parado, ela começa logo no fim do golpe; antes a espada sumia por 0,42 s. Atacar durante a guarda continua o combo.
+- **Abertura:** mais quadros em nascer, rastejar, olhar, cheirar e levantar. A duração das cenas não mudou.
+- **O resto do corpo** veio depois: "Corpo fora do ataque" e "Corpos da espada", logo abaixo.
+
+Verificado no Chrome sem tela: abertura e um minuto de comandos aleatórios em cada capítulo, sem erro de JS. **Não verificado:** controle físico e a sensação nas mãos de uma pessoa.
+
+## Corpo fora do ataque (2026-12-22, issue #28)
+
+Retorno do usuário: parado, o Pajau "só vibrava". Poses em `CORPO_*` (`desenhar_pajau.py`), escolha do quadro em `corpo.js`. **Aguarda retorno do usuário.**
+
+- **Respiração:** `corpo_respira()` soma peito, ombros, bacia, mãos e cabeça, cada um atrasado em relação ao anterior. Serve sobre qualquer pose.
+- **Parado:** 16 quadros. **Conversa:** 21 (5 de entrada, 16 escutando). **Fala:** 17, a mão sobe só quando é ele quem responde a alguém. `corpoConversa()` decide: exige legenda na tela e barra luta, chefe e relato.
+- **Pulo:** `Jump` (8) e `Fall` (9) seguem a velocidade vertical, não o relógio. **Pouso** (9) só aparece parado; correndo, `PousoCorre` (6) usa os mesmos pés da corrida. Nenhum segura o controle.
+- **Defesa:** 23 quadros: 0-3 levanta, 4-11 segura, 12-16 tranco, 17-22 baixa. A lâmina é de `corpoLamina()`. Baixar é só desenho, com ele já livre.
+- **Dor** 8, **Death** 18, **Ajoelha** 20 (0-7 desce, 8-19 respira). A mão de joelhos agora fica à frente: é dela que sai o pano no capítulo 3 (escolha do Claude, a pedido do usuário, em 2026-12-22).
+- **Correção junto:** com a guarda quebrada, `pj.t` começa negativo e o jogo pedia um quadro que não existe, com erro de JS por uns 0,4 s.
+- `DOR_C` guarda o susto antigo, que é do cangaceiro.
+- **Cangaceiro:** a folha dele tem 4 linhas e usa a tabela `LINCANG`. Antes ele lia a do Pajau e sumia no aviso, no ataque e na dor.
+
+## Corpos da espada (2026-12-22, issue #29)
+
+Saques, corte no ar, contra-corte, revide, corte final, R e teleporte deixaram de reaproveitar `Attack1`, `Attack2` e `Run`. **Aguarda retorno do usuário.**
+
+- **194 quadros novos em 19 animações.** Poses em `ferramentas/poses_espada.py`; escolha do quadro e lâmina na mão em `jogo/js/corpo-espada.js`. Os dois precisam concordar no número de quadros de cada trecho.
+- **Saques (`Saque1` a `Saque4`, 14 quadros):** puxa, corta, segura, volta à bainha e assenta. De lado = base rente ao chão; subindo = ponta do pé e joelho alto; de volta = senta na perna de trás; cruz = cresce e desaba num joelho.
+- **R:** `UltCarga`, `UltSaca`, `UltTravessa`, `UltPassa` (três corpos de 4 quadros; ida e volta espelhadas), `UltGuarda` e `UltSombra` (a sombra gigante, só silhueta).
+- **Teleporte:** `TeleSai` se desfaz no rastro; a chegada freia (`TeleChega`), recua de frente para o inimigo (`TeleRecua`) ou abre no ar (`TeleAcima`). Correr ou atacar interrompe a chegada.
+- **Mão no cabo:** `laminaNaBoca`, `tiraDaBainha` e `poeNaBainha` movem a lâmina. O braço só alcança `PUXA` (16 px) fora da bainha; dali em diante ela gira. No sprite, `empunha=True` põe a mão no cabo da espada guardada; `braco=False` só vale quando o jogo também desenha a lâmina.
+- Dano, alcance, tempos e janelas não mudaram. No corte final e no revide, ele não pisca mais enquanto está imune.
+- `Attack1` e `Attack2` do Pajau ainda servem à cena de pegar a espada.
+
+## Cenário do capítulo 1 (2026-12-22, issue #26)
+
+**Visual da casa de taipa aprovado pelo usuário em 2026-12-22.** O resto do capítulo é criação livre, a pedido dele ("tente me surpreender"), e **aguarda ele jogar**. Capítulos 2 a 4 não mudaram.
+
+![Antes e depois](imagens/cenario-cap1.png)
+
+| Lugar (x) | Imagem que fica |
+|---|---|
+| Cova Sem Dono (0 a 580) | Céu dourado e cena intactos; túmulos e capela gastos, covas rasas sem nome |
+| Carnaubal (580 a 1360) | Galhos viraram abrigos de quem subiu fugindo: tábua, lona, rede, escada partida, dois lampiões ainda acesos; marcas de garra; palmeiras em carvão |
+| Casa de Taipa (1360 a 2104) | Árvore morta, varal, cova aberta, barreiro que reflete |
+| Igreja (2104 a 2440) | Rombo no telhado, tijolo à mostra e dezenas de sapatos diante da porta |
+| Estrada da Fuga (2440 a 3440) | Malas, colchão, brinquedos e pegadas; os blocos viraram casas abertas com papel de parede; uma porta em pé sem casa |
+| Lajedo da Queda (3440 a 3960) | Ossada colossal no horizonte, que fica em brasa com o Luzeiro; chão de luta limpo |
+| A Névoa (3960 a 4150) | Gente parada que some quando Pajau chega perto; não aparece na luta |
+
+- **Só pintura:** `chao(x)`, `PLAT`, itens, falas e cenas são os mesmos. Borda clara continua dizendo onde pisar.
+- **Ligar e desligar:** `cenario.on=false` volta tudo ao antigo; `TRECHOS.find(t=>t.id==='igreja').on=false`, um lugar só.
+- **Montagem em etapas (`passoObra`):** o cemitério na carga; o resto no título e no escuro da abertura, um passo por quadro. Quem chega antes espera só pelo trecho da frente.
+- **Tom:** `VEU` escurece o fundo conforme a posição e some no pôr do sol (`poente.k`). A névoa clara atrás de quem luta recorta Pajau e bestas.
+- **Volume:** `relevo()` transforma altura em luz; `tubos()` faz tronco e raiz; `esculpe()` usa o desenho antigo como molde e devolve com volume e desgaste, na mesma silhueta.
+- **Movimento:** tudo segue `amb.t` e `vento(x)`, então para na ult.
+- **Pista do alto:** a pessoa de vermelho é desenhada por cima dos planos novos; não ponha galho na ponta direita da árvore de x 860.
+- **Outro trecho:** `TRECHOS.push({id,a,b,on,etapas(){return etapasDe(this,[passos],{...});}})`.
+- **Falta:** o usuário jogar, máquina comum e Firefox.
 
 ## Guardar a espada, aura e revide (2026-12-18)
 
@@ -279,9 +362,38 @@ Código em `juizo.js`; todo chefe novo reutiliza.
 
 Pedido do usuário: ele vai a pé até a estrada, longe, cortando caminho; acha um conhecido faminto que não o reconhece; cães famintos para alimentar; desejar boa sorte e seguir; pontes; um chefe diferente; o destino fica para o próximo capítulo.
 
-- **Ordem:** mato com torre de alta tensão (dá para subir), cão caramelo, riacho seco com pinguela, cadela com filhote, ponto de ônibus com o Bento, estrada parada, ponte, Fardo, feixe de luz, névoa. Nenhum carro anda.
+- **Ordem:** mato com torre de alta tensão (dá para subir), cão caramelo, riacho seco com pinguela, cadela com filhote, ponto de ônibus com o Bento, estrada parada, ponte, Sineiro, feixe de luz, névoa. Nenhum carro anda.
 - **Comida:** quatro porções (`ACHADOS`) e três bocas (`BOCAS`). Sobra uma. S ou para baixo divide. Ninguém é obrigado a dividir, e nada trava. Alimentar a cadela rende um amuleto; o caramelo passa a seguir Pajau e para antes da ponte, com medo; o Bento conta da noiva e, depois do chefe, toca violão de longe (tema dela).
 - **Perto do Bento ele não saca** (`hist.paz`), como no capítulo 3.
+- **Quem guarda a ponte** é escolhido em `capitulo4.chefe` (`cap4.js`). Cada chefe do capítulo se registra em `CHEFES4` (arena, zera, cena, passo, volta, foco, musica, fundo, frente).
+
+### Sineiro (`cavaleiro.js`, 2026-12-22, issue #12)
+
+Pedido do usuário: o gigante ficou estranho; por ora, nada de forma tão exagerada. No lugar, um cavaleiro das trevas, no espírito dos cavaleiros de Devil May Cry 5, sem copiar nenhum. **Nome, visual e falas são proposta. Aguarda retorno.**
+
+- **Desenho:** 2,3 m, armadura de ferro velho, elmo feito de um sino rachado, ombreira de capô de carro, capa de lona de caminhão. Arma: foice de roçar de cabo longo, com o badalo do sino como contrapeso.
+- **Entrada:** está de joelhos no meio da ponte, parado, visível de longe. O sino toca, os olhos acendem, ele se levanta. Cerca de 12 s; depois de vista, qualquer tecla pula.
+- **É um duelo.** Em guarda, ele apara golpe leve de frente (quase sem dano) e devolve depois de 4 (3 na fase 2). Abrem a guarda: defesa perfeita, Corte do Instante, golpe pelas costas e a lâmina presa.
+- **Todo golpe avisa** com os olhos vermelhos, de 0,55 s a 1,15 s antes (0,32 s só no corte que fecha a investida, que já vem anunciada pela corrida). Brilho rosa na estrela = dá para defender; amarelo = sair do caminho.
+
+| Golpe | Fase | O que é | Resposta |
+|---|---|---|---|
+| ceifa | 1 e 2 | varre de lado, na altura da cintura | defender, pular, cortar no instante |
+| racha | 1 e 2 | de cima para baixo; a lâmina prende no asfalto por 2 s (1,5 s na fase 2). Na fase 2 solta uma onda | sair e atacar enquanto está presa |
+| gancho | 1 e 2 | estoca longe e puxa Pajau para perto | defender ou teleportar |
+| ombro | 1 e 2 | resposta a quem insiste em bater na guarda | defender |
+| segunda ceifa | 2 | a foice não freia: dá outra volta e sobe | defender duas vezes, em ritmos diferentes |
+| investida | 2 | corre arrastando a lâmina, com faíscas, e corta para cima | defender no fim, ou passar por ele |
+| dobre | 2 | bate o badalo no chão três vezes; cada batida solta uma onda para os dois lados | pular as ondas; depois ele demora a se recompor |
+
+- **Fase 2** com metade da vida: ele cai de joelhos, o sino racha e a brasa aparece. Luta mais baixo, e a arte toda é outra folha.
+- **Esforço cheio:** cai de joelhos por 3 s (`SI.tonto`), e a música vira (`musicaSineiro`, em `colosso.js`).
+- **Animação:** `ferramentas/desenhar_cavaleiro.py` gera 682 quadros (25 movimentos, nas duas fases) em `assets/gerados/cavaleiro.png`. As poses são escritas em coordenadas de chão; `r` diz quanto o corpo já andou e o jogo soma isso ao x (`segueRaiz`), então o pé de apoio não escorrega. As duas mãos seguram a haste de verdade, e lona e couro são simulados. Para conferir: `python3 ferramentas/desenhar_cavaleiro.py <pasta>` grava uma folha ampliada por movimento.
+- **Verificado no Chrome, sem erros de JS:** a cena de entrada; a luta inteira com robô, das duas fases até a execução, com uma morte e volta no meio; o fim do capítulo e o salvamento; o R; quem já viu a cena; o Fardo religado pelo seletor; e comandos aleatórios nos 4 capítulos. Com robô que defende bem, a luta dura de 65 a 130 s; com um que erra mais da metade, ele perde várias vezes.
+- **Não verificado:** a luta nas mãos de uma pessoa, com teclado e controle, e a dificuldade. O som não foi ouvido.
+
+### Fardo (guardado em `fardo.js`, fora do capítulo)
+
 - **Fardo só se fere em dois momentos:** com a mão presa na ponte (`crava`) ou caído (`tonto`). Fora disso `e.oco` e `e.z=-500` o deixam fora de alcance; o R alcança sempre.
   - *soco:* a mão prende. Bater nela enche o esforço; subir pelo braço (`ESCADA`, pisos que só existem nessa hora) leva à nuca, que fere mais. Enquanto Pajau está no braço, o tempo corre mais devagar. Depois de `FD.sacode` golpes ele sacode e derruba Pajau.
   - *varre:* pular. *carro:* cortar no ar parte o carro ao meio e enche muito o esforço.

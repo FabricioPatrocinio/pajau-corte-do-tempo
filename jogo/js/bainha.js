@@ -16,7 +16,7 @@ function zeraBainha(){for(const e of bai.vit)e.fio=null;bai.vit=[];bai.fase='';}
 function passoBainha(dt){if(!bai.fase){tentaBainha();return;}bai.t+=dt;pj.imune=Math.max(pj.imune,.35);for(const k in fila)fila[k]=0;
   if(bai.fase==='prep'){pj.vx=0;if(Math.random()<dt*70){const[x,y]=ancora('s');solta(x+rand(-26,26),y+rand(-20,20),pj.f*-rand(20,70),rand(-30,10),rand(.12,.3),ROXO_A,{risco:1});}
     if(bai.t>=BAI.prep){bai.fase='corre';bai.t=0;sfx.corteV();toca('golpe',.9,.8);}return;}
-  if(bai.fase==='corre'){const k=clamp(bai.t/BAI.corre,0,1);pj.x=lerp(bai.x0,bai.x1,outCubic(k));fx.ecos.push({x:pj.x,y:peY(),f:pj.f,anim:'Attack1',q:4,l:.32,L:.42});
+  if(bai.fase==='corre'){const k=clamp(bai.t/BAI.corre,0,1);pj.x=lerp(bai.x0,bai.x1,outCubic(k));fx.ecos.push({x:pj.x,y:peY(),f:pj.f,anim:pj.anim,q:pj.q,l:.32,L:.42});
     if(k<1)return;const xm=(bai.x0+bai.x1)/2,y=peY()-27;Object.assign(clarao,{t:.3,x:xm,y,a:-.03*pj.f});fx.lento=.16;bate(.07,4,pj.f);vibra([0,.7,.9,.12]);sfx.instante();sopraCapim(xm,200,pj.f*8);poeira(bai.x1,peY(),10,pj.f);
     for(const e of bai.vit){const Y=meioY(e);for(let i=0;i<9;i++)solta(e.x,Y+rand(-8,8),pj.f*rand(40,230),rand(-50,40),rand(.15,.4),TOM.pajau,{risco:1});}
     bai.fase='guarda';bai.t=0;comecaGuarda(bai.fim?'calma':'curta');gua.t=GUA[gua.modo].saca;gua.foi=1;return;}
@@ -33,4 +33,4 @@ function desenhaBainha(cx){if(bai.fase==='guarda'){const C=GUA[gua.modo]||GUA.cu
       const s=(bai.t*1.7+e.x0)%1*2-1;R(g,x+Math.cos(a)*l*s,y+Math.sin(a)*l*s,2,1,'#ffffff');if(Math.random()<.1+k*.25)solta(e.x+Math.cos(a)*rand(-l,l),y+rand(-4,4),rand(-8,8),rand(10,40),rand(.2,.5),ROXO_A,{g:90});}return;}
   if(bai.fase==='prep'){const[x,y]=ancora('s'),k=bai.t/BAI.prep;luz(x-cx,y,12+k*22,'#c9b4ff',.8*k);riscoFino(x-cx,y,-.1*pj.f,30*k,1.6,'#ffffff','#b48aff');return;}
   const e=feridoPerto();if(!e)return;for(const q of inimigos)if(alvoBainha(q)&&ferido(q)&&Math.abs(q.x-pj.x)<BAI.alcance){const b=.5+.5*Math.sin(amb.t*6+q.x0);luz(q.x-cx,meioY(q)-(q.voo||0),16,'#b48aff',.25+.25*b);}
-  const y=meioY(e)-e.T.alt-(e.voo||0)-26+Math.sin(amb.t*5);textoS(g,(pad.ativo?botao(3):'K')+(bai.vezes<4?'   CORTE FINAL':''),clamp(e.x-cx,60,W-60),y,'#ffffff',1,.5);}
+  const y=meioY(e)-e.T.alt-(e.voo||0)-26+Math.sin(amb.t*5);textoS(g,(pad.ativo?botao(3):comTeclas('K'))+(bai.vezes<4?'   CORTE FINAL':''),clamp(e.x-cx,60,W-60),y,'#ffffff',opc.interface?2:1,.5);}

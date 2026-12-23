@@ -4,21 +4,25 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 
 ## Estado agora
 
+- **FOCO: SÓ O CAPÍTULO 1 (usuário, 2026-12-22).** Deixar o capítulo 1 satisfatório; o próprio usuário valida, para não gastar tokens à toa. Não trabalhe nos capítulos 2, 3 e 4 (arte, chefe, mapa, cenário) até ele aprovar o 1. O que já existe neles fica guardado como está. Vale sobre qualquer próximo passo escrito abaixo ou em `docs/`.
 - **A versão jogável atual é `jogo/index.html`.** Leia `docs/12-jogo-base.md`: mapa dos arquivos, decisões, como testar e próximos passos. Evolua essa base.
 - Controle (Xbox e PlayStation) em `jogo/js/controle.js`; mapa em `docs/12-jogo-base.md`.
-- Controles: J = combo, K = saques (iaidô), L ou Shift = teleporte, Q = defesa, S = descer, R = ult; mouse opcional. Detalhes em `docs/12-jogo-base.md`.
+- Controles: C = andar devagar, J = combo, K = saques (iaidô), L ou Shift = teleporte, Q = defesa, S = descer, R = ult; mouse opcional. Detalhes em `docs/12-jogo-base.md`.
 - **100% teclado e 100% controle** (pedido do usuário): toda ação e todo menu precisam funcionar nos dois, sem mouse. Menus em `jogo/js/menu.js`; Start ou Esc pausa. No online futuro não haverá pausa (`jogo.online`).
 - **Capítulo 2 pronto** (`cap2.js`, `penitentes.js`, `progresso.js`): estrada, capela e vigília. Leia "Capítulo 2 e mundo único" em `docs/12-jogo-base.md` antes de mexer em limites ou salvamento.
 - **Chefe do capítulo 2 pronto** (`cabriola.js`): Cabriola, chupa-cabra misturado com a Cabra Cabriola. Vem depois da terceira onda. Leia "Chefe do capítulo 2" em `docs/12-jogo-base.md`. Aguarda retorno. Chefe novo se registra em `CHEFOES`.
 - **Capítulo 3 pronto** (`brejo.js`, `cap3.js`, `arqueiro.js`): brejo, cachoeira, Serafim e cidade. Leia "Capítulo 3" em `docs/12-jogo-base.md`. Aguarda retorno do usuário.
-- **Capítulo 4 pronto** (`estrada.js`, `cap4.js`, `fardo.js`): atalho, cães e Bento com fome, estrada parada, ponte e o Fardo, gigante escalável. Leia "Capítulo 4" em `docs/12-jogo-base.md`. Aguarda retorno; o nome Bento e a ligação dele com o casamento são proposta.
+- **Capítulo 4 pronto** (`estrada.js`, `cap4.js`, `cavaleiro.js`): atalho, cães e Bento com fome, estrada parada, ponte e o Sineiro. **O Fardo saiu do capítulo em 2026-12-22 (issue #12: o usuário não quer chefe de forma tão exagerada por ora)**; `fardo.js` está guardado e volta com `capitulo4.chefe='fardo'`. Leia "Capítulo 4" em `docs/12-jogo-base.md`. Aguarda retorno; o nome Bento e a ligação dele com o casamento são proposta.
+- **Tela Opções** (`opcoes.js`, 2026-12-22): volumes, conforto e teclas. Leia "Opções" em `docs/12-jogo-base.md` antes de criar som, dica com tecla ou HUD. Aguarda retorno.
 - **Som inspirado em Shadow of the Colossus** (usuário, 2026-12-18): caminho quase em silêncio, orquestra só no chefe, música que vira quando o jogador abre a guarda, morte triste. Regras e código em "Trilha dos gigantes" (`colosso.js`). Só o clima, nunca citar melodia.
+- **Cenário do capítulo 1 refeito (2026-12-22, #26):** visual da casa aprovado; o resto aguarda o usuário jogar. Leia "Cenário do capítulo 1" em `docs/12-jogo-base.md`.
 - **Escala real:** 1 m = 29 px (`METRO` em `jogo/js/construcoes.js`). Toda construção, árvore ou objeto novo segue essa régua.
 - Um commit por implementação, documentado, para poder regredir.
 - História e roteiro em `docs/13-historia.md`: a base é do usuário, as falas são proposta.
 - **Caderno de ideias da história em `docs/13-historia.md`:** o usuário conta aos poucos. Anote lá na hora, com data, e separe o que é dele do que é proposta.
 - **Decisões de história:** o início lento é intencional, não acelerar. A amada é "a Menina Esquecida": ninguém lembra o nome dela, nunca dê um nome. O pano tem sangue, provavelmente dela: nunca confirmar. O pano era branco (revelado no capítulo 3). As pessoas sabem pouco e só dão pistas soltas (`docs/13-historia.md`).
 - **Visual novo do Pajau já está no jogo** (`docs/14-conceito-pajau.md`): magro e acabado, terno preto rasgado e sujo de terra, sem capa, pano dela na bainha. Aguarda retorno do usuário.
+- **Animação de corpo inteiro (2026-12-22):** 501 quadros em 46 animações, todos os movimentos refeitos. Leia "Animação de corpo inteiro", "Corpo fora do ataque" e "Corpos da espada" em `docs/12-jogo-base.md`. O quadro da corrida segue a distância, nunca o relógio. Aguarda retorno.
 - **Direção (usuário, 2026-12-18):** menos referência regional, mais cinematográfico. Cada fase tem um céu próprio (`ceus.js`); vermelho-sangue é do capítulo final.
 - **Feito em 2026-12-18, aguarda retorno:** estágios do R, espadas negras e finalizações (`fome.js`, `docs/04-ult.md`); guardar a espada, aura e revide contra ataque de longe (`guardar.js`, `cratera.js`, `revide.js`, `docs/12`).
 - **Abertura ao pôr do sol** (cena do usuário, `abertura.js` + `poente.js`): lenta, melódica, o jogador arrasta o Pajau. Não encurtar. Pular pede dois toques. O céu dourado é só dela; vermelho-sangue continua reservado.
@@ -38,7 +42,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - Nunca ponha comentário `//` no meio de uma linha longa de JS; rode `node --check` em `jogo/js/*.js` após editar.
 - V10, V11 e V12 em `prototipos/` são referências; não apague nem altere sem pedido explícito.
 - Sprites em `assets/gerados/` saem de `python3 ferramentas/gerar_sprites.py`; não edite à mão.
-- Antes de entregar, rode `ferramentas/foto.mjs`, olhe as fotos e confirme que não há erros de JS.
+- Antes de entregar, rode `node ferramentas/testar.mjs` (`docs/15-testes.md`; `--cap N` para um capítulo) e `ferramentas/foto.mjs`, olhe as fotos e confirme que não há erros de JS.
 - Cada etapa termina com contexto atualizado, commit e push, para não ficar meio trabalho quando os tokens acabarem.
 - `assets/inspiracoes/` (arte de terceiros) e `assets/audio/sword-swing-samsterbirdies.mp3` estão fora do Git de propósito; só versionar se o usuário pedir.
 - A V10 válida é a local (decisão do usuário em 2026-12-18). A variante do commit `b09a0c6`, com lagos de pântano e golpe com a bainha, ficou só no histórico do Git.
@@ -47,7 +51,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 ## Ultimate V12: decisão e implementação
 
 - **Em `jogo/`, o R não vai e volta mais** (pedido do usuário): passadas espelhadas, espadas negras dos dois lados e dano só no clique da bainha (`issen.js`, referências: Yamato e issen). "Forma geométrica" era **simetria**; nada de cubo, estrela ou cruz.
-- **O R tem um golpe diferente por barra, com chama roxa e raios** (usuário, 2026-12-18; `chama.js`, tabela no começo de `docs/04-ult.md`). Nada de lua ou bola branca atrás.
+- **O R tem um golpe diferente por barra, com chama roxa e raios** (usuário, 2026-12-18; `chama.js`, tabela no começo de `docs/04-ult.md`). A barra 3 tem correntes (`correntes.js`, 2026-12-22); aguarda retorno. Nada de lua ou bola branca atrás.
 - **Em `jogo/`, o R tem 4 estágios** que sobem lutando sem apanhar; as lascas da lua são o teto. Os níveis abaixo são os da V12.
 - Segurar **R** concentra; soltar executa. A mira acompanha o cursor e é travada ao soltar.
 - Carga abaixo de 0,68 s: nível 1, duas passagens. De 0,68 s até antes de 1,30 s: nível 2, quatro passagens. A partir de 1,30 s: nível 3, seis passagens.

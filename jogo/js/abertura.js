@@ -31,8 +31,8 @@ function passoAbertura(dt){const t=ab.t+=dt,A=ABRE,x=TUMULO,y=chao(x),F=ab.fase,
   else if(F==='aroma'){uma('o1',.2,()=>{sfx.vento();sopraCapim(x,200,5);});uma('o2',1.6,()=>{som2.folego(.7);fala('ESSE CHEIRO...');});uma('o3',3,()=>{canta(0,11,1,.16);sfx.vento();sopraCapim(x,240,7);});ab.voo=smooth((t-3)/3.2);uma('o4',6.2,()=>{aco(660,.03,2.6);vibra([0,.15,.5,.3]);const[a,b]=CABO_NO_CHAO();fx.ondas.push({x:a,y:b,r:54,l:.9,L:.9,c:'#ffe0a0',ach:1});for(let i=0;i<18;i++){const q=rand(TAU);solta(a,b,Math.cos(q)*rand(20,90),Math.sin(q)*rand(20,90),rand(.5,1.2),['#ffffff','#ffd27a','#a85a2a'],{a:.95});}});uma('o5',6.9,()=>fala('VOCÊ.'));if(t>A.aroma)segueAbertura();}
   else if(F==='levanta'){uma('l1',.1,()=>som2.folego(.9));uma('l2',1.5,()=>som2.lama(.5));if(t>A.levanta)fechaAbertura();}}
 // qual quadro do corpo em cada parte
-function quadroAbertura(){const F=ab.fase,t=ab.t;if(F==='sai')return['Emerge',Math.min(3,t/ABRE.sai*4.4|0)];if(F==='cai')return['Rasteja',3];if(F==='rasteja')return['Rasteja',(ab.puxa%1)*6|0];if(F==='agua')return['Olha',t*1.3%2|0];
-  if(F==='aroma')return['Cheira',Math.min(2,Math.max(0,(t-.8)*1.6)|0)];if(F==='levanta')return['Levanta',Math.min(2,t/ABRE.levanta*3|0)];return['Emerge',0];}
+function quadroAbertura(){const F=ab.fase,t=ab.t;if(F==='sai')return['Emerge',Math.min(11,t/ABRE.sai*13|0)];if(F==='cai')return['Rasteja',6];if(F==='rasteja')return['Rasteja',(ab.puxa%1)*12|0];if(F==='agua')return['Olha',t*3.2%8|0];
+  if(F==='aroma')return['Cheira',Math.min(7,Math.max(0,(t-.8)*4.4)|0)];if(F==='levanta')return['Levanta',Math.min(9,t/ABRE.levanta*10.5|0)];return['Emerge',0];}
 // câmera da cena: devolve [x do foco, largura da vista]
 function cameraAbertura(){if(hist.cena==='pega')return[ESPADA-6,hist.t<.2?320:LB];if(hist.cena!=='cova')return null;const F=ab.fase,t=ab.t;if(F==='preto'||F==='sol')return[TUMULO+lerp(130,24,smooth((t-2)/5.4)*(F==='sol'?1:0)),LB];
   if(F==='aroma')return[lerp(pj.x+20,ESPADA-22,smooth((t-3.4)/2.8)),320];if(F==='levanta')return[lerp(ESPADA-22,pj.x+30,smooth(t/2)),t>1.6?LB:320];return[pj.x+(F==='agua'?26:14),320];}
@@ -63,5 +63,5 @@ function desenhaCorvos(cx){if(hist.cap!==1||hist.espada||(hist.cena!=='cova'&&!a
 // o cheiro: fios que passam por ele e seguem até a espada
 function desenhaAroma(cx){if(hist.cena!=='cova'||ab.fase!=='aroma')return;const t=ab.t,k=smooth(t/1.2)*(1-smooth((t-6.6)/1.4));for(let f=0;f<4;f++)for(let i=0;i<46;i++){const u=i/46,p=t*.34-u*.42-f*.05;if(p<0||p>1)continue;const x=lerp(TUMULO-30,ESPADA,p),y=chao(x)-30-Math.sin(p*Math.PI)*(20+f*5)+Math.sin(p*16+f*1.9+t*1.4)*5;g.globalAlpha=k*(1-u)*.75;R(g,x-cx,y,u<.3?2:1,1,f%2?'#ff9d8a':'#ffd9a8');}g.globalAlpha=1;}
 function desenhaTextoAbertura(){if(hist.cena!=='cova')return;const t=ab.t,F=ab.fase;if(F==='preto')[['A FUMAÇA ABRIU. DEU PRA VER O SOL.',1.1,'#f0b489'],['NINGUÉM FICOU PARA VER.',3.5,'#9a6f72']].forEach(([s,q,c],i)=>{g.globalAlpha=clamp(Math.min((t-q)*1.1,(ABRE.preto-.1-t)*1.6),0,1);textoS(g,s,W/2,116+i*22,c,2,.5);});
-  if(F==='rasteja'&&ab.espera>1.2){g.globalAlpha=Math.min(1,ab.espera-1.2)*(.7+.3*Math.sin(amb.t*4));textoS(g,pad.ativo?'SEGURE PARA A DIREITA':'SEGURE  D',W/2,H-30,'#ffe6c8',1,.5);}
-  if(ab.pular>0){g.globalAlpha=Math.min(1,ab.pular);textoS(g,(pad.ativo?botao(0):'ESPAÇO')+' DE NOVO PULA A CENA',W-12,H-14,'#b79a94',1,1);}g.globalAlpha=1;}
+  if(F==='rasteja'&&ab.espera>1.2){g.globalAlpha=Math.min(1,ab.espera-1.2)*(.7+.3*Math.sin(amb.t*4));amplia(W/2,H-20);textoS(g,pad.ativo?'SEGURE PARA A DIREITA':comTeclas('SEGURE  D'),W/2,H-30,'#ffe6c8',1,.5);normal();}
+  if(ab.pular>0){g.globalAlpha=Math.min(1,ab.pular);amplia(W-12,H-9);textoS(g,(pad.ativo?botao(0):comTeclas('ESPAÇO'))+' DE NOVO PULA A CENA',W-12,H-14,'#b79a94',1,1);normal();}g.globalAlpha=1;}

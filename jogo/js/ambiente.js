@@ -124,8 +124,8 @@ function pedra(q,x,b,l,a,n){for(let i=-l;i<=l;i++){const k=1-Math.pow(Math.abs(i
 function ossada(q,x,b){const o='#cbbfc4',s='#857487';R(q,x,b-4,7,4,o);R(q,x+6,b-3,4,2,o);R(q,x+2,b-3,2,2,'#150c18');R(q,x-2,b-6,3,1,o);R(q,x-4,b-9,2,4,o);R(q,x+5,b-6,3,1,o);R(q,x+7,b-9,1,3,s);for(let i=0;i<5;i++){linha(q,x-13-i*4,b,x-15-i*4,b-7+Math.abs(i-2),s);R(q,x-15-i*4,b-7+Math.abs(i-2),3,1,o);}}
 // ---------- quadro a quadro ----------
 function passoAmbiente(dt){amb.t+=dt;amb.proxCadente-=dt;if(amb.proxCadente<=0){amb.proxCadente=9+rand(14);amb.cadente={x:rand(60,400),y:rand(8,60),v:0,s:Math.random()<.5?-1:1};}
-  if(amb.cadente){amb.cadente.v+=dt;if(amb.cadente.v>.7)amb.cadente=null;}for(const c of amb.capim)c.e*=Math.pow(.02,dt);passoClima(dt);}
-function sopraCapim(x,raio,forca){for(const c of amb.capim){const d=c.x-x;if(Math.abs(d)<raio)c.e=clamp(c.e+forca*(1-Math.abs(d)/raio),-7,7);}}
+  if(amb.cadente){amb.cadente.v+=dt;if(amb.cadente.v>.7)amb.cadente=null;}for(const c of amb.capim)c.e*=Math.pow(.02,dt);passoCenario(dt);passoClima(dt);}
+function sopraCapim(x,raio,forca){sopraCenario(x,raio,forca);for(const c of amb.capim){const d=c.x-x;if(Math.abs(d)<raio)c.e=clamp(c.e+forca*(1-Math.abs(d)/raio),-7,7);}}
 const halos={};
 function luz(x,y,r,c,a){r=Math.max(2,Math.round(r));const k=r+c;if(!halos[k]){const[cv,q]=novo(r*2,r*2);for(let j=0;j<r*2;j++)for(let i=0;i<r*2;i++){const d=Math.hypot(i-r,j-r)/r,v=Math.floor((1-d)**1.6*6+dither(i,j)*.9)/6;if(d<1&&v>0){q.globalAlpha=v;R(q,i,j,1,1,c);}}halos[k]=cv;}
   g.globalCompositeOperation='lighter';g.globalAlpha=clamp(a,0,1);g.drawImage(halos[k],Math.round(x-r),Math.round(y-r));g.globalAlpha=1;g.globalCompositeOperation='source-over';}
@@ -143,8 +143,8 @@ function desenhaCamadas(cx,cy=0){if(hist.cap===3){desenhaCamadas3(cx,cy);return;
   const nev=[amb.nevoa1,amb.nevoa2,amb.nevoa3,amb.nevoa4];amb.camadas.forEach((c,i)=>{g.drawImage(c.c,-Math.round(cx*c.f),s0(c.f));
     if(i===1)for(const[x,f,e]of incendios){const X=x-cx*f;if(X<-80||X>W+80)continue;if(i===1&&x===610)desenhaVulto(cx,s0(f));luz(X,202+s0(f),54,'#c43a1e',.34*e+.07*Math.sin(t*5+x));luz(X,205+s0(f),18,'#ff9a45',.5+.14*Math.sin(t*9+x));for(let k=0;k<26;k++){const y=k*5+(t*7%5);g.globalAlpha=.3*(1-k/26);R(g,X+Math.sin(k*.35+t*.4)*k*.5+k*.7,198-y+s0(f),3+k*.5,4,'#1c1228');}g.globalAlpha=1;}      // vilas queimando no horizonte
     if(i===3)for(const p of fuga){const L=1900,x=((p.x-t*p.v)%L+L)%L+300-cx*c.f,y=211+s0(c.f),b=Math.abs(Math.sin(t*9+p.p));if(x<-20||x>W+20)continue;R(g,x,y-9-b,3,3,'#0e0918');R(g,x,y-6-b,3,4,'#0e0918');R(g,x+(b>.5?-1:2),y-2,1,2,'#0e0918');R(g,x+1,y-2,1,2,'#0e0918');if(p.o){R(g,x-2,y-10-b,1,3,'#ffd68c');luz(x-2,y-9-b,11,'#ff8a3d',.6);}}                       // gente fugindo com tochas
-    for(let x=0;x<W;x+=LB)g.drawImage(nev[i],x,Math.round(Math.sin(t*.21+i*1.7)*2)+s0(c.f));});}
-function desenhaPlano(cx){if(hist.cap===3){desenhaPlano3(cx);return;}if(hist.cap===4){desenhaPlano4(cx);return;}g.drawImage(amb.mundo,cx,0,W,AB+TOPO,0,-TOPO,W,AB+TOPO);}
+    for(let x=0;x<W;x+=LB)g.drawImage(nev[i],x,Math.round(Math.sin(t*.21+i*1.7)*2)+s0(c.f));});desenhaFundoCenario(cx,cy);}
+function desenhaPlano(cx){if(hist.cap===3){desenhaPlano3(cx);return;}if(hist.cap===4){desenhaPlano4(cx);return;}if(!desenhaPlanoCenario(cx))g.drawImage(amb.mundo,cx,0,W,AB+TOPO,0,-TOPO,W,AB+TOPO);}
 function desenhaLuzes(cx){const t=amb.t;for(const l of amb.luzes){if(l.x<cx-60||l.x>cx+W+60)continue;const f=.78+.12*Math.sin(t*7*l.f)+.1*Math.sin(t*13.7+l.f*9);luz(l.x-cx,l.y,l.r,l.c,f*.62);}}
-function desenhaCapim(cx){const t=amb.t,vento=Math.sin(t*.5)*.6+Math.sin(t*1.3)*.4;for(const c of amb.capim){if(c.x<cx-12||c.x>cx+W+12)continue;const y=Math.round(chao(c.x))+1;for(const l of c.l){const s=(Math.sin(t*1.7+l.f+c.x*.02)*.9+vento+c.e)*l.h*.11,x=c.x-cx+l.d;linha(g,x,y,x+s*.4,y-l.h*.55,l.b||'#4d3b40');linha(g,x+s*.4,y-l.h*.55,x+s,y-l.h,l.c);}}}
+function desenhaCapim(cx){const t=amb.t,vento=Math.sin(t*.5)*.6+Math.sin(t*1.3)*.4;desenhaCapimCenario(cx);for(const c of amb.capim){if(c.x<cx-12||c.x>cx+W+12||trechoEm(c.x))continue;const y=Math.round(chao(c.x))+1;for(const l of c.l){const s=(Math.sin(t*1.7+l.f+c.x*.02)*.9+vento+c.e)*l.h*.11,x=c.x-cx+l.d;linha(g,x,y,x+s*.4,y-l.h*.55,l.b||'#4d3b40');linha(g,x+s*.4,y-l.h*.55,x+s,y-l.h,l.c);}}}
 function desenhaFrente(cx,cy=0){if(hist.cap>=3)return;const oy=H-AB;g.globalAlpha=clamp((W-300)/150,0,1);g.drawImage(amb.frente,-Math.round(cx*1.3),H-50-Math.round((cy+oy)*1.3));g.globalAlpha=1;}          /* de perto, o mato da frente abre passagem para o reflexo */

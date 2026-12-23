@@ -4,7 +4,7 @@
 // os cortes são rasos (nunca formam estrela) e as espadas deixam o alto e o chão abertos (nunca formam cruz nem roda).
 'use strict';
 const ISSEN={cortes:[2,4,6,6],ang:[.17,.3,.08,.42],meia:124,lento:.2,rapido:.075,nasce:.05,silencio:.5,raio:98,alto:44,fio:330};
-const ASAS={n:[0,6,8,12],dentro:4,abre:.42,recua:.5,tiro:.08,voo:.08,segura:.5,raio:46,lamina:50,de:-1.08,ate:.12};
+const ASAS={n:[0,6,8,12],dentro:4,abre:.42,recua:.5,tiro:.08,voo:.08,segura:.5,raio:46,lamina:32,curta:22,de:-1.08,ate:.12};
 const LUNA={r:112,alto:66,nasce:.4,parte:.75,ang:-.2};
 const astro={x:0,y:0,n:0,prox:0},coroa={t:0,q:[],al:[],fim:0},oni={k:0,lua:0,parte:0};
 // ---------- o dano fica devendo até o clique da bainha ----------
@@ -17,21 +17,21 @@ function preparaIssen(){const x0=ult.ini[0],x1=ult.fim[0],a=Math.min(x0,x1)-40,b
 const ponta=(i,fim)=>{const s=(i%2?1:-1)*ult.dir*(fim?1:-1),a=ISSEN.ang[i>>1];return[astro.x+Math.cos(a)*ISSEN.meia*s,astro.y+Math.sin(a)*ISSEN.meia*(fim?1:-1)];};
 function abreIssen(){Object.assign(ult,{fase:'issen',t:0,i:0,n:astro.n});astro.prox=.04;}
 function passada(){const i=ult.i++,n=astro.n,[x0,y0]=ponta(i,false),[x1,y1]=ponta(i,true),a=Math.atan2(y1-y0,x1-x0);ult.cortes.push({x:astro.x,y:astro.y,a,t:ISSEN.fio,k:0,de:ult.t,nova:1});
-  toca('saque',.36,1.05+i*.05);toca('corre',.3,1.3);aco(392*Math.pow(2,[0,3,7,10,12,15,19,22][i]/12),.024,1);fx.treme=Math.max(fx.treme,2.2+i*.3);vibra([0,.3+i*.05,.5,.06]);pj.f=x1>=x0?1:-1;pj.anim='Attack1';
-  for(let k=0;k<7;k++){const u=k/7,x=lerp(x0,x1,u);fx.ecos.push({x,y:Math.min(chao(x),lerp(y0,y1,u)+24),f:pj.f,anim:'Run',q:(k*2)%8,l:.06+u*.2,L:.3});}
-  pj.x=clamp(x1,margem.a+20,margem.b-20);pj.z=i===n-1?0:Math.max(0,chao(pj.x)-y1-24);pj.q=i%2?5:4;
+  toca('saque',.36,1.05+i*.05);toca('corre',.3,1.3);aco(392*Math.pow(2,[0,3,7,10,12,15,19,22][i]/12),.024,1);fx.treme=Math.max(fx.treme,2.2+i*.3);vibra([0,.3+i*.05,.5,.06]);pj.f=x1>=x0?1:-1;
+  for(let k=0;k<7;k++){const u=k/7,x=lerp(x0,x1,u);fx.ecos.push({x,y:Math.min(chao(x),lerp(y0,y1,u)+24),f:pj.f,anim:'UltPassa',q:(i>>1)%3*4+(k*4/7|0),l:.06+u*.2,L:.3});}
+  pj.x=clamp(x1,margem.a+20,margem.b-20);pj.z=i===n-1?0:Math.max(0,chao(pj.x)-y1-24);
   const lx=Math.max(ISSEN.raio,Math.abs(ult.fim[0]-ult.ini[0])/2+30);for(const e of inimigos)if(vivo(e)&&Math.abs(e.x-astro.x)<lx&&Math.abs(meioY(e)-astro.y)<ISSEN.raio&&(i<5||!e.T.chefe))marca(e,1);
   astro.prox=ult.t+lerp(ISSEN.lento,ISSEN.rapido,i/Math.max(1,n-1));}
 const FIM_ISSEN=()=>astro.prox+ISSEN.silencio;
 // devolve true quando todas passaram e o silêncio acabou
-function passoIssen(){for(const c of ult.cortes)c.k=outCubic((ult.t-(c.de||0))/ISSEN.nasce);if(ult.i<astro.n){if(ult.t>=astro.prox)passada();return false;}pj.q=5;return ult.t>=FIM_ISSEN();}
+function passoIssen(){for(const c of ult.cortes)c.k=outCubic((ult.t-(c.de||0))/ISSEN.nasce);if(ult.i<astro.n){if(ult.t>=astro.prox)passada();return false;}return ult.t>=FIM_ISSEN();}
 // quanto da lâmina ainda está fora da bainha (1 = toda). Ele guarda devagar enquanto as espadas negras trabalham
 function foraDaBainha(){if(ult.fase==='issen')return ult.nivel>1?1:1-smooth((ult.t-astro.prox-.12)/(ISSEN.silencio-.16));if(naFuria())return .1;if(cerco.on)return 1-.86*smooth(cerco.t/(CERCO.gira+cerco.n*CERCO.passo+CERCO.segura));return 1-.9*smooth(coroa.t/Math.max(.1,coroa.fim));}
-function desenhaGuardando(cx){const an=IAI.bainha,f=pj.f,[bx,by]=bocaBainha(),k=foraDaBainha(),d=3+k*(LAMINA-8),m=[bx-f*Math.cos(an)*d,by-Math.sin(an)*d],o=ancora('o'),h=desenhaBraco(o[0]-cx,o[1],m[0]-cx,m[1]);lamina(h[0],h[1],f>0?an:Math.PI-an,d);luz(bx-cx,by,9+6*(1-k),'#b48aff',.4+.3*(1-k));}
+function desenhaGuardando(cx){const[bx,by]=bocaBainha(),k=1-entraUlt.k;luz(bx-cx,by,9+6*(1-k),'#b48aff',.4+.3*(1-k));}
 // ---------- a lâmina negra: corpo preto, vulto em volta e raios pequenos que mal aparecem (pedido do usuário) ----------
-function espadaNegra(x,y,a,L=48){const c=Math.cos(a),s=Math.sin(a),t=amb.t,id=Math.round(x*.1+a*7);
+function espadaNegra(x,y,a,L=48){const c=Math.cos(a),s=Math.sin(a),t=amb.t,id=Math.round(x*.1+a*7),fino=Math.min(1,.45+L*.0125),punho=-12*Math.min(1,L/44);
   for(let v=3;v>0;v--){g.globalAlpha=.1+.05*Math.sin(t*5+v+id);const o=Math.sin(t*3.1+v*1.9+id)*v*1.5;for(let i=-8;i<L;i+=2)R(g,x-c*v*3+c*i-s*(o+Math.sin(i*.2+t*6)*1.3),y-s*v*3+s*i+c*(o+Math.sin(i*.2+t*6)*1.3),2,2,v>1?'#4a1f86':'#7a4fc0');}
-  g.globalAlpha=1;for(let i=-12;i<=L;i+=.8){const u=i/L,m=i<-1?1:i<1.5?4.4:2.2*(u>.78?(1-u)/.22:1)+.3;for(let o=-m;o<=m;o+=.8)R(g,x+c*i-s*o,y+s*i+c*o,1,1,i<-1?'#1c1426':o>m-1?(Math.sin(i*.5-t*9+id)>.82?'#a98be0':'#4b3570'):o<-m+1?'#1a1226':'#050308');}
+  g.globalAlpha=1;for(let i=punho;i<=L;i+=.8){const u=i/L,m=i<-1?1:(i<1.5?4.4:2.2*(u>.78?(1-u)/.22:1)+.3)*fino;for(let o=-m;o<=m;o+=.8)R(g,x+c*i-s*o,y+s*i+c*o,1,1,i<-1?'#1c1426':o>m-1?(Math.sin(i*.5-t*9+id)>.82?'#a98be0':'#4b3570'):o<-m+1?'#1a1226':'#050308');}
   const k=t*7+id*1.37,n=Math.floor(k);if(acaso(n+id)>.72&&k-n<.5){let i=acaso(n)*L*.7,px=x+c*i,py=y+s*i;g.globalAlpha=.5;for(let j=0;j<3;j++){const nx=px+(acaso(n*3+j)-.5)*13+c*4,ny=py+(acaso(n*5+j)-.5)*13+s*4;linha(g,px,py,nx,ny,j?'#7d5cc4':'#c9b4ff');px=nx;py=ny;}g.globalAlpha=1;}}
 // ---------- os fios: as espadas negras prendem mãos e pés, um lado espelho do outro ----------
 function membros(e){if(e.p)return[0,1,2,3].map(i=>{const q=prego(e,i);return[q.x,q.y];});const x=e.x,b=chao(e.x)-e.z,h=e.T.alt*2,l=e.T.corpo;return e.tipo==='lobo'?[[x+e.f*l*.75,b-3],[x-e.f*l*.75,b-3],[x+e.f*l*.45,b-3],[x-e.f*l*.45,b-3]]:[[x+l*1.1,b-h*.6],[x-l*1.1,b-h*.6],[x+l*.45,b-3],[x-l*.45,b-3]];}
@@ -42,7 +42,7 @@ function abreAsas(){if(hist.chefe==='luta'&&chefe.e&&vivo(chefe.e)&&chefe.e.z<=6
   const A=ASAS,n=A.n[ult.nivel-1],m=n/2,al=coroa.al=inimigos.filter(e=>vivo(e)&&e.tipo!=='boneco'&&Math.abs(e.x-astro.x)<W*.5).sort((a,b)=>Math.abs(a.x-astro.x)-Math.abs(b.x-astro.x));coroa.t=0;coroa.q=[];
   for(let i=0;i<n;i++)coroa.q.push({s:i%2?1:-1,u:(i>>1)/(m-1),vez:i>>1,dentro:0});if(ult.nivel===4)for(let i=0;i<A.dentro;i++)coroa.q.push({s:i%2?1:-1,u:.25+(i>>1)*.5,vez:m+(i>>1),dentro:1});coroa.q.forEach(q=>{q.e=al.length?al[q.vez%al.length]:null;});
   coroa.fim=horaDe({vez:Math.max(...coroa.q.map(q=>q.vez))})+A.voo+(ult.nivel===4?.12:A.segura);coroa.boom=false;ult.fase='chuva';ult.t=0;sfx.trovao(.6,0);sfx.metal(40,2.6,.4);vibra([0,.5,.4,.25],[.45,.2,.3,.6]);grito('ASAS NEGRAS','#e6dcff');}
-function lugarDaEspada(q,t){const A=ASAS,ab=outCubic(t/A.abre),L=(q.dentro?32:A.lamina)*ab,a=lerp(A.ate+.25,lerp(A.de,A.ate,q.u),ab),r=(q.dentro?14:A.raio)+L+smooth((t-A.abre)/A.recua)*(q.dentro?7:15)+Math.sin(amb.t*2.6+q.u*4)*1.2,c=Math.cos(a),s=Math.sin(a);return{x:astro.x+q.s*c*r,y:astro.y-4+s*r,a:Math.atan2(-s,-c*q.s),L};}
+function lugarDaEspada(q,t){const A=ASAS,ab=outCubic(t/A.abre),L=(q.dentro?A.curta:A.lamina)*ab,a=lerp(A.ate+.25,lerp(A.de,A.ate,q.u),ab),r=(q.dentro?14:A.raio)+L+smooth((t-A.abre)/A.recua)*(q.dentro?7:15)+Math.sin(amb.t*2.6+q.u*4)*1.2,c=Math.cos(a),s=Math.sin(a);return{x:astro.x+q.s*c*r,y:astro.y-4+s*r,a:Math.atan2(-s,-c*q.s),L};}
 const horaDe=q=>ASAS.abre+ASAS.recua+q.vez*ASAS.tiro,alvoDe=q=>q.e?[q.e.x,meioY(q.e)]:[astro.x,astro.y-4];
 function passoAsas(dt){if(naFuria())return passoFuria(dt);if(cerco.on){passoPose(cerco.e,dt);return passoCerco(dt);}coroa.t+=dt;const A=ASAS,t=coroa.t;if(t<A.abre+A.recua)vibraSempre(t*.3,.08+t*.25);else vibraSempre(0,0);
   for(const e of coroa.al.slice(0,3))if(vivo(e)){e.vz=0;e.z=Math.max(e.z,16*smooth(t/.6));}      // os fios levantam o alvo do chão
