@@ -124,3 +124,13 @@ Ligação com a história: os chefes podem cair **do corte na lua**. Cada queda 
 - **Final possível:** desfazer o corte abre a fumaça e traz o sol, mas ele volta à cova.
 
 O código está em `jogo/js/historia.js`: `GATILHOS`, `DICAS` e `passoHistoria()`. Relatos e frutos ficam em `terreno.js`.
+
+## Histórias sugeridas pelo cenário do capítulo 1 (PROPOSTA do Claude, 2026-12-22)
+
+Só imagem: nenhuma fala comenta, nada foi confirmado e o usuário pode trocar ou tirar.
+
+- **Abrigos no carnaubal:** gente fugiu das bestas subindo nas árvores. Dois lampiões seguem acesos e ninguém está lá.
+- **Sapatos na porta da igreja:** quem entrou deixou os sapatos do lado de fora.
+- **Porta sem casa, na estrada:** sobrou em pé, sem explicação.
+- **Ossada do lajedo:** algo enorme morreu ali antes de tudo isso. Ninguém sabe o quê.
+- **Vultos na névoa:** parados, voltados para o Pajau; somem quando ele chega perto.

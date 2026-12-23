@@ -15,6 +15,7 @@ Leia `docs/00-contexto-compartilhado.md` primeiro e depois o documento do sistem
 - **Capítulo 4 pronto** (`estrada.js`, `cap4.js`, `cavaleiro.js`): atalho, cães e Bento com fome, estrada parada, ponte e o Sineiro. **O Fardo saiu do capítulo em 2026-12-22 (issue #12: o usuário não quer chefe de forma tão exagerada por ora)**; `fardo.js` está guardado e volta com `capitulo4.chefe='fardo'`. Leia "Capítulo 4" em `docs/12-jogo-base.md`. Aguarda retorno; o nome Bento e a ligação dele com o casamento são proposta.
 - **Tela Opções** (`opcoes.js`, 2026-12-22): volumes, conforto e teclas. Leia "Opções" em `docs/12-jogo-base.md` antes de criar som, dica com tecla ou HUD. Aguarda retorno.
 - **Som inspirado em Shadow of the Colossus** (usuário, 2026-12-18): caminho quase em silêncio, orquestra só no chefe, música que vira quando o jogador abre a guarda, morte triste. Regras e código em "Trilha dos gigantes" (`colosso.js`). Só o clima, nunca citar melodia.
+- **Cenário do capítulo 1 refeito (2026-12-22, #26):** visual da casa aprovado; o resto aguarda o usuário jogar. Leia "Cenário do capítulo 1" em `docs/12-jogo-base.md`.
 - **Escala real:** 1 m = 29 px (`METRO` em `jogo/js/construcoes.js`). Toda construção, árvore ou objeto novo segue essa régua.
 - Um commit por implementação, documentado, para poder regredir.
 - História e roteiro em `docs/13-historia.md`: a base é do usuário, as falas são proposta.

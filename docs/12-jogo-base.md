@@ -48,8 +48,9 @@ Pedido do usuário: chamas intensas e coisas que caem **sobre ele ou sobre os in
 | `iaido.js` | botão direito: combo de saques, ondas, bainha | `IAI` (tempos) e `SAQUES` (cortes) |
 | `violeta.js` | selo que a onda abre ao acertar | dano, raio e duração em `VIOLETA` |
 | `terreno.js` | árvores, pedras, igreja, plataformas, frutos, relatos | `ARVORES`, `PEDRAS`, `FRUTOS` |
-| `cenario.js` | **proposta (#26):** cenário com volume, vento, água e névoa entre planos, por trecho | `cenario.on`, `TINTA`, `vento()` |
-| `cenario-casa.js` | **proposta (#26):** tela de referência, da roça à carroça da igreja | `on`, `veu` e `fresta` em `TRECHOS`; objetos em `pinta()` |
+| `cenario.js` | cenário com volume, vento, água e névoa entre planos, por trecho | `cenario.on`, `TINTA`, `vento()` |
+| `cenario-casa.js` | casa de taipa e as peças comuns (`oficina`): chão, madeira, telhado, árvore, cerca | `etapasDe()`, `on` e `fresta` em `TRECHOS` |
+| `cenario-cap1.js` | o resto do capítulo 1: cova, carnaubal, igreja, estrada, lajedo e névoa | um `TRECHOS.push` por lugar; `VULTOS` |
 | `controle.js` | controle Xbox e PlayStation, mira automática, vibração | `BOTOES` |
 | `chefe.js` | Luzeiro: queda, luta, morte, cratera | `QUEDA` (tempos da cena), `GL` (golpes), `POSE` |
 | `penitentes.js` | bestas do capítulo 2: penitente e carpideira, e os lamentos | `TIPOS.penitente`, `TIPOS.carpideira`, `aparaPorta()` |
@@ -298,23 +299,31 @@ Saques, corte no ar, contra-corte, revide, corte final, R e teleporte deixaram d
 - Dano, alcance, tempos e janelas não mudaram. No corte final e no revide, ele não pisca mais enquanto está imune.
 - `Attack1` e `Attack2` do Pajau ainda servem à cena de pegar a espada.
 
-## Tela de referência do cenário (2026-12-22, issue #26)
+## Cenário do capítulo 1 (2026-12-22, issue #26)
 
-**PROPOSTA aguardando aprovação do usuário. Não espalhar para outros trechos antes disso.** Retorno dele: o cenário parece desconexo do Pajau e falta o toque sombrio.
+**Visual da casa de taipa aprovado pelo usuário em 2026-12-22.** O resto do capítulo é criação livre, a pedido dele ("tente me surpreender"), e **aguarda ele jogar**. Capítulos 2 a 4 não mudaram.
 
-![Depois](imagens/cenario-26-depois.png)
+![Antes e depois](imagens/cenario-cap1.png)
 
-Antes e depois, no mesmo ponto: `docs/imagens/cenario-26*-antes.png` e `-depois.png`.
+| Lugar (x) | Imagem que fica |
+|---|---|
+| Cova Sem Dono (0 a 580) | Céu dourado e cena intactos; túmulos e capela gastos, covas rasas sem nome |
+| Carnaubal (580 a 1360) | Galhos viraram abrigos de quem subiu fugindo: tábua, lona, rede, escada partida, dois lampiões ainda acesos; marcas de garra; palmeiras em carvão |
+| Casa de Taipa (1360 a 2104) | Árvore morta, varal, cova aberta, barreiro que reflete |
+| Igreja (2104 a 2440) | Rombo no telhado, tijolo à mostra e dezenas de sapatos diante da porta |
+| Estrada da Fuga (2440 a 3440) | Malas, colchão, brinquedos e pegadas; os blocos viraram casas abertas com papel de parede; uma porta em pé sem casa |
+| Lajedo da Queda (3440 a 3960) | Ossada colossal no horizonte, que fica em brasa com o Luzeiro; chão de luta limpo |
+| A Névoa (3960 a 4150) | Gente parada que some quando Pajau chega perto; não aparece na luta |
 
-- **Onde:** capítulo 1, x de 1360 a 2104 (roça, casa de taipa, árvore, carroça). Só pintura: `chao(x)` e `PLAT` não mudaram.
-- **Ligar e desligar:** `cenario.on=false` volta tudo ao antigo; `TRECHOS[0].on=false`, só este trecho. Vale na hora, até no console.
-- **Tom:** fundo escuro e apagado, luz só da janela, da fresta da porta e de um rasgo na fumaça. A névoa clara fica logo atrás de quem luta e recorta Pajau e bestas. Céu da abertura e vermelho-sangue intactos.
-- **Volume:** `relevo()` transforma altura em luz; `tubos()` faz tronco, raiz e galho; `seixo()` faz pedra.
-- **Objetos:** carroça quebrada, varal, cerca caída, cova aberta com pá, ossos no barranco. Nenhum símbolo religioso novo.
-- **Movimento:** galhos (`galhada`), tufos secos, milho, capim e roupa têm quadros prontos e ritmos próprios; `vento(x)` traz as rajadas. Tudo segue `amb.t`, então para na ult.
-- **Água:** o barreiro do quintal espelha o que está desenhado acima dele.
-- **Outro trecho:** `TRECHOS.push({id,a,b,on,pinta(){...}})`, seguindo `cenario-casa.js`.
-- **Falta:** aprovação, teste numa máquina comum e com pessoa jogando.
+- **Só pintura:** `chao(x)`, `PLAT`, itens, falas e cenas são os mesmos. Borda clara continua dizendo onde pisar.
+- **Ligar e desligar:** `cenario.on=false` volta tudo ao antigo; `TRECHOS.find(t=>t.id==='igreja').on=false`, um lugar só.
+- **Montagem em etapas (`passoObra`):** o cemitério na carga; o resto no título e no escuro da abertura, um passo por quadro. Quem chega antes espera só pelo trecho da frente.
+- **Tom:** `VEU` escurece o fundo conforme a posição e some no pôr do sol (`poente.k`). A névoa clara atrás de quem luta recorta Pajau e bestas.
+- **Volume:** `relevo()` transforma altura em luz; `tubos()` faz tronco e raiz; `esculpe()` usa o desenho antigo como molde e devolve com volume e desgaste, na mesma silhueta.
+- **Movimento:** tudo segue `amb.t` e `vento(x)`, então para na ult.
+- **Pista do alto:** a pessoa de vermelho é desenhada por cima dos planos novos; não ponha galho na ponta direita da árvore de x 860.
+- **Outro trecho:** `TRECHOS.push({id,a,b,on,etapas(){return etapasDe(this,[passos],{...});}})`.
+- **Falta:** o usuário jogar, máquina comum e Firefox.
 
 ## Guardar a espada, aura e revide (2026-12-18)
 
