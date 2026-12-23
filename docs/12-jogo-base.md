@@ -248,6 +248,8 @@ Plataformas são de uma via: atravessa por baixo, pisa por cima. Borda clara sig
 
 ## Testar
 
+**Teste automático de tudo:** `node ferramentas/testar.mjs`. O que ele cobre e o roteiro manual estão em [15-testes.md](15-testes.md). Para fotos e casos soltos:
+
 ```
 node ferramentas/foto.mjs jogo/index.html /tmp/fotos "w1500;k:KeyH;w500;c:900,500;w150;s:golpe"
 ```
