@@ -37,6 +37,7 @@ São 56 arquivos de som e imagem em `assets/` e 6 imagens em `docs/`. "Mod." = p
 - O commit `d74c407` registrou que eles foram achados sem licença e "não estão aprovados para redistribuição".
 - O commit `2f32301`, do mesmo dia, passou a usá-los porque o dono os indicou como gratuitos. A origem continuou em branco.
 - "Gratuito para baixar" não diz se pode vender. Falta, para cada um: página de origem, autor, licença e, se possível, a data do download. O histórico do navegador ou a pasta de downloads do dono é o melhor lugar para procurar.
+- **Substitutos prontos, aguardando o dono ouvir (2026-12-22):** `assets/audio/gerados/*.mp3`, sintetizados por `ferramentas/gerar_sons.py`, sem gravação de terceiros. O jogo ainda usa os antigos; a troca é em `som.banco` (`jogo/js/som.js`).
 - **Candidato a substituto**, já anotado em `d74c407`: Sword Slash – Free Pixel FX, de Skulitom, descrito lá como CC0. Confira a página antes.
 
 **A licença da música proíbe** revender ou redistribuir os arquivos de música sozinhos ou em outro pack, e registrá-los em Content ID. Por isso ela não pode ficar sob a licença do código. Pergunte ao autor se o `.ogg` solto num repositório público é aceitável: o texto não trata disso.
