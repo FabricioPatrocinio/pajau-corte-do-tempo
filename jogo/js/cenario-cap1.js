@@ -110,4 +110,35 @@ TRECHOS.push({id:'igreja',a:2104,b:2440,on:true,fresta:2352,soltas:7,copa:[2320,
   {pulaCapim:x=>x<2290});},
   // fumaça que sai do rombo
   vivo(cx){if(!bruma.nuvens)fazFumo();for(let i=0;i<9;i++){const v=(amb.t*.055+i/9)%1,x=2322+Math.sin(i*4+amb.t*.2)*7+v*(46+vento(2320)*40),y=IB-196-v*150;fumo(1,x-cx,y,Math.sin(v*Math.PI)*.3);}g.globalAlpha=1;luz(2330-cx,IB-180,46,'#c45a2a',.3+.07*Math.sin(amb.t*5.3)+.04*Math.sin(amb.t*11));}});
+
+// ================= 4. ESTRADA DA FUGA =================
+const PAPEL=[rampa('#14171a','#1f2427','#2d3335','#3e4543','#525850','#676b5f','#7e8070'),rampa('#19130f','#292019','#3c3024','#534331','#6b5840','#846f52','#9c8768'),rampa('#16131b','#231e29','#342d3a','#48404e','#5e5463','#756a78','#8d8290')];for(let i=0;i<3;i++)PAPEL[i]=apaga(PAPEL[i],.4,.95);
+// casas abertas ao meio: cada bloco antigo virou um cômodo, com o mesmo topo
+function ruinas(T,ac){const X0=2806,X1=3126,H1=132,q=ruido(909),blocos=PEDRAS.filter(p=>p[0]>2800&&p[0]<3100).map(([a,b,h])=>({a,b,y:Math.round(chao((a+b)/2)-h)})),dentro=X=>blocos.find(k=>X>=k.a-2&&X<=k.b+2);
+  const topo=X=>{const k=dentro(X);if(k)return X<k.a||X>k.b?k.y+3:k.y;const e=blocos.reduce((r,k)=>Math.min(r,k.y+9+Math.min(Math.abs(X-k.a),Math.abs(X-k.b))*.95),1e9);return Math.min(e,pe(X)-26)+q(X/4,3)*13;};
+  const sala=X=>X<2884?0:X<3052?1:2;relevo(T,X0,60,X1-X0,170,(X,Y,o)=>{const b=pe(X);if(Y>b||X<X0+q(Y/6,1)*9||X>X1-q(Y/6,2)*12)return false;const t=topo(X);if(Y<t)return false;const d=Y-t,k=dentro(X),bl=blocos.some(z=>Math.abs(X-z.a)<4||Math.abs(X-z.b)<4)&&k,v=q(X/19,Y/16)*.6+q(X/6+9,Y/6)*.4,fora=d<4+q(X/5,8)*7||bl;
+    if(fora||v>.61){const f=Y/5|0,i=(X+(f%2)*6)%12;o.r=TIJOLO;o.z=Y%5===4||i===0?-3:-.6+q(X/2,Y/2);o.s=(acaso(((X+(f%2)*6)/12|0)*7+f*13)-.5)*.2-(k?0:.08)+(bl?.05:0);return;}
+    const P=PAPEL[sala(X)],s=sala(X),i=((X%14)+14)%14,j=((Y+(Math.floor(X/14)%2)*7)%14+14)%14,flor=Math.abs(i-7)+Math.abs(j-7),lista=s===1?(X%8<3):s===0?flor<3||flor===5&&(i+j)%2:(X%12<1||Y%12<1);o.r=v>.56?CALCARIO:P;o.z=q(X/11,Y/9)*2+(v>.56?-1.2:0)-(v>.55&&v<.565?1:0);o.s=(v>.56?-.12:lista?.13:0)-(b-Y<13?-.02:0)-(k?0:.1)-Math.max(0,(Y-b+40)/40)*.12;if(b-Y<12&&v<=.56){o.r=TINTA.lenho;o.s=b-Y===11?.1:-.05;}},{base:.38,forca:.2,cinza:.16});
+  for(const k of blocos){pisa(T,k.a,k.b+1,k.y);for(let X=k.a;X<=k.b;X++)poe(T,X,k.y+1,TIJOLO[6]);}
+  // janela com o céu do outro lado, e o retângulo claro de um retrato que levaram
+  const y=pe(3000)-86;vao(T,2984,y,28,36);for(const[a,b,c,d]of[[2982,y-2,2982,y+38],[3013,y-2,3013,y+38],[2980,y-3,3016,y-3],[2979,y+38,3017,y+38]])viga(T,[[a,b],[c,d]],1.8,.08);risco(T,2998,y,2998,y+18,TINTA.lenho[4],2);risco(T,2984,y+17,2997,y+17,TINTA.lenho[4]);risco(T,3003,y+36,3008,y+22,TINTA.cinza[4]);
+  for(const[X,Y,w,h]of[[2906,pe(2912)-62,13,17],[3086,pe(3090)-58,12,15]])for(let j=0;j<h;j++)for(let i=0;i<w;i++){const f=i<1||j<1||i>w-2||j>h-2;poe(T,X+i,Y+j,f?PAPEL[1][1]:PAPEL[X<3000?1:2][5+((i+j)%5===0?-1:0)]);}
+  // cama de ferro e cadeira
+  const cb=pe(2944)+1;for(const X of[2939,2963])viga(T,[[X,cb],[X,cb-(X<2950?26:18)]],1.2,.1,TINTA.pedra);risco(T,2939,cb-26,2939,cb-12,TINTA.pedra[5]);risco(T,2939,cb-11,2963,cb-11,TINTA.pedra[5],2);for(let j=14;j<26;j+=5)risco(T,2936,cb-j,2942,cb-j,TINTA.pedra[5]);cadeira(T,3060,pe(3060)+1,-1);}
+// a surpresa da estrada: uma porta em pé, com batente e trinco, e casa nenhuma em volta
+function portaSozinha(T,x){const b=pe(x)+1;placa(T,x-13,b-62,27,62,(i,j,o)=>{o.r=PAPEL[0];const al=(i>4&&i<11||i>15&&i<22)&&(j>6&&j<27||j>33&&j<55);o.z=(al?-1.4:1)+n((x+i)/1.4,j/15)*1.5;o.s=(al?-.07:.02)+(n(i/4,j/4+70)>.62?-.13:0);},{base:.44,forca:.3});viga(T,[[x-16,b],[x-16,b-66]],2.6,.09);viga(T,[[x+16,b],[x+16,b-66]],2.6,.12);viga(T,[[x-20,b-67],[x+20,b-67]],2.8,.12);for(const[i,c]of[[0,5],[1,6]])for(let j=0;j<3;j++)poe(T,x+8+i,b-30+j,TINTA.palha[c]);tabua(T,x-19,b-2,39,3,.08);}
+function carrocaTombada(T,x,b){const roda=(cx,cy,r0,s)=>placa(T,cx-r0-1,cy-r0-1,r0*2+3,r0*2+3,(i,j,o)=>{const X=i-r0-1,Y=j-r0-1,d=Math.hypot(X,Y),t=Math.atan2(Y,X)+.3;if(d>r0)return false;const aro=d>r0-3,raio=Math.abs(((t*8/TAU+8.5)%1)-.5)*d*.785<1;if(!aro&&!raio&&d>3.2)return false;o.r=TINTA.lenho;o.z=aro?2:d<3.2?4:1;o.s=s;},{base:.42,forca:.24});
+  roda(x+48,b-27,14,-.05);placa(T,x,b-27,58,28,(i,j,o)=>{const y=27-j,h=lerp(24,12,i/58);if(y>h||i%9===8&&y>3||n(i/4,j/5)>.86)return false;o.r=TINTA.lenho;o.z=n(i/9,j/1.3)*2+(y>h-3?2:0);o.s=(y>h-2?.12:-.05)-(Math.floor(i/9)%2)*.05;},{cinza:.25});viga(T,[[x+4,b-20],[x-20,b-9],[x-40,b+2]],2.2,.03);viga(T,[[x+4,b-10],[x-26,b+1]],2,-.03);roda(x+20,b-12,14,.05);}
+TRECHOS.push({id:'estrada',a:2440,b:3440,on:true,fresta:3150,soltas:12,copa:[2900,20,700],etapas(){const a1=ARVORES.find(a=>a.x===2640),a2=ARVORES.find(a=>a.x===3260);return etapasDe(this,[
+  (T,ac,R)=>{carnaubaQueimada(T,2446,196,61);carnaubaNova(T,3400,240,17,R.atras);mandacaruNovo(T,2572,104,ac);mandacaruNovo(T,2790,80,ac);mandacaruNovo(T,3346,92,ac);cercaNova(T,3180,3222,ac,.7);cercaNova(T,3300,3330,ac,.5);},
+  (T,ac)=>ruinas(T,ac),
+  (T,ac)=>{portaSozinha(T,3148);chaoNovo(T,ac);pegadas(T,2460,3420,ac,330);},
+  (T,ac,R)=>juazeiro(T,{...a1,esp:1},ac,R.atras,R.frente,R.galhos),
+  (T,ac,R)=>juazeiro(T,a2,ac,R.atras,R.frente,R.galhos),
+  // o rastro: o que pesava foi ficando
+  (T,ac,R)=>{const M=[TINTA.lenho,TINTA.telha,TINTA.pedra];for(const[x,c,o]of[[2470,0,1],[2560,2,0],[2612,1,1],[2790,2,1],[3052,0,1],[3188,1,0],[3216,2,1],[3372,0,1]])mala(T,x,pe(x)+1,M[c],o);carrocaTombada(T,2716,pe(2740)+1);colchao(T,3296,pe(3320)+2);cadeira(T,2596,pe(2596)+1,1);cavalinho(T,2486,pe(2496)+7);boneca(T,3024,pe(3024)+6);boneca(T,2828,pe(2828)+5);panela(T,2772,pe(2772)+2,5);panela(T,3240,pe(3240)+4,4);carcaca(T,3186);
+    for(let i=0;i<34;i++){const x=2456+ac()*960,p=4+ac()*13;if(p>beira(x)-3)continue;sapato(T,x|0,pe(x)+p|0,6+ac()*3|0,ac()*6|0,1);}for(let i=0;i<26;i++){const x=2456+ac()*960|0,y=pe(x)+3+ac()*13|0,c=TINTA.cinza;for(let k=0;k<4;k++){poe(T,x+k,y,c[6]);poe(T,x+k+1,y+1,c[5]);}}
+    seixo(T,3424,pe(3424)+1,18,14,n);oficina.roca(R,2448,2556,ac);
+    caixa.panos2??=[pecaDeRoupa('pano',11,20,TINTA.cinza.slice(0,5)),pecaDeRoupa('camisa',14,15,TINTA.telha.slice(0,5))];R.plantas.push({x:2988,y:pe(3000)-67,t:caixa.panos2[0],f:1,v:1.1,e:0},{x:2594,y:Math.round(chao(2640)-126)+17,t:caixa.panos2[1],f:3,v:1.2,e:0},{x:3200,y:Math.round(chao(3260)-124)+20,t:caixa.panos2[0],f:5,v:.9,e:0});}],
+  {pulaCapim:(x,ac)=>x>2806&&x<3126&&ac()<.75||Math.abs(x-3148)<20||x>2690&&x<2780,galhosPerto:[[2560,0],[2806,1],[3104,0],[3300,1]]});}});
 }
