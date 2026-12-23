@@ -1,28 +1,28 @@
-// Tela de referência da issue #26 (PROPOSTA): da roça à carroça da igreja, com a casa de taipa, o juazeiro, a cerca e o barreiro.
+// Casa de taipa (issue #26, visual aprovado pelo usuário em 2026-12-22) e as peças que os outros trechos usam: da roça à carroça da igreja, com a casa de taipa, o juazeiro, a cerca e o barreiro.
 // Mesmas posições, mesma escala (METRO) e mesmas plataformas do mundo antigo; só a pintura é outra.
 'use strict';
 {
 const A0=1360,B0=2104,n=ruido(2612),m=ruido(887),pe=x=>Math.round(chao(x))+1;
 const AGUA={x:1694,rx:66,h:28,e:2.05};                      // barreiro do quintal
-const beira=x=>48*(1-smooth((Math.min(x-A0,B0-x)-30)/110))+21+n(x/31,5)*8+n(x/9,8)*4+n(x/3,18)*2+17*(1-smooth((Math.abs(x-AGUA.x)-54)/46));      // onde o terreiro acaba e aparece o barranco
+const beira=x=>21+n(x/31,5)*8+n(x/9,8)*4+n(x/3,18)*2+17*(1-smooth((Math.abs(x-AGUA.x)-54)/46));      // onde o terreiro acaba e aparece o barranco
 
 // ---------- chão: terreiro pisado em cima, barranco cortado embaixo ----------
 function chaoNovo(T,ac){const C=TINTA.terra,B=TINTA.barro,quente=x=>.12*Math.max(0,1-Math.abs(x-1680)/70)+.07*Math.max(0,1-Math.abs(x-1618)/30);
   const veio=(x,p)=>p+n(x/43,1)*13+n(x/11,6)*4-Math.sin(x*.017)*4;
-  relevo(T,A0,188,B0-A0,AB-188,(x,y,o)=>{const y0=pe(x)-1,p=y-y0;if(p<0)return false;const L=beira(x);o.r=C;
-    if(p<L){const u=p/L,rac=1-Math.abs(2*n(x/12+n(x/5,p/3)*.6,p/3.4+30)-1),perto=1-smooth((Math.abs(x-AGUA.x)-60)/60);
-      o.z=n(x/17,p/4.2)*2.6+n(x/4,p/2)*.9-(rac>.9?1.4*perto+.5:0);o.s=.13-u*.17-Math.min(p,40)*.0085*(1-smooth(Math.min(x-A0,B0-x)/150))+(n(x/52,p/9+3)-.5)*.2+quente(x)*(1-u)-(p>3?perto*.1:0);
-      const som=Math.max(x>1548&&x<1800?1-p/9:0,1-Math.hypot((x-1880)/58,(p-3)/13),x>1796&&x<1826?1-p/6:0);if(p>0&&som>0)o.s-=som*.24;if(p<1)o.s+=.2;else if(p<2)o.s+=.07;const cz=n(x/38+60,p/7)-.1*u-(p<2?.02:0);if(cz>.57&&som<=0&&Math.abs(x-AGUA.x)>AGUA.rx){o.r=TINTA.cinza;o.z+=(cz-.57)*14+n(x/2.2,p*1.3)*1.5+n(x/9,p/1.5)*1.2;o.s+=-.03+(n(x/14,p/2+7)-.5)*.2;}const fd=1-Math.abs(2*n(x/24+p/9,p/8+90)-1);if(fd>.93&&p>2&&cz<.57){o.z-=2.6;o.s-=.2;}}
+  relevo(T,T.x0,188,(T.x0+T.w)-T.x0,AB-188,(x,y,o)=>{const y0=pe(x)-1,p=y-y0;if(p<0)return false;const L=beira(x);const laje=smooth((x-3420)/110)*(1-smooth((x-3930)/90));o.r=n(x/9,p/4+50)<laje?TINTA.pedra:C;
+    if(p<L){const u=p/L,rac=laje>.5?0:1-Math.abs(2*n(x/12+n(x/5,p/3)*.6,p/3.4+30)-1),perto=1-smooth((Math.abs(x-AGUA.x)-60)/60);
+      o.z=n(x/17,p/4.2)*2.6+n(x/4,p/2)*.9-(rac>.9?1.4*perto+.5:0);o.s=.13-u*.17+(n(x/52,p/9+3)-.5)*.2+quente(x)*(1-u)-(p>3?perto*.1:0);
+      const som=Math.max(x>1548&&x<1800?1-p/9:0,1-Math.hypot((x-1880)/58,(p-3)/13),x>1796&&x<1826?1-p/6:0);if(p>0&&som>0)o.s-=som*.24;if(p<1)o.s+=.2;else if(p<2)o.s+=.07;const cz=n(x/38+60,p/7)-.1*u-(p<2?.02:0);if(cz>.57&&som<=0&&Math.abs(x-AGUA.x)>AGUA.rx){o.r=TINTA.cinza;o.z+=(cz-.57)*14+n(x/2.2,p*1.3)*1.5+n(x/9,p/1.5)*1.2;o.s+=-.03+(n(x/14,p/2+7)-.5)*.2;}if(laje>.3){const jx=1-Math.abs(2*n(x/46+p/30,p/40+12)-1),jy=Math.abs(p-(L*.42+n(x/30,77)*5));o.z=o.z*.45+(jx>.955?-2.4:0)+(jy<.8?-1.6:0);o.s+=.04-(jx>.955?.13:0);}const fd=laje>.3?0:1-Math.abs(2*n(x/24+p/9,p/8+90)-1);if(fd>.93&&p>2&&cz<.57){o.z-=2.6;o.s-=.2;}}
     else{const d=p-L,v=veio(x,d),k=Math.floor(v/10),w=(v/10-k),cl=n(x/8+k*17,y/5),fr=1-Math.abs(2*n(x/6+k*31,y/11)-1);
       o.r=k%3===1?B:C;o.z=(d<2?1.5+n(x/5,9)*2.4:0)+Math.sin(w*Math.PI)*2.4+cl*2.2-(fr>.88?1.6:0)+(k%3===2?n(x/2.3,y/2)*2:0);o.s=(d<1.5?(n(x/9,14)-.42)*.3:d<4+n(x/8,2)*6?-.2:-.05)-d*.0052-(w<.12?.1:0)+(k%3===1?-.04:0);}},{base:.35,forca:.25,grao:.42});
   // pedrinhas do terreiro e pedras presas no barranco
-  for(let i=0;i<120;i++){const x=A0+20+ac()*(B0-A0-40),L=beira(x),p=3+ac()*(L-5),l=1+ac()*ac()*4;if(Math.abs(x-AGUA.x)<AGUA.rx+4&&p>4)continue;const y=pe(x)+p|0;for(let k=0;k<l*2;k++)poe(T,x+k+1,y+1,C[1]);if(l<2.2){poe(T,x,y,C[5]);poe(T,x+1,y,C[6]);poe(T,x+1,y-1,C[6]);}else seixo(T,x|0,y,Math.ceil(l),Math.ceil(l*.8),n,{s:.02});}
-  for(let i=0;i<46;i++){const x=A0+30+ac()*(B0-A0-60),L=beira(x),d=9+ac()*28,l=4+ac()*ac()*13,y=pe(x)+L+d;if(y>AB+4)continue;seixo(T,x|0,y|0,l|0,Math.max(3,l*.62|0),n,{fundo:Math.max(2,l*.35|0),s:-.03-d*.0046});for(let k=-l;k<l*.8;k++)poe(T,x+k,y+Math.max(2,l*.35|0)*Math.sqrt(1-(k/l)**2)+1,C[0]);}
+  for(let i=0;i<120;i++){const x=T.x0+20+ac()*((T.x0+T.w)-T.x0-40),L=beira(x),p=3+ac()*(L-5),l=1+ac()*ac()*4;if(Math.abs(x-AGUA.x)<AGUA.rx+4&&p>4)continue;const y=pe(x)+p|0;for(let k=0;k<l*2;k++)poe(T,x+k+1,y+1,C[1]);if(l<2.2){poe(T,x,y,C[5]);poe(T,x+1,y,C[6]);poe(T,x+1,y-1,C[6]);}else seixo(T,x|0,y,Math.ceil(l),Math.ceil(l*.8),n,{s:.02});}
+  for(let i=0;i<46;i++){const x=T.x0+30+ac()*((T.x0+T.w)-T.x0-60),L=beira(x),d=9+ac()*28,l=4+ac()*ac()*13,y=pe(x)+L+d;if(y>AB+4)continue;seixo(T,x|0,y|0,l|0,Math.max(3,l*.62|0),n,{fundo:Math.max(2,l*.35|0),s:-.03-d*.0046});for(let k=-l;k<l*.8;k++)poe(T,x+k,y+Math.max(2,l*.35|0)*Math.sqrt(1-(k/l)**2)+1,C[0]);}
   const O=[2,4,5,6].map(i=>TINTA.cinza[i]),osso=(x,y,l,a)=>{for(let k=0;k<=l;k++){const X=x+Math.cos(a)*k,Y=y+Math.sin(a)*k;poe(T,X,Y,O[2]);poe(T,X,Y+1,O[1]);poe(T,X,Y+2,O[0]);}for(const k of[0,l])for(const s of[-1,1]){poe(T,x+Math.cos(a)*k,y+Math.sin(a)*k+s,O[3]);poe(T,x+Math.cos(a)*k+1,y+Math.sin(a)*k+s,O[2]);}};
-  for(const[x,d,l,a]of[[1468,13,11,.3],[1496,18,8,-.5],[1772,12,12,-.25],[1822,17,9,.5],[1850,24,13,.12],[1928,17,11,-.4],[1962,24,8,.2]])osso(x,pe(x)+beira(x)+d,l,a);
-  for(const[x,d]of[[1516,16],[1802,22],[1908,26]]){const y=Math.round(pe(x)+beira(x)+d);for(let j=-5;j<=5;j++)for(let i=-6;i<=5;i++){const q=(i/6)**2+(j/5)**2;if(q>1||j>3&&i<-1)continue;const olho=Math.hypot(i-1.5,j-.5)<1.7||Math.hypot(i+3,j-.5)<1.3,v=.62-(i*-.03)-j*.07;poe(T,x+i,y+j,olho?C[0]:TINTA.cinza[clamp(v*7|0,1,5)]);}for(let i=0;i<4;i++)poe(T,x+i,y+5+(i%2),O[1]);}
+  for(const[x,d,l,a]of[[1468,13,11,.3],[1496,18,8,-.5],[1772,12,12,-.25],[1822,17,9,.5],[1850,24,13,.12],[1928,17,11,-.4],[1962,24,8,.2],[742,16,10,.3],[1130,20,9,-.3],[2530,17,11,.2],[2745,22,9,-.5],[3150,18,12,.15],[3330,24,8,.4]])if(x>T.x0+8&&x<T.x0+T.w-20)osso(x,pe(x)+beira(x)+d,l,a);
+  for(const[x,d]of[[1516,16],[1802,22],[1908,26],[905,24],[2700,20],[3225,23]]){if(x<T.x0+8||x>T.x0+T.w-10)continue;const y=Math.round(pe(x)+beira(x)+d);for(let j=-5;j<=5;j++)for(let i=-6;i<=5;i++){const q=(i/6)**2+(j/5)**2;if(q>1||j>3&&i<-1)continue;const olho=Math.hypot(i-1.5,j-.5)<1.7||Math.hypot(i+3,j-.5)<1.3,v=.62-(i*-.03)-j*.07;poe(T,x+i,y+j,olho?C[0]:TINTA.cinza[clamp(v*7|0,1,5)]);}for(let i=0;i<4;i++)poe(T,x+i,y+5+(i%2),O[1]);}
   // raízes finas que escapam do corte
-  for(let i=0;i<90;i++){const x=A0+20+ac()*(B0-A0-40),y=pe(x)+beira(x)+1,q=4+ac()*ac()*24,f=(ac()-.5)*.9;if(Math.abs(x-AGUA.x)<AGUA.rx)continue;let X=x;for(let j=0;j<q;j++){X+=f*.6+Math.sin(j*.7+i)*.5;poe(T,X,y+j,TINTA.casca[j<q*.4?4:3]);if(j%5===3)poe(T,X+(f>0?1:-1),y+j,TINTA.casca[2]);}}}
+  for(let i=0;i<90;i++){const x=T.x0+20+ac()*((T.x0+T.w)-T.x0-40),y=pe(x)+beira(x)+1,q=4+ac()*ac()*24,f=(ac()-.5)*.9;if(Math.abs(x-AGUA.x)<AGUA.rx)continue;let X=x;for(let j=0;j<q;j++){X+=f*.6+Math.sin(j*.7+i)*.5;poe(T,X,y+j,TINTA.casca[j<q*.4?4:3]);if(j%5===3)poe(T,X+(f>0?1:-1),y+j,TINTA.casca[2]);}}}
 
 // ---------- barreiro ----------
 function barreiro(){const h=AGUA.h,w=AGUA.rx*2,V=folha32(0,0,w,h),linhas=[],B=TINTA.barro;for(let j=0;j<h;j++){const u=(j+.5)/h*2-1,q=Math.sqrt(1-Math.pow(Math.abs(u),2.4)),l=[];let a=null;for(let x=0;x<=w;x++){const s=(x-w/2)/(w/2),lim=q*(.86+(n(x/11,j/6+70)-.5)*.34+(n(x/27+9,3)-.5)*.3),dentro=x<w&&Math.abs(s)<lim&&!((x-31)**2/90+(j-17)**2/9<1)&&!((x-101)**2/34+(j-8)**2/5<1);if(dentro&&a===null)a=x;if(!dentro&&a!==null){if(x-a>1)l.push([a,x]);a=null;}}linhas.push(l);}
@@ -95,8 +95,9 @@ function casaNova(T,ac){const x=CASA,b=pe(CASA+18),w=172,h=84,jx=x+104,px=x+44;
 // ---------- juazeiro ----------
 function juazeiro(T,a,ac,atras,frente,galhos){const b=pe(a.x)+1,y0=b-a.h,F=[];const raiz=(d,l,e,q)=>[[a.x+d*7,b-30,e+3],[a.x+d*13,b-13,e+1.5],[a.x+d*(20+l*.2),b-4,e],[a.x+d*(20+l*.62),b+1+q*.4,e*.66],[a.x+d*(20+l),b+3+q,1]];
   const tr=[[a.x+1,b+1,15],[a.x+1,b-9,19],[a.x-1,b-26,16],[a.x-6,b-58,13],[a.x+3,b-104,12],[a.x+7,b-150,10.6],[a.x-3,b-200,9],[a.x-5,b-240,7.2],[a.x+5,b-276,4]];
+  if(a.esp)for(const p of tr)p[0]=2*a.x-p[0];
   const bracos=a.g.map(([l,h,c])=>{const y=Math.round(chao(a.x)-h);return[[a.x+l*1,y+31,9.5],[a.x+l*11,y+21,8],[a.x+l*23,y+8.5,6.4],[a.x+l*c*.5,y+6,5],[a.x+l*c*.76,y+4.5,3.8],[a.x+l*c,y+3,2.4]];});
-  const ramos=a.g.flatMap(([l,h,c],i)=>{const y=Math.round(chao(a.x)-h),k=a.x+l*c;return[[[k-l*30,y+6,3],[k-l*16,y+15,2],[k-l*3,y+19,1]],[[k-l*8,y+3,2.2],[k+l*7,y-4,1.6],[k+l*15,y-13,.8]],[[a.x+l*c*.46,y+5,3],[a.x+l*c*.55,y-9,2],[a.x+l*(c*.55+9),y-20,.9]]];});
+  const ramos=a.g.flatMap(([l,h,c],i)=>{if(i===a.limpo)return[];const y=Math.round(chao(a.x)-h),k=a.x+l*c;return[[[k-l*30,y+6,3],[k-l*16,y+15,2],[k-l*3,y+19,1]],[[k-l*8,y+3,2.2],[k+l*7,y-4,1.6],[k+l*15,y-13,.8]],[[a.x+l*c*.46,y+5,3],[a.x+l*c*.55,y-9,2],[a.x+l*(c*.55+9),y-20,.9]]];});
   const topo=[[[a.x+1,b-250,6],[a.x-22,b-274,4.4],[a.x-46,b-290,2]],[[a.x+1,b-262,5],[a.x+26,b-286,3.6],[a.x+42,b-306,1.5]],[[a.x+2,b-278,4],[a.x-4,b-304,2.4],[a.x+4,b-322,1]]];
   const raizes=[raiz(-1,58,7.4,6),raiz(1,62,7.4,5),raiz(-1,40,5,1),raiz(1,44,5,0),[[a.x-10,b-10,6],[a.x-30,b+2,5],[a.x-44,b+15,4.4],[a.x-52,b+30,3.6],[a.x-49,b+46,2.4]],[[a.x+12,b-10,6],[a.x+26,b+4,5.2],[a.x+34,b+20,4.6],[a.x+31,b+36,3.6],[a.x+37,b+54,2.2]],[[a.x,b-6,6],[a.x-4,b+12,5],[a.x+4,b+26,4],[a.x-1,b+44,3],[a.x+5,b+60,2]],raiz(-1,24,5,5),raiz(1,30,5.4,2),[[a.x-3,b-22,8],[a.x-9,b-4,6],[a.x-16,b+5,4],[a.x-19,b+10,1.4]],[[a.x+6,b-20,8],[a.x+9,b-3,6],[a.x+14,b+3,3.4],[a.x+22,b+5,1.2]]];
   // sombra das raízes no chão
@@ -108,8 +109,8 @@ function juazeiro(T,a,ac,atras,frente,galhos){const b=pe(a.x)+1,y0=b-a.h,F=[];co
   // musgo seco e liquens na face de cima dos galhos; a borda clara diz onde pisar
   for(const[l,h,c]of a.g){const y=Math.round(chao(a.x)-h),x1=a.x+l*c;for(let x=Math.min(a.x-l*9,x1);x<Math.max(a.x-l*9,x1);x++){const q=n(x/5,h);poe(T,x,y,cor32(q>.24?'#c9b2c0':'#9c879b'));poe(T,x,y+1,TINTA.casca[q>.55?6:4]);poe(T,x,y+2,TINTA.casca[q>.62?5:3]);}}
   // quase tudo morreu: sobram galhos nus e uns poucos tufos secos agarrados
-  const S1=TINTA.seca.slice(0,6),op={r:S1,seca:TINTA.palha.slice(1,5),sec:.18,base:.22,dens:.72,pinga:.7},ma=[moita(11,21,10,op),moita(12,15,8,op),moita(13,25,12,op)];
-  const G1=[[1,58,-.75],[2,58,-2.4],[3,46,-1.25],[4,46,-1.9],[5,40,.2],[6,40,2.94],[7,66,-1.5]].map(([s,L,a])=>galhada(s,L,a)),G2=[[8,34,.75],[9,34,2.4]].map(([s,L,a])=>galhada(s,L,a,{fino:2}));
+  const S1=TINTA.seca.slice(0,6),op={r:S1,seca:TINTA.palha.slice(1,5),sec:.18,base:.22,dens:.72,pinga:.7},ma=oficina.ma||(oficina.ma=[moita(11,21,10,op),moita(12,15,8,op),moita(13,25,12,op)]);
+  const G1=oficina.G1||(oficina.G1=[[1,58,-.75],[2,58,-2.4],[3,46,-1.25],[4,46,-1.9],[5,40,.2],[6,40,2.94],[7,66,-1.5]].map(([s,L,a])=>galhada(s,L,a))),G2=oficina.G2||(oficina.G2=[[8,34,.75],[9,34,2.4]].map(([s,L,a])=>galhada(s,L,a,{fino:2})));
   a.g.forEach(([l,h,c],i)=>{const y=Math.round(chao(a.x)-h),k=a.x+l*c,v=.55+i*.07,d=l>0?0:1;galhos.push({t:G1[d],x:k-l*3,y:y+3,f:i*1.9,v},{t:G1[2+d],x:Math.round(a.x+l*c*.52),y:y+4,f:i*2.7+1,v:v*1.25},{t:G2[d],x:Math.round(a.x+l*c*.7),y:y+7,f:i*1.3+2,v:v*1.5});if(i!==1)galhos.push({t:G1[4+d],x:k-l*6,y:y+5,f:i*3.1,v:v*.8});
     if(i%2)atras.push({m:ma[i%3],x:k+l*6,y:y-9,f:i*2.3+1,v:v*1.2,a:2,r:.44});if(i===2||i===4)frente.push({m:ma[1],x:k-l*20,y:y+14,f:i*2.7,v:v*1.1,a:1.6,r:.4});});
   for(const[x,y,t,f]of[[-44,-288,1,0],[40,-302,0,2],[4,-318,6,4],[-24,-272,1,5],[24,-282,0,1],[-3,-296,3,3]])galhos.push({t:G1[t],x:a.x+x,y:b+y,f,v:.5+f*.04});
@@ -171,30 +172,28 @@ function planoDeTras(sem,larg,alt,{f,y,tons,arv,nev,perfilA}){const T=folha32(0,
   const N=cor32(nev);for(let x=0;x<larg;x++)for(let j=alt-88;j<alt;j++){const k=j*larg+x;if(T.d[k])T.d[k]=misto(T.d[k],N,Math.round(smooth((j-alt+96)/84)*.9*7+(n(x/40,j/9)-.5)*1.6)/7);}
   return{c:emCanvas(T),f,y,x:0};}
 
-// o andaime da igreja continua o antigo: só o copio, sem a carroça
-function andaimeAntigo(T){const x0=2046,w=B0-x0,h=AB+TOPO,v=new Uint32Array(amb.mundo.getContext('2d').getImageData(x0,0,w,h).data.buffer),b=Math.round(chao(IGREJA+60))+2;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(y-TOPO<b-43)T.d[y*T.w+x+x0-A0]=v[y*w+x];for(let j=0;j<44;j++)for(const i of[0,52])for(let k=0;k<3;k++)poe(T,IGREJA-62+i+k,b-j,cor32(k===2?'#7a5c66':'#3d2a36'));}
+Object.assign(oficina,{chaoNovo,viga,tabua,paredeTaipa,telhadoBarro,cercaNova,carnaubaNova,mandacaruNovo,carcaca,covaAberta,pecaDeRoupa,varal,peDeMilho,planoDeTras,juazeiro,beira,n,m});
+// O que todo trecho tem em comum. etapasDe(R,passos,op): pinta em passos curtos e só no fim o trecho aparece (R.c).
+const caixa={};
+function etapasDe(R,passos,{pulaCapim=()=>false,planos=planosMortos,galhosPerto=[]}={}){let T;const ac=semente(R.a*31+90210);Object.assign(R,{atras:[],frente:[],plantas:[],capim:[],capimTras:[],galhos:[],perto:[],aguas:R.aguas||[]});
+  return[()=>{T=folha32(R.a,-TOPO,R.b-R.a,AB+TOPO);},...passos.map(f=>()=>f(T,ac,R)),()=>{capimDe(R,ac,pulaCapim);frenteDe(R,ac,galhosPerto);},()=>{R.planos=planos();},()=>{R.c=emCanvas(T);}];}
+// capim em touceiras: sombra embaixo, ponta clara
+function capimDe(R,ac,pula){const cs=[TINTA.palha,TINTA.palha,TINTA.seca];caixa.baixo??=[1,2,3,4,5].map(k=>capimTufo(k,6+k,4+k*1.6,10,cs.map(r=>r.slice(0,6))));caixa.alto??=[5,6,7,8,9].map(k=>capimTufo(k,9+k,13+k,9,cs));
+  for(let x=R.a+6;x<R.b-4;x+=5+ac()*12){const d=m(x/37,2);if(d<.45||pula(x,ac))continue;const g1=d>.52&&ac()<.62;if(!g1&&ac()<.35)continue;(g1?R.capimTras:R.capim).push({x:Math.round(x),y:pe(x)+1,t:(g1?caixa.alto:caixa.baixo)[ac()*4|0],f:x*.04+ac()*.8,v:1.1+ac()*.7,e:0});}}
+// primeiro plano: capim, galho e estaca quase pretos
+function frenteDe(R,ac,gs){const N1=rampa('#050409','#08070c','#0c0a10','#100e14'),N2=rampa('#050409','#050409','#08070c','#0c0a10','#0c0a10','#15131a','#15131a');caixa.cp??=[1,2,3].map(k=>capimTufo(k+20,16,24+k*5,20,[N1]));caixa.gp??=[galhada(31,54,-1.2,{r:N2}),galhada(32,46,-2.1,{r:N2})];
+  for(let x=R.a+20;x<R.b-10;x+=58+ac()*70)R.perto.push({x:Math.round(x),y:6+ac()*8|0,t:caixa.cp[ac()*3|0],f:x*.05,v:.8+ac()*.4});for(const[x,t]of gs)R.perto.push({x,y:22,t:caixa.gp[t],f:x,v:.6});}
+function planosMortos(){caixa.p0??=planoDeTras(17,900,190,{f:.7,y:34,tons:['#1d1b24','#25222d','#2f2b38','#3a3644','#464150'],nev:'#35323d',perfilA:12,arv:[[70,84,0],[160,106,0],[262,70,0],[350,92,1],[452,112,0],[560,80,0],[650,104,0],[742,74,1],[830,96,0]]});caixa.p1??=planoDeTras(29,960,200,{f:.86,y:30,tons:['#0e0d12','#15131a','#1d1a23','#28242e','#343039'],nev:'#24212b',perfilA:9,arv:[[60,96,0],[180,132,0],[318,90,0],[560,136,0],[668,92,0],[800,124,0]]});return[{...caixa.p0},{...caixa.p1}];}
+Object.assign(oficina,{etapasDe,caixa,planosMortos});
 
-TRECHOS.push({id:'casa',veu:'#0c0b10',fresta:1846,a:A0,b:B0,on:true,soltas:9,copa:[1880,20,170],pinta(){const T=folha32(A0,-TOPO,B0-A0,AB+TOPO),ac=semente(90210),arv=ARVORES.find(a=>a.x===1880);this.atras=[];this.frente=[];this.plantas=[];this.capim=[];this.capimTras=[];this.galhos=[];this.perto=[];
-  AGUA.pe=pe(AGUA.x);AGUA.y=AGUA.pe+7;const ag=barreiro();
-  carnaubaNova(T,1410,288,3,this.atras);carnaubaNova(T,1480,232,8,this.atras);carnaubaNova(T,1985,276,5,this.atras);
-  mandacaruNovo(T,1392,84,ac);cercaNova(T,1404,1546,ac);cercaNova(T,1912,1952,ac,.4);cercaNova(T,1998,2022,ac,.9);seixo(T,1420,pe(1420)+1,21,15,n);
-  andaimeAntigo(T);casaNova(T,ac);chaoNovo(T,ac);margemDagua(T,ag.linhas,ac);juazeiro(T,arv,ac,this.atras,this.frente,this.galhos);seixo(T,1665,pe(1665)+1,15,11,n);seixo(T,1682,pe(1682)+2,7,5,n,{s:.03});carcaca(T,1556);covaAberta(T,1968);varal(T,1789,pe(1790)-57,1867,pe(1867)-66,this.plantas);
-  // roça: duas fileiras que se curvam, a de trás mais escura
-  const milho=[1,2,3,4,5,6].map(k=>peDeMilho(k,43+k*3)),tras=[7,8,9].map(k=>peDeMilho(k,28+k*3,true));for(const[l,p]of[[tras,7],[milho,9]])for(let x=1428;x<1542;x+=p+ac()*7)this.plantas.push({x:Math.round(x),y:pe(x)+1,t:l[ac()*l.length|0],f:x*.05+ac(),v:.9+ac()*.5,e:0});
-  // capim em touceiras: sombra embaixo, ponta clara
-  const cs=[TINTA.palha,TINTA.palha,TINTA.seca],baixo=[1,2,3,4,5].map(k=>capimTufo(k,6+k,4+k*1.6,10,cs.map(r=>r.slice(0,6)))),alto=[5,6,7,8,9].map(k=>capimTufo(k,9+k,13+k,9,cs));
-  for(let x=A0+6;x<B0-4;x+=5+ac()*12){const d=m(x/37,2),porta=x>1598&&x<1640,agua=Math.abs(x-AGUA.x)<40;if(d<.45||x>2016||Math.abs(x-1968)<34||porta&&ac()<.9||agua&&ac()<.6)continue;const g1=d>.52&&ac()<.62&&!agua;if(!g1&&ac()<.35)continue;(g1?this.capimTras:this.capim).push({x:Math.round(x),y:pe(x)+1,t:(g1?alto:baixo)[ac()*4|0],f:x*.04+ac()*.8,v:1.1+ac()*.7,e:0});}
-  for(const[x,y]of[[-70,24],[-64,18],[68,12],[73,20],[-40,30],[44,31],[58,28]])this.capim.push({x:AGUA.x+x,y:AGUA.y+y,t:(y>26?baixo:alto)[Math.abs(x)%4],f:x*.1,v:1.3,e:0});
-  // emenda: nas pontas o chão novo se mistura ao antigo em pontos, e a carroça da igreja continua inteira
-  const ib=Math.round(chao(IGREJA+60))+2;carrocaQuebrada(T,IGREJA-86,ib);
-  const c=emCanvas(T),q=c.getContext('2d');
-  const v=amb.mundo.getContext('2d').getImageData(A0,TOPO+150,B0-A0,AB-150),p=q.getImageData(0,TOPO+150,B0-A0,AB-150);for(let x=0;x<B0-A0;x++){const k=Math.min(x,B0-A0-1-x)/64;if(k>=1)continue;const y0=pe(A0+x)-1-150;for(let y=Math.max(0,y0);y<AB-150;y++)if(m((x+A0)/7,y/5)*.55+dither(x,y)*.45>k){const i=(y*(B0-A0)+x)*4;for(let e=0;e<4;e++)p.data[i+e]=v.data[i+e];}}q.putImageData(p,0,TOPO+150);
-  this.c=c;this.aguas=[{...AGUA,...ag}];
-  const pl=o=>Object.assign(o,{x:0});this.planos=[
-    pl(planoDeTras(17,900,190,{f:.7,y:34,tons:['#1d1b24','#25222d','#2f2b38','#3a3644','#464150'],nev:'#35323d',perfilA:12,arv:[[70,84,0],[160,106,0],[262,70,0],[350,92,1],[452,112,0],[560,80,0],[650,104,0],[742,74,1],[830,96,0]]})),
-    pl(planoDeTras(29,960,200,{f:.86,y:30,tons:['#0e0d12','#15131a','#1d1a23','#28242e','#343039'],nev:'#24212b',perfilA:9,arv:[[60,96,0],[180,132,0],[318,90,0],[560,136,0],[668,92,0],[800,124,0]]}))];
-  // primeiro plano: capim, galho e estaca quase pretos
-  const N1=rampa('#050409','#08070c','#0c0a10','#100e14'),cp=[1,2,3].map(k=>capimTufo(k+20,16,24+k*5,20,[N1])),gp=[galhada(31,54,-1.2,{r:rampa('#050409','#050409','#08070c','#0c0a10','#0c0a10','#15131a','#15131a')}),galhada(32,46,-2.1,{r:rampa('#050409','#050409','#08070c','#0c0a10','#0c0a10','#15131a','#15131a')})];
-  for(let x=A0-90;x<B0+90;x+=58+ac()*70)this.perto.push({x:Math.round(x),y:6+ac()*8|0,t:cp[ac()*3|0],f:x*.05,v:.8+ac()*.4});for(const[x,t]of[[1452,0],[1604,1],[1838,0],[2010,1]])this.perto.push({x,y:22,t:gp[t],f:x,v:.6});
-}});
+TRECHOS.push({id:'casa',fresta:1846,a:A0,b:B0,on:true,soltas:9,copa:[1880,20,170],etapas(){return etapasDe(this,[
+  (T,ac,R)=>{carnaubaNova(T,1410,288,3,R.atras);carnaubaNova(T,1480,232,8,R.atras);carnaubaNova(T,1985,276,5,R.atras);mandacaruNovo(T,1392,84,ac);cercaNova(T,1404,1546,ac);cercaNova(T,1912,1952,ac,.4);cercaNova(T,1998,2022,ac,.9);seixo(T,1420,pe(1420)+1,21,15,n);oficina.andaime(T);},
+  (T,ac)=>casaNova(T,ac),(T,ac)=>chaoNovo(T,ac),
+  (T,ac,R)=>{AGUA.pe=pe(AGUA.x);AGUA.y=AGUA.pe+7;const ag=barreiro();margemDagua(T,ag.linhas,ac);R.aguas=[{...AGUA,...ag}];},
+  (T,ac,R)=>juazeiro(T,ARVORES.find(a=>a.x===1880),ac,R.atras,R.frente,R.galhos),
+  (T,ac,R)=>{seixo(T,1665,pe(1665)+1,15,11,n);seixo(T,1682,pe(1682)+2,7,5,n,{s:.03});carcaca(T,1556);covaAberta(T,1968);varal(T,1789,pe(1790)-57,1867,pe(1867)-66,R.plantas);carrocaQuebrada(T,IGREJA-86,Math.round(chao(IGREJA+60))+2);},
+  (T,ac,R)=>{oficina.roca(R,1428,1542,ac);capimDe({a:0,b:0},ac,()=>true);for(const[x,y]of[[-70,24],[-64,18],[68,12],[73,20],[-40,30],[44,31],[58,28]])R.capim.push({x:AGUA.x+x,y:AGUA.y+y,t:(y>26?caixa.baixo:caixa.alto)[Math.abs(x)%4],f:x*.1,v:1.3,e:0});}],
+  {pulaCapim:(x,ac)=>x>2016||Math.abs(x-1968)<34||x>1598&&x<1640||Math.abs(x-AGUA.x)<40&&ac()<.6,galhosPerto:[[1452,0],[1604,1],[1838,0],[2010,1]]});}});
+// roça seca: duas fileiras que se curvam, a de trás mais escura
+oficina.roca=(R,a,b,ac)=>{caixa.milho??=[1,2,3,4,5,6].map(k=>peDeMilho(k,43+k*3));caixa.fundo??=[7,8,9].map(k=>peDeMilho(k,28+k*3,true));for(const[l,p]of[[caixa.fundo,7],[caixa.milho,9]])for(let x=a;x<b;x+=p+ac()*7)R.plantas.push({x:Math.round(x),y:pe(x)+1,t:l[ac()*l.length|0],f:x*.05+ac(),v:.9+ac()*.5,e:0});};
 }
