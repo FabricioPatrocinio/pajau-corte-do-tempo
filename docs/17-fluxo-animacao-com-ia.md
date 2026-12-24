@@ -33,3 +33,7 @@ Este material registra um teste técnico anterior, não uma etapa a continuar. O
 Ideia: fazer como Dead Cells, com modelo 3D animado e fotografado em pixel art. O modelo foi gerado da vista de frente da prancha com TripoSR (aberto, roda no processador; a placa AMD não roda as IAs melhores) e fotografado no Blender 5.3 (`~/ferramentas-3d`, fora do projeto).
 Resultado: o formato geral saiu (casaco, pano, pernas), mas sem rosto e sem mãos, e as pernas grudadas num bloco (a sombra entre elas virou corpo). No tamanho do jogo ficou muito pior que a prancha. Não dá para animar. TripoSR foi apagado; o Blender ficou.
 Motivo principal: a entrada é uma figura pequena de pixel art, vista só de frente. Para o 3D servir, precisaria de um modelo melhor (online, enviando a prancha a terceiros, só com autorização do usuário) ou de vistas limpas de frente, lado e costas em tamanho grande.
+
+## Teste com IA de imagem local (2026-12-23): reprovado
+
+SD 1.5 + IP-Adapter, img2img sobre os 24 quadros de corrida, rodando na RX 6600 (venv em `~/ferramentas-3d`, fora do repositório). Gerar do zero com ControlNet saiu genérico e deformado. Redesenhar por cima dos quadros do jogo deu mais detalhe na imagem ampliada, mas no tamanho real do jogo saiu pior que o quadro atual: rosto borrado, borda cinza, detalhes que mudam de um quadro para outro. Nada foi integrado. Os scripts (`exporta.py`, `redesenha.py`, `volta.py`) ficam em `~/ferramentas-3d/scripts`, caso valha tentar de novo com um modelo melhor.
