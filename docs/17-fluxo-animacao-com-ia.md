@@ -27,3 +27,9 @@ O projeto passou pela validação do OpenBone sem avisos. A página exportada ab
 ## Estado
 
 Este material registra um teste técnico anterior, não uma etapa a continuar. O usuário pediu quadros com poses completas; o processo e o empacotador reutilizável estão em [docs/18-animacao-por-frames.md](18-animacao-por-frames.md). Não carregar o MCP do OpenBone na sessão normal de Claude ou Codex.
+
+## Teste 3D a partir da prancha (Claude, 2026-12-23): reprovado
+
+Ideia: fazer como Dead Cells, com modelo 3D animado e fotografado em pixel art. O modelo foi gerado da vista de frente da prancha com TripoSR (aberto, roda no processador; a placa AMD não roda as IAs melhores) e fotografado no Blender 5.3 (`~/ferramentas-3d`, fora do projeto).
+Resultado: o formato geral saiu (casaco, pano, pernas), mas sem rosto e sem mãos, e as pernas grudadas num bloco (a sombra entre elas virou corpo). No tamanho do jogo ficou muito pior que a prancha. Não dá para animar. TripoSR foi apagado; o Blender ficou.
+Motivo principal: a entrada é uma figura pequena de pixel art, vista só de frente. Para o 3D servir, precisaria de um modelo melhor (online, enviando a prancha a terceiros, só com autorização do usuário) ou de vistas limpas de frente, lado e costas em tamanho grande.
